@@ -8,6 +8,15 @@ extends CharacterBody2D
 # "@export" rend la valeur modifiable dans l'Inspecteur de Godot, sans toucher au code.
 @export var speed: float = 80.0
 
+# Dernière direction regardée : "left", "right", "up" ou "down".
+# On s'en sert pour que le personnage reste tourné du bon côté quand il s'arrête.
+var facing: String = "down"
+
+# Raccourci vers le nœud qui affiche l'image animée.
+# "@onready" veut dire : aller chercher ce nœud quand la scène est prête.
+# "$AnimatedSprite2D" désigne l'enfant de Player qui porte ce nom.
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+
 
 # Godot appelle cette fonction automatiquement 60 fois par seconde.
 # C'est ici que l'on gère tout ce qui bouge et qui peut se cogner.
@@ -26,3 +35,29 @@ func _physics_process(_delta: float) -> void:
 	# 3. Déplacer le personnage. move_and_slide() utilise "velocity",
 	# arrête le joueur contre les obstacles et le fait glisser le long des murs.
 	move_and_slide()
+
+	# 4. Choisir l'animation qui correspond au mouvement.
+	update_animation(direction)
+
+
+# Choisit et lance la bonne animation selon la direction du mouvement.
+# Les animations s'appellent "walk_" ou "idle_" suivi de la direction,
+# par exemple "walk_left" ou "idle_down" (voir le nœud AnimatedSprite2D).
+func update_animation(direction: Vector2) -> void:
+	if direction == Vector2.ZERO:
+		# Aucune touche appuyée : animation d'attente, tournée vers la dernière direction.
+		sprite.play("idle_" + facing)
+		return
+
+	# Le joueur bouge : on cherche si le mouvement est plutôt horizontal ou vertical.
+	# abs() enlève le signe : abs(-1) = 1. En diagonale exacte, l'horizontal gagne.
+	if abs(direction.x) >= abs(direction.y):
+		# Horizontal : x négatif = gauche, x positif = droite.
+		facing = "left" if direction.x < 0 else "right"
+	else:
+		# Vertical : dans Godot, y négatif = haut, y positif = bas.
+		facing = "up" if direction.y < 0 else "down"
+
+	# play() ne redémarre pas l'animation si c'est déjà celle qui tourne,
+	# donc on peut l'appeler à chaque image sans problème.
+	sprite.play("walk_" + facing)
