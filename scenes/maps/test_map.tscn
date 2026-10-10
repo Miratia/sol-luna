@@ -10,4 +10,4 @@ tile_map_data = PackedByteArray("AAD9////AAACAAgAAAD+////AAADAAgAAAD/////AAAEAAg
 tile_set = ExtResource("1_tileset")
 
 [node name="Player" parent="." unique_id=1614335451 instance=ExtResource("2_2s55i")]
-position = Vector2(100, 112)
+position = Vector2(128, 123)

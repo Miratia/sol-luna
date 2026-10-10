@@ -56,7 +56,7 @@ La démo se termine quand les jumeaux quittent Windlead guidés par la doyenne.
 - Tuiles : 16 x 16 px. Personnages : cases 40 x 48 px, planche de 4 directions (lignes : gauche, droite, haut, bas) x 4 images de marche.
 - Assets en PNG avec fond transparent, rangés dans `assets/` selon `CLAUDE.md`.
 - Décor : pack *The Fan-tasy Tileset* (version gratuite), usage non commercial uniquement, redistribution interdite. Il ne doit jamais être publié dans un dépôt public.
-- Sol est représenté provisoirement par le personnage du pack, en attendant les sprites définitifs.
+- Sol : planches provisoires `assets/characters/sol_walk_cycle_40x48.png` et `sol_idle_40x48.png`, converties à partir de planches générées par IA (d'après un splash art Hero Forge). À remplacer par des planches définitives au même format.
 - Entrées : clavier (flèches ou ZQSD/WASD, touche d'action, touche de menu). Manette optionnelle.
 
 ## 8. Données

@@ -11,7 +11,7 @@ Dernière mise à jour : 10 octobre 2026.
 - [ ] Valider le format JSON des dialogues avec l'équipe
 
 ## Étape 1 : un personnage qui marche
-- [ ] Planche de sprites de Sol (4 directions x 4 images) : provisoirement, le personnage du pack
+- [ ] Planche de sprites de Sol (4 directions x 4 images) : version provisoire en place (voir notes de suivi), planche définitive à faire
 - [x] Scène du joueur : mouvement, animation, collisions, caméra (collision aux pieds en place, pas encore testée contre un mur)
 - [x] Première carte de test avec quelques tuiles (placeholders acceptés)
 
@@ -68,3 +68,10 @@ Dernière mise à jour : 10 octobre 2026.
 - La carte de test pèse 3,5 Mo, car une très grande zone a été peinte. Pour les vraies cartes, ne peindre que la zone utile.
 - Tester la collision du joueur contre des murs (étape 2).
 - Valider le format JSON des dialogues avec l'équipe.
+
+### 10 octobre 2026 : sprites de Sol (provisoires)
+- Planches d'origine : `assets/characters/sol_walk.png` et `sol_idle.png`, générées par IA à partir d'un splash art Hero Forge. Format irrégulier (grille non régulière, personnage d'environ 120 px de haut).
+- Converties au format du jeu (cases de 40 x 48, personnage de 36 px de haut, pieds sur la ligne 41) : `sol_walk_40x48.png` et `sol_idle_40x48.png`. Les originaux sont conservés.
+- Attente : une seule image fixe par direction, car les 4 images d'attente tremblaient, et la 4e image « droite » regardait à gauche.
+- Marche : la planche d'origine n'a pas de vrais pas (toujours le même pied devant). Cycle provisoire fabriqué dans `sol_walk_cycle_40x48.png` : pas, passage (image d'attente remontée de 1 px), autre pas, passage. Bien de profil, plus discret de face et de dos.
+- À faire : obtenir une vraie planche de marche avec un cycle complet, puis la convertir au même format.
