@@ -1,19 +1,19 @@
 # PLAN : démo de The Sun and The Moon's Quest
 
 Cocher une tâche quand elle est terminée, et mettre à jour la date en haut du fichier.
-Dernière mise à jour : à compléter.
+Dernière mise à jour : 10 octobre 2026.
 
 ## Étape 0 : mise en place
-- [ ] Créer le projet Godot et le dépôt Git
-- [ ] Régler le filtre Nearest, la résolution 320 x 180, l'échelle entière
-- [ ] Créer l'arborescence de `CLAUDE.md`
-- [ ] Décider de la taille des tuiles (16 ou 32 px)
+- [x] Créer le projet Godot et le dépôt Git
+- [x] Régler le filtre Nearest, la résolution 320 x 180, l'échelle entière
+- [x] Créer l'arborescence de `CLAUDE.md`
+- [x] Décider de la taille des tuiles (16 ou 32 px) : 16 px
 - [ ] Valider le format JSON des dialogues avec l'équipe
 
 ## Étape 1 : un personnage qui marche
-- [ ] Planche de sprites de Sol (4 directions x 4 images)
-- [ ] Scène du joueur : mouvement, animation, collisions, caméra
-- [ ] Première carte de test avec quelques tuiles (placeholders acceptés)
+- [ ] Planche de sprites de Sol (4 directions x 4 images) : provisoirement, le personnage du pack
+- [x] Scène du joueur : mouvement, animation, collisions, caméra (collision aux pieds en place, pas encore testée contre un mur)
+- [x] Première carte de test avec quelques tuiles (placeholders acceptés)
 
 ## Étape 2 : Deervalor
 - [ ] Tuiles de Deervalor (sol, murs, bannières de lys, fresque)
@@ -44,3 +44,27 @@ Dernière mise à jour : à compléter.
 
 ## Notes de suivi
 À compléter au fil de l'eau (décisions prises, problèmes rencontrés).
+
+### 10 octobre 2026 : première séance
+**Décisions**
+- Tuiles de 16 x 16 px et résolution de référence de 320 x 180, pour correspondre au pack *The Fan-tasy Tileset* et à `project.godot`. CLAUDE.md, le PRD et ce plan ont été corrigés (ils parlaient de 32 x 32 et de 640 x 360).
+- Planches de personnage : cases de 40 x 48 px, lignes dans l'ordre gauche, droite, haut, bas (format du pack).
+- Version de Godot commune à l'équipe : 4.7 (4.7.2 utilisée).
+- Sol est représenté provisoirement par le personnage du pack.
+- `assets/tiles/` est ignoré par Git, parce que la licence du pack interdit de le redistribuer. Chacun télécharge le pack et le place dans `assets/tiles/` (voir README).
+- Touches de déplacement : flèches et ZQSD (réglées par position, donc WASD sur un clavier anglais). Les diagonales sont autorisées ; les animations n'utilisent que 4 directions, et la gauche ou la droite l'emporte en diagonale exacte.
+- La caméra suit le joueur sans lissage, pour éviter les tremblements en pixel art.
+
+**Fait**
+- Mise en place : dossiers (avec `.gitkeep`), `.gitignore`, avertissement de licence dans le README, dépôt Git.
+- Étape 1 : `scenes/maps/test_map.tscn` (sol d'herbe), `scenes/characters/player.tscn` et `scripts/player.gd` (déplacement, 8 animations, collision aux pieds, caméra).
+
+**Problèmes rencontrés**
+- Après l'installation de Git, il faut fermer et rouvrir le terminal (ou l'application Claude) pour que la commande `git` soit reconnue.
+- Godot se trouve dans `C:\Users\Miratia\Downloads\Godot_v4.7.2-stable_win64.exe\`, qui est un dossier et non un fichier. Pour les vérifications en ligne de commande, utiliser `Godot_v4.7.2-stable_win64_console.exe` qui se trouve dedans.
+- Quand Claude modifie `project.godot` pendant que Godot est ouvert, faire **Projet → Recharger le projet actuel**.
+
+**Pour la suite**
+- La carte de test pèse 3,5 Mo, car une très grande zone a été peinte. Pour les vraies cartes, ne peindre que la zone utile.
+- Tester la collision du joueur contre des murs (étape 2).
+- Valider le format JSON des dialogues avec l'équipe.
