@@ -1,0 +1,23 @@
+# Godot 4 : dossier de cache recréé automatiquement par l'éditeur
+.godot/
+/android/
+
+# Pack The Fan-tasy Tileset : redistribution interdite par la licence.
+# Chacun le télécharge de son côté (voir README).
+assets/tiles/
+
+# Réglages d'export (peuvent contenir des mots de passe ou des clés)
+export_presets.cfg
+# Jeux exportés
+/build/
+
+# Fichiers temporaires
+*.tmp
+
+# Fichiers créés par le système (Windows, macOS)
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Réglages personnels de Claude Code
+.claude/settings.local.json
