@@ -1,0 +1,49 @@
+# The Sun and The Moon's Quest : instructions pour Claude Code
+
+RPG 2D en pixel art (Godot), adapté du conte « Sol, Luna et Thalie » de Basile. Deux jumeaux, Sol et Luna, découvrent que la légende officielle de leur royaume est un mensonge. Pas de combat : exploration, dialogues, quêtes et mini-jeux.
+
+Statut : **démo en cours** (chapitres 1 à 7). Tout ce qui est en dehors de la démo est hors périmètre.
+
+## À lire avant de coder une nouvelle fonction
+- `docs/PRD.md` : ce que la démo doit faire (fonctions, contenu, critères de réussite).
+- `docs/PLAN.md` : l'ordre des tâches et l'avancement. Mets-le à jour quand une tâche est terminée.
+
+## Stack et réglages
+- Moteur : Godot 4.7, la même version pour toute l'équipe (utiliser `TileMapLayer`, pas l'ancien `TileMap`). Langage : GDScript.
+- Résolution de référence : 320 x 180, mise à l'échelle en nombres entiers.
+- Taille de tuile : 16 x 16 px (décidé).
+- Pixel art : filtre de texture par défaut sur **Nearest**, `snap 2D transforms to pixel` activé. Ne jamais activer le lissage.
+- Planche de sprites d'un personnage : cases de 40 x 48 px, 4 lignes (gauche, droite, haut, bas) x 4 images de marche, comme le personnage du pack.
+- Le pack *The Fan-tasy Tileset* (version gratuite, usage non commercial, **redistribution interdite**) est rangé tel quel dans `assets/tiles/`, y compris le personnage (`assets/tiles/Art/Characters/`). `assets/characters/` est réservé à nos propres sprites.
+
+## Structure du projet
+```
+assets/
+  tiles/         tuiles du décor (PNG, fond transparent)
+  characters/    planches de sprites (PNG)
+  ui/            boîte de dialogue, portraits, icônes
+  audio/
+scenes/
+  maps/          une scène par carte
+  characters/    joueur, PNJ
+  ui/
+scripts/
+dialogues/       fichiers JSON écrits par l'équipe (voir PRD, section 8)
+docs/
+```
+
+## Conventions
+- Fichiers et dossiers en `snake_case`. Nœuds en `PascalCase`. Variables et fonctions en `snake_case`.
+- Textes visibles (dialogues, noms, objectifs) : jamais écrits en dur dans le code. Ils viennent de `dialogues/`.
+- Une scène par carte, une scène par type de personnage. Réutiliser plutôt que dupliquer.
+- Noms de personnages et de lieux : respecter l'orthographe de `docs/PRD.md` (Deervalor, Windlead, Sunfall, Whispering Forest, FlouderLand, Abyss, Ashenfall).
+
+## Règles de collaboration
+- Les dialogues sont écrits par l'équipe. **Ne réécris et n'invente jamais de dialogues ni d'éléments d'histoire.** Utilise du texte provisoire clairement marqué `[PLACEHOLDER]`.
+- Ne modifie pas les fichiers de `assets/` sans demander. Si un asset manque, crée un placeholder simple (carré de couleur) et signale-le.
+- Avant un changement qui touche plusieurs fichiers ou la structure du projet, explique le plan en quelques lignes et attends mon accord.
+- Petits changements, un commit par tâche, message de commit clair.
+- Ne révèle pas dans le jeu le twist de l'histoire (voir PRD, section 4) avant le chapitre concerné.
+
+## Vérifier que le projet charge
+`godot --headless --path . --quit` (à adapter selon l'installation de Godot).
