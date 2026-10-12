@@ -11,6 +11,9 @@ const FADE_DURATION := 0.5
 # dans la prochaine carte. Vide = utiliser la position de départ de la carte.
 var next_spawn: String = ""
 
+# Jumeau choisi par le joueur après la cinématique : "sol" ou "luna" (voir twin_choice.gd).
+var chosen_twin: String = "sol"
+
 # Vrai pendant un changement de carte : on ignore alors les autres demandes
 # (par exemple si le joueur touche encore la porte pendant le fondu).
 var is_changing_map: bool = false

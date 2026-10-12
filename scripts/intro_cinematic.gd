@@ -7,7 +7,7 @@ extends Control
 # Fichier qui décrit les diapositives.
 const SLIDES_FILE := "res://dialogues/intro.json"
 # Scène lancée à la fin de la cinématique.
-const NEXT_SCENE := "res://scenes/maps/fresco_hall.tscn"
+const NEXT_SCENE := "res://scenes/ui/twin_choice.tscn"
 
 # Liste des diapositives lues dans le fichier JSON.
 var slides: Array = []
