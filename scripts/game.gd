@@ -50,7 +50,7 @@ func change_map(map_path: String, spawn_name: String) -> void:
 	# 1. L'écran devient noir. Un "tween" fait varier une valeur petit à petit :
 	#    ici, l'opacité (alpha) du rectangle passe de 0 à 1 en FADE_DURATION secondes.
 	#    "await" attend que ce soit fini avant de passer à la suite.
-	await _fade_to(1.0)
+	await fade_to(1.0)
 
 	# 2. On change de carte pendant que l'écran est noir, puis on attend
 	#    que la nouvelle carte soit en place (signal "scene_changed").
@@ -58,12 +58,13 @@ func change_map(map_path: String, spawn_name: String) -> void:
 	await get_tree().scene_changed
 
 	# 3. L'écran redevient visible.
-	await _fade_to(0.0)
+	await fade_to(0.0)
 	is_changing_map = false
 
 
 # Fait passer l'opacité du rectangle noir à la valeur demandée (0 = transparent, 1 = noir).
-func _fade_to(alpha: float) -> void:
+# Utilisable ailleurs, par exemple dans la cinématique : await Game.fade_to(1.0)
+func fade_to(alpha: float) -> void:
 	var tween := create_tween()
 	tween.tween_property(fade_rect, "color:a", alpha, FADE_DURATION)
 	await tween.finished

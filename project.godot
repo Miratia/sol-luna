@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Sol_Luna"
-run/main_scene="res://scenes/maps/fresco_hall.tscn"
+run/main_scene="res://scenes/ui/intro_cinematic.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -27,6 +27,10 @@ window/size/mode=2
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 window/stretch/scale_mode="integer"
+
+[gui]
+
+theme/custom="res://scenes/ui/main_theme.tres"
 
 [input]
 

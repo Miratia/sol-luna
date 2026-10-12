@@ -1,0 +1,25 @@
+{
+  "id": "intro",
+  "slides": [
+    {
+      "image": "",
+      "placeholder_color": "#2b3a67",
+      "text": "[PLACEHOLDER] Diapositive 1 : texte de la cinématique à écrire par l'équipe."
+    },
+    {
+      "image": "",
+      "placeholder_color": "#6b2b3a",
+      "text": "[PLACEHOLDER] Diapositive 2."
+    },
+    {
+      "image": "",
+      "placeholder_color": "#2b5a3a",
+      "text": ""
+    },
+    {
+      "image": "",
+      "placeholder_color": "#5a4a2b",
+      "text": "[PLACEHOLDER] Diapositive 4 : dernière diapositive avant le choix du jumeau."
+    }
+  ]
+}

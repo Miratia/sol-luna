@@ -14,6 +14,10 @@ Le dossier `assets/tiles/` contient le pack **The Fan-tasy Tileset** (version gr
 - Si ce dépôt devient public un jour, retirer d'abord `assets/tiles/` **de tout l'historique Git**, pas seulement du dernier commit.
 - Le dossier est ignoré par Git (voir `.gitignore`) : chaque membre de l'équipe télécharge le pack depuis sa page officielle et le décompresse dans `assets/tiles/`, de façon à obtenir `assets/tiles/Art/` et `assets/tiles/Tiled/`.
 
+## Crédits des assets
+- **The Fan-tasy Tileset** (version gratuite) : décor et objets, dans `assets/tiles/` (non inclus dans Git, voir plus haut).
+- **Pixel Operator**, de Jayvee Enaguas : police d'écriture, dans `assets/ui/fonts/`. Licence CC0 (domaine public), voir `assets/ui/fonts/LICENSE.txt`.
+
 ## Lancer le projet
 1. Installer Godot 4.7.
 2. Ouvrir le dossier du projet dans Godot.
