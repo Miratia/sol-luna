@@ -34,7 +34,8 @@ La démo se termine quand les jumeaux quittent Windlead guidés par la doyenne.
 | F6 | Mini-jeu de tir à l'arc (Windlead) | Le joueur peut gagner ou perdre contre le champion ; la victoire débloque la doyenne |
 | F7 | Séquences scriptées : le présage, la soirée du soldat ivre, l'attaque des ours | Chaque séquence se déclenche une fois, au bon moment |
 | F8 | État de partie : drapeaux d'avancement (quêtes, dialogues, couronne) | Les choix de progression persistent pendant la session |
-| F9 | Choix du jumeau jouable (Sol ou Luna), l'autre accompagne | À confirmer ; pour la démo, un seul jouable suffit |
+| F9 | Choix du jumeau jouable (Sol ou Luna), l'autre accompagne | Après la cinématique, le joueur choisit Sol ou Luna ; le jumeau choisi est celui qu'il dirige sur toutes les cartes. L'autre qui accompagne : plus tard |
+| F10 | Cinématique d'ouverture : diapositives (image fixe, texte facultatif) avant le choix du jumeau | Elle se lance à chaque nouvelle partie, Espace/Entrée avance, Échap la passe ; le contenu vient de `dialogues/intro.json` |
 
 ## 6. Contenu
 **Cartes** : hall de la fresque, cour du château, forge, archives, salle du conseil, salle du trône, cuisines, village de Windlead, place du tournoi, forêt aux ours.
@@ -56,6 +57,7 @@ La démo se termine quand les jumeaux quittent Windlead guidés par la doyenne.
 - Tuiles : 16 x 16 px. Personnages : cases 40 x 48 px, planche de 4 directions (lignes : gauche, droite, haut, bas) x 4 images de marche.
 - Assets en PNG avec fond transparent, rangés dans `assets/` selon `CLAUDE.md`.
 - Décor : pack *The Fan-tasy Tileset* (version gratuite), usage non commercial uniquement, redistribution interdite. Il ne doit jamais être publié dans un dépôt public.
+- Luna : représentée provisoirement par le personnage du pack (`scenes/characters/luna_frames.tres`), en attendant ses sprites.
 - Sol : planches provisoires `assets/characters/sol_walk_cycle_40x48.png` et `sol_idle_40x48.png`, converties à partir de planches générées par IA (d'après un splash art Hero Forge). À remplacer par des planches définitives au même format.
 - Entrées : clavier (flèches ou ZQSD/WASD, touche d'action, touche de menu). Manette optionnelle.
 
@@ -86,7 +88,5 @@ Les dialogues sont des fichiers JSON dans `dialogues/`, écrits par l'équipe. F
 Combats, niveaux et statistiques, régions après Windlead (Sunfall, Whispering Forest, FlouderLand, Abyss, Ashenfall), fins multiples, sauvegarde sur disque, version mobile.
 
 ## 11. Questions ouvertes
-- Sol et Luna : un seul jouable dans la démo, ou choix au début ?
 - Format final des dialogues, à valider avec les personnes qui les écrivent.
-- Origine de la cinématique d'ouverture (style générique de série) : intégrée avant le chapitre 1 ?
 - Cause exacte de l'attaque des ours à Windlead.

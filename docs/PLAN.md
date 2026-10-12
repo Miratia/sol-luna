@@ -15,6 +15,14 @@ Dernière mise à jour : 12 octobre 2026.
 - [x] Scène du joueur : mouvement, animation, collisions, caméra (collision aux pieds testée contre les murs et les objets)
 - [x] Première carte de test avec quelques tuiles (placeholders acceptés)
 
+## Étape 1 bis : ouverture du jeu
+- [x] Cinématique d'ouverture (diapositives lues dans `dialogues/intro.json`, textes et images provisoires)
+- [x] Écran de choix du jumeau (Sol ou Luna)
+- [x] Le jumeau choisi est le personnage joué sur toutes les cartes
+- [ ] Textes et illustrations définitifs de la cinématique (équipe)
+- [ ] Sprites de Luna (provisoirement : personnage du pack)
+- [ ] L'autre jumeau accompagne le joueur
+
 ## Étape 2 : Deervalor
 - [ ] Tuiles de Deervalor (sol, murs, bannières de lys, fresque) : tuiles provisoires en place (`assets/placeholders/`), vraies tuiles à trouver
 - [ ] Cartes : hall de la fresque (fait, avec tuiles provisoires : `scenes/maps/fresco_hall.tscn`), cour (version de test : `scenes/maps/courtyard.tscn`), forge, archives, salle du conseil, salle du trône, cuisines
@@ -104,3 +112,19 @@ Dernière mise à jour : 12 octobre 2026.
 **Problèmes rencontrés**
 - L'éditeur de texte de Godot remplace 4 espaces par une tabulation à l'enregistrement. `build_map.py` accepte maintenant les tabulations (1 tabulation = 4 espaces).
 - Godot s'ouvre parfois sur l'onglet **Script** : cliquer sur **2D** en haut pour voir la carte. **F6** lance la scène ouverte, **F5** la scène principale.
+
+### 12 octobre 2026 : ouverture du jeu
+**Décisions**
+- Au lancement : cinématique d'ouverture → choix du jumeau → hall de la fresque. Pas de sauvegarde dans la démo : la cinématique passe à chaque lancement (Échap pour la passer). Plus tard, l'écran titre mènera à la cinématique avec « Nouvelle partie ».
+- Cinématique : diapositives (image fixe, texte facultatif) décrites dans `dialogues/intro.json`. Images conseillées : 320 x 180 px dans `assets/ui/intro/`. Textes à écrire par l'équipe.
+- Choix du jumeau : textes dans `dialogues/twin_choice.json`. Le choix est retenu dans `Game.chosen_twin` ("sol" ou "luna").
+- Chaque jumeau a ses animations dans un fichier SpriteFrames (`scenes/characters/sol_frames.tres`, `luna_frames.tres`), avec les mêmes noms d'animations. Luna est provisoirement le personnage du pack.
+- L'autre jumeau qui accompagne le joueur : reporté.
+- Police : Pixel Operator (CC0), variante `PixelOperator8.ttf` en taille 8, import sans lissage, appliquée à tout le projet par le thème `scenes/ui/main_theme.tres`.
+
+**Problèmes rencontrés**
+- La police par défaut de Godot est floue en 320 x 180 : il faut une police pixel art, importée sans lissage, ni hinting, ni placement entre deux pixels.
+- Lancer l'import de Godot en ligne de commande pendant que l'éditeur importe les mêmes fichiers peut faire planter l'import : relancer suffit.
+
+**À penser pour l'export du jeu**
+- Les fichiers JSON de `dialogues/` sont lus avec FileAccess : il faudra les inclure dans l'export (filtre « *.json » dans les réglages d'export).

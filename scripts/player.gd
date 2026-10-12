@@ -17,6 +17,22 @@ var facing: String = "down"
 # "$AnimatedSprite2D" désigne l'enfant de Player qui porte ce nom.
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
+# Les animations de chaque jumeau (fichiers .tres dans scenes/characters/),
+# choisies dans l'Inspecteur du nœud Player.
+@export var sol_frames: SpriteFrames
+@export var luna_frames: SpriteFrames
+
+
+# Godot appelle _ready() quand le joueur est prêt, au chargement de chaque carte.
+func _ready() -> void:
+	# On "habille" le joueur avec les animations du jumeau choisi au début du jeu
+	# (voir twin_choice.gd). Les deux jumeaux ont les mêmes noms d'animations.
+	if Game.chosen_twin == "luna":
+		sprite.sprite_frames = luna_frames
+	else:
+		sprite.sprite_frames = sol_frames
+	sprite.play("idle_" + facing)
+
 
 # Godot appelle cette fonction automatiquement 60 fois par seconde.
 # C'est ici que l'on gère tout ce qui bouge et qui peut se cogner.
