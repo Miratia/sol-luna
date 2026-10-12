@@ -1,4 +1,6 @@
 ;start=14,4
+;spawn=FromHall,14,4,down
+;door=13,0,4,1,fresco_hall,FromCourtyard
 #############SSSS#############
 #############SSSS#############
 #pggggggggggg....gggggggggggp#

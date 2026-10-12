@@ -14,8 +14,13 @@
 # Objets (posés sur le sol qui les entoure, la base de l'objet en bas de la case) :
 #   T table      b banc        o tonneau     c caisse      C grande caisse
 #   p plante     L lampadaire  N bannière    X cheminée    k sac        u panier
-# Les lignes qui commencent par ";" sont des réglages, par exemple :
-#   ;start=20,21   case où le joueur apparaît (colonne, ligne, en partant de 0)
+# Les lignes qui commencent par ";" sont des réglages (cases comptées en partant de 0) :
+#   ;start=20,21                    case où le joueur apparaît au lancement de la carte
+#   ;spawn=FromHall,14,4,down       point d'arrivée : nom, colonne, ligne, direction regardée
+#   ;door=13,0,4,1,fresco_hall,FromCourtyard
+#        porte : colonne, ligne, largeur, hauteur (en cases), carte de destination
+#        (nom du fichier dans scenes/maps/, sans .tscn), point d'arrivée dans cette carte
+# Il peut y avoir plusieurs lignes ;spawn et ;door.
 import base64
 import struct
 import sys
@@ -58,11 +63,17 @@ PROPS = {
 
 
 def read_layout(path):
-    settings, rows = {}, []
+    settings, rows = {"spawn": [], "door": []}, []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
+        # L'éditeur de texte de Godot remplace 4 espaces par une tabulation : on les remet.
+        line = line.expandtabs(4)
         if line.startswith(";"):
             key, _, value = line[1:].partition("=")
-            settings[key.strip()] = value.strip()
+            key, value = key.strip(), value.strip()
+            if key in ("spawn", "door"):
+                settings[key].append([v.strip() for v in value.split(",")])
+            else:
+                settings[key] = value
         elif line.strip() or rows:
             rows.append(line)
     while rows and not rows[-1].strip():
@@ -126,6 +137,8 @@ def build(layout_path, out_path):
         "",
         '[ext_resource type="TileSet" path="res://scenes/maps/castle_tileset.tres" id="1_tileset"]',
         '[ext_resource type="PackedScene" path="res://scenes/characters/player.tscn" id="2_player"]',
+        '[ext_resource type="Script" path="res://scripts/map.gd" id="3_map_script"]',
+        '[ext_resource type="PackedScene" path="res://scenes/maps/door.tscn" id="4_door"]',
     ]
     used_scenes = sorted({scene for scene, _, _ in props})
     for scene in used_scenes:
@@ -134,6 +147,7 @@ def build(layout_path, out_path):
         "",
         f'[node name="{name}" type="Node2D"]',
         "y_sort_enabled = true",
+        'script = ExtResource("3_map_script")',
     ]
     for layer in LAYERS:
         lines += [
@@ -155,6 +169,28 @@ def build(layout_path, out_path):
             "",
             f'[node name="{pascal(scene)}{counts[scene]}" parent="." instance=ExtResource("prop_{scene}")]',
             f"position = Vector2({x * TILE + TILE // 2}, {y * TILE + TILE})",
+        ]
+    # Points d'arrivée : des repères invisibles, rangés dans SpawnPoints.
+    lines += ["", '[node name="SpawnPoints" type="Node2D" parent="."]']
+    for spawn_name, sx, sy, facing in settings["spawn"]:
+        sx, sy = int(sx), int(sy)
+        lines += [
+            "",
+            f'[node name="{spawn_name}" type="Marker2D" parent="SpawnPoints"]',
+            f"position = Vector2({sx * TILE + TILE // 2}, {sy * TILE + TILE - 4})",
+            f'metadata/facing = "{facing}"',
+        ]
+    # Portes : des zones invisibles qui mènent à une autre carte, rangées dans Doors.
+    lines += ["", '[node name="Doors" type="Node2D" parent="."]']
+    for i, (dx, dy, dw, dh, target, target_spawn) in enumerate(settings["door"], start=1):
+        dx, dy, dw, dh = int(dx), int(dy), int(dw), int(dh)
+        lines += [
+            "",
+            f'[node name="To{pascal(target)}{i}" parent="Doors" instance=ExtResource("4_door")]',
+            f"position = Vector2({dx * TILE + dw * TILE // 2}, {dy * TILE + dh * TILE // 2})",
+            f'target_map = "res://scenes/maps/{target}.tscn"',
+            f'target_spawn = "{target_spawn}"',
+            f"size = Vector2({dw * TILE}, {dh * TILE})",
         ]
     lines.append("")
     Path(out_path).write_text("\n".join(lines), encoding="utf-8", newline="\n")

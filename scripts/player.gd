@@ -40,6 +40,13 @@ func _physics_process(_delta: float) -> void:
 	update_animation(direction)
 
 
+# Tourne le joueur vers une direction ("left", "right", "up" ou "down") sans le déplacer.
+# Utilisé par exemple en arrivant sur une nouvelle carte (voir map.gd).
+func face(direction_name: String) -> void:
+	facing = direction_name
+	sprite.play("idle_" + facing)
+
+
 # Choisit et lance la bonne animation selon la direction du mouvement.
 # Les animations s'appellent "walk_" ou "idle_" suivi de la direction,
 # par exemple "walk_left" ou "idle_down" (voir le nœud AnimatedSprite2D).
