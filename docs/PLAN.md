@@ -17,8 +17,8 @@ Dernière mise à jour : 12 octobre 2026.
 
 ## Étape 2 : Deervalor
 - [ ] Tuiles de Deervalor (sol, murs, bannières de lys, fresque) : tuiles provisoires en place (`assets/placeholders/`), vraies tuiles à trouver
-- [ ] Cartes : hall de la fresque (fait, avec tuiles provisoires : `scenes/maps/fresco_hall.tscn`), cour, forge, archives, salle du conseil, salle du trône, cuisines
-- [ ] Transitions entre cartes
+- [ ] Cartes : hall de la fresque (fait, avec tuiles provisoires : `scenes/maps/fresco_hall.tscn`), cour (version de test : `scenes/maps/courtyard.tscn`), forge, archives, salle du conseil, salle du trône, cuisines
+- [x] Transitions entre cartes (portes, points d'arrivée, fondu au noir)
 - [ ] Système de dialogues (boîte de texte, portrait, lecture des JSON)
 - [ ] Système de quêtes et objectif affiché
 - [ ] PNJ du château (placeholders puis sprites définitifs)
@@ -90,4 +90,17 @@ Dernière mise à jour : 12 octobre 2026.
 **Pour la suite**
 - Bannières violettes et feu de camp (à la place de la cheminée) : à remplacer par des bannières bleues à fleur de lys et une vraie cheminée.
 - La partie basse de l'image de référence (forge, marché, alentours) fera une autre carte.
-- Les escaliers ne mènent nulle part pour l'instant (transitions entre cartes à faire).
+- Les escaliers latéraux du hall ne mènent nulle part pour l'instant.
+
+### 12 octobre 2026 : passages entre cartes
+**Décisions**
+- Deuxième carte : une cour de test (`tools/layouts/courtyard.txt`), à refaire plus tard d'après la partie basse de l'image de référence.
+- Portes : zone invisible réutilisable (`scenes/maps/door.tscn`, `scripts/door.gd`) avec carte de destination, point d'arrivée et taille. Seuls les corps du groupe `player` les déclenchent.
+- Points d'arrivée : des `Marker2D` dans le nœud `SpawnPoints` de chaque carte, nommés en PascalCase (`FromHall`, `FromCourtyard`), avec la direction regardée dans la métadonnée `facing`.
+- Autoload `Game` (`scripts/game.gd`) : change de carte avec un fondu au noir de 0,5 s dans chaque sens (réglable avec `FADE_DURATION`).
+- `scripts/map.gd` est attaché à chaque carte générée : il place le joueur sur le point d'arrivée.
+- Dans les plans en lettres : réglages `;door=` et `;spawn=` (voir l'en-tête de `tools/build_map.py`).
+
+**Problèmes rencontrés**
+- L'éditeur de texte de Godot remplace 4 espaces par une tabulation à l'enregistrement. `build_map.py` accepte maintenant les tabulations (1 tabulation = 4 espaces).
+- Godot s'ouvre parfois sur l'onglet **Script** : cliquer sur **2D** en haut pour voir la carte. **F6** lance la scène ouverte, **F5** la scène principale.
