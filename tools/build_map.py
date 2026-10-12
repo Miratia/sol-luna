@@ -10,6 +10,9 @@
 #   #  mur (bloque le joueur)           .  sol
 #   F  fresque (bloque le joueur)       S  escalier
 #   R  tapis rouge                      (espace) rien
+# Objets (posés sur du sol, la base de l'objet en bas de la case) :
+#   T table      b banc        o tonneau     c caisse      C grande caisse
+#   p plante     L lampadaire  N bannière    X cheminée    k sac        u panier
 # Les lignes qui commencent par ";" sont des réglages, par exemple :
 #   ;start=20,21   case où le joueur apparaît (colonne, ligne, en partant de 0)
 import base64
@@ -35,6 +38,16 @@ LEGEND = {
     ".": ("Floor", SOURCE_FLOOR, None),
 }
 LAYERS = ["Floor", "Walls"]
+
+# Tuiles d'escalier avec rampe (collision fine sur le côté), dans castle_placeholders.png
+STAIRS_LEFT_RAIL = (4, 0)
+STAIRS_RIGHT_RAIL = (5, 0)
+
+# Lettre -> scène de l'objet (dans scenes/props/). Une tuile de sol est posée dessous.
+PROPS = {
+    "T": "table", "b": "bench", "o": "barrel", "c": "crate", "C": "crate_large",
+    "p": "plant", "L": "lamp_post", "N": "banner", "X": "fireplace", "k": "sack", "u": "basket",
+}
 
 
 def read_layout(path):
@@ -62,13 +75,24 @@ def encode_cells(cells):
 def build(layout_path, out_path):
     settings, rows = read_layout(layout_path)
     cells = {name: [] for name in LAYERS}
+    props = []  # (scène, x, y)
     for y, row in enumerate(rows):
         for x, char in enumerate(row):
             if char == " ":
                 continue
+            if char in PROPS:
+                props.append((PROPS[char], x, y))
+                char = "."
             if char not in LEGEND:
                 sys.exit(f"Lettre inconnue {char!r} ligne {y + 1}, colonne {x + 1}")
             layer, source, atlas = LEGEND[char]
+            if char == "S":
+                # Rampe automatique sur les bords gauche et droit de chaque escalier :
+                # on ne peut y entrer que par le bas ou par le haut.
+                if x == 0 or row[x - 1] != "S":
+                    atlas = STAIRS_LEFT_RAIL
+                elif x + 1 >= len(row) or row[x + 1] != "S":
+                    atlas = STAIRS_RIGHT_RAIL
             if atlas is None:
                 atlas = FLOOR_VARIANTS[(x * 7 + y * 13) % len(FLOOR_VARIANTS)]
             cells[layer].append((x, y, source, atlas))
@@ -77,12 +101,20 @@ def build(layout_path, out_path):
     # Le point d'origine du joueur est à ses pieds : on le place en bas du centre de la case.
     player_pos = (start_x * TILE + TILE // 2, start_y * TILE + TILE - 4)
 
-    name = "".join(part.capitalize() for part in Path(out_path).stem.split("_"))
+    def pascal(text):
+        return "".join(part.capitalize() for part in text.split("_"))
+
+    name = pascal(Path(out_path).stem)
     lines = [
         "[gd_scene format=3]",
         "",
         '[ext_resource type="TileSet" path="res://scenes/maps/castle_tileset.tres" id="1_tileset"]',
         '[ext_resource type="PackedScene" path="res://scenes/characters/player.tscn" id="2_player"]',
+    ]
+    used_scenes = sorted({scene for scene, _, _ in props})
+    for scene in used_scenes:
+        lines.append(f'[ext_resource type="PackedScene" path="res://scenes/props/{scene}.tscn" id="prop_{scene}"]')
+    lines += [
         "",
         f'[node name="{name}" type="Node2D"]',
         "y_sort_enabled = true",
@@ -98,8 +130,17 @@ def build(layout_path, out_path):
         "",
         '[node name="Player" parent="." instance=ExtResource("2_player")]',
         f"position = Vector2({player_pos[0]}, {player_pos[1]})",
-        "",
     ]
+    # Les objets sont des enfants directs de la carte, pour profiter du tri en profondeur (Y-sort).
+    counts = {}
+    for scene, x, y in props:
+        counts[scene] = counts.get(scene, 0) + 1
+        lines += [
+            "",
+            f'[node name="{pascal(scene)}{counts[scene]}" parent="." instance=ExtResource("prop_{scene}")]',
+            f"position = Vector2({x * TILE + TILE // 2}, {y * TILE + TILE})",
+        ]
+    lines.append("")
     Path(out_path).write_text("\n".join(lines), encoding="utf-8", newline="\n")
     size = f"{max(len(r) for r in rows)} x {len(rows)} cases"
     print(f"Carte créée : {out_path} ({size})")

@@ -1,7 +1,7 @@
 # PLAN : démo de The Sun and The Moon's Quest
 
 Cocher une tâche quand elle est terminée, et mettre à jour la date en haut du fichier.
-Dernière mise à jour : 10 octobre 2026.
+Dernière mise à jour : 12 octobre 2026.
 
 ## Étape 0 : mise en place
 - [x] Créer le projet Godot et le dépôt Git
@@ -12,12 +12,12 @@ Dernière mise à jour : 10 octobre 2026.
 
 ## Étape 1 : un personnage qui marche
 - [ ] Planche de sprites de Sol (4 directions x 4 images) : version provisoire en place (voir notes de suivi), planche définitive à faire
-- [x] Scène du joueur : mouvement, animation, collisions, caméra (collision aux pieds en place, pas encore testée contre un mur)
+- [x] Scène du joueur : mouvement, animation, collisions, caméra (collision aux pieds testée contre les murs et les objets)
 - [x] Première carte de test avec quelques tuiles (placeholders acceptés)
 
 ## Étape 2 : Deervalor
-- [ ] Tuiles de Deervalor (sol, murs, bannières de lys, fresque)
-- [ ] Cartes : hall de la fresque, cour, forge, archives, salle du conseil, salle du trône, cuisines
+- [ ] Tuiles de Deervalor (sol, murs, bannières de lys, fresque) : tuiles provisoires en place (`assets/placeholders/`), vraies tuiles à trouver
+- [ ] Cartes : hall de la fresque (fait, avec tuiles provisoires : `scenes/maps/fresco_hall.tscn`), cour, forge, archives, salle du conseil, salle du trône, cuisines
 - [ ] Transitions entre cartes
 - [ ] Système de dialogues (boîte de texte, portrait, lecture des JSON)
 - [ ] Système de quêtes et objectif affiché
@@ -75,3 +75,19 @@ Dernière mise à jour : 10 octobre 2026.
 - Attente : une seule image fixe par direction, car les 4 images d'attente tremblaient, et la 4e image « droite » regardait à gauche.
 - Marche : la planche d'origine n'a pas de vrais pas (toujours le même pied devant). Cycle provisoire fabriqué dans `sol_walk_cycle_40x48.png` : pas, passage (image d'attente remontée de 1 px), autre pas, passage. Bien de profil, plus discret de face et de dos.
 - À faire : obtenir une vraie planche de marche avec un cycle complet, puis la convertir au même format.
+
+### 12 octobre 2026 : hall de la fresque
+**Décisions**
+- Le pack gratuit n'a pas de tuiles d'intérieur de château. Sol du hall : tuiles de chemin du pack. Murs, escaliers, tapis et fresque : tuiles provisoires (`assets/placeholders/castle_placeholders.png`, créées par `tools/make_placeholders.py`).
+- Les cartes sont décrites par un plan en lettres (`tools/layouts/*.txt`) et générées par `tools/build_map.py`. Le programme réécrit toute la carte : retoucher au pinceau dans Godot seulement quand le plan est définitif.
+- Objets du décor : une scène par type dans `scenes/props/` (StaticBody2D, origine à la base, collision seulement à la base). Tri en profondeur (Y-sort) activé sur la carte.
+- Escaliers : une rampe est posée automatiquement sur les bords gauche et droit, on n'y entre que par le haut ou par le bas.
+- Nouveaux dossiers ajoutés à CLAUDE.md : `assets/placeholders/`, `scenes/props/`, `tools/`.
+
+**Fait**
+- `scenes/maps/fresco_hall.tscn` (40 x 26 cases) d'après l'image de référence (partie haute) : grand hall avec fresque, tapis, escaliers, lampadaires, bannières ; 6 petites salles meublées. C'est la scène principale pour l'instant.
+
+**Pour la suite**
+- Bannières violettes et feu de camp (à la place de la cheminée) : à remplacer par des bannières bleues à fleur de lys et une vraie cheminée.
+- La partie basse de l'image de référence (forge, marché, alentours) fera une autre carte.
+- Les escaliers ne mènent nulle part pour l'instant (transitions entre cartes à faire).

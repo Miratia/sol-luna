@@ -1,7 +1,8 @@
 # Crée les tuiles provisoires du château (16 x 16 px chacune), en attendant de vraies tuiles.
 # Utilisation (depuis le dossier du projet) : python tools/make_placeholders.py
 # Résultat : assets/placeholders/castle_placeholders.png, une rangée de tuiles :
-#   0 = mur, 1 = escalier, 2 = tapis rouge, 3 = fresque
+#   0 = mur, 1 = escalier, 2 = tapis rouge, 3 = fresque,
+#   4 = escalier avec rampe à gauche, 5 = escalier avec rampe à droite
 # Ne pas changer l'ordre : castle_tileset.tres et build_map.py utilisent ces positions.
 from pathlib import Path
 
@@ -39,8 +40,25 @@ def fresco(d, x0):
     d.point([(x0 + 4, 4), (x0 + 11, 4), (x0 + 8, 8), (x0 + 4, 12), (x0 + 11, 12)], fill=(220, 190, 80))
 
 
+def rail(d, x0, side):
+    # Rampe en bois sur un côté de l'escalier (3 px de large), qui empêche d'entrer par le côté.
+    xr = x0 if side == "left" else x0 + 13
+    d.rectangle([xr, 0, xr + 2, 15], fill=(110, 70, 40))
+    d.line([xr + 1, 0, xr + 1, 15], fill=(150, 100, 60))
+
+
+def stairs_left_rail(d, x0):
+    stairs(d, x0)
+    rail(d, x0, "left")
+
+
+def stairs_right_rail(d, x0):
+    stairs(d, x0)
+    rail(d, x0, "right")
+
+
 def main():
-    painters = [wall, stairs, carpet, fresco]
+    painters = [wall, stairs, carpet, fresco, stairs_left_rail, stairs_right_rail]
     img = Image.new("RGBA", (TILE * len(painters), TILE), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     for i, paint in enumerate(painters):
