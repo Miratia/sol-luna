@@ -23,11 +23,15 @@ assets/
   characters/    planches de sprites (PNG)
   ui/            boîte de dialogue, portraits, icônes
   audio/
+  placeholders/  tuiles provisoires (carrés de couleur), à remplacer par de vrais assets
 scenes/
   maps/          une scène par carte
   characters/    joueur, PNJ
+  props/         objets du décor avec collision (une scène par type d'objet)
   ui/
 scripts/
+tools/           petits programmes Python (plan en lettres -> carte, tuiles provisoires)
+  layouts/       plans des cartes en lettres (voir tools/build_map.py)
 dialogues/       fichiers JSON écrits par l'équipe (voir PRD, section 8)
 docs/
 ```
