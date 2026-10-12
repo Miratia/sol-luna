@@ -7,10 +7,11 @@
 # Si vous avez retouché la carte à la main dans Godot, ces retouches seront perdues.
 #
 # Dans le plan, chaque lettre est une case de 16 x 16 pixels :
-#   #  mur (bloque le joueur)           .  sol
-#   F  fresque (bloque le joueur)       S  escalier
-#   R  tapis rouge                      (espace) rien
-# Objets (posés sur du sol, la base de l'objet en bas de la case) :
+#   #  mur (bloque le joueur)           .  sol en terre battue (chemin)
+#   F  fresque (bloque le joueur)       g  herbe
+#   S  escalier                         R  tapis rouge
+#   (espace) rien
+# Objets (posés sur le sol qui les entoure, la base de l'objet en bas de la case) :
 #   T table      b banc        o tonneau     c caisse      C grande caisse
 #   p plante     L lampadaire  N bannière    X cheminée    k sac        u panier
 # Les lignes qui commencent par ";" sont des réglages, par exemple :
@@ -25,18 +26,24 @@ TILE = 16
 # Numéros des sources dans scenes/maps/castle_tileset.tres
 SOURCE_FLOOR = 0         # Tileset_Road.png du pack
 SOURCE_PLACEHOLDERS = 1  # assets/placeholders/castle_placeholders.png
+SOURCE_GRASS = 2         # Tileset_Ground.png du pack
 
-# Les tuiles de sol "pleines" du pack, utilisées en alternance pour un sol moins répétitif.
+# Les tuiles "pleines" du pack, utilisées en alternance pour un sol moins répétitif.
 FLOOR_VARIANTS = [(0, 8), (1, 8), (2, 8), (0, 9), (1, 9), (2, 9)]
+GRASS_VARIANTS = [(x, y) for y in (8, 9) for x in range(6)]
 
-# Lettre -> (calque, source, position de la tuile dans l'image). None = tuile de sol variée.
+# Lettre -> (calque, source, tuile). La tuile est une position dans l'image,
+# ou une liste de positions parmi lesquelles on choisit (sol varié).
 LEGEND = {
     "#": ("Walls", SOURCE_PLACEHOLDERS, (0, 0)),
     "F": ("Walls", SOURCE_PLACEHOLDERS, (3, 0)),
     "S": ("Floor", SOURCE_PLACEHOLDERS, (1, 0)),
     "R": ("Floor", SOURCE_PLACEHOLDERS, (2, 0)),
-    ".": ("Floor", SOURCE_FLOOR, None),
+    ".": ("Floor", SOURCE_FLOOR, FLOOR_VARIANTS),
+    "g": ("Floor", SOURCE_GRASS, GRASS_VARIANTS),
 }
+# Sols sur lesquels un objet peut être posé (on reprend celui qui l'entoure).
+GROUND_LETTERS = ".gR"
 LAYERS = ["Floor", "Walls"]
 
 # Tuiles d'escalier avec rampe (collision fine sur le côté), dans castle_placeholders.png
@@ -63,6 +70,15 @@ def read_layout(path):
     return settings, rows
 
 
+def ground_around(rows, x, y):
+    # Le sol le plus fréquent parmi les 4 cases voisines (chemin par défaut).
+    counts = {}
+    for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+        if 0 <= ny < len(rows) and 0 <= nx < len(rows[ny]) and rows[ny][nx] in GROUND_LETTERS:
+            counts[rows[ny][nx]] = counts.get(rows[ny][nx], 0) + 1
+    return max(counts, key=counts.get) if counts else "."
+
+
 def encode_cells(cells):
     # Format interne de Godot pour TileMapLayer : 2 octets de version (0),
     # puis 12 octets par case : x, y, source, atlas x, atlas y, variante.
@@ -82,7 +98,7 @@ def build(layout_path, out_path):
                 continue
             if char in PROPS:
                 props.append((PROPS[char], x, y))
-                char = "."
+                char = ground_around(rows, x, y)
             if char not in LEGEND:
                 sys.exit(f"Lettre inconnue {char!r} ligne {y + 1}, colonne {x + 1}")
             layer, source, atlas = LEGEND[char]
@@ -93,8 +109,8 @@ def build(layout_path, out_path):
                     atlas = STAIRS_LEFT_RAIL
                 elif x + 1 >= len(row) or row[x + 1] != "S":
                     atlas = STAIRS_RIGHT_RAIL
-            if atlas is None:
-                atlas = FLOOR_VARIANTS[(x * 7 + y * 13) % len(FLOOR_VARIANTS)]
+            if isinstance(atlas, list):
+                atlas = atlas[(x * 7 + y * 13) % len(atlas)]
             cells[layer].append((x, y, source, atlas))
 
     start_x, start_y = (int(v) for v in settings.get("start", "1,1").split(","))
