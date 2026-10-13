@@ -16,6 +16,8 @@
 #   p plante     L lampadaire  N bannière    X cheminée    k sac        u panier
 # Les lignes qui commencent par ";" sont des réglages (cases comptées en partant de 0) :
 #   ;start=20,21                    case où le joueur apparaît au lancement de la carte
+#   ;floor=tiles                    sol utilisé pour la lettre "." (road par défaut : terre battue) ;
+#                                   voir FLOOR_PATTERNS (tiles, medallion, motif, bricks_yellow...)
 #   ;spawn=FromHall,14,4,down       point d'arrivée : nom, colonne, ligne, direction regardée
 #   ;door=13,0,4,1,fresco_hall,FromCourtyard
 #        porte : colonne, ligne, largeur, hauteur (en cases), carte de destination
@@ -35,10 +37,25 @@ TILE = 16
 SOURCE_FLOOR = 0         # Tileset_Road.png du pack
 SOURCE_PLACEHOLDERS = 1  # assets/placeholders/castle_placeholders.png
 SOURCE_GRASS = 2         # Tileset_Ground.png du pack
+SOURCE_INTERIOR = 3      # assets/tiles_ninja/interior_floor.png (Ninja Adventure, CC0)
+SOURCE_WALLS = 4         # assets/placeholders/castle_walls.png (16 versions de mur, voir make_placeholders.py)
 
 # Les tuiles "pleines" du pack, utilisées en alternance pour un sol moins répétitif.
 FLOOR_VARIANTS = [(0, 8), (1, 8), (2, 8), (0, 9), (1, 9), (2, 9)]
 GRASS_VARIANTS = [(x, y) for y in (8, 9) for x in range(6)]
+
+# Sols d'intérieur de Ninja Adventure : des panneaux de plusieurs tuiles, répétés sur toute la carte.
+# Nom : (colonne, ligne, largeur, hauteur) du panneau dans interior_floor.png.
+FLOOR_PATTERNS = {
+    "tiles": (11, 0, 3, 3),            # carreaux beiges (hall de la fresque)
+    "medallion": (15, 0, 4, 4),        # grands médaillons beiges (salle du trône)
+    "motif": (20, 2, 2, 2),            # petits motifs beiges (couloirs)
+    "bricks_yellow": (0, 12, 3, 4),    # briques jaunes (cuisine)
+    "bricks_dark": (11, 12, 3, 4),     # briques sombres
+    "medallion_green": (15, 6, 4, 4),  # médaillons verts (archives)
+}
+# Lettres qui comptent comme "mur" pour raccorder les murs entre eux.
+WALL_LETTERS = "#F"
 
 # Lettre -> (calque, source, tuile). La tuile est une position dans l'image,
 # ou une liste de positions parmi lesquelles on choisit (sol varié).
@@ -104,6 +121,11 @@ def encode_cells(cells):
 
 def build(layout_path, out_path):
     settings, rows = read_layout(layout_path)
+    floor = settings.get("floor", "road")
+
+    def is_wall(x, y):
+        return 0 <= y < len(rows) and 0 <= x < len(rows[y]) and rows[y][x] in WALL_LETTERS
+
     cells = {name: [] for name in LAYERS}
     props = []  # (scène, x, y)
     for y, row in enumerate(rows):
@@ -116,6 +138,13 @@ def build(layout_path, out_path):
             if char not in LEGEND:
                 sys.exit(f"Lettre inconnue {char!r} ligne {y + 1}, colonne {x + 1}")
             layer, source, atlas = LEGEND[char]
+            if char == "#":
+                # Mur : on choisit la version qui se raccorde aux murs voisins (haut, droite, bas, gauche).
+                mask = is_wall(x, y - 1) * 1 + is_wall(x + 1, y) * 2 + is_wall(x, y + 1) * 4 + is_wall(x - 1, y) * 8
+                source, atlas = SOURCE_WALLS, (mask % 4, mask // 4)
+            elif char == "." and floor in FLOOR_PATTERNS:
+                px, py, pw, ph = FLOOR_PATTERNS[floor]
+                source, atlas = SOURCE_INTERIOR, (px + x % pw, py + y % ph)
             if char == "S":
                 # Rampe automatique sur les bords gauche et droit de chaque escalier :
                 # on ne peut y entrer que par le bas ou par le haut.
