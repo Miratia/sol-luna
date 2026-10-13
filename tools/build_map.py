@@ -21,7 +21,7 @@
 #        porte : colonne, ligne, largeur, hauteur (en cases), carte de destination
 #        (nom du fichier dans scenes/maps/, sans .tscn), point d'arrivée dans cette carte
 #   ;npc=Baker,12,10,auberon,ch1_courtyard_baker,bubble,down,36
-#        PNJ : nom du nœud, colonne, ligne, animations (scenes/characters/<nom>_frames.tres),
+#        PNJ : nom du nœud (en minuscules, c'est aussi son identifiant dans dialogues/characters.json), colonne, ligne, animations (scenes/characters/<nom>_frames.tres),
 #        dialogue (dialogues/<id>.json), mode (conversation ou bubble), direction, hauteur en pixels
 # Il peut y avoir plusieurs lignes ;spawn, ;door et ;npc.
 import base64
@@ -205,6 +205,7 @@ def build(layout_path, out_path):
             "",
             f'[node name="{npc_name}" parent="." instance=ExtResource("5_npc")]',
             f"position = Vector2({nx * TILE + TILE // 2}, {ny * TILE + TILE - 4})",
+            f'character_id = "{npc_name.lower()}"',
             f'sprite_frames = ExtResource("frames_{frames}")',
             f'facing = "{facing}"',
             f'dialogue_id = "{dialogue_id}"',

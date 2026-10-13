@@ -2,6 +2,10 @@
 # dans l'Inspecteur, son apparence, sa direction, son dialogue et sa façon de parler.
 extends StaticBody2D
 
+const SPEECH_BUBBLE_SCENE := preload("res://scenes/ui/speech_bubble.tscn")
+
+# Identifiant du personnage dans dialogues/characters.json (ex. "baker") : sert à afficher son nom.
+@export var character_id: String = ""
 # Animations du personnage (un fichier SpriteFrames de scenes/characters/, ex. auberon_frames.tres).
 @export var sprite_frames: SpriteFrames
 # Direction regardée au départ.
@@ -17,18 +21,28 @@ extends StaticBody2D
 
 # Le joueur, quand il est assez près pour parler (sinon : null, c'est-à-dire "personne").
 var player_nearby: Node2D = null
+# La bulle affichée en ce moment (null s'il n'y en a pas).
+var bubble: Node2D = null
+# Direction regardée au départ : le PNJ y revient à la fin d'un dialogue.
+var start_facing: String = "down"
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var talk_indicator: AnimatedSprite2D = $TalkIndicator
 @onready var talk_zone: Area2D = $TalkZone
+@onready var name_label: Label = $NameLabel
 
 
 func _ready() -> void:
 	if sprite_frames != null:
 		sprite.sprite_frames = sprite_frames
 	sprite.play("idle_" + facing)
-	# Les bulles "..." flottent au-dessus de la tête, et restent cachées tant que le joueur est loin.
-	talk_indicator.position.y = -(head_height + 10)
+	start_facing = facing
+	# Le nom s'affiche juste au-dessus de la tête (les textes viennent de dialogues/characters.json).
+	name_label.text = Dialogue.get_character_name(character_id)
+	name_label.visible = name_label.text != ""
+	name_label.position.y = -(head_height + 11)
+	# Les bulles "..." flottent au-dessus du nom, et restent cachées tant que le joueur est loin.
+	talk_indicator.position.y = -(head_height + 20)
 	talk_indicator.visible = false
 	# TalkZone est une zone invisible autour du PNJ : on est prévenu quand le joueur y entre ou en sort.
 	talk_zone.body_entered.connect(_on_body_entered)
@@ -38,8 +52,12 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		player_nearby = body
-		talk_indicator.visible = true
-		talk_indicator.play("default")
+		if mode == "bubble":
+			# Un PNJ "bulle" parle tout seul quand on s'approche : pas besoin des "...".
+			show_bubble()
+		else:
+			talk_indicator.visible = true
+			talk_indicator.play("default")
 
 
 func _on_body_exited(body: Node2D) -> void:
@@ -65,9 +83,28 @@ func interact() -> void:
 		talk_indicator.visible = false
 		await Dialogue.start_conversation(dialogue_id)
 		talk_indicator.visible = player_nearby != null
+		face(start_facing)
 	else:
-		# Étape suivante (7c) : afficher la bulle au-dessus du PNJ.
-		print("Bulle demandée : ", dialogue_id)
+		show_bubble()
+
+
+# Affiche les répliques du PNJ dans une bulle au-dessus de sa tête (si aucune bulle n'est déjà là).
+func show_bubble() -> void:
+	if bubble != null:
+		return
+	var data := Dialogue.load_dialogue(dialogue_id)
+	if data.is_empty():
+		return
+	bubble = SPEECH_BUBBLE_SCENE.instantiate()
+	# Le bout de la pointe se place juste au-dessus de la tête ; le nom est caché pendant ce temps.
+	bubble.position = Vector2(0, -(head_height + 2))
+	add_child(bubble)
+	name_label.visible = false
+	# La bulle disparaît toute seule après la dernière réplique.
+	await bubble.say(data["lines"])
+	bubble = null
+	name_label.visible = name_label.text != ""
+	face(start_facing)
 
 
 # Tourne le PNJ vers un point (par exemple la position du joueur).
@@ -77,6 +114,12 @@ func face_toward(target: Vector2) -> void:
 		facing = "left" if offset.x < 0 else "right"
 	else:
 		facing = "up" if offset.y < 0 else "down"
+	sprite.play("idle_" + facing)
+
+
+# Tourne le PNJ vers une direction ("left", "right", "up" ou "down").
+func face(direction: String) -> void:
+	facing = direction
 	sprite.play("idle_" + facing)
 
 

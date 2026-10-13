@@ -8,7 +8,7 @@ Dernière mise à jour : 13 octobre 2026.
 - [x] Régler le filtre Nearest, la résolution 320 x 180, l'échelle entière
 - [x] Créer l'arborescence de `CLAUDE.md`
 - [x] Décider de la taille des tuiles (16 ou 32 px) : 16 px
-- [ ] Valider le format JSON des dialogues avec l'équipe
+- [ ] Valider le format JSON des dialogues avec l'équipe (format utilisé : voir notes du 13 octobre)
 
 ## Étape 1 : un personnage qui marche
 - [x] Planche de sprites de Sol (4 directions x 4 images)
@@ -27,9 +27,9 @@ Dernière mise à jour : 13 octobre 2026.
 - [ ] Tuiles de Deervalor (sol, murs, bannières de lys, fresque) : tuiles provisoires en place (`assets/placeholders/`), vraies tuiles à trouver
 - [ ] Cartes : hall de la fresque (fait, avec tuiles provisoires : `scenes/maps/fresco_hall.tscn`), cour (version de test : `scenes/maps/courtyard.tscn`), forge, archives, salle du conseil, salle du trône, cuisines
 - [x] Transitions entre cartes (portes, points d'arrivée, fondu au noir)
-- [ ] Système de dialogues (boîte de texte, portrait, lecture des JSON)
+- [x] Système de dialogues (boîte de texte, lecture des JSON, bulles au-dessus des PNJ, nom des PNJ) — portraits à ajouter plus tard
 - [ ] Système de quêtes et objectif affiché
-- [ ] PNJ du château (placeholders puis sprites définitifs) : sprites d'Auberon prêts (`scenes/characters/auberon_frames.tres`)
+- [ ] PNJ du château (placeholders puis sprites définitifs) : PNJ réutilisable prêt (`scenes/characters/npc.tscn`), sprites d'Auberon prêts
 
 ## Étape 3 : la couronne
 - [ ] Objet « couronne » récupérable aux archives
@@ -144,3 +144,24 @@ Dernière mise à jour : 13 octobre 2026.
 - Ninja Adventure (CC0, 16 x 16) : tuiles d'intérieur et d'extérieur, personnages avec portraits, ours, interface, musiques et sons. Attention : ses personnages font 16 px de haut (deux fois plus petits que les jumeaux).
 - Spritehold (roi, prince, 36 civils, 40 portraits), Animals Character Asset Pack de ComfyMattres (ours en 16 x 16).
 - Aucun pack gratuit d'intérieur de château dans le style de Fan-tasy n'a été trouvé ; Medieval Interiors (Ventilatore) est payant (7,99 $).
+
+### 13 octobre 2026 : système de dialogues
+**Décisions**
+- Le jeu est en anglais (dialogues, noms, interface). Documentation, commentaires et échanges restent en français.
+- Dialogues de l'équipe : `docs/dialogues_corrige_claude.docx` (version corrigée avec modifications suivies, à relire par l'équipe). Les textes sont recopiés mot pour mot dans les JSON.
+- Format d'un dialogue (`dialogues/<id>.json`) : `{"id", "mode": "conversation" ou "bubble", "lines": [{"speaker", "text", "crown"}]}`. Noms affichés des PNJ : `dialogues/characters.json`.
+- Deux façons de parler :
+  - conversation : boîte en bas de l'écran (Ninja Adventure, CC0), sans portrait pour l'instant, texte lettre par lettre, touche `interact` (Espace, Entrée, E) pour avancer ; le joueur ne bouge pas pendant ce temps ;
+  - bulle : au-dessus du PNJ quand le héros n'a pas besoin de répondre ; apparaît quand on s'approche, disparaît toute seule (2 s + 0,05 s par lettre).
+- PNJ réutilisable (`scenes/characters/npc.tscn`) : apparence, direction, dialogue, mode, hauteur, identifiant de personnage. Bulles « … » quand le joueur est proche (mode conversation), nom au-dessus de la tête, se tourne vers le joueur puis revient à sa direction de départ.
+- Dans les plans en lettres : réglage `;npc=Nom,colonne,ligne,animations,dialogue,mode,direction,hauteur`.
+- Éléments d'interface dessinés par `tools/make_ui.py` (bulle, pointe, flèche) ; la bulle d'icelivin a été écartée.
+- Ninja Adventure (CC0) est téléchargé dans `assets/ninja_adventure/` mais exclu de Git (89 Mo) : on copie seulement les fichiers utilisés.
+
+**Problèmes rencontrés**
+- « Identifier not found: Dialogue » dans l'éditeur : l'éditeur ne relit pas `project.godot` tout seul. Après chaque ajout d'autoload ou de touche, faire **Projet → Recharger le projet actuel** (sinon l'éditeur risque même d'effacer la ligne en enregistrant les réglages).
+
+**Pour la suite**
+- Portraits des personnages (environ 40 x 40 px) pour la boîte avec portrait.
+- Les deux PNJ de la cour sont des tests (sprites d'Auberon) : à remplacer par les vrais personnages et dialogues du chapitre 1.
+- L'autre jumeau doit accompagner le joueur : les deux jumeaux parlent dans presque toutes les scènes.
