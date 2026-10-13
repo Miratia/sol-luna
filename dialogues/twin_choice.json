@@ -1,6 +1,6 @@
 {
   "id": "twin_choice",
-  "question": "[PLACEHOLDER] Question du choix du jumeau, à écrire par l'équipe.",
+  "question": "[PLACEHOLDER] Twin choice question, to be written by the team.",
   "twins": {
     "sol": { "name": "Sol" },
     "luna": { "name": "Luna" }

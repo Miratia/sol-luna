@@ -20,7 +20,10 @@
 #   ;door=13,0,4,1,fresco_hall,FromCourtyard
 #        porte : colonne, ligne, largeur, hauteur (en cases), carte de destination
 #        (nom du fichier dans scenes/maps/, sans .tscn), point d'arrivée dans cette carte
-# Il peut y avoir plusieurs lignes ;spawn et ;door.
+#   ;npc=Baker,12,10,auberon,ch1_courtyard_baker,bubble,down,36
+#        PNJ : nom du nœud, colonne, ligne, animations (scenes/characters/<nom>_frames.tres),
+#        dialogue (dialogues/<id>.json), mode (conversation ou bubble), direction, hauteur en pixels
+# Il peut y avoir plusieurs lignes ;spawn, ;door et ;npc.
 import base64
 import struct
 import sys
@@ -63,14 +66,14 @@ PROPS = {
 
 
 def read_layout(path):
-    settings, rows = {"spawn": [], "door": []}, []
+    settings, rows = {"spawn": [], "door": [], "npc": []}, []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         # L'éditeur de texte de Godot remplace 4 espaces par une tabulation : on les remet.
         line = line.expandtabs(4)
         if line.startswith(";"):
             key, _, value = line[1:].partition("=")
             key, value = key.strip(), value.strip()
-            if key in ("spawn", "door"):
+            if key in ("spawn", "door", "npc"):
                 settings[key].append([v.strip() for v in value.split(",")])
             else:
                 settings[key] = value
@@ -139,7 +142,10 @@ def build(layout_path, out_path):
         '[ext_resource type="PackedScene" path="res://scenes/characters/player.tscn" id="2_player"]',
         '[ext_resource type="Script" path="res://scripts/map.gd" id="3_map_script"]',
         '[ext_resource type="PackedScene" path="res://scenes/maps/door.tscn" id="4_door"]',
+        '[ext_resource type="PackedScene" path="res://scenes/characters/npc.tscn" id="5_npc"]',
     ]
+    for frames in sorted({n[3] for n in settings["npc"]}):
+        lines.append(f'[ext_resource type="SpriteFrames" path="res://scenes/characters/{frames}_frames.tres" id="frames_{frames}"]')
     used_scenes = sorted({scene for scene, _, _ in props})
     for scene in used_scenes:
         lines.append(f'[ext_resource type="PackedScene" path="res://scenes/props/{scene}.tscn" id="prop_{scene}"]')
@@ -191,6 +197,19 @@ def build(layout_path, out_path):
             f'target_map = "res://scenes/maps/{target}.tscn"',
             f'target_spawn = "{target_spawn}"',
             f"size = Vector2({dw * TILE}, {dh * TILE})",
+        ]
+    # PNJ : des instances de scenes/characters/npc.tscn, enfants directs de la carte (tri en profondeur).
+    for npc_name, nx, ny, frames, dialogue_id, mode, facing, height in settings["npc"]:
+        nx, ny = int(nx), int(ny)
+        lines += [
+            "",
+            f'[node name="{npc_name}" parent="." instance=ExtResource("5_npc")]',
+            f"position = Vector2({nx * TILE + TILE // 2}, {ny * TILE + TILE - 4})",
+            f'sprite_frames = ExtResource("frames_{frames}")',
+            f'facing = "{facing}"',
+            f'dialogue_id = "{dialogue_id}"',
+            f'mode = "{mode}"',
+            f"head_height = {int(height)}",
         ]
     lines.append("")
     Path(out_path).write_text("\n".join(lines), encoding="utf-8", newline="\n")

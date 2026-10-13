@@ -6,6 +6,10 @@
 # Chacun le télécharge de son côté (voir README).
 assets/tiles/
 
+# Ninja Adventure (CC0, 89 Mo) : pack complet gardé hors de Git.
+# On copie dans le projet uniquement les fichiers utilisés (voir README).
+assets/ninja_adventure/
+
 # Réglages d'export (peuvent contenir des mots de passe ou des clés)
 export_presets.cfg
 # Jeux exportés

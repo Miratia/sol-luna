@@ -4,12 +4,12 @@
     {
       "image": "",
       "placeholder_color": "#2b3a67",
-      "text": "[PLACEHOLDER] Diapositive 1 : texte de la cinématique à écrire par l'équipe."
+      "text": "[PLACEHOLDER] Slide 1: opening cinematic text, to be written by the team."
     },
     {
       "image": "",
       "placeholder_color": "#6b2b3a",
-      "text": "[PLACEHOLDER] Diapositive 2."
+      "text": "[PLACEHOLDER] Slide 2."
     },
     {
       "image": "",
@@ -19,7 +19,7 @@
     {
       "image": "",
       "placeholder_color": "#5a4a2b",
-      "text": "[PLACEHOLDER] Diapositive 4 : dernière diapositive avant le choix du jumeau."
+      "text": "[PLACEHOLDER] Slide 4: last slide before choosing a twin."
     }
   ]
 }

@@ -16,6 +16,7 @@ Le dossier `assets/tiles/` contient le pack **The Fan-tasy Tileset** (version gr
 
 ## Crédits des assets
 - **The Fan-tasy Tileset** (version gratuite) : décor et objets, dans `assets/tiles/` (non inclus dans Git, voir plus haut).
+- **Ninja Adventure**, de Pixel-boy : boîte de dialogue et bulles « … » (`assets/ui/dialog/dialog_box.png`, `talk_indicator.png`). Licence CC0. Le pack complet (89 Mo) se télécharge sur https://pixel-boy.itch.io/ninja-adventure-asset-pack et se décompresse dans `assets/ninja_adventure/` (non inclus dans Git).
 - **Pixel Operator**, de Jayvee Enaguas : police d'écriture, dans `assets/ui/fonts/`. Licence CC0 (domaine public), voir `assets/ui/fonts/LICENSE.txt`.
 
 ## Lancer le projet
