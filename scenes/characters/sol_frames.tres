@@ -1,6 +1,6 @@
 [gd_resource type="SpriteFrames" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/characters/sol_walk_cycle_40x48.png" id="1_walk"]
+[ext_resource type="Texture2D" path="res://assets/characters/sol_walk_40x48.png" id="1_walk"]
 [ext_resource type="Texture2D" path="res://assets/characters/sol_idle_40x48.png" id="2_idle"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle_left_0"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkhk7k22r3s11"
-path="res://.godot/imported/sol_walk_cycle_40x48.png-dda6c9b6a9cc1eb4cd324fc3786c582d.ctex"
+uid="uid://eks6cg3u7gye"
+path="res://.godot/imported/auberon_idle.png-d2b1d1e20c0379b09556ff6c1d06366b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/sol_walk_cycle_40x48.png"
-dest_files=["res://.godot/imported/sol_walk_cycle_40x48.png-dda6c9b6a9cc1eb4cd324fc3786c582d.ctex"]
+source_file="res://assets/characters/sources/auberon/auberon_idle.png"
+dest_files=["res://.godot/imported/auberon_idle.png-d2b1d1e20c0379b09556ff6c1d06366b.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://domvenmmutt6w"
-path="res://.godot/imported/sol_idle.png-1896b5379f9ca784dd1842af40d10b86.ctex"
+uid="uid://dtno8irj1crdp"
+path="res://.godot/imported/luna_wc_walk1.png-291d7b3ae4633012debdc7c0412fb549.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/sol_idle.png"
-dest_files=["res://.godot/imported/sol_idle.png-1896b5379f9ca784dd1842af40d10b86.ctex"]
+source_file="res://assets/characters/sources/luna/with_crown/luna_wc_walk1.png"
+dest_files=["res://.godot/imported/luna_wc_walk1.png-291d7b3ae4633012debdc7c0412fb549.ctex"]
 
 [params]
 

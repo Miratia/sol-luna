@@ -1,7 +1,7 @@
 # PLAN : démo de The Sun and The Moon's Quest
 
 Cocher une tâche quand elle est terminée, et mettre à jour la date en haut du fichier.
-Dernière mise à jour : 12 octobre 2026.
+Dernière mise à jour : 13 octobre 2026.
 
 ## Étape 0 : mise en place
 - [x] Créer le projet Godot et le dépôt Git
@@ -11,7 +11,7 @@ Dernière mise à jour : 12 octobre 2026.
 - [ ] Valider le format JSON des dialogues avec l'équipe
 
 ## Étape 1 : un personnage qui marche
-- [ ] Planche de sprites de Sol (4 directions x 4 images) : version provisoire en place (voir notes de suivi), planche définitive à faire
+- [x] Planche de sprites de Sol (4 directions x 4 images)
 - [x] Scène du joueur : mouvement, animation, collisions, caméra (collision aux pieds testée contre les murs et les objets)
 - [x] Première carte de test avec quelques tuiles (placeholders acceptés)
 
@@ -20,7 +20,7 @@ Dernière mise à jour : 12 octobre 2026.
 - [x] Écran de choix du jumeau (Sol ou Luna)
 - [x] Le jumeau choisi est le personnage joué sur toutes les cartes
 - [ ] Textes et illustrations définitifs de la cinématique (équipe)
-- [ ] Sprites de Luna (provisoirement : personnage du pack)
+- [x] Sprites de Luna (avec et sans couronne)
 - [ ] L'autre jumeau accompagne le joueur
 
 ## Étape 2 : Deervalor
@@ -29,7 +29,7 @@ Dernière mise à jour : 12 octobre 2026.
 - [x] Transitions entre cartes (portes, points d'arrivée, fondu au noir)
 - [ ] Système de dialogues (boîte de texte, portrait, lecture des JSON)
 - [ ] Système de quêtes et objectif affiché
-- [ ] PNJ du château (placeholders puis sprites définitifs)
+- [ ] PNJ du château (placeholders puis sprites définitifs) : sprites d'Auberon prêts (`scenes/characters/auberon_frames.tres`)
 
 ## Étape 3 : la couronne
 - [ ] Objet « couronne » récupérable aux archives
@@ -128,3 +128,19 @@ Dernière mise à jour : 12 octobre 2026.
 
 **À penser pour l'export du jeu**
 - Les fichiers JSON de `dialogues/` sont lus avec FileAccess : il faudra les inclure dans l'export (filtre « *.json » dans les réglages d'export).
+
+### 13 octobre 2026 : sprites définitifs de Sol, Luna et Auberon
+**Décisions**
+- Planches d'origine (générées par IA d'après le prompt, fond magenta) rangées dans `assets/characters/sources/<personnage>/`, pour qu'elles soient dans Git (le dossier du pack `assets/tiles/` est exclu de Git).
+- Conversion avec `tools/convert_sheet.py` : cases de 40 x 48, pieds sur la ligne 41, lignes gauche/droite/haut/bas. On utilise walk1 (walk2 est une variante presque identique, gardée dans `sources/`).
+- Tailles : jumeaux 36 px, Auberon 42 px (adulte, une demi-tête de plus).
+- Animations : un fichier SpriteFrames par personnage (`sol_frames`, `luna_frames` = sans couronne, `luna_crown_frames`, `auberon_frames`). Attente : 1 image fixe ; marche : 4 images à 8 images/s.
+- Les anciens sprites provisoires de Sol (`sol_walk.png`, `sol_idle.png`, `sol_walk_cycle_40x48.png`) ont été retirés (Corbeille + historique Git).
+
+**À décider (histoire)**
+- Quand utiliser Luna avec couronne ou sans couronne.
+
+**Packs gratuits repérés (pas encore téléchargés)**
+- Ninja Adventure (CC0, 16 x 16) : tuiles d'intérieur et d'extérieur, personnages avec portraits, ours, interface, musiques et sons. Attention : ses personnages font 16 px de haut (deux fois plus petits que les jumeaux).
+- Spritehold (roi, prince, 36 civils, 40 portraits), Animals Character Asset Pack de ComfyMattres (ours en 16 x 16).
+- Aucun pack gratuit d'intérieur de château dans le style de Fan-tasy n'a été trouvé ; Medieval Interiors (Ventilatore) est payant (7,99 $).

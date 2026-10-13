@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c03y5fnim6rq"
-path="res://.godot/imported/sol_walk.png-0986559b100a0023fab6d676d7e033ff.ctex"
+uid="uid://1ene8gugwcvc"
+path="res://.godot/imported/luna_crown_walk_40x48.png-7af6c48b645a53857d9ead4e426011f0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/sol_walk.png"
-dest_files=["res://.godot/imported/sol_walk.png-0986559b100a0023fab6d676d7e033ff.ctex"]
+source_file="res://assets/characters/luna_crown_walk_40x48.png"
+dest_files=["res://.godot/imported/luna_crown_walk_40x48.png-7af6c48b645a53857d9ead4e426011f0.ctex"]
 
 [params]
 

@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" path="res://scripts/twin_choice.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/characters/sol_idle_40x48.png" id="2_sol"]
-[ext_resource type="Texture2D" uid="uid://dsfrffyljes8o" path="res://assets/tiles/Art/Characters/Main Character/Character_Idle.png" id="3_luna_placeholder"]
+[ext_resource type="Texture2D" path="res://assets/characters/luna_idle_40x48.png" id="3_luna"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sol"]
 atlas = ExtResource("2_sol")
 region = Rect2(0, 144, 40, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_luna"]
-atlas = ExtResource("3_luna_placeholder")
+atlas = ExtResource("3_luna")
 region = Rect2(0, 144, 40, 48)
 
 [node name="TwinChoice" type="Control"]

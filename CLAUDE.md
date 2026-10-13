@@ -20,7 +20,8 @@ Statut : **démo en cours** (chapitres 1 à 7). Tout ce qui est en dehors de la 
 ```
 assets/
   tiles/         tuiles du décor (PNG, fond transparent)
-  characters/    planches de sprites (PNG)
+  characters/    planches de sprites au format du jeu (cases 40 x 48), une marche et une attente par personnage
+    sources/     planches d'origine (fond magenta), converties avec tools/convert_sheet.py
   ui/            boîte de dialogue, portraits, icônes
   audio/
   placeholders/  tuiles provisoires (carrés de couleur), à remplacer par de vrais assets
@@ -30,7 +31,7 @@ scenes/
   props/         objets du décor avec collision (une scène par type d'objet)
   ui/
 scripts/
-tools/           petits programmes Python (plan en lettres -> carte, tuiles provisoires)
+tools/           petits programmes Python (plan en lettres -> carte, tuiles provisoires, conversion des planches)
   layouts/       plans des cartes en lettres (voir tools/build_map.py)
 dialogues/       fichiers JSON écrits par l'équipe (voir PRD, section 8)
 docs/
