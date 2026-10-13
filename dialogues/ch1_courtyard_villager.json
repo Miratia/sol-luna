@@ -1,0 +1,13 @@
+{
+  "id": "ch1_courtyard_villager",
+  "mode": "conversation",
+  "lines": [
+    { "speaker": "Villager", "text": "Ah, Prince Sol! Princess Luna! Could you give us a hand?", "crown": null },
+    { "speaker": "Luna", "text": "Of course. What do you need?", "crown": null },
+    { "speaker": "Villager", "text": "We are trying to finish the decorations before the festival. Some of the supplies still need to be brought over.", "crown": null },
+    { "speaker": "Sol", "text": "We can help with that.", "crown": null },
+    { "speaker": "Villager", "text": "Thank you. Bring the supplies to the festival area when you have them.", "crown": null },
+    { "speaker": "Luna", "text": "Come on, Sol. Let's get started.", "crown": null },
+    { "speaker": "Sol", "text": "Right.", "crown": null }
+  ]
+}

@@ -37,6 +37,12 @@ func _ready() -> void:
 # Godot appelle cette fonction automatiquement 60 fois par seconde.
 # C'est ici que l'on gère tout ce qui bouge et qui peut se cogner.
 func _physics_process(_delta: float) -> void:
+	# Pendant une conversation, le joueur reste immobile (voir dialogue_manager.gd).
+	if Dialogue.is_active:
+		velocity = Vector2.ZERO
+		update_animation(Vector2.ZERO)
+		return
+
 	# 1. Lire le clavier.
 	# get_vector() regarde les 4 touches de déplacement (définies dans
 	# Projet > Paramètres du projet > Contrôles) et renvoie une direction :

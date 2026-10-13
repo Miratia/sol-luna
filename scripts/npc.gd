@@ -50,7 +50,7 @@ func _on_body_exited(body: Node2D) -> void:
 
 # Quand le joueur est tout près et appuie sur la touche d'action, on lui parle.
 func _unhandled_input(event: InputEvent) -> void:
-	if player_nearby != null and event.is_action_pressed("interact"):
+	if player_nearby != null and not Dialogue.is_active and event.is_action_pressed("interact"):
 		# On "consomme" la touche : un autre PNJ proche ne réagira pas au même appui.
 		get_viewport().set_input_as_handled()
 		interact()
@@ -60,8 +60,14 @@ func interact() -> void:
 	# Le PNJ et le joueur se tournent l'un vers l'autre.
 	face_toward(player_nearby.global_position)
 	player_nearby.face(_opposite(facing))
-	# Étapes suivantes (7b et 7c) : lancer la conversation ou afficher la bulle.
-	print("Dialogue demandé : ", dialogue_id, " (mode : ", mode, ")")
+	if mode == "conversation":
+		# Les "..." disparaissent pendant la conversation, puis reviennent si le joueur est encore là.
+		talk_indicator.visible = false
+		await Dialogue.start_conversation(dialogue_id)
+		talk_indicator.visible = player_nearby != null
+	else:
+		# Étape suivante (7c) : afficher la bulle au-dessus du PNJ.
+		print("Bulle demandée : ", dialogue_id)
 
 
 # Tourne le PNJ vers un point (par exemple la position du joueur).
