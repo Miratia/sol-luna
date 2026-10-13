@@ -1,0 +1,28 @@
+{
+  "ui": {
+    "quest_complete": "[PLACEHOLDER] Quest complete!"
+  },
+  "quests": {
+    "ch1_help_villagers": {
+      "objective": "[PLACEHOLDER] Help the villagers prepare the festival",
+      "goal": 3,
+      "next": "ch2_swords"
+    },
+    "ch2_swords": {
+      "objective": "[PLACEHOLDER] Collect your swords at the forge",
+      "next": "ch3_books"
+    },
+    "ch3_books": {
+      "objective": "[PLACEHOLDER] Find the forgotten books in the archives",
+      "next": ""
+    },
+    "ch5_cyrthantus": {
+      "objective": "[PLACEHOLDER] Bring some cyrthantus back to the cook",
+      "next": ""
+    },
+    "ch6_tournament": {
+      "objective": "[PLACEHOLDER] Beat the Windlead champion at archery",
+      "next": ""
+    }
+  }
+}

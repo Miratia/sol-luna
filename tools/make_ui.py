@@ -7,6 +7,8 @@
 #   next_arrow.png          petite flèche "appuyez pour continuer" (7 x 5)
 #   dialog_box.png          boîte de dialogue avec onglet du nom (copie de Ninja Adventure, CC0)
 #   talk_indicator.png      bulles "..." animées, 4 images de 20 x 16 (copie de Ninja Adventure, CC0)
+# et dans assets/ui/ :
+#   quest_icon.png          parchemin du bouton des objectifs (copie de Ninja Adventure, CC0)
 import shutil
 from pathlib import Path
 
@@ -14,6 +16,7 @@ from PIL import Image
 
 OUT = Path("assets/ui/dialog")
 NINJA_UI = Path("assets/ninja_adventure/Ninja Adventure - Asset Pack/Ui/Dialog")
+NINJA_ITEMS = Path("assets/ninja_adventure/Ninja Adventure - Asset Pack/Items")
 
 # Couleurs relevées dans la boîte de dialogue de Ninja Adventure.
 OUTLINE = (20, 27, 27, 255)
@@ -77,6 +80,8 @@ def main():
     draw(ARROW, PALETTE).save(OUT / "next_arrow.png")
     shutil.copyfile(NINJA_UI / "DialogBox.png", OUT / "dialog_box.png")
     shutil.copyfile(NINJA_UI / "DialogInfo.png", OUT / "talk_indicator.png")
+    shutil.copyfile(NINJA_ITEMS / "Scroll/ScrollEmpty.png", OUT.parent / "quest_icon.png")
+    print("Créé : assets/ui/quest_icon.png")
     for f in sorted(OUT.glob("*.png")):
         print(f"Créé : {f}")
 
