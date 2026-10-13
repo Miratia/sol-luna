@@ -6,6 +6,8 @@
     "ch1_help_villagers": {
       "objective": "[PLACEHOLDER] Help the villagers prepare the festival",
       "goal": 3,
+      "auto_complete": false,
+      "objective_done": "[PLACEHOLDER] Go back to the villager",
       "next": "ch2_swords"
     },
     "ch2_swords": {

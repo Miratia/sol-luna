@@ -92,8 +92,8 @@ func interact() -> void:
 func show_bubble() -> void:
 	if bubble != null:
 		return
-	var data := Dialogue.load_dialogue(dialogue_id)
-	if data.is_empty():
+	var variant := Dialogue.pick_variant(Dialogue.load_dialogue(dialogue_id))
+	if variant.get("lines", []).is_empty():
 		return
 	bubble = SPEECH_BUBBLE_SCENE.instantiate()
 	# Le bout de la pointe se place juste au-dessus de la tête ; le nom est caché pendant ce temps.
@@ -101,8 +101,9 @@ func show_bubble() -> void:
 	add_child(bubble)
 	name_label.visible = false
 	# La bulle disparaît toute seule après la dernière réplique.
-	await bubble.say(data["lines"])
+	await bubble.say(variant["lines"])
 	bubble = null
+	Dialogue.apply_effects(variant.get("on_end", {}))
 	name_label.visible = name_label.text != ""
 	face(start_facing)
 

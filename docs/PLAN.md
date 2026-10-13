@@ -28,7 +28,7 @@ Dernière mise à jour : 13 octobre 2026.
 - [ ] Cartes : hall de la fresque (avec la galerie et la grande porte), salle du trône, aile du château (cuisine, archives), cour, village (fontaine, forge, muraille et portail du royaume) — faites avec des tuiles en partie provisoires ; reste : salle du conseil, chambres
 - [x] Transitions entre cartes (portes, points d'arrivée, fondu au noir)
 - [x] Système de dialogues (boîte de texte, lecture des JSON, bulles au-dessus des PNJ, nom des PNJ) — portraits à ajouter plus tard
-- [ ] Système de quêtes et objectif affiché
+- [x] Système de quêtes et objectif affiché (et progression : drapeaux, dialogues selon l'avancement)
 - [ ] PNJ du château (placeholders puis sprites définitifs) : PNJ réutilisable prêt (`scenes/characters/npc.tscn`), sprites d'Auberon prêts
 
 ## Étape 3 : la couronne
@@ -195,3 +195,12 @@ Dernière mise à jour : 13 octobre 2026.
 - Le jumeau non choisi suit le joueur sur sa trace (`scripts/companion.gd`, `scenes/characters/companion.tscn`) : le joueur enregistre ses dernières positions (`trail` dans `player.gd`) et le compagnon se place 20 px derrière, mesurés le long du chemin.
 - Pas de collision pour le compagnon (il ne bloque pas le joueur et ne se coince pas). Les PNJ ne réagissent qu'au joueur (groupe `player`).
 - Chaque carte l'ajoute automatiquement derrière le joueur à l'arrivée (`scripts/map.gd`) ; il s'arrête pendant les dialogues puisque le joueur ne bouge plus.
+
+### 13 octobre 2026 : quêtes et progression
+- Autoload `Progress` (`scripts/progress.gd`) : états des quêtes (pas commencée, en cours, terminée), compteurs, drapeaux. Pas de sauvegarde sur disque (PRD).
+- Quêtes décrites dans `dialogues/quests.json` : objectif, `goal` (compteur), `auto_complete` (false = il faut revenir voir quelqu'un), `objective_done`, `next`. Objectifs en `[PLACEHOLDER]`.
+- Objectifs à l'écran : bouton parchemin en haut à gauche ; clic, Tab ou J pour ouvrir ; ouverture automatique 4 s quand une quête change.
+- Dialogues : versions (`variants`) avec conditions (`if` : quête, état, compteur, drapeau) et effets (`on_end` : start/advance/complete_quest, set_flag).
+- Quête 1 du chapitre 1 jouable dans la cour : villageois, boulangère, fleuriste, petit garçon (sprite provisoire du villageois). Textes de l'équipe recopiés ; répliques supplémentaires en `[PLACEHOLDER]`.
+- Touches de test (mode debug) : 1 / 2 / 3 de la rangée du haut (& é " en AZERTY) pour commencer, avancer, terminer une quête. Pas F1-F3 : pris par l'éditeur et les portables.
+- Idée pour plus tard : un tutoriel qui présente les touches (déplacement, parler, objectifs).

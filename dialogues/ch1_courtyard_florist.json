@@ -1,0 +1,49 @@
+{
+  "id": "ch1_courtyard_florist",
+  "mode": "conversation",
+  "variants": [
+    {
+      "if": {
+        "flag": "ch1_helped_florist"
+      },
+      "lines": [
+        {
+          "speaker": "Florist",
+          "text": "[PLACEHOLDER] Thank you so much, Your Highnesses!",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "quest": "ch1_help_villagers",
+        "state": "active"
+      },
+      "lines": [
+        {
+          "speaker": "Florist",
+          "text": "The lily garlands are ready, but I can't reach the top of the arch. Would you hang them for me?",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "We'll take care of it.",
+          "crown": null
+        }
+      ],
+      "on_end": {
+        "advance_quest": "ch1_help_villagers",
+        "set_flag": "ch1_helped_florist"
+      }
+    },
+    {
+      "lines": [
+        {
+          "speaker": "Florist",
+          "text": "[PLACEHOLDER] So much to do before the festival...",
+          "crown": null
+        }
+      ]
+    }
+  ]
+}

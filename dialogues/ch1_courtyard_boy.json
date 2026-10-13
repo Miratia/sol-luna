@@ -1,0 +1,54 @@
+{
+  "id": "ch1_courtyard_boy",
+  "mode": "conversation",
+  "variants": [
+    {
+      "if": {
+        "flag": "ch1_helped_boy"
+      },
+      "lines": [
+        {
+          "speaker": "Little boy",
+          "text": "[PLACEHOLDER] Thank you so much, Your Highnesses!",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "quest": "ch1_help_villagers",
+        "state": "active"
+      },
+      "lines": [
+        {
+          "speaker": "Little boy",
+          "text": "Prince Sol! Princess Luna! I lost my wooden sword near the well. Can you help me find it?",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "Let's have a look.",
+          "crown": null
+        },
+        {
+          "speaker": "Little boy",
+          "text": "You found it! Thank you!",
+          "crown": null
+        }
+      ],
+      "on_end": {
+        "advance_quest": "ch1_help_villagers",
+        "set_flag": "ch1_helped_boy"
+      }
+    },
+    {
+      "lines": [
+        {
+          "speaker": "Little boy",
+          "text": "[PLACEHOLDER] So much to do before the festival...",
+          "crown": null
+        }
+      ]
+    }
+  ]
+}

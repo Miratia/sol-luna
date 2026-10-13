@@ -65,15 +65,21 @@ func start_quest(quest_id: String) -> void:
 
 
 # Fait avancer une quête en cours (ex. un villageois aidé de plus).
-# Quand le compteur atteint le but ("goal"), la quête est terminée.
+# Quand le compteur atteint le but ("goal"), la quête est terminée... sauf si quests.json
+# indique "auto_complete": false : il faut alors aller voir quelqu'un pour la terminer.
 func advance_quest(quest_id: String, amount: int = 1) -> void:
 	if get_state(quest_id) != ACTIVE:
 		return
-	quest_counts[quest_id] = quest_counts.get(quest_id, 0) + amount
-	if quest_counts[quest_id] >= get_goal(quest_id):
+	quest_counts[quest_id] = min(quest_counts.get(quest_id, 0) + amount, get_goal(quest_id))
+	var auto_complete: bool = quest_definitions[quest_id].get("auto_complete", true)
+	if quest_counts[quest_id] >= get_goal(quest_id) and auto_complete:
 		complete_quest(quest_id)
 	else:
 		quests_changed.emit()
+
+
+func get_count(quest_id: String) -> int:
+	return quest_counts.get(quest_id, 0)
 
 
 # Termine une quête, puis commence la suivante (s'il y en a une).
@@ -103,8 +109,12 @@ func get_active_quests() -> Array:
 
 # Texte de l'objectif, avec le compteur s'il y a plusieurs choses à faire, ex. "... (1/3)".
 func get_objective_text(quest_id: String) -> String:
-	var text: String = quest_definitions.get(quest_id, {}).get("objective", "")
+	var definition: Dictionary = quest_definitions.get(quest_id, {})
 	var goal := get_goal(quest_id)
+	# But atteint mais pas encore terminée : on affiche le second objectif ("objective_done").
+	if get_count(quest_id) >= goal and definition.has("objective_done"):
+		return definition["objective_done"]
+	var text: String = definition.get("objective", "")
 	if goal > 1:
 		text += " (%d/%d)" % [quest_counts.get(quest_id, 0), goal]
 	return text

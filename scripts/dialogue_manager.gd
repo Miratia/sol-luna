@@ -45,25 +45,77 @@ func load_dialogue(dialogue_id: String) -> Dictionary:
 		push_error("Dialogue introuvable : " + path)
 		return {}
 	var data = JSON.parse_string(file.get_as_text())
-	if data == null or not data.has("lines"):
+	if data == null or not (data.has("lines") or data.has("variants")):
 		push_error("Fichier de dialogue invalide : " + path)
 		return {}
 	return data
 
 
+# Choisit la version du dialogue à jouer.
+# Un fichier de dialogue peut avoir plusieurs versions ("variants"), chacune avec des conditions
+# ("if") : on prend la PREMIÈRE dont toutes les conditions sont vraies.
+# Sans "variants", le fichier entier est la seule version.
+# Renvoie {} si aucune version ne convient.
+func pick_variant(data: Dictionary) -> Dictionary:
+	if not data.has("variants"):
+		return data
+	for variant in data["variants"]:
+		if _conditions_met(variant.get("if", {})):
+			return variant
+	return {}
+
+
+# Conditions possibles (on peut en combiner plusieurs) :
+#   "quest": "<id>" avec "state": "not_started" / "active" / "done"
+#                    et/ou "count_at_least": <nombre>
+#   "flag": "<nom>"  avec "value": <valeur> (true par défaut)
+func _conditions_met(conditions: Dictionary) -> bool:
+	if conditions.has("quest"):
+		var quest_id: String = conditions["quest"]
+		if conditions.has("state") and Progress.get_state(quest_id) != conditions["state"]:
+			return false
+		if conditions.has("count_at_least") and Progress.get_count(quest_id) < int(conditions["count_at_least"]):
+			return false
+	if conditions.has("flag"):
+		if Progress.get_flag(conditions["flag"]) != conditions.get("value", true):
+			return false
+	return true
+
+
+# Effets à la fin d'un dialogue ("on_end") :
+#   "start_quest", "advance_quest", "complete_quest" : "<id de quête>"
+#   "set_flag" : "<nom>" (le drapeau vaut true), ou un dictionnaire {"<nom>": <valeur>, ...}
+func apply_effects(effects: Dictionary) -> void:
+	if effects.has("start_quest"):
+		Progress.start_quest(effects["start_quest"])
+	if effects.has("advance_quest"):
+		Progress.advance_quest(effects["advance_quest"])
+	if effects.has("complete_quest"):
+		Progress.complete_quest(effects["complete_quest"])
+	if effects.has("set_flag"):
+		var flags_to_set = effects["set_flag"]
+		if flags_to_set is String:
+			Progress.set_flag(flags_to_set)
+		else:
+			for flag_name in flags_to_set:
+				Progress.set_flag(flag_name, flags_to_set[flag_name])
+
+
 # Lance une conversation : la boîte apparaît en bas de l'écran et affiche les répliques une par une.
+# À la fin, on applique les effets de la version jouée (commencer une quête, etc.).
 func start_conversation(dialogue_id: String) -> void:
 	if is_active:
 		return
-	var data := load_dialogue(dialogue_id)
-	if data.is_empty():
+	var variant := pick_variant(load_dialogue(dialogue_id))
+	if variant.get("lines", []).is_empty():
 		return
 	is_active = true
 	var box := DIALOGUE_BOX_SCENE.instantiate()
 	ui_layer.add_child(box)
-	box.show_lines(data["lines"])
+	box.show_lines(variant["lines"])
 	# "await" attend que la boîte envoie son signal "finished" (dernière réplique lue).
 	await box.finished
 	box.queue_free()
 	is_active = false
+	apply_effects(variant.get("on_end", {}))
 	conversation_finished.emit(dialogue_id)

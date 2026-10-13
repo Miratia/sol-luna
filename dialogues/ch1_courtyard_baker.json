@@ -1,7 +1,49 @@
 {
   "id": "ch1_courtyard_baker",
-  "mode": "bubble",
-  "lines": [
-    { "speaker": "Baker", "text": "One of my pastries is missing!", "crown": null }
+  "mode": "conversation",
+  "variants": [
+    {
+      "if": {
+        "flag": "ch1_helped_baker"
+      },
+      "lines": [
+        {
+          "speaker": "Baker",
+          "text": "[PLACEHOLDER] Thank you so much, Your Highnesses!",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "quest": "ch1_help_villagers",
+        "state": "active"
+      },
+      "lines": [
+        {
+          "speaker": "Baker",
+          "text": "Your Highnesses! Could you carry this basket of bread to the festival tables?",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "Of course.",
+          "crown": null
+        }
+      ],
+      "on_end": {
+        "advance_quest": "ch1_help_villagers",
+        "set_flag": "ch1_helped_baker"
+      }
+    },
+    {
+      "lines": [
+        {
+          "speaker": "Baker",
+          "text": "[PLACEHOLDER] So much to do before the festival...",
+          "crown": null
+        }
+      ]
+    }
   ]
 }

@@ -5,7 +5,6 @@
 [ext_resource type="Script" path="res://scripts/map.gd" id="3_map_script"]
 [ext_resource type="PackedScene" path="res://scenes/maps/door.tscn" id="4_door"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc.tscn" id="5_npc"]
-[ext_resource type="SpriteFrames" path="res://scenes/characters/auberon_frames.tres" id="frames_auberon"]
 [ext_resource type="SpriteFrames" path="res://scenes/characters/villager_frames.tres" id="frames_villager"]
 [ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="prop_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/props/bench.tscn" id="prop_bench"]
@@ -119,8 +118,26 @@ head_height = 42
 [node name="Baker" parent="." instance=ExtResource("5_npc")]
 position = Vector2(296, 172)
 character_id = "baker"
-sprite_frames = ExtResource("frames_auberon")
+sprite_frames = ExtResource("frames_villager")
 facing = "down"
 dialogue_id = "ch1_courtyard_baker"
-mode = "bubble"
+mode = "conversation"
+head_height = 42
+
+[node name="Florist" parent="." instance=ExtResource("5_npc")]
+position = Vector2(120, 92)
+character_id = "florist"
+sprite_frames = ExtResource("frames_villager")
+facing = "right"
+dialogue_id = "ch1_courtyard_florist"
+mode = "conversation"
+head_height = 42
+
+[node name="Little_boy" parent="." instance=ExtResource("5_npc")]
+position = Vector2(360, 236)
+character_id = "little_boy"
+sprite_frames = ExtResource("frames_villager")
+facing = "left"
+dialogue_id = "ch1_courtyard_boy"
+mode = "conversation"
 head_height = 42

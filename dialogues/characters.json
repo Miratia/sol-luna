@@ -1,8 +1,26 @@
 {
-  "villager": { "name": "Villager" },
-  "baker": { "name": "Baker" },
-  "archivist": { "name": "Archivist" },
-  "blacksmith": { "name": "Blacksmith" },
-  "lily": { "name": "Queen Lily" },
-  "auberon": { "name": "Auberon" }
+  "villager": {
+    "name": "Villager"
+  },
+  "baker": {
+    "name": "Baker"
+  },
+  "archivist": {
+    "name": "Archivist"
+  },
+  "blacksmith": {
+    "name": "Blacksmith"
+  },
+  "lily": {
+    "name": "Queen Lily"
+  },
+  "auberon": {
+    "name": "Auberon"
+  },
+  "florist": {
+    "name": "Florist"
+  },
+  "little_boy": {
+    "name": "Little boy"
+  }
 }
