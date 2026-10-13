@@ -54,14 +54,14 @@ position = Vector2(296, 192)
 
 [node name="SpawnPoints" type="Node2D" parent="."]
 
-[node name="FromLanding" type="Marker2D" parent="SpawnPoints"]
+[node name="FromHall" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(232, 268)
 metadata/facing = "up"
 
 [node name="Doors" type="Node2D" parent="."]
 
-[node name="ToRoyalLanding1" parent="Doors" instance=ExtResource("4_door")]
+[node name="ToFrescoHall1" parent="Doors" instance=ExtResource("4_door")]
 position = Vector2(232, 296)
-target_map = "res://scenes/maps/royal_landing.tscn"
+target_map = "res://scenes/maps/fresco_hall.tscn"
 target_spawn = "FromThroneRoom"
 size = Vector2(48, 16)

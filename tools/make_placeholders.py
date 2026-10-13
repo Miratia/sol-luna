@@ -2,7 +2,8 @@
 # Utilisation (depuis le dossier du projet) : python tools/make_placeholders.py
 # Résultat : assets/placeholders/castle_placeholders.png, une rangée de tuiles :
 #   0 = mur, 1 = escalier, 2 = tapis rouge, 3 = fresque,
-#   4 = escalier avec rampe à gauche, 5 = escalier avec rampe à droite
+#   4 = escalier avec rampe à gauche, 5 = escalier avec rampe à droite,
+#   6 = barrière invisible, 7 = haut de muraille (créneaux), 8 = muraille, 9 = bas de muraille
 # Ne pas changer l'ordre : castle_tileset.tres et build_map.py utilisent ces positions.
 from pathlib import Path
 
@@ -159,7 +160,7 @@ def make_throne():
     print(f"Créé : {THRONE_OUT} ({img.width} x {img.height})")
 
 
-# ---------- Grande porte double (48 x 44), posée contre un mur ----------
+# ---------- Grande porte double (64 x 48, 4 cases de large), posée contre un mur ----------
 BIG_DOOR_OUT = Path("assets/placeholders/big_door.png")
 WOOD_DARK = (74, 44, 30)
 WOOD = (120, 74, 44)
@@ -169,14 +170,14 @@ GOLD_DARK = (196, 140, 40)
 
 
 def make_big_door():
-    w, h = 48, 44
+    w, h = 64, 48
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     # Encadrement de pierre avec un arc en haut (couleurs des murs du château).
-    d.rounded_rectangle([0, 0, w - 1, h + 14], radius=14, fill=STONE_MID, outline=STONE_DARK)
-    d.rounded_rectangle([3, 3, w - 4, h + 14], radius=11, fill=STONE_LIGHT)
+    d.rounded_rectangle([0, 0, w - 1, h + 14], radius=18, fill=STONE_MID, outline=STONE_DARK)
+    d.rounded_rectangle([3, 3, w - 4, h + 14], radius=15, fill=STONE_LIGHT)
     # Les deux battants en bois, sous l'arc.
-    d.rounded_rectangle([6, 6, w - 7, h + 14], radius=9, fill=WOOD, outline=WOOD_DARK)
+    d.rounded_rectangle([6, 6, w - 7, h + 14], radius=13, fill=WOOD, outline=WOOD_DARK)
     # (le bas dépasse de l'image : seuls les coins du haut sont arrondis, comme une vraie porte)
     for x in range(10, w - 7, 4):
         d.line([x, 8, x, h - 2], fill=WOOD_DARK)
@@ -185,21 +186,102 @@ def make_big_door():
     d.line([w // 2 - 1, 6, w // 2 - 1, h - 1], fill=WOOD_DARK)
     d.line([w // 2, 6, w // 2, h - 1], fill=WOOD_DARK)
     # Ferrures dorées et poignées.
-    for y in (16, 32):
+    for y in (18, 34):
         d.line([7, y, w - 8, y], fill=GOLD_DARK)
         d.line([7, y - 1, w - 8, y - 1], fill=GOLD)
     for x in (w // 2 - 4, w // 2 + 3):
-        d.rectangle([x, 22, x + 1, 26], fill=GOLD)
-        d.point((x, 27), fill=GOLD_DARK)
+        d.rectangle([x, 24, x + 1, 29], fill=GOLD)
+        d.point((x, 30), fill=GOLD_DARK)
     img.save(BIG_DOOR_OUT)
     print(f"Créé : {BIG_DOOR_OUT}")
+
+
+# ---------- Fontaine (64 x 52) : bassin de pierre, eau, colonne et jet d'eau ----------
+FOUNTAIN_OUT = Path("assets/placeholders/fountain.png")
+FOUNTAIN_STONE = (186, 176, 150)
+FOUNTAIN_STONE_LIGHT = (214, 206, 182)
+FOUNTAIN_STONE_DARK = (120, 110, 96)
+FOUNTAIN_OUTLINE = (60, 54, 48)
+WATER = (78, 148, 214)
+WATER_LIGHT = (146, 204, 240)
+WATER_DARK = (52, 108, 176)
+
+
+def make_fountain():
+    w, h = 64, 52
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    # Bassin : un anneau de pierre ovale (avec une face avant plus sombre), rempli d'eau.
+    d.ellipse([1, 22, w - 2, h - 2], fill=FOUNTAIN_STONE_DARK, outline=FOUNTAIN_OUTLINE)   # face avant
+    d.ellipse([1, 18, w - 2, h - 7], fill=FOUNTAIN_STONE, outline=FOUNTAIN_OUTLINE)       # rebord
+    d.ellipse([3, 19, w - 4, h - 10], fill=FOUNTAIN_STONE_LIGHT)
+    d.ellipse([7, 22, w - 8, h - 12], fill=WATER, outline=FOUNTAIN_STONE_DARK)            # eau
+    d.ellipse([12, 25, w - 13, h - 15], fill=WATER_DARK)
+    for x, y in ((14, 30), (40, 28), (26, 34), (46, 33)):                                  # reflets
+        d.line([x, y, x + 3, y], fill=WATER_LIGHT)
+    # Colonne centrale et petite vasque en haut.
+    cx = w // 2
+    d.rectangle([cx - 4, 10, cx + 3, 30], fill=FOUNTAIN_STONE, outline=FOUNTAIN_OUTLINE)
+    d.line([cx - 3, 11, cx - 3, 29], fill=FOUNTAIN_STONE_LIGHT)
+    d.ellipse([cx - 10, 6, cx + 9, 14], fill=FOUNTAIN_STONE, outline=FOUNTAIN_OUTLINE)
+    d.ellipse([cx - 7, 7, cx + 6, 11], fill=WATER)
+    # Jet d'eau et gouttes qui retombent.
+    d.line([cx - 1, 0, cx - 1, 7], fill=WATER_LIGHT)
+    d.line([cx, 1, cx, 7], fill=(255, 255, 255))
+    for x, y in ((cx - 7, 4), (cx + 6, 4), (cx - 11, 13), (cx + 10, 13), (cx - 12, 18), (cx + 11, 18)):
+        d.point((x, y), fill=WATER_LIGHT)
+    img.save(FOUNTAIN_OUT)
+    print(f"Créé : {FOUNTAIN_OUT}")
+
+
+# ---------- Muraille du royaume, dans les couleurs du portail en pierre de Fan-tasy ----------
+RAMPART = (179, 176, 148)
+RAMPART_LIGHT = (209, 209, 187)
+RAMPART_MID = (154, 152, 125)
+RAMPART_DARK = (109, 105, 84)
+RAMPART_DARKEST = (90, 86, 65)
+
+
+def invisible(d, x0):
+    pass  # tuile vide : seule sa collision compte (barrière invisible)
+
+
+def rampart_bricks(d, x0, y_start=0):
+    d.rectangle([x0, y_start, x0 + 15, 15], fill=RAMPART)
+    for row, y in enumerate(range(y_start + 4, 16, 5)):
+        d.line([x0, y, x0 + 15, y], fill=RAMPART_DARK)
+        d.line([x0, y - 4, x0 + 15, y - 4], fill=RAMPART_LIGHT) if y - 4 >= y_start else None
+        for x in ((x0 + 5, x0 + 13) if row % 2 == 0 else (x0 + 1, x0 + 9)):
+            d.line([x, y - 4, x, y - 1], fill=RAMPART_MID)
+
+
+def rampart_top(d, x0):
+    # Créneaux : un merlon (bloc plein) et un creux par tuile, puis le mur en dessous.
+    d.rectangle([x0, 0, x0 + 9, 6], fill=RAMPART, outline=RAMPART_DARKEST)
+    d.line([x0 + 1, 1, x0 + 8, 1], fill=RAMPART_LIGHT)
+    d.rectangle([x0 + 10, 3, x0 + 15, 6], fill=RAMPART_MID)
+    d.line([x0 + 10, 3, x0 + 15, 3], fill=RAMPART_DARKEST)
+    rampart_bricks(d, x0, 7)
+    d.line([x0, 7, x0 + 15, 7], fill=RAMPART_DARKEST)
+
+
+def rampart_face(d, x0):
+    rampart_bricks(d, x0)
+
+
+def rampart_base(d, x0):
+    rampart_bricks(d, x0)
+    d.rectangle([x0, 13, x0 + 15, 15], fill=RAMPART_DARK)
+    d.line([x0, 15, x0 + 15, 15], fill=RAMPART_DARKEST)
 
 
 def main():
     make_castle_walls()
     make_throne()
     make_big_door()
-    painters = [wall, stairs, carpet, fresco, stairs_left_rail, stairs_right_rail]
+    make_fountain()
+    painters = [wall, stairs, carpet, fresco, stairs_left_rail, stairs_right_rail,
+                invisible, rampart_top, rampart_face, rampart_base]
     img = Image.new("RGBA", (TILE * len(painters), TILE), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     for i, paint in enumerate(painters):

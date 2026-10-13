@@ -7,4 +7,4 @@
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_texture")
 centered = false
-offset = Vector2(-24, -44)
+offset = Vector2(-24, -48)

@@ -24,8 +24,8 @@ Dernière mise à jour : 13 octobre 2026.
 - [ ] L'autre jumeau accompagne le joueur
 
 ## Étape 2 : Deervalor
-- [ ] Tuiles de Deervalor (sol, murs, bannières de lys, fresque) : tuiles provisoires en place (`assets/placeholders/`), vraies tuiles à trouver
-- [ ] Cartes : hall de la fresque (fait, avec tuiles provisoires : `scenes/maps/fresco_hall.tscn`), cour (version de test : `scenes/maps/courtyard.tscn`), forge, archives, salle du conseil, salle du trône, cuisines
+- [ ] Tuiles de Deervalor (sol, murs, bannières de lys, fresque) : sols de Ninja Adventure, murs, muraille, trône, porte et fontaine dessinés ; restent provisoires : fresque, tapis, escaliers, bannières (violettes)
+- [ ] Cartes : hall de la fresque (avec la galerie et la grande porte), salle du trône, aile du château (cuisine, archives), cour, village (fontaine, forge, muraille et portail du royaume) — faites avec des tuiles en partie provisoires ; reste : salle du conseil, chambres
 - [x] Transitions entre cartes (portes, points d'arrivée, fondu au noir)
 - [x] Système de dialogues (boîte de texte, lecture des JSON, bulles au-dessus des PNJ, nom des PNJ) — portraits à ajouter plus tard
 - [ ] Système de quêtes et objectif affiché
@@ -171,3 +171,22 @@ Dernière mise à jour : 13 octobre 2026.
 - L'archiviste est une femme : document de dialogues corrigé en conséquence (« She asked… », « She said… »).
 - Le PNJ de test « Villager » de la cour utilise le sprite du villageois ; « Baker » garde provisoirement celui d'Auberon.
 - Encore sans sprite : la boulangère, la fleuriste, le petit garçon, les sages, les soldats du Raid, la doyenne, le champion, la cuisinière.
+
+### 13 octobre 2026 : nouveaux lieux
+**Décisions**
+- Style du château : sols de Ninja Adventure (panneaux répétés, réglages `;floor=`, `;floor_b=` pour `,`, `;floor_c=` pour `:`), murs en pierre brune dessinés par `tools/make_placeholders.py` (16 versions raccordées automatiquement).
+- Salle du trône au-dessus du hall : dans le hall, les deux escaliers montent à une **galerie** dont la façade est la fresque ; la grande porte de la galerie mène à la salle du trône (entrée unique, en bas). Le palier séparé a été supprimé.
+- Aile du château (accès : ouverture dans la salle du milieu à gauche du hall) : cuisine et archives reliées par un couloir. Les chambres viendront plus tard.
+- Village (accès : bas de la cour) : 4 maisons de Fan-tasy, place avec fontaine, forge (fourneau, établi, feu), haie tout autour, **muraille et portail** du royaume en bas. Au-delà du portail, une barrière invisible (lettre `x`) en attendant la route vers Windlead.
+- Objets : `tools/make_props.py` découpe les objets de Ninja Adventure (copiés dans `assets/tiles_ninja/props/`, CC0) et crée les scènes ; les objets Fan-tasy pointent vers `assets/tiles/` (non redistribuables).
+- Dessinés par nos soins (provisoires) : trône, grande porte, fontaine, muraille.
+- Nouvelles lettres des plans : voir l'en-tête de `tools/build_map.py`.
+
+**Problèmes rencontrés**
+- Les murs et sols de Ninja Adventure sont faits de quarts de tuiles ou de grands panneaux : ils ne collent pas au système « une lettre = une tuile », d'où les murs redessinés et les sols en panneaux répétés.
+- Un point d'arrivée trop près d'une porte renvoie le joueur aussitôt : garder au moins une case d'écart.
+
+**Pour la suite**
+- Personnages à placer dans les nouveaux lieux (archiviste, cuisinière, forgeron, villageois) avec les dialogues des chapitres concernés.
+- Entrer dans les maisons et la forge ; salle du conseil ; chambres.
+- Remplacer la barrière invisible du portail par la route vers Windlead.

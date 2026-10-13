@@ -31,24 +31,39 @@ PROPS = {
     "workbench": ("TilesetHouse.png", (466, 132, 494, 155), (26, 10)),
 }
 
+# Objets du pack Fan-tasy (redistribution interdite) : on ne copie pas les images,
+# les scènes pointent directement vers assets/tiles/ (que chacun installe de son côté).
+# nom : (chemin de l'image, (largeur, hauteur) de la collision à la base)
+FANTASY = Path("assets/tiles/Art")
+FANTASY_PROPS = {
+    "house_small": (FANTASY / "Buildings/House_Hay_1.png", (80, 44)),
+    "house_wide": (FANTASY / "Buildings/House_Hay_2.png", (149, 48)),
+    "house_big": (FANTASY / "Buildings/House_Hay_3.png", (172, 52)),
+    "house_purple": (FANTASY / "Buildings/House_Hay_4_Purple.png", (120, 52)),
+    "well": (FANTASY / "Buildings/Well_Hay_1.png", (44, 16)),
+    "tree_round": (FANTASY / "Trees and Bushes/Tree_Emerald_1.png", (14, 8)),
+    "tree_tall": (FANTASY / "Trees and Bushes/Tree_Emerald_3.png", (14, 8)),
+    "bush": (FANTASY / "Trees and Bushes/Bush_Emerald_1.png", (32, 12)),
+    "bush_small": (FANTASY / "Trees and Bushes/Bush_Emerald_3.png", (22, 10)),
+    "sign": (FANTASY / "Props/Sign_1.png", (6, 4)),
+}
+
+# Objets dessinés par nos soins (tools/make_placeholders.py).
+OWN_PROPS = {
+    "fountain": (Path("assets/placeholders/fountain.png"), (56, 22)),
+}
+
 
 def pascal(text):
     return "".join(part.capitalize() for part in text.split("_"))
 
 
-def main():
-    OUT_IMAGES.mkdir(parents=True, exist_ok=True)
-    sheets = {}
-    for name, (sheet, box, (cw, ch)) in PROPS.items():
-        if sheet not in sheets:
-            sheets[sheet] = Image.open(NINJA / sheet).convert("RGBA")
-        image = sheets[sheet].crop(box)
-        image = image.crop(image.getbbox())  # retire les bords transparents
-        image.save(OUT_IMAGES / f"{name}.png")
-        w, h = image.size
-        scene = f'''[gd_scene format=3]
+def write_scene(name, texture_path, size, collision):
+    w, h = size
+    cw, ch = collision
+    scene = f'''[gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/tiles_ninja/props/{name}.png" id="1_texture"]
+[ext_resource type="Texture2D" path="res://{texture_path.as_posix()}" id="1_texture"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
 size = Vector2({cw}, {ch})
@@ -64,8 +79,22 @@ offset = Vector2({-(w // 2)}, {-h})
 position = Vector2(0, {-(ch // 2)})
 shape = SubResource("RectangleShape2D_base")
 '''
-        (OUT_SCENES / f"{name}.tscn").write_text(scene, encoding="utf-8", newline="\n")
-        print(f"Créé : {name} ({w} x {h})")
+    (OUT_SCENES / f"{name}.tscn").write_text(scene, encoding="utf-8", newline="\n")
+    print(f"Créé : {name} ({w} x {h})")
+
+
+def main():
+    OUT_IMAGES.mkdir(parents=True, exist_ok=True)
+    sheets = {}
+    for name, (sheet, box, (cw, ch)) in PROPS.items():
+        if sheet not in sheets:
+            sheets[sheet] = Image.open(NINJA / sheet).convert("RGBA")
+        image = sheets[sheet].crop(box)
+        image = image.crop(image.getbbox())  # retire les bords transparents
+        image.save(OUT_IMAGES / f"{name}.png")
+        write_scene(name, OUT_IMAGES / f"{name}.png", image.size, (cw, ch))
+    for name, (path, collision) in {**FANTASY_PROPS, **OWN_PROPS}.items():
+        write_scene(name, path, Image.open(path).size, collision)
 
 
 if __name__ == "__main__":

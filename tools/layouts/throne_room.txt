@@ -1,7 +1,7 @@
 ;start=14,16
 ;floor=medallion
-;spawn=FromLanding,14,16,up
-;door=13,18,3,1,royal_landing,FromThroneRoom
+;spawn=FromHall,14,16,up
+;door=13,18,3,1,fresco_hall,FromThroneRoom
 ##############################
 #............................#
 #........N..p.Y.p..N.........#

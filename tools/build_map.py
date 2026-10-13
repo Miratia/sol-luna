@@ -9,6 +9,7 @@
 # Dans le plan, chaque lettre est une case de 16 x 16 pixels :
 #   #  mur (bloque le joueur)           .  sol en terre battue (chemin)
 #   F  fresque (bloque le joueur)       g  herbe
+#   Z  muraille du royaume (bloque)     x  barrière invisible (bloque)
 #   S  escalier                         R  tapis rouge
 #   (espace) rien
 # Objets (posés sur le sol qui les entoure, la base de l'objet en bas de la case) :
@@ -16,7 +17,10 @@
 #   p plante     L lampadaire  N bannière    X cheminée    k sac        u panier
 #   B grande bibliothèque   n petite bibliothèque   E étagère vide   W longue table   s tabouret
 #   K petit meuble   M commode   f plante en pot   P étagère à pots   O four   Q fourneau   w établi
-#   Y trône      D grande porte (3 cases de large, sans collision : ajouter une ligne ;door= devant)
+#   1 2 3 4 maisons (petite, large, grande, violette)   V puits   U fontaine   G panneau
+#   t arbre rond   r grand arbre   v buisson   j petit buisson
+#   A portail de la muraille (5 cases de large, on passe entre les piliers)
+#   Y trône      D grande porte (4 cases de large, la lettre sur la 2e case ; sans collision : ajouter une ligne ;door=)
 # Les lignes qui commencent par ";" sont des réglages (cases comptées en partant de 0) :
 #   ;start=20,21                    case où le joueur apparaît au lancement de la carte
 #   ;floor_b=bricks_yellow / ;floor_c=medallion_green : sols des lettres "," et ":" (une carte peut
@@ -67,6 +71,8 @@ WALL_LETTERS = "#F"
 LEGEND = {
     "#": ("Walls", SOURCE_PLACEHOLDERS, (0, 0)),
     "F": ("Walls", SOURCE_PLACEHOLDERS, (3, 0)),
+    "Z": ("Walls", SOURCE_PLACEHOLDERS, (8, 0)),   # muraille (la bonne pièce est choisie plus bas)
+    "x": ("Walls", SOURCE_PLACEHOLDERS, (6, 0)),   # barrière invisible
     "S": ("Floor", SOURCE_PLACEHOLDERS, (1, 0)),
     "R": ("Floor", SOURCE_PLACEHOLDERS, (2, 0)),
     ".": ("Floor", SOURCE_FLOOR, FLOOR_VARIANTS),
@@ -90,6 +96,9 @@ PROPS = {
     "B": "bookshelf_wide", "n": "bookshelf_narrow", "E": "shelf_empty", "W": "long_table", "s": "stool",
     "K": "cabinet", "M": "dresser", "f": "potted_plant", "P": "shelf_pots", "O": "oven",
     "Q": "kiln", "w": "workbench",
+    "1": "house_small", "2": "house_wide", "3": "house_big", "4": "house_purple", "V": "well",
+    "A": "city_gate",
+    "t": "tree_round", "r": "tree_tall", "v": "bush", "j": "bush_small", "G": "sign", "U": "fountain",
 }
 
 
@@ -150,6 +159,20 @@ def build(layout_path, out_path):
             if char not in LEGEND:
                 sys.exit(f"Lettre inconnue {char!r} ligne {y + 1}, colonne {x + 1}")
             layer, source, atlas = LEGEND[char]
+            if char == "Z":
+                # Muraille : créneaux en haut, base en bas, mur au milieu.
+                above = y > 0 and x < len(rows[y - 1]) and rows[y - 1][x] == "Z"
+                below = y + 1 < len(rows) and x < len(rows[y + 1]) and rows[y + 1][x] == "Z"
+                atlas = (8, 0) if above and below else ((7, 0) if not above else (9, 0))
+                # De l'herbe dessous : on la voit entre les créneaux.
+                cells["Floor"].append((x, y, SOURCE_GRASS, GRASS_VARIANTS[(x * 7 + y * 13) % len(GRASS_VARIANTS)]))
+            if char == "x":
+                # Barrière invisible : on pose dessous le même sol que ses voisins (herbe ou chemin).
+                under = ground_around(rows, x, y)
+                _, under_source, under_atlas = LEGEND[under]
+                if isinstance(under_atlas, list):
+                    under_atlas = under_atlas[(x * 7 + y * 13) % len(under_atlas)]
+                cells["Floor"].append((x, y, under_source, under_atlas))
             if char == "#":
                 # Mur : on choisit la version qui se raccorde aux murs voisins (haut, droite, bas, gauche).
                 mask = is_wall(x, y - 1) * 1 + is_wall(x + 1, y) * 2 + is_wall(x, y + 1) * 4 + is_wall(x - 1, y) * 8

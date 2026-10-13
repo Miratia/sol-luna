@@ -2,22 +2,20 @@
 ;floor=tiles
 ;spawn=FromCourtyard,19,21,up
 ;door=18,24,4,1,courtyard,FromHall
-;door=11,3,3,1,royal_landing,FromHallLeft
-;door=26,3,3,1,royal_landing,FromHallRight
-;spawn=FromLandingLeft,12,8,down
-;spawn=FromLandingRight,27,8,down
 ;door=0,12,1,2,castle_wing,FromHall
 ;spawn=FromWing,2,12,right
+;door=18,2,4,1,throne_room,FromHall
+;spawn=FromThroneRoom,19,4,down
          ######################
-         #.....FFFFFFFFFF.....#
-##########....NFFFFFFFFFFN....##########
-#....X...#.SSS.RRRRRRRRRR.SSS.#........#
-#........#.SSS.RRRRRRRRRR.SSS.#......C.#
+         ######################
+##########..p...N..D...N...p..##########
+#....X..o#........RRRR........#........#
+#........#........RRRR........#......C.#
+#........##SSS#FFFFFFFFFF#SSS##........#
+#.b.T..b.##SSS#FFFFFFFFFF#SSS##..b.T...#
 #..........SSS.RRRRRRRRRR.SSS..........#
-#.b.T..b...SSS.RRRRRRRRRR.SSS....b.T...#
-#........#.SSS....RRRR....SSS.#........#
-#o......o#.p....L.RRRR.L....p.#......o.#
-##########........RRRR........##########
+#o.........SSS.RRRRRRRRRR.SSS........o.#
+##########.SSS....RRRR....SSS.##########
 #........#........RRRR........#........#
 #.C.c.o..#........RRRR........#.oo...c.#
  .................RRRR.................#

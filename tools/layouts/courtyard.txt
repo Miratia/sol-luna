@@ -3,6 +3,8 @@
 ;door=13,0,4,1,fresco_hall,FromCourtyard
 ;npc=Villager,12,10,villager,ch1_courtyard_villager,conversation,down,42
 ;npc=Baker,18,10,auberon,ch1_courtyard_baker,bubble,down,42
+;door=13,19,4,1,village,FromCourtyard
+;spawn=FromVillage,14,16,up
 #############SSSS#############
 #############SSSS#############
 #pggggggggggg....gggggggggggp#
@@ -22,4 +24,4 @@
 #ggcggggggggg....gggggggggggg#
 #pggggggggggg....gggggggggggp#
 #gggggggggggg....gggggggggggg#
-##############################
+#############    #############
