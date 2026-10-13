@@ -14,9 +14,13 @@
 # Objets (posés sur le sol qui les entoure, la base de l'objet en bas de la case) :
 #   T table      b banc        o tonneau     c caisse      C grande caisse
 #   p plante     L lampadaire  N bannière    X cheminée    k sac        u panier
+#   B grande bibliothèque   n petite bibliothèque   E étagère vide   W longue table   s tabouret
+#   K petit meuble   M commode   f plante en pot   P étagère à pots   O four   Q fourneau   w établi
 #   Y trône      D grande porte (3 cases de large, sans collision : ajouter une ligne ;door= devant)
 # Les lignes qui commencent par ";" sont des réglages (cases comptées en partant de 0) :
 #   ;start=20,21                    case où le joueur apparaît au lancement de la carte
+#   ;floor_b=bricks_yellow / ;floor_c=medallion_green : sols des lettres "," et ":" (une carte peut
+#                                   donc avoir trois sols différents, par exemple une pièce par sol)
 #   ;floor=tiles                    sol utilisé pour la lettre "." (road par défaut : terre battue) ;
 #                                   voir FLOOR_PATTERNS (tiles, medallion, motif, bricks_yellow...)
 #   ;spawn=FromHall,14,4,down       point d'arrivée : nom, colonne, ligne, direction regardée
@@ -66,10 +70,12 @@ LEGEND = {
     "S": ("Floor", SOURCE_PLACEHOLDERS, (1, 0)),
     "R": ("Floor", SOURCE_PLACEHOLDERS, (2, 0)),
     ".": ("Floor", SOURCE_FLOOR, FLOOR_VARIANTS),
+    ",": ("Floor", SOURCE_FLOOR, FLOOR_VARIANTS),
+    ":": ("Floor", SOURCE_FLOOR, FLOOR_VARIANTS),
     "g": ("Floor", SOURCE_GRASS, GRASS_VARIANTS),
 }
 # Sols sur lesquels un objet peut être posé (on reprend celui qui l'entoure).
-GROUND_LETTERS = ".gR"
+GROUND_LETTERS = ".gR,:"
 LAYERS = ["Floor", "Walls"]
 
 # Tuiles d'escalier avec rampe (collision fine sur le côté), dans castle_placeholders.png
@@ -81,6 +87,9 @@ PROPS = {
     "T": "table", "b": "bench", "o": "barrel", "c": "crate", "C": "crate_large",
     "p": "plant", "L": "lamp_post", "N": "banner", "X": "fireplace", "k": "sack", "u": "basket",
     "Y": "throne", "D": "big_door",
+    "B": "bookshelf_wide", "n": "bookshelf_narrow", "E": "shelf_empty", "W": "long_table", "s": "stool",
+    "K": "cabinet", "M": "dresser", "f": "potted_plant", "P": "shelf_pots", "O": "oven",
+    "Q": "kiln", "w": "workbench",
 }
 
 
@@ -123,7 +132,8 @@ def encode_cells(cells):
 
 def build(layout_path, out_path):
     settings, rows = read_layout(layout_path)
-    floor = settings.get("floor", "road")
+    # Sol de chaque lettre de sol : "." (;floor=), "," (;floor_b=) et ":" (;floor_c=).
+    floors = {".": settings.get("floor", "road"), ",": settings.get("floor_b", "road"), ":": settings.get("floor_c", "road")}
 
     def is_wall(x, y):
         return 0 <= y < len(rows) and 0 <= x < len(rows[y]) and rows[y][x] in WALL_LETTERS
@@ -144,8 +154,8 @@ def build(layout_path, out_path):
                 # Mur : on choisit la version qui se raccorde aux murs voisins (haut, droite, bas, gauche).
                 mask = is_wall(x, y - 1) * 1 + is_wall(x + 1, y) * 2 + is_wall(x, y + 1) * 4 + is_wall(x - 1, y) * 8
                 source, atlas = SOURCE_WALLS, (mask % 4, mask // 4)
-            elif char == "." and floor in FLOOR_PATTERNS:
-                px, py, pw, ph = FLOOR_PATTERNS[floor]
+            elif char in floors and floors[char] in FLOOR_PATTERNS:
+                px, py, pw, ph = FLOOR_PATTERNS[floors[char]]
                 source, atlas = SOURCE_INTERIOR, (px + x % pw, py + y % ph)
             if char == "S":
                 # Rampe automatique sur les bords gauche et droit de chaque escalier :
