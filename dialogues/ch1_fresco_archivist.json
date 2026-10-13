@@ -1,0 +1,54 @@
+{
+  "id": "ch1_fresco_archivist",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Archivist",
+      "text": "Prince Sol, Princess Luna. I thought I might find you here.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "Good morning. We were just looking at the fresco.",
+      "crown": null
+    },
+    {
+      "speaker": "Archivist",
+      "text": "It is a fine painting. But the archives hold far more stories than a single wall can tell.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Stories about our family?",
+      "crown": null
+    },
+    {
+      "speaker": "Archivist",
+      "text": "Perhaps. If anyone ever finds the time to look for them.",
+      "crown": null
+    },
+    {
+      "speaker": "Archivist",
+      "text": "Some old books have been forgotten on the older shelves. I could use a hand finding them.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "We can help you with that.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "We'll come to the archives as soon as we can.",
+      "crown": null
+    },
+    {
+      "speaker": "Archivist",
+      "text": "Thank you. Take your time. They have waited this long.",
+      "crown": null
+    }
+  ],
+  "on_end": {
+    "start_quest": "ch3_books"
+  }
+}

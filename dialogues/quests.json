@@ -1,6 +1,7 @@
 {
   "ui": {
-    "quest_complete": "[PLACEHOLDER] Quest complete!"
+    "quest_complete": "[PLACEHOLDER] Quest complete!",
+    "no_quest": "[PLACEHOLDER] No current objective."
   },
   "quests": {
     "ch1_help_villagers": {

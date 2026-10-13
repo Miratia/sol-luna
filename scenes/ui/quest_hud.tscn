@@ -47,6 +47,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_button")
 
 [node name="Button" type="TextureButton" parent="ButtonFrame"]
 layout_mode = 2
+focus_mode = 0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("3_icon")
 

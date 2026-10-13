@@ -43,6 +43,9 @@ func _ready() -> void:
 # Godot appelle cette fonction automatiquement 60 fois par seconde.
 # C'est ici que l'on gère tout ce qui bouge et qui peut se cogner.
 func _physics_process(_delta: float) -> void:
+	# Pendant une scène scriptée, c'est la scène qui déplace le joueur (voir cutscene.gd).
+	if Cutscene.is_playing:
+		return
 	# Pendant une conversation, le joueur reste immobile (voir dialogue_manager.gd).
 	if Dialogue.is_active:
 		velocity = Vector2.ZERO
@@ -64,14 +67,30 @@ func _physics_process(_delta: float) -> void:
 	# arrête le joueur contre les obstacles et le fait glisser le long des murs.
 	move_and_slide()
 
-	# 4. Ajouter la position à la trace, si le joueur a bougé d'au moins 1 pixel.
+	# 4. Ajouter la position à la trace (le compagnon marche dessus).
+	record_trail()
+
+	# 5. Choisir l'animation qui correspond au mouvement.
+	update_animation(direction)
+
+
+# Ajoute la position à la trace, si le joueur a bougé d'au moins 1 pixel.
+func record_trail() -> void:
 	if trail.is_empty() or position.distance_to(trail[-1]) >= 1.0:
 		trail.append(position)
 		if trail.size() > TRAIL_MAX_POINTS:
 			trail.pop_front()
 
-	# 5. Choisir l'animation qui correspond au mouvement.
-	update_animation(direction)
+
+# Marche scriptée (voir cutscene.gd) : un petit pas, avec l'animation et la trace.
+func walk_step(motion: Vector2) -> void:
+	position += motion
+	update_animation(motion)
+	record_trail()
+
+
+func stop_walking() -> void:
+	update_animation(Vector2.ZERO)
 
 
 # Recommence la trace, comme si le joueur venait d'avancer de "length" pixels dans sa direction.

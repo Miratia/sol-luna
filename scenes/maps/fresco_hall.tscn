@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/map.gd" id="3_map_script"]
 [ext_resource type="PackedScene" path="res://scenes/maps/door.tscn" id="4_door"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc.tscn" id="5_npc"]
+[ext_resource type="Script" path="res://scripts/cutscenes/ch1_fresco.gd" id="cutscene_ch1_fresco"]
 [ext_resource type="PackedScene" path="res://scenes/props/banner.tscn" id="prop_banner"]
 [ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="prop_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/props/basket.tscn" id="prop_basket"]
@@ -186,3 +187,8 @@ position = Vector2(320, 40)
 target_map = "res://scenes/maps/throne_room.tscn"
 target_spawn = "FromHall"
 size = Vector2(64, 16)
+
+[node name="Cutscenes" type="Node" parent="."]
+
+[node name="Ch1Fresco" type="Node" parent="Cutscenes"]
+script = ExtResource("cutscene_ch1_fresco")

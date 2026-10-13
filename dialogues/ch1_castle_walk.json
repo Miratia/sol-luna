@@ -1,0 +1,66 @@
+{
+  "id": "ch1_castle_walk",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Luna",
+      "text": "Everyone seems to be working already.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Of course. The Lily's Victory is only a month away.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "A whole month... and we still have to learn the legend by heart.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "We know it already. We have heard it since we were little.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "Knowing it is one thing. Saying it in front of the whole kingdom is another.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "You will be fine. We have recited it together before.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "Not in front of everyone.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Then we will just have to practise.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "Again?",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Again.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "Maybe we should go look at the fresco. It might help us remember the story.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Good idea. Come on.",
+      "crown": null
+    }
+  ]
+}

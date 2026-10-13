@@ -18,6 +18,8 @@ const SPEECH_BUBBLE_SCENE := preload("res://scenes/ui/speech_bubble.tscn")
 # Hauteur du personnage en pixels (36 pour un enfant, 42 pour un adulte) :
 # sert à placer les bulles juste au-dessus de sa tête.
 @export var head_height: int = 36
+# Faux = le PNJ ne réagit pas au joueur (par exemple un PNJ qui traverse une scène scriptée).
+@export var interactive: bool = true
 
 # Le joueur, quand il est assez près pour parler (sinon : null, c'est-à-dire "personne").
 var player_nearby: Node2D = null
@@ -50,7 +52,7 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
+	if body.is_in_group("player") and interactive:
 		player_nearby = body
 		if mode == "bubble":
 			# Un PNJ "bulle" parle tout seul quand on s'approche : pas besoin des "...".
@@ -68,7 +70,7 @@ func _on_body_exited(body: Node2D) -> void:
 
 # Quand le joueur est tout près et appuie sur la touche d'action, on lui parle.
 func _unhandled_input(event: InputEvent) -> void:
-	if player_nearby != null and not Dialogue.is_active and event.is_action_pressed("interact"):
+	if player_nearby != null and not Dialogue.is_active and not Cutscene.is_playing and event.is_action_pressed("interact"):
 		# On "consomme" la touche : un autre PNJ proche ne réagira pas au même appui.
 		get_viewport().set_input_as_handled()
 		interact()
@@ -115,6 +117,20 @@ func face_toward(target: Vector2) -> void:
 		facing = "left" if offset.x < 0 else "right"
 	else:
 		facing = "up" if offset.y < 0 else "down"
+	sprite.play("idle_" + facing)
+
+
+# Marche scriptée (voir cutscene.gd) : un petit pas, avec l'animation de marche.
+func walk_step(motion: Vector2) -> void:
+	position += motion
+	if abs(motion.x) >= abs(motion.y):
+		facing = "left" if motion.x < 0 else "right"
+	else:
+		facing = "up" if motion.y < 0 else "down"
+	sprite.play("walk_" + facing)
+
+
+func stop_walking() -> void:
 	sprite.play("idle_" + facing)
 
 

@@ -14,6 +14,8 @@ const FOLLOW_DISTANCE := 20.0
 var player: Node2D = null
 # Direction regardée.
 var facing: String = "down"
+# Faux pendant une scène scriptée : le compagnon ne suit plus la trace, c'est la scène qui le déplace.
+var is_following: bool = true
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -29,13 +31,14 @@ func _ready() -> void:
 # Appelée par la carte : on commence à suivre ce joueur, en se plaçant tout de suite derrière lui.
 func follow(target_player: Node2D) -> void:
 	player = target_player
+	is_following = true
 	facing = player.facing
 	position = _point_behind_player()
 	sprite.play("idle_" + facing)
 
 
 func _physics_process(_delta: float) -> void:
-	if player == null:
+	if player == null or not is_following:
 		return
 	var target := _point_behind_player()
 	var motion := target - position
@@ -50,6 +53,31 @@ func _physics_process(_delta: float) -> void:
 	else:
 		facing = "up" if motion.y < 0 else "down"
 	sprite.play("walk_" + facing)
+
+
+# Pendant une scène scriptée : le compagnon arrête de suivre le joueur.
+func stop_following() -> void:
+	is_following = false
+
+
+# Marche scriptée (voir cutscene.gd) : un petit pas, avec l'animation de marche.
+func walk_step(motion: Vector2) -> void:
+	position += motion
+	if abs(motion.x) >= abs(motion.y):
+		facing = "left" if motion.x < 0 else "right"
+	else:
+		facing = "up" if motion.y < 0 else "down"
+	sprite.play("walk_" + facing)
+
+
+func stop_walking() -> void:
+	sprite.play("idle_" + facing)
+
+
+# Tourne le compagnon vers une direction (pendant une scène, par exemple).
+func face(direction: String) -> void:
+	facing = direction
+	sprite.play("idle_" + facing)
 
 
 # Trouve le point de la trace situé à FOLLOW_DISTANCE pixels derrière le joueur.

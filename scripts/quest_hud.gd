@@ -40,10 +40,12 @@ func _process(delta: float) -> void:
 	var on_map := scene != null and scene.is_in_group("map")
 	button_frame.visible = on_map
 	var is_open := opened_by_player or auto_open_time > 0.0 or showing_message
-	panel.visible = on_map and is_open and text_label.text != ""
+	panel.visible = on_map and is_open
 
 
-func _unhandled_input(event: InputEvent) -> void:
+# _input() reçoit les touches AVANT l'interface de Godot. C'est important pour Tab :
+# sinon Godot l'utilise pour passer d'un bouton à l'autre ("focus") et elle ne nous arrive jamais.
+func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_quests") and button_frame.visible:
 		get_viewport().set_input_as_handled()
 		_toggle()
@@ -63,6 +65,9 @@ func _refresh() -> void:
 	var lines: Array[String] = []
 	for quest_id in Progress.get_active_quests():
 		lines.append("- " + Progress.get_objective_text(quest_id))
+	if lines.is_empty():
+		# Aucune quête en cours : on le dit, pour que le cadre ne soit jamais vide.
+		lines.append(Progress.ui_texts.get("no_quest", ""))
 	text_label.text = "\n".join(lines)
 
 

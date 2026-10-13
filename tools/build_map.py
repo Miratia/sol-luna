@@ -34,7 +34,8 @@
 #   ;npc=Baker,12,10,auberon,ch1_courtyard_baker,bubble,down,36
 #        PNJ : nom du nœud (en minuscules, c'est aussi son identifiant dans dialogues/characters.json), colonne, ligne, animations (scenes/characters/<nom>_frames.tres),
 #        dialogue (dialogues/<id>.json), mode (conversation ou bubble), direction, hauteur en pixels
-# Il peut y avoir plusieurs lignes ;spawn, ;door et ;npc.
+#   ;cutscene=ch1_fresco             scène scriptée (scripts/cutscenes/<nom>.gd), lancée si besoin à l'arrivée
+# Il peut y avoir plusieurs lignes ;spawn, ;door, ;npc et ;cutscene.
 import base64
 import struct
 import sys
@@ -103,14 +104,14 @@ PROPS = {
 
 
 def read_layout(path):
-    settings, rows = {"spawn": [], "door": [], "npc": []}, []
+    settings, rows = {"spawn": [], "door": [], "npc": [], "cutscene": []}, []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         # L'éditeur de texte de Godot remplace 4 espaces par une tabulation : on les remet.
         line = line.expandtabs(4)
         if line.startswith(";"):
             key, _, value = line[1:].partition("=")
             key, value = key.strip(), value.strip()
-            if key in ("spawn", "door", "npc"):
+            if key in ("spawn", "door", "npc", "cutscene"):
                 settings[key].append([v.strip() for v in value.split(",")])
             else:
                 settings[key] = value
@@ -208,6 +209,8 @@ def build(layout_path, out_path):
         '[ext_resource type="PackedScene" path="res://scenes/maps/door.tscn" id="4_door"]',
         '[ext_resource type="PackedScene" path="res://scenes/characters/npc.tscn" id="5_npc"]',
     ]
+    for (cutscene_name,) in settings["cutscene"]:
+        lines.append(f'[ext_resource type="Script" path="res://scripts/cutscenes/{cutscene_name}.gd" id="cutscene_{cutscene_name}"]')
     for frames in sorted({n[3] for n in settings["npc"]}):
         lines.append(f'[ext_resource type="SpriteFrames" path="res://scenes/characters/{frames}_frames.tres" id="frames_{frames}"]')
     used_scenes = sorted({scene for scene, _, _ in props})
@@ -276,6 +279,12 @@ def build(layout_path, out_path):
             f'mode = "{mode}"',
             f"head_height = {int(height)}",
         ]
+    # Scènes scriptées : un nœud par scène, rangé dans Cutscenes.
+    if settings["cutscene"]:
+        lines += ["", '[node name="Cutscenes" type="Node" parent="."]']
+        for (cutscene_name,) in settings["cutscene"]:
+            lines += ["", f'[node name="{pascal(cutscene_name)}" type="Node" parent="Cutscenes"]',
+                      f'script = ExtResource("cutscene_{cutscene_name}")']
     lines.append("")
     Path(out_path).write_text("\n".join(lines), encoding="utf-8", newline="\n")
     size = f"{max(len(r) for r in rows)} x {len(rows)} cases"

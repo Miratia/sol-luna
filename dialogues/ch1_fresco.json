@@ -1,0 +1,101 @@
+{
+  "id": "ch1_fresco",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Luna",
+      "text": "We have seen this fresco so many times.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "And yet everyone still tells the same story every year.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "The story of how Father saved Deervalor.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "And how Mama stood beside him.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "I wish I could remember her better.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "You were very young.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "So were you.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "I know.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "Do you ever wonder what Mama was really like?",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Sometimes.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "I wish we could have known her better.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Maybe there are still things about her we don't know.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "Like what?",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "I don't know. Where she grew up. What she liked. What she was like before she became queen.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "And where did Father come from?",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "You mean before Deervalor?",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "Yes. We know the legend, but we hardly know anything about their lives before it.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Maybe the castle has more stories about them somewhere.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "Then maybe we should look.",
+      "crown": null
+    }
+  ]
+}

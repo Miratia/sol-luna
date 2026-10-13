@@ -204,3 +204,17 @@ Dernière mise à jour : 13 octobre 2026.
 - Quête 1 du chapitre 1 jouable dans la cour : villageois, boulangère, fleuriste, petit garçon (sprite provisoire du villageois). Textes de l'équipe recopiés ; répliques supplémentaires en `[PLACEHOLDER]`.
 - Touches de test (mode debug) : 1 / 2 / 3 de la rangée du haut (& é " en AZERTY) pour commencer, avancer, terminer une quête. Pas F1-F3 : pris par l'éditeur et les portables.
 - Idée pour plus tard : un tutoriel qui présente les touches (déplacement, parler, objectifs).
+
+### 13 octobre 2026 : scène d'ouverture (Acte I, scène I) et scènes scriptées
+**Décisions**
+- Au début du jeu, après le choix du jumeau : carton de titre « Act I - Scene I / The Fresco » (`dialogues/titles.json`), puis scène scriptée dans le hall :
+  scène 1 de l'équipe (la légende) face à face à l'entrée, montée du tapis côte à côte, scène 2 devant la fresque, l'archiviste arrive de l'aile et demande de l'aide pour les livres oubliés, fin de la scène 2.
+- La scène de l'archiviste a été écrite par Claude (avec accord) et ajoutée au document de l'équipe en modification suivie (`docs/dialogues_corrige_claude.docx`), à relire.
+- La quête des livres (`ch3_books`) commence dès cette scène ; celle des villageois commence en parlant au villageois de la cour.
+- Système de scènes scriptées : autoload `Cutscene` (`scripts/cutscene.gd`) avec start/finish, talk, walk, walk_together, wait, title_card, spawn_npc. Une scène = un script dans `scripts/cutscenes/`, attaché à une carte par `;cutscene=<nom>` ; un drapeau empêche de la rejouer.
+- Pendant une scène : le joueur n'a plus le contrôle, les PNJ ne réagissent pas, le compagnon peut arrêter de suivre (`stop_following`) et marcher seul.
+- Objectifs : Tab ou J ouvre toujours le cadre (message « No current objective » s'il n'y a pas de quête).
+
+**Problèmes rencontrés**
+- En GDScript, une fonction « lambda » reçoit une copie des nombres : pour un compteur partagé, utiliser un dictionnaire.
+- Godot utilise Tab pour la navigation au clavier : lire la touche dans `_input()` et retirer le focus du bouton.

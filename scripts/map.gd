@@ -14,6 +14,7 @@ func _ready() -> void:
 	var player := $Player
 	_place_player(player)
 	_add_companion(player)
+	_start_cutscene()
 
 
 func _place_player(player: Node2D) -> void:
@@ -45,3 +46,15 @@ func _add_companion(player: Node2D) -> void:
 	# Enfant direct de la carte, comme le joueur : il profite du tri en profondeur (Y-sort).
 	add_child(companion)
 	companion.follow(player)
+
+
+# Les scènes scriptées de la carte sont rangées dans le nœud "Cutscenes" (voir build_map.py, ;cutscene=).
+# On lance la première qui doit être jouée (should_play), une fois la carte complètement prête.
+func _start_cutscene() -> void:
+	var cutscenes := get_node_or_null("Cutscenes")
+	if cutscenes == null:
+		return
+	for cutscene in cutscenes.get_children():
+		if cutscene.should_play():
+			cutscene.play.call_deferred(self)
+			return
