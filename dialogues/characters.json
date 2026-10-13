@@ -1,4 +1,8 @@
 {
   "villager": { "name": "Villager" },
-  "baker": { "name": "Baker" }
+  "baker": { "name": "Baker" },
+  "archivist": { "name": "Archivist" },
+  "blacksmith": { "name": "Blacksmith" },
+  "lily": { "name": "Queen Lily" },
+  "auberon": { "name": "Auberon" }
 }

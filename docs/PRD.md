@@ -58,7 +58,7 @@ La démo se termine quand les jumeaux quittent Windlead guidés par la doyenne.
 - Assets en PNG avec fond transparent, rangés dans `assets/` selon `CLAUDE.md`.
 - Décor : pack *The Fan-tasy Tileset* (version gratuite), usage non commercial uniquement, redistribution interdite. Il ne doit jamais être publié dans un dépôt public.
 - Personnages : planches d'origine générées par IA (fond magenta) dans `assets/characters/sources/`, converties par `tools/convert_sheet.py` en cases de 40 x 48 (`assets/characters/`). Jumeaux : 36 px de haut ; adultes (ex. Auberon) : 42 px. Attente : une image fixe par direction ; marche : 4 images.
-- Personnages disponibles : Sol, Luna (avec et sans couronne), Auberon.
+- Personnages disponibles : Sol, Luna (avec et sans couronne), Auberon, la reine Lily, l'archiviste (une femme), le forgeron, un villageois.
 - Langue du jeu : anglais (décision de l'équipe du 13 octobre 2026).
 - Entrées : clavier (flèches ou ZQSD/WASD, touche d'action, touche de menu). Manette optionnelle.
 

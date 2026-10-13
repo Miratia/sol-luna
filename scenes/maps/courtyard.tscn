@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/maps/door.tscn" id="4_door"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc.tscn" id="5_npc"]
 [ext_resource type="SpriteFrames" path="res://scenes/characters/auberon_frames.tres" id="frames_auberon"]
+[ext_resource type="SpriteFrames" path="res://scenes/characters/villager_frames.tres" id="frames_villager"]
 [ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="prop_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/props/bench.tscn" id="prop_bench"]
 [ext_resource type="PackedScene" path="res://scenes/props/crate.tscn" id="prop_crate"]
@@ -99,7 +100,7 @@ size = Vector2(64, 16)
 [node name="Villager" parent="." instance=ExtResource("5_npc")]
 position = Vector2(200, 172)
 character_id = "villager"
-sprite_frames = ExtResource("frames_auberon")
+sprite_frames = ExtResource("frames_villager")
 facing = "down"
 dialogue_id = "ch1_courtyard_villager"
 mode = "conversation"

@@ -165,3 +165,9 @@ Dernière mise à jour : 13 octobre 2026.
 - Portraits des personnages (environ 40 x 40 px) pour la boîte avec portrait.
 - Les deux PNJ de la cour sont des tests (sprites d'Auberon) : à remplacer par les vrais personnages et dialogues du chapitre 1.
 - L'autre jumeau doit accompagner le joueur : les deux jumeaux parlent dans presque toutes les scènes.
+
+### 13 octobre 2026 : nouveaux personnages
+- Sprites ajoutés (walk1, convertis à 42 px) : la reine Lily, l'archiviste, le forgeron, le villageois. Animations dans `scenes/characters/<nom>_frames.tres`, noms affichés dans `dialogues/characters.json`.
+- L'archiviste est une femme : document de dialogues corrigé en conséquence (« She asked… », « She said… »).
+- Le PNJ de test « Villager » de la cour utilise le sprite du villageois ; « Baker » garde provisoirement celui d'Auberon.
+- Encore sans sprite : la boulangère, la fleuriste, le petit garçon, les sages, les soldats du Raid, la doyenne, le champion, la cuisinière.
