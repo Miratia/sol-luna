@@ -161,6 +161,14 @@ position = Vector2(360, 368)
 position = Vector2(312, 348)
 metadata/facing = "up"
 
+[node name="FromLandingLeft" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(200, 140)
+metadata/facing = "down"
+
+[node name="FromLandingRight" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(440, 140)
+metadata/facing = "down"
+
 [node name="Doors" type="Node2D" parent="."]
 
 [node name="ToCourtyard1" parent="Doors" instance=ExtResource("4_door")]
@@ -168,3 +176,15 @@ position = Vector2(320, 392)
 target_map = "res://scenes/maps/courtyard.tscn"
 target_spawn = "FromHall"
 size = Vector2(64, 16)
+
+[node name="ToRoyalLanding2" parent="Doors" instance=ExtResource("4_door")]
+position = Vector2(200, 56)
+target_map = "res://scenes/maps/royal_landing.tscn"
+target_spawn = "FromHallLeft"
+size = Vector2(48, 16)
+
+[node name="ToRoyalLanding3" parent="Doors" instance=ExtResource("4_door")]
+position = Vector2(440, 56)
+target_map = "res://scenes/maps/royal_landing.tscn"
+target_spawn = "FromHallRight"
+size = Vector2(48, 16)

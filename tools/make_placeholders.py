@@ -106,8 +106,99 @@ def make_castle_walls():
     print(f"Créé : {WALLS_OUT}")
 
 
+# ---------- Trône provisoire (24 x 32), à remplacer par un vrai sprite ----------
+THRONE_OUT = Path("assets/placeholders/throne.png")
+THRONE = [
+    "..........####..........",
+    ".........#yyyy#.........",
+    "........#yYYYYy#........",
+    "....###.#yYrrYy#.###....",
+    "...#yyy##yYrrYy##yyy#...",
+    "...#yYy#yYrrrrYy#yYy#...",
+    "...#yYy#yYrRRrYy#yYy#...",
+    "...#yYy#yYrRRrYy#yYy#...",
+    "...#yYy#yYrRRrYy#yYy#...",
+    "...#yYy#yYrRRrYy#yYy#...",
+    "...#yYy#yYrRRrYy#yYy#...",
+    "...#yYy#yYrRRrYy#yYy#...",
+    "...#yYy#yYrRRrYy#yYy#...",
+    "...#yYy#yYrrrrYy#yYy#...",
+    "...#yYy#yYYYYYYy#yYy#...",
+    "..##yYy##########yYy##..",
+    ".#yyyyyyyyyyyyyyyyyyyy#.",
+    ".#yYYYYYYYYYYYYYYYYYYy#.",
+    ".#yYrrrrrrrrrrrrrrrrYy#.",
+    ".#yYrRRRRRRRRRRRRRRrYy#.",
+    ".#yYrRRRRRRRRRRRRRRrYy#.",
+    ".#yYrrrrrrrrrrrrrrrrYy#.",
+    ".#yYYYYYYYYYYYYYYYYYYy#.",
+    ".#yyyyyyyyyyyyyyyyyyyy#.",
+    ".#dddddddddddddddddddd#.",
+    ".#dYd..............dYd#.",
+    ".#dYd..............dYd#.",
+    ".#ddd..............ddd#.",
+    ".####..............####.",
+    "........................",
+    "........................",
+    "........................",
+]
+THRONE_COLORS = {
+    ".": (0, 0, 0, 0), "#": (40, 26, 20, 255), "y": (196, 140, 40, 255), "Y": (240, 196, 80, 255),
+    "d": (150, 100, 30, 255), "r": (140, 24, 36, 255), "R": (190, 40, 52, 255),
+}
+
+
+def make_throne():
+    img = Image.new("RGBA", (24, 32), (0, 0, 0, 0))
+    for y, row in enumerate(THRONE):
+        for x, ch in enumerate(row):
+            img.putpixel((x, y), THRONE_COLORS[ch])
+    # On coupe les lignes vides du bas : la base du trône doit toucher le bas de l'image.
+    img = img.crop(img.getbbox())
+    img.save(THRONE_OUT)
+    print(f"Créé : {THRONE_OUT} ({img.width} x {img.height})")
+
+
+# ---------- Grande porte double (48 x 44), posée contre un mur ----------
+BIG_DOOR_OUT = Path("assets/placeholders/big_door.png")
+WOOD_DARK = (74, 44, 30)
+WOOD = (120, 74, 44)
+WOOD_LIGHT = (150, 98, 58)
+GOLD = (240, 196, 80)
+GOLD_DARK = (196, 140, 40)
+
+
+def make_big_door():
+    w, h = 48, 44
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    # Encadrement de pierre avec un arc en haut (couleurs des murs du château).
+    d.rounded_rectangle([0, 0, w - 1, h + 14], radius=14, fill=STONE_MID, outline=STONE_DARK)
+    d.rounded_rectangle([3, 3, w - 4, h + 14], radius=11, fill=STONE_LIGHT)
+    # Les deux battants en bois, sous l'arc.
+    d.rounded_rectangle([6, 6, w - 7, h + 14], radius=9, fill=WOOD, outline=WOOD_DARK)
+    # (le bas dépasse de l'image : seuls les coins du haut sont arrondis, comme une vraie porte)
+    for x in range(10, w - 7, 4):
+        d.line([x, 8, x, h - 2], fill=WOOD_DARK)
+    for x in range(8, w - 7, 4):
+        d.line([x, 10, x, h - 3], fill=WOOD_LIGHT)
+    d.line([w // 2 - 1, 6, w // 2 - 1, h - 1], fill=WOOD_DARK)
+    d.line([w // 2, 6, w // 2, h - 1], fill=WOOD_DARK)
+    # Ferrures dorées et poignées.
+    for y in (16, 32):
+        d.line([7, y, w - 8, y], fill=GOLD_DARK)
+        d.line([7, y - 1, w - 8, y - 1], fill=GOLD)
+    for x in (w // 2 - 4, w // 2 + 3):
+        d.rectangle([x, 22, x + 1, 26], fill=GOLD)
+        d.point((x, 27), fill=GOLD_DARK)
+    img.save(BIG_DOOR_OUT)
+    print(f"Créé : {BIG_DOOR_OUT}")
+
+
 def main():
     make_castle_walls()
+    make_throne()
+    make_big_door()
     painters = [wall, stairs, carpet, fresco, stairs_left_rail, stairs_right_rail]
     img = Image.new("RGBA", (TILE * len(painters), TILE), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)

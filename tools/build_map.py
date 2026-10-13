@@ -14,6 +14,7 @@
 # Objets (posés sur le sol qui les entoure, la base de l'objet en bas de la case) :
 #   T table      b banc        o tonneau     c caisse      C grande caisse
 #   p plante     L lampadaire  N bannière    X cheminée    k sac        u panier
+#   Y trône      D grande porte (3 cases de large, sans collision : ajouter une ligne ;door= devant)
 # Les lignes qui commencent par ";" sont des réglages (cases comptées en partant de 0) :
 #   ;start=20,21                    case où le joueur apparaît au lancement de la carte
 #   ;floor=tiles                    sol utilisé pour la lettre "." (road par défaut : terre battue) ;
@@ -79,6 +80,7 @@ STAIRS_RIGHT_RAIL = (5, 0)
 PROPS = {
     "T": "table", "b": "bench", "o": "barrel", "c": "crate", "C": "crate_large",
     "p": "plant", "L": "lamp_post", "N": "banner", "X": "fireplace", "k": "sack", "u": "basket",
+    "Y": "throne", "D": "big_door",
 }
 
 
