@@ -1,10 +1,19 @@
 # Script commun à toutes les cartes (attaché au nœud racine de chaque carte).
-# À l'arrivée sur la carte, il place le joueur sur le bon point d'arrivée.
+# À l'arrivée sur la carte, il place le joueur sur le bon point d'arrivée,
+# puis il ajoute le jumeau compagnon juste derrière lui.
 extends Node2D
+
+const COMPANION_SCENE := preload("res://scenes/characters/companion.tscn")
 
 
 # Godot appelle _ready() quand la carte et tous ses enfants sont prêts.
 func _ready() -> void:
+	var player := $Player
+	_place_player(player)
+	_add_companion(player)
+
+
+func _place_player(player: Node2D) -> void:
 	# Pas de point d'arrivée demandé (par exemple au lancement du jeu) :
 	# le joueur reste à la position prévue dans la carte.
 	if Game.next_spawn == "":
@@ -18,9 +27,18 @@ func _ready() -> void:
 
 	# On déplace le joueur sur le repère et on le tourne dans la bonne direction.
 	# La direction est rangée dans les métadonnées du repère ("facing").
-	var player := $Player
 	player.position = spawn.position
 	player.face(spawn.get_meta("facing", "down"))
 
 	# Le point d'arrivée a servi : on l'efface.
 	Game.next_spawn = ""
+
+
+func _add_companion(player: Node2D) -> void:
+	# La trace du joueur repart de zéro : comme s'il venait de faire quelques pas en avant,
+	# le compagnon apparaît donc juste derrière lui.
+	var companion := COMPANION_SCENE.instantiate()
+	player.reset_trail(companion.FOLLOW_DISTANCE)
+	# Enfant direct de la carte, comme le joueur : il profite du tri en profondeur (Y-sort).
+	add_child(companion)
+	companion.follow(player)

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/companion.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://scenes/characters/sol_frames.tres" id="2_sol_frames"]
+[ext_resource type="SpriteFrames" path="res://scenes/characters/luna_frames.tres" id="3_luna_frames"]
+
+[node name="Companion" type="Node2D"]
+script = ExtResource("1_script")
+sol_frames = ExtResource("2_sol_frames")
+luna_frames = ExtResource("3_luna_frames")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -16)
+sprite_frames = ExtResource("3_luna_frames")
+animation = &"idle_down"

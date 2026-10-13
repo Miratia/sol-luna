@@ -21,7 +21,7 @@ Dernière mise à jour : 13 octobre 2026.
 - [x] Le jumeau choisi est le personnage joué sur toutes les cartes
 - [ ] Textes et illustrations définitifs de la cinématique (équipe)
 - [x] Sprites de Luna (avec et sans couronne)
-- [ ] L'autre jumeau accompagne le joueur
+- [x] L'autre jumeau accompagne le joueur (il suit ses traces à 20 px, sur toutes les cartes)
 
 ## Étape 2 : Deervalor
 - [ ] Tuiles de Deervalor (sol, murs, bannières de lys, fresque) : sols de Ninja Adventure, murs, muraille, trône, porte et fontaine dessinés ; restent provisoires : fresque, tapis, escaliers, bannières (violettes)
@@ -190,3 +190,8 @@ Dernière mise à jour : 13 octobre 2026.
 - Personnages à placer dans les nouveaux lieux (archiviste, cuisinière, forgeron, villageois) avec les dialogues des chapitres concernés.
 - Entrer dans les maisons et la forge ; salle du conseil ; chambres.
 - Remplacer la barrière invisible du portail par la route vers Windlead.
+
+### 13 octobre 2026 : le jumeau compagnon
+- Le jumeau non choisi suit le joueur sur sa trace (`scripts/companion.gd`, `scenes/characters/companion.tscn`) : le joueur enregistre ses dernières positions (`trail` dans `player.gd`) et le compagnon se place 20 px derrière, mesurés le long du chemin.
+- Pas de collision pour le compagnon (il ne bloque pas le joueur et ne se coince pas). Les PNJ ne réagissent qu'au joueur (groupe `player`).
+- Chaque carte l'ajoute automatiquement derrière le joueur à l'arrivée (`scripts/map.gd`) ; il s'arrête pendant les dialogues puisque le joueur ne bouge plus.

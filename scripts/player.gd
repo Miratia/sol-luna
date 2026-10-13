@@ -8,6 +8,12 @@ extends CharacterBody2D
 # "@export" rend la valeur modifiable dans l'Inspecteur de Godot, sans toucher au code.
 @export var speed: float = 80.0
 
+# Trace du joueur : ses dernières positions, de la plus ancienne à la plus récente.
+# Le jumeau compagnon marche sur cette trace (voir companion.gd).
+var trail: Array[Vector2] = []
+# Nombre maximum de points gardés dans la trace (assez pour bien plus que 20 pixels).
+const TRAIL_MAX_POINTS := 120
+
 # Dernière direction regardée : "left", "right", "up" ou "down".
 # On s'en sert pour que le personnage reste tourné du bon côté quand il s'arrête.
 var facing: String = "down"
@@ -58,8 +64,21 @@ func _physics_process(_delta: float) -> void:
 	# arrête le joueur contre les obstacles et le fait glisser le long des murs.
 	move_and_slide()
 
-	# 4. Choisir l'animation qui correspond au mouvement.
+	# 4. Ajouter la position à la trace, si le joueur a bougé d'au moins 1 pixel.
+	if trail.is_empty() or position.distance_to(trail[-1]) >= 1.0:
+		trail.append(position)
+		if trail.size() > TRAIL_MAX_POINTS:
+			trail.pop_front()
+
+	# 5. Choisir l'animation qui correspond au mouvement.
 	update_animation(direction)
+
+
+# Recommence la trace, comme si le joueur venait d'avancer de "length" pixels dans sa direction.
+# Utilisé à l'arrivée sur une carte : le compagnon apparaît alors juste derrière lui.
+func reset_trail(length: float) -> void:
+	var forward: Vector2 = {"left": Vector2.LEFT, "right": Vector2.RIGHT, "up": Vector2.UP, "down": Vector2.DOWN}[facing]
+	trail = [position - forward * length, position]
 
 
 # Tourne le joueur vers une direction ("left", "right", "up" ou "down") sans le déplacer.

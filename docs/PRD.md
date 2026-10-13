@@ -34,7 +34,7 @@ La démo se termine quand les jumeaux quittent Windlead guidés par la doyenne.
 | F6 | Mini-jeu de tir à l'arc (Windlead) | Le joueur peut gagner ou perdre contre le champion ; la victoire débloque la doyenne |
 | F7 | Séquences scriptées : le présage, la soirée du soldat ivre, l'attaque des ours | Chaque séquence se déclenche une fois, au bon moment |
 | F8 | État de partie : drapeaux d'avancement (quêtes, dialogues, couronne) | Les choix de progression persistent pendant la session |
-| F9 | Choix du jumeau jouable (Sol ou Luna), l'autre accompagne | Après la cinématique, le joueur choisit Sol ou Luna ; le jumeau choisi est celui qu'il dirige sur toutes les cartes. L'autre qui accompagne : plus tard |
+| F9 | Choix du jumeau jouable (Sol ou Luna), l'autre accompagne | Après la cinématique, le joueur choisit Sol ou Luna ; le jumeau choisi est celui qu'il dirige sur toutes les cartes. L'autre jumeau le suit partout (il marche sur ses traces) |
 | F10 | Cinématique d'ouverture : diapositives (image fixe, texte facultatif) avant le choix du jumeau | Elle se lance à chaque nouvelle partie, Espace/Entrée avance, Échap la passe ; le contenu vient de `dialogues/intro.json` |
 
 ## 6. Contenu
