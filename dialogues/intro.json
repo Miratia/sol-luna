@@ -1,31 +1,16 @@
 {
   "id": "intro",
   "auto_advance_seconds": 4.0,
-  "_note": "Storyboard de l'équipe : 15 tableaux en 4 actes (pas de nom d'acte à l'écran, passage par le noir à chaque début d'acte). Textes anglais = traduction proposée, à valider. Images provisoires.",
+  "_note": "Storyboard de l'équipe : 15 tableaux en 4 actes (pas de nom d'acte à l'écran, passage par le noir à chaque début d'acte). Textes anglais = traduction proposée, à valider. Images : tableaux 1 à 11 de l'équipe (assets/cinematic/, voir tools/convert_cinematic.py), 12 à 15 encore provisoires.",
   "tableaux": [
     {
       "_note": "1 - Le royaume (acte I)",
       "transition": "black",
       "layers": [
         {
-          "image": "res://assets/placeholders/intro/sky.png",
+          "image": "res://assets/cinematic/01_kingdom.png",
           "from": [0, 0],
-          "to": [0, 0]
-        },
-        {
-          "image": "res://assets/placeholders/intro/mountains.png",
-          "from": [0, 30],
-          "to": [-30, 0]
-        },
-        {
-          "image": "res://assets/placeholders/intro/castle.png",
-          "from": [-30, 50],
-          "to": [-50, 0]
-        },
-        {
-          "image": "res://assets/placeholders/intro/fog.png",
-          "from": [0, 150],
-          "to": [-120, 110]
+          "to": [0, -60]
         }
       ],
       "captions": ["Once upon a time, in the kingdom of Deervalor, there lived a king beloved by his people..."],
@@ -35,11 +20,10 @@
       "_note": "2 - Le couple royal",
       "transition": "crossfade",
       "layers": [
-        { "color": "#3a3466" },
         {
-          "image": "res://assets/placeholders/intro/castle.png",
-          "from": [-20, 10],
-          "to": [-60, 10]
+          "image": "res://assets/cinematic/02_royal_couple.png",
+          "from": [0, 0],
+          "to": [0, 0]
         }
       ],
       "captions": ["King Auberon Highcrest and Queen Lily reigned over a kingdom at peace."],
@@ -49,7 +33,11 @@
       "_note": "3 - Le chagrin secret",
       "transition": "crossfade",
       "layers": [
-        { "color": "#2a2440" }
+        {
+          "image": "res://assets/cinematic/03_secret_sorrow.png",
+          "from": [0, 0],
+          "to": [0, 0]
+        }
       ],
       "captions": ["Yet behind the palace walls, a sorrow remained..."],
       "particles": []
@@ -58,7 +46,11 @@
       "_note": "4 - L'espoir des héritiers",
       "transition": "crossfade",
       "layers": [
-        { "color": "#6a5426" }
+        {
+          "image": "res://assets/cinematic/04_hope_for_heirs.png",
+          "from": [0, 0],
+          "to": [0, 0]
+        }
       ],
       "captions": ["For no heir had come to bless their union."],
       "particles": ["dust"]
@@ -67,21 +59,10 @@
       "_note": "5 - Le château oublié (acte II)",
       "transition": "black",
       "layers": [
-        { "color": "#24302c" },
         {
-          "image": "res://assets/placeholders/intro/mountains.png",
-          "from": [0, -10],
-          "to": [-60, -10]
-        },
-        {
-          "image": "res://assets/placeholders/intro/castle.png",
-          "from": [0, 20],
-          "to": [-50, 20]
-        },
-        {
-          "image": "res://assets/placeholders/intro/fog.png",
-          "from": [0, 120],
-          "to": [-150, 120]
+          "image": "res://assets/cinematic/05_forgotten_castle.png",
+          "from": [0, 0],
+          "to": [-100, 0]
         }
       ],
       "captions": ["One day, a divine dream guided his steps toward lands scarred by war."],
@@ -91,7 +72,11 @@
       "_note": "6 - Les enfants de la providence",
       "transition": "crossfade",
       "layers": [
-        { "color": "#3c3a2a" }
+        {
+          "image": "res://assets/cinematic/06_providence_children.png",
+          "from": [0, 0],
+          "to": [0, 0]
+        }
       ],
       "captions": ["There lay two innocent twins, abandoned by fate."],
       "particles": ["dust"]
@@ -100,11 +85,10 @@
       "_note": "7 - Le retour au palais",
       "transition": "crossfade",
       "layers": [
-        { "color": "#4a3a2a" },
         {
-          "image": "res://assets/placeholders/intro/castle.png",
-          "from": [-60, 10],
-          "to": [-30, 10]
+          "image": "res://assets/cinematic/07_return_to_palace.png",
+          "from": [0, 0],
+          "to": [0, 0]
         }
       ],
       "captions": ["The pious king brought them home, as a gift from the gods."],
@@ -114,7 +98,11 @@
       "_note": "8 - Une mère retrouvée",
       "transition": "crossfade",
       "layers": [
-        { "color": "#4a3040" }
+        {
+          "image": "res://assets/cinematic/08_mother_found.png",
+          "from": [0, 0],
+          "to": [0, 0]
+        }
       ],
       "captions": ["Lily welcomed them into her arms, tears in her eyes, as her very own children."],
       "particles": []
@@ -124,14 +112,9 @@
       "transition": "black",
       "layers": [
         {
-          "image": "res://assets/placeholders/intro/sky.png",
+          "image": "res://assets/cinematic/09_calm_before_war.png",
           "from": [0, 0],
           "to": [0, 0]
-        },
-        {
-          "image": "res://assets/placeholders/intro/mountains.png",
-          "from": [-40, 0],
-          "to": [-60, 0]
         }
       ],
       "captions": ["But the peace of Deervalor was not meant to last forever."],
@@ -141,11 +124,10 @@
       "_note": "10 - L'armée ennemie",
       "transition": "crossfade",
       "layers": [
-        { "color": "#4a1c1c" },
         {
-          "image": "res://assets/placeholders/intro/castle.png",
-          "from": [-30, 10],
-          "to": [-50, 10]
+          "image": "res://assets/cinematic/10_enemy_army.png",
+          "from": [0, 0],
+          "to": [-100, 0]
         }
       ],
       "captions": ["A distant kingdom took up arms against the king's lands."],
@@ -155,7 +137,11 @@
       "_note": "11 - La fuite",
       "transition": "crossfade",
       "layers": [
-        { "color": "#3a1a20" }
+        {
+          "image": "res://assets/cinematic/11_escape.png",
+          "from": [0, 0],
+          "to": [0, 0]
+        }
       ],
       "captions": ["The queen rushed to shelter her children, at the risk of her own life."],
       "particles": ["embers"]
