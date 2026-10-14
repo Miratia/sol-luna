@@ -275,7 +275,53 @@ def rampart_base(d, x0):
     d.line([x0, 15, x0 + 15, 15], fill=RAMPART_DARKEST)
 
 
+# ---------- Calques provisoires de la cinématique (pour tester la parallaxe) ----------
+# Ciel en bandes de couleur, montagnes et château en silhouette, bande de brume.
+INTRO_DIR = Path("assets/placeholders/intro")
+
+
+def make_intro_layers():
+    INTRO_DIR.mkdir(parents=True, exist_ok=True)
+    # Ciel : 320 x 180, bandes horizontales (du bleu nuit au orangé).
+    sky = Image.new("RGBA", (320, 180))
+    d = ImageDraw.Draw(sky)
+    bands = [(28, 30, 64), (40, 42, 86), (58, 52, 104), (92, 64, 112), (138, 82, 108), (186, 112, 96), (224, 156, 96)]
+    for i, color in enumerate(bands):
+        d.rectangle([0, i * 26, 319, i * 26 + 25], fill=color + (255,))
+    for x, y in ((40, 20), (90, 34), (150, 12), (210, 40), (270, 18), (300, 52), (120, 60)):
+        d.point((x, y), fill=(255, 240, 200, 255))                    # étoiles
+    sky.save(INTRO_DIR / "sky.png")
+    # Montagnes lointaines : 480 x 180, silhouette violette en bas (le haut est transparent).
+    mountains = Image.new("RGBA", (480, 180), (0, 0, 0, 0))
+    d = ImageDraw.Draw(mountains)
+    peaks = [(0, 130), (40, 100), (80, 118), (130, 84), (180, 112), (230, 92), (290, 120), (340, 88), (400, 110), (450, 96), (480, 116)]
+    d.polygon(peaks + [(480, 180), (0, 180)], fill=(72, 52, 96, 255))
+    mountains.save(INTRO_DIR / "mountains.png")
+    # Château : 400 x 180, silhouette sombre posée sur une colline.
+    castle = Image.new("RGBA", (400, 180), (0, 0, 0, 0))
+    d = ImageDraw.Draw(castle)
+    dark = (30, 22, 40, 255)
+    d.ellipse([-60, 140, 460, 260], fill=dark)                           # colline
+    d.rectangle([150, 92, 250, 150], fill=dark)                           # corps du château
+    for x in (140, 186, 236):
+        d.rectangle([x, 70, x + 22, 150], fill=dark)                      # tours
+        for c in range(x, x + 22, 6):
+            d.rectangle([c, 64, c + 3, 70], fill=dark)                    # créneaux
+    d.polygon([(186, 70), (197, 46), (208, 70)], fill=dark)               # toit pointu
+    for x, y in ((160, 110), (200, 104), (226, 118), (190, 86)):
+        d.rectangle([x, y, x + 2, y + 4], fill=(240, 196, 80, 255))      # fenêtres éclairées
+    castle.save(INTRO_DIR / "castle.png")
+    # Brume : 480 x 40, bandes blanches semi-transparentes.
+    fog = Image.new("RGBA", (480, 40), (0, 0, 0, 0))
+    d = ImageDraw.Draw(fog)
+    for i, alpha in enumerate((30, 50, 70, 50, 30)):
+        d.rectangle([0, 8 + i * 6, 479, 13 + i * 6], fill=(230, 220, 240, alpha))
+    fog.save(INTRO_DIR / "fog.png")
+    print(f"Créé : {INTRO_DIR}/ (sky, mountains, castle, fog)")
+
+
 def main():
+    make_intro_layers()
     make_castle_walls()
     make_throne()
     make_big_door()

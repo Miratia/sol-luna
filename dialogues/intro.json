@@ -1,25 +1,47 @@
 {
   "id": "intro",
-  "slides": [
+  "auto_advance_seconds": 3.0,
+  "tableaux": [
     {
-      "image": "",
-      "placeholder_color": "#2b3a67",
-      "text": "[PLACEHOLDER] Slide 1: opening cinematic text, to be written by the team."
+      "transition": "black",
+      "layers": [
+        { "image": "res://assets/placeholders/intro/sky.png", "from": [0, 0], "to": [0, 0] },
+        { "image": "res://assets/placeholders/intro/mountains.png", "from": [0, 0], "to": [-40, 0] },
+        { "image": "res://assets/placeholders/intro/castle.png", "from": [-10, 0], "to": [-70, 0] },
+        { "image": "res://assets/placeholders/intro/fog.png", "from": [0, 130], "to": [-150, 130] }
+      ],
+      "captions": [
+        "[PLACEHOLDER] Tableau 1, caption 1: opening of the legend, to be written by the team.",
+        "[PLACEHOLDER] Tableau 1, caption 2."
+      ]
     },
     {
-      "image": "",
-      "placeholder_color": "#6b2b3a",
-      "text": "[PLACEHOLDER] Slide 2."
+      "transition": "crossfade",
+      "layers": [
+        { "color": "#6b2b3a" },
+        { "image": "res://assets/placeholders/intro/castle.png", "from": [-80, 20], "to": [-40, 0] }
+      ],
+      "captions": [
+        "[PLACEHOLDER] Tableau 2: one caption only."
+      ]
     },
     {
-      "image": "",
-      "placeholder_color": "#2b5a3a",
-      "text": ""
+      "transition": "crossfade",
+      "layers": [
+        { "color": "#2b5a3a" },
+        { "image": "res://assets/placeholders/intro/mountains.png", "from": [-100, -20], "to": [-100, 10] }
+      ],
+      "captions": []
     },
     {
-      "image": "",
-      "placeholder_color": "#5a4a2b",
-      "text": "[PLACEHOLDER] Slide 4: last slide before choosing a twin."
+      "transition": "black",
+      "layers": [
+        { "image": "res://assets/placeholders/intro/sky.png", "from": [0, 0], "to": [0, 0] },
+        { "image": "res://assets/placeholders/intro/castle.png", "from": [-40, 0], "to": [-40, 0] }
+      ],
+      "captions": [
+        "[PLACEHOLDER] Tableau 4: last words of the legend, before choosing a twin."
+      ]
     }
   ]
 }
