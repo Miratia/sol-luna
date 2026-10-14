@@ -31,6 +31,9 @@ const GLOWING_PARTICLES := {
 var tableaux: Array = []
 # Secondes d'attente après un texte complet avant de continuer tout seul (0 = attendre une touche).
 var auto_advance_seconds: float = 3.0
+# Ouverture : couleur de départ de l'écran (blanc par défaut) et durée du fondu vers le premier tableau.
+var opening_color: Color = Color.WHITE
+var opening_fade_seconds: float = 2.0
 var tableau_index: int = -1
 var caption_index: int = 0
 var captions: Array = []
@@ -63,10 +66,14 @@ func _ready() -> void:
 		push_warning("Aucun tableau dans " + INTRO_FILE)
 		finish()
 		return
-	# L'écran commence noir, puis le premier tableau apparaît en fondu.
-	Game.fade_rect.color.a = 1.0
+	# L'écran commence de la couleur d'ouverture (blanc), puis le premier tableau apparaît en fondu.
+	Game.fade_rect.color = Color(opening_color, 1.0)
 	_build_view(0)
-	await Game.fade_to(0.0)
+	var opening := create_tween()
+	opening.tween_property(Game.fade_rect, "color:a", 0.0, opening_fade_seconds)
+	await opening.finished
+	# Le rectangle de fondu de Game redevient noir : il sert aussi aux changements de carte.
+	Game.fade_rect.color = Color(0, 0, 0, 0)
 	is_busy = false
 
 
@@ -79,6 +86,8 @@ func _load() -> void:
 	if data is Dictionary:
 		tableaux = data.get("tableaux", [])
 		auto_advance_seconds = float(data.get("auto_advance_seconds", 3.0))
+		opening_color = Color(data.get("opening_color", "#ffffff"))
+		opening_fade_seconds = float(data.get("opening_fade_seconds", 2.0))
 
 
 # Godot appelle _process() à chaque image ("delta" = temps écoulé depuis la précédente).
