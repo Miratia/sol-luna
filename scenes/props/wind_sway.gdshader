@@ -25,7 +25,8 @@ void vertex() {
 }
 
 void fragment() {
-	vec4 c = texture(TEXTURE, UV);
+	// COLOR contient déjà la couleur du pixel de l'image (on ne la relit pas, sinon elle compterait deux fois).
+	vec4 c = COLOR;
 	// Le pixel fait-il partie du feuillage ou du tissu ? (1 = oui, 0 = non)
 	float mask;
 	if (target == 0) {
@@ -45,6 +46,5 @@ void fragment() {
 	}
 	// Paliers (-1, -0.5, 0, 0.5, 1) : pas de dégradé lisse, on reste en pixel art.
 	wave = round(wave * 2.0) / 2.0;
-	c.rgb *= 1.0 + strength * wave * mask;
-	COLOR = c * COLOR;
+	COLOR.rgb *= 1.0 + strength * wave * mask;
 }

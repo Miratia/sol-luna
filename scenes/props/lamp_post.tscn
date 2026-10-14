@@ -1,48 +1,48 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bl3t44thfa03h"]
 
-[ext_resource type="Texture2D" path="res://assets/tiles/Art/Props/LampPost_3.png" id="1_texture"]
+[ext_resource type="Texture2D" uid="uid://cbjw3qy3o6637" path="res://assets/tiles/Art/Props/LampPost_3.png" id="1_texture"]
 [ext_resource type="Texture2D" path="res://scenes/props/light_glow.tres" id="2_glow"]
-[ext_resource type="Script" path="res://scripts/flicker_light.gd" id="3_flicker"]
+[ext_resource type="Script" uid="uid://bfapjy7s1auvp" path="res://scripts/flicker_light.gd" id="3_flicker"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
+size = Vector2(6, 4)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
 blend_mode = 1
 light_mode = 1
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
-size = Vector2(6, 4)
+[node name="LampPost" type="StaticBody2D" unique_id=490781654]
 
-[node name="LampPost" type="StaticBody2D"]
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=927283180]
 texture = ExtResource("1_texture")
 centered = false
 offset = Vector2(-23, -62)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1604110759]
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_base")
 
-[node name="LightLeft" type="PointLight2D" parent="."]
+[node name="LightLeft" type="PointLight2D" parent="." unique_id=1568958700]
 position = Vector2(-19, -36)
 color = Color(1, 0.78, 0.45, 1)
 energy = 0.45
 texture = ExtResource("2_glow")
 script = ExtResource("3_flicker")
 
-[node name="LightRight" type="PointLight2D" parent="."]
+[node name="FlameGlow" type="Sprite2D" parent="LightLeft" unique_id=1351296530]
+modulate = Color(2.1999202, 1.5964289, 0.6995737, 0.54509807)
+material = SubResource("CanvasItemMaterial_add")
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("2_glow")
+
+[node name="LightRight" type="PointLight2D" parent="." unique_id=1871055179]
 position = Vector2(18, -36)
 color = Color(1, 0.78, 0.45, 1)
 energy = 0.45
 texture = ExtResource("2_glow")
 script = ExtResource("3_flicker")
 
-[node name="FlameGlow" type="Sprite2D" parent="LightLeft"]
-modulate = Color(2.2, 1.6, 0.7, 0.6)
-material = SubResource("CanvasItemMaterial_add")
-scale = Vector2(0.12, 0.12)
-texture = ExtResource("2_glow")
-
-[node name="FlameGlow" type="Sprite2D" parent="LightRight"]
+[node name="FlameGlow" type="Sprite2D" parent="LightRight" unique_id=797679962]
 modulate = Color(2.2, 1.6, 0.7, 0.6)
 material = SubResource("CanvasItemMaterial_add")
 scale = Vector2(0.12, 0.12)
