@@ -37,7 +37,9 @@
 #   ;cutscene=ch1_fresco             scène scriptée (scripts/cutscenes/<nom>.gd), lancée si besoin à l'arrivée
 #   ;ambient=#a89c90                 ambiance : couleur qui teinte toute la carte (nœud CanvasModulate).
 #                                   Plus elle est sombre, plus les lumières (lampadaires...) ressortent.
-# Il peut y avoir plusieurs lignes ;spawn, ;door, ;npc et ;cutscene.
+#   ;particles=leaves               particules d'ambiance sur toute la carte : leaves (feuilles qui tombent)
+#                                   ou motes (poussière qui flotte) ; voir scripts/ambient_particles.gd
+# Il peut y avoir plusieurs lignes ;spawn, ;door, ;npc, ;cutscene et ;particles.
 import base64
 import struct
 import sys
@@ -106,14 +108,14 @@ PROPS = {
 
 
 def read_layout(path):
-    settings, rows = {"spawn": [], "door": [], "npc": [], "cutscene": []}, []
+    settings, rows = {"spawn": [], "door": [], "npc": [], "cutscene": [], "particles": []}, []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         # L'éditeur de texte de Godot remplace 4 espaces par une tabulation : on les remet.
         line = line.expandtabs(4)
         if line.startswith(";"):
             key, _, value = line[1:].partition("=")
             key, value = key.strip(), value.strip()
-            if key in ("spawn", "door", "npc", "cutscene"):
+            if key in ("spawn", "door", "npc", "cutscene", "particles"):
                 settings[key].append([v.strip() for v in value.split(",")])
             else:
                 settings[key] = value
@@ -215,6 +217,8 @@ def build(layout_path, out_path):
         lines.append(f'[ext_resource type="Script" path="res://scripts/cutscenes/{cutscene_name}.gd" id="cutscene_{cutscene_name}"]')
     for frames in sorted({n[3] for n in settings["npc"]}):
         lines.append(f'[ext_resource type="SpriteFrames" path="res://scenes/characters/{frames}_frames.tres" id="frames_{frames}"]')
+    if settings["particles"]:
+        lines.append('[ext_resource type="Script" path="res://scripts/ambient_particles.gd" id="6_ambient_particles"]')
     used_scenes = sorted({scene for scene, _, _ in props})
     for scene in used_scenes:
         lines.append(f'[ext_resource type="PackedScene" path="res://scenes/props/{scene}.tscn" id="prop_{scene}"]')
@@ -284,6 +288,17 @@ def build(layout_path, out_path):
             f'dialogue_id = "{dialogue_id}"',
             f'mode = "{mode}"',
             f"head_height = {int(height)}",
+        ]
+    # Particules d'ambiance : un émetteur qui couvre toute la carte.
+    map_w, map_h = max(len(r) for r in rows) * TILE, len(rows) * TILE
+    for (preset,) in settings["particles"]:
+        lines += [
+            "",
+            f'[node name="Ambient{pascal(preset)}" type="CPUParticles2D" parent="."]',
+            f"position = Vector2({map_w // 2}, {map_h // 2})",
+            'script = ExtResource("6_ambient_particles")',
+            f'preset = "{preset}"',
+            f"area_size = Vector2({map_w}, {map_h})",
         ]
     # Scènes scriptées : un nœud par scène, rangé dans Cutscenes.
     if settings["cutscene"]:

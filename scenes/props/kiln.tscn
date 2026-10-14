@@ -1,6 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/tiles_ninja/props/kiln.png" id="1_texture"]
+[ext_resource type="Script" path="res://scripts/ambient_particles.gd" id="2_particles"]
+[ext_resource type="Texture2D" path="res://scenes/props/light_glow.tres" id="3_glow"]
+[ext_resource type="Script" path="res://scripts/flicker_light.gd" id="4_flicker"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
 size = Vector2(26, 12)
@@ -15,3 +18,16 @@ offset = Vector2(-14, -39)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_base")
+
+[node name="Sparks" type="CPUParticles2D" parent="."]
+position = Vector2(0, -36)
+script = ExtResource("2_particles")
+preset = "sparks"
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(0, -10)
+color = Color(1, 0.6, 0.3, 1)
+energy = 0.6
+texture = ExtResource("3_glow")
+script = ExtResource("4_flicker")
+amount = 0.15

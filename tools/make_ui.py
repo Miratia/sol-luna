@@ -9,7 +9,7 @@
 #   talk_indicator.png      bulles "..." animées, 4 images de 20 x 16 (copie de Ninja Adventure, CC0)
 # et dans assets/ui/ :
 #   quest_icon.png          parchemin du bouton des objectifs (copie de Ninja Adventure, CC0)
-#   particles/*.png         particules de la cinématique : pétale, braise, poussière, pluie
+#   particles/*.png         particules : pétale, braise, poussière, pluie, feuille, gouttelette
 #   shadow.png              ombre sous les pieds des personnages (18 x 6, noir transparent)
 import shutil
 from pathlib import Path
@@ -87,6 +87,10 @@ PARTICLES = {
     "dust": (["Y"], {"Y": (255, 236, 160, 255)}),
     # goutte de pluie : un trait vertical
     "rain": (["b", "b", "B", "B"], {"b": (170, 200, 240, 160), "B": (200, 225, 255, 220)}),
+    # feuille (cartes) : petite feuille verte en biais
+    "leaf": (["..gg", ".gGg", "gGg.", "g..."], {"g": (96, 160, 64, 255), "G": (150, 205, 90, 255)}),
+    # gouttelette (fontaine) : un point clair sur un point bleu
+    "droplet": (["B", "b"], {"B": (225, 242, 255, 255), "b": (120, 180, 240, 220)}),
 }
 
 

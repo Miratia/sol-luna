@@ -58,12 +58,44 @@ def pascal(text):
     return "".join(part.capitalize() for part in text.split("_"))
 
 
+# Effets attachés à certains objets : ressources en plus, puis nœuds en plus.
+PARTICLES_SCRIPT = '[ext_resource type="Script" path="res://scripts/ambient_particles.gd" id="2_particles"]'
+EXTRAS = {
+    # Fontaine : gouttelettes autour du haut du jet.
+    "fountain": ([PARTICLES_SCRIPT], '''
+[node name="Splash" type="CPUParticles2D" parent="."]
+position = Vector2(-3, -47)
+script = ExtResource("2_particles")
+preset = "splash"
+'''),
+    # Fourneau de la forge : étincelles au-dessus de la cheminée, lumière orange qui vacille à la bouche.
+    "kiln": ([PARTICLES_SCRIPT,
+              '[ext_resource type="Texture2D" path="res://scenes/props/light_glow.tres" id="3_glow"]',
+              '[ext_resource type="Script" path="res://scripts/flicker_light.gd" id="4_flicker"]'], '''
+[node name="Sparks" type="CPUParticles2D" parent="."]
+position = Vector2(0, -36)
+script = ExtResource("2_particles")
+preset = "sparks"
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(0, -10)
+color = Color(1, 0.6, 0.3, 1)
+energy = 0.6
+texture = ExtResource("3_glow")
+script = ExtResource("4_flicker")
+amount = 0.15
+'''),
+}
+
+
 def write_scene(name, texture_path, size, collision):
     w, h = size
     cw, ch = collision
+    resources, extra_nodes = EXTRAS.get(name, ([], ""))
+    extra_resources = "".join("\n" + line for line in resources)
     scene = f'''[gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://{texture_path.as_posix()}" id="1_texture"]
+[ext_resource type="Texture2D" path="res://{texture_path.as_posix()}" id="1_texture"]{extra_resources}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
 size = Vector2({cw}, {ch})
@@ -78,7 +110,7 @@ offset = Vector2({-(w // 2)}, {-h})
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, {-(ch // 2)})
 shape = SubResource("RectangleShape2D_base")
-'''
+{extra_nodes}'''
     (OUT_SCENES / f"{name}.tscn").write_text(scene, encoding="utf-8", newline="\n")
     print(f"Créé : {name} ({w} x {h})")
 

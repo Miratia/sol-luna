@@ -1,6 +1,7 @@
 ;start=19,21
 ;cutscene=ch1_fresco
 ;floor=tiles
+;particles=motes
 ;ambient=#aaa09a
 ;spawn=FromCourtyard,19,21,up
 ;door=18,24,4,1,courtyard,FromHall
