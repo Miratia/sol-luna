@@ -1,5 +1,6 @@
 ;start=14,16
 ;floor=medallion
+;ambient=#b0a296
 ;spawn=FromHall,14,16,up
 ;door=13,18,3,1,fresco_hall,FromThroneRoom
 ##############################

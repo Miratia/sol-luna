@@ -2,6 +2,7 @@
 ;floor=motif
 ;floor_b=bricks_yellow
 ;floor_c=medallion_green
+;ambient=#a8a0a0
 ;spawn=FromHall,30,10,left
 ;door=32,9,1,2,fresco_hall,FromWing
 ##################################

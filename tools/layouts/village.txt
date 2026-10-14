@@ -1,4 +1,5 @@
 ;start=23,3
+;ambient=#f2ebe0
 ;spawn=FromCourtyard,23,3,down
 ;door=22,0,4,1,courtyard,FromVillage
 vgvgvgvgvgvgvgvgvgvgvg....vgvgvgvgvgvgvgvgvgvgvg
