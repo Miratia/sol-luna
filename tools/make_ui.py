@@ -9,6 +9,7 @@
 #   talk_indicator.png      bulles "..." animées, 4 images de 20 x 16 (copie de Ninja Adventure, CC0)
 # et dans assets/ui/ :
 #   quest_icon.png          parchemin du bouton des objectifs (copie de Ninja Adventure, CC0)
+#   particles/*.png         particules de la cinématique : pétale, braise, poussière, pluie
 import shutil
 from pathlib import Path
 
@@ -73,7 +74,35 @@ ARROW = [
 ]
 
 
+# Petites images des particules de la cinématique (quelques pixels chacune), en blanc ou en
+# couleur : Godot peut ensuite les teinter.
+PARTICLES_OUT = Path("assets/ui/particles")
+PARTICLES = {
+    # pétale de lys : blanc avec une pointe rosée
+    "petal": (["..ww.", ".wwwp", "wwwp.", ".wp.."], {"w": (255, 255, 255, 255), "p": (255, 210, 225, 255)}),
+    # braise : un cœur clair entouré d'orange
+    "ember": ([".o.", "oYo", ".o."], {"o": (255, 140, 40, 255), "Y": (255, 230, 120, 255)}),
+    # poussière dorée : un seul pixel brillant
+    "dust": (["Y"], {"Y": (255, 236, 160, 255)}),
+    # goutte de pluie : un trait vertical
+    "rain": (["b", "b", "B", "B"], {"b": (170, 200, 240, 160), "B": (200, 225, 255, 220)}),
+}
+
+
+def make_particles():
+    PARTICLES_OUT.mkdir(parents=True, exist_ok=True)
+    for name, (rows, colors) in PARTICLES.items():
+        img = Image.new("RGBA", (len(rows[0]), len(rows)), (0, 0, 0, 0))
+        for y, row in enumerate(rows):
+            for x, ch in enumerate(row):
+                if ch != ".":
+                    img.putpixel((x, y), colors[ch])
+        img.save(PARTICLES_OUT / f"{name}.png")
+        print(f"Créé : {PARTICLES_OUT / name}.png")
+
+
 def main():
+    make_particles()
     OUT.mkdir(parents=True, exist_ok=True)
     draw(BUBBLE, PALETTE).save(OUT / "speech_bubble.png")
     draw(TAIL, PALETTE).save(OUT / "speech_bubble_tail.png")

@@ -5,43 +5,75 @@
     {
       "transition": "black",
       "layers": [
-        { "image": "res://assets/placeholders/intro/sky.png", "from": [0, 0], "to": [0, 0] },
-        { "image": "res://assets/placeholders/intro/mountains.png", "from": [0, 0], "to": [-40, 0] },
-        { "image": "res://assets/placeholders/intro/castle.png", "from": [-10, 0], "to": [-70, 0] },
-        { "image": "res://assets/placeholders/intro/fog.png", "from": [0, 130], "to": [-150, 130] }
+        {
+          "image": "res://assets/placeholders/intro/sky.png",
+          "from": [0, 0],
+          "to": [0, 0]
+        },
+        {
+          "image": "res://assets/placeholders/intro/mountains.png",
+          "from": [0, 0],
+          "to": [-40, 0]
+        },
+        {
+          "image": "res://assets/placeholders/intro/castle.png",
+          "from": [-10, 0],
+          "to": [-70, 0]
+        },
+        {
+          "image": "res://assets/placeholders/intro/fog.png",
+          "from": [0, 130],
+          "to": [-150, 130]
+        }
       ],
       "captions": [
         "[PLACEHOLDER] Tableau 1, caption 1: opening of the legend, to be written by the team.",
         "[PLACEHOLDER] Tableau 1, caption 2."
-      ]
+      ],
+      "particles": ["dust"]
     },
     {
       "transition": "crossfade",
       "layers": [
         { "color": "#6b2b3a" },
-        { "image": "res://assets/placeholders/intro/castle.png", "from": [-80, 20], "to": [-40, 0] }
+        {
+          "image": "res://assets/placeholders/intro/castle.png",
+          "from": [-80, 20],
+          "to": [-40, 0]
+        }
       ],
-      "captions": [
-        "[PLACEHOLDER] Tableau 2: one caption only."
-      ]
+      "captions": ["[PLACEHOLDER] Tableau 2: one caption only."],
+      "particles": ["embers"]
     },
     {
       "transition": "crossfade",
       "layers": [
         { "color": "#2b5a3a" },
-        { "image": "res://assets/placeholders/intro/mountains.png", "from": [-100, -20], "to": [-100, 10] }
+        {
+          "image": "res://assets/placeholders/intro/mountains.png",
+          "from": [-100, -20],
+          "to": [-100, 10]
+        }
       ],
-      "captions": []
+      "captions": [],
+      "particles": ["petals"]
     },
     {
       "transition": "black",
       "layers": [
-        { "image": "res://assets/placeholders/intro/sky.png", "from": [0, 0], "to": [0, 0] },
-        { "image": "res://assets/placeholders/intro/castle.png", "from": [-40, 0], "to": [-40, 0] }
+        {
+          "image": "res://assets/placeholders/intro/sky.png",
+          "from": [0, 0],
+          "to": [0, 0]
+        },
+        {
+          "image": "res://assets/placeholders/intro/castle.png",
+          "from": [-40, 0],
+          "to": [-40, 0]
+        }
       ],
-      "captions": [
-        "[PLACEHOLDER] Tableau 4: last words of the legend, before choosing a twin."
-      ]
+      "captions": ["[PLACEHOLDER] Tableau 4: last words of the legend, before choosing a twin."],
+      "particles": ["rain"]
     }
   ]
 }

@@ -4,7 +4,9 @@
 #     pendant le tableau. Les calques lointains bougent peu, les proches bougent plus : c'est la
 #     parallaxe, qui donne une impression de profondeur ;
 #   - des textes ("captions") affichés l'un après l'autre en bas de l'écran, lettre par lettre ;
-#   - une transition d'entrée : "crossfade" (fondu enchaîné) ou "black" (passage par le noir).
+#   - une transition d'entrée : "crossfade" (fondu enchaîné) ou "black" (passage par le noir) ;
+#   - des particules ("particles") : "petals" (pétales de lys), "embers" (braises),
+#     "dust" (poussière dorée), "rain" (pluie). On peut en mettre plusieurs : ["dust", "petals"].
 # Espace / Entrée : afficher tout le texte, puis passer à la suite.  Échap : passer la cinématique.
 # Sans appui, la suite arrive toute seule ("auto_advance_seconds" après la fin d'un texte).
 extends Control
@@ -139,6 +141,13 @@ func _build_view(index: int, crossfade: bool = false) -> void:
 				tween = view.create_tween().set_parallel(true)
 			tween.tween_property(node, "position", _to_vector(layer.get("to", layer["from"])), seconds)
 
+	# Particules, par-dessus les calques (elles apparaissent et disparaissent avec le tableau).
+	var particles = tableau.get("particles", [])
+	if particles is String:
+		particles = [particles]
+	for preset in particles:
+		view.add_child(_make_particles(preset))
+
 	# Fondu enchaîné : le nouveau tableau apparaît par-dessus l'ancien, puis l'ancien disparaît.
 	var old_view := current_view
 	current_view = view
@@ -165,6 +174,76 @@ func _make_layer(layer: Dictionary) -> Control:
 	fill.set_anchors_preset(Control.PRESET_FULL_RECT)
 	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return fill
+
+
+# Crée un effet de particules. CPUParticles2D est un nœud de Godot qui fait apparaître, bouger
+# et disparaître des dizaines de petites images. Chaque effet a ses réglages :
+#   amount = nombre de particules à l'écran, lifetime = durée de vie d'une particule (secondes),
+#   emission_rect = rectangle où elles naissent, direction / spread = direction de départ et
+#   dispersion (degrés), initial_velocity = vitesse de départ, gravity = force qui les attire.
+func _make_particles(preset: String) -> CPUParticles2D:
+	var p := CPUParticles2D.new()
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	# Elles naissent avec un fondu et disparaissent avec un fondu (opacité de 0 à 1, puis 1 à 0).
+	var fade := Gradient.new()
+	fade.offsets = PackedFloat32Array([0.0, 0.15, 0.85, 1.0])
+	fade.colors = PackedColorArray([Color(1, 1, 1, 0), Color.WHITE, Color.WHITE, Color(1, 1, 1, 0)])
+	p.color_ramp = fade
+	match preset:
+		"petals":   # pétales de lys qui tombent en tournoyant, poussés par le vent
+			p.texture = load("res://assets/ui/particles/petal.png")
+			p.amount = 24
+			p.lifetime = 9.0
+			p.position = Vector2(160, -10)
+			p.emission_rect_extents = Vector2(220, 4)
+			p.direction = Vector2(1, 0.6)
+			p.spread = 25.0
+			p.initial_velocity_min = 8.0
+			p.initial_velocity_max = 18.0
+			p.gravity = Vector2(3, 9)
+			p.angle_min = 0.0
+			p.angle_max = 360.0
+			p.angular_velocity_min = -90.0
+			p.angular_velocity_max = 90.0
+		"embers":   # braises qui montent du bas de l'écran
+			p.texture = load("res://assets/ui/particles/ember.png")
+			p.amount = 30
+			p.lifetime = 4.0
+			p.position = Vector2(160, 190)
+			p.emission_rect_extents = Vector2(180, 4)
+			p.direction = Vector2(0, -1)
+			p.spread = 15.0
+			p.initial_velocity_min = 15.0
+			p.initial_velocity_max = 32.0
+			p.gravity = Vector2(0, -6)
+		"dust":     # poussière dorée qui flotte lentement partout
+			p.texture = load("res://assets/ui/particles/dust.png")
+			p.amount = 30
+			p.lifetime = 6.0
+			p.position = Vector2(160, 90)
+			p.emission_rect_extents = Vector2(170, 95)
+			p.direction = Vector2(1, 0)
+			p.spread = 180.0
+			p.initial_velocity_min = 2.0
+			p.initial_velocity_max = 6.0
+			p.gravity = Vector2.ZERO
+		"rain":     # pluie un peu penchée
+			p.texture = load("res://assets/ui/particles/rain.png")
+			p.amount = 80
+			p.lifetime = 1.2
+			p.position = Vector2(190, -10)
+			p.emission_rect_extents = Vector2(220, 4)
+			p.direction = Vector2(-0.3, 1)
+			p.spread = 2.0
+			p.initial_velocity_min = 180.0
+			p.initial_velocity_max = 220.0
+			p.gravity = Vector2.ZERO
+			p.particle_flag_align_y = true   # les gouttes s'alignent sur leur direction
+		_:
+			push_warning("Particules inconnues : " + preset)
+	# "preprocess" : l'effet est déjà lancé quand le tableau apparaît (l'écran n'est pas vide au début).
+	p.preprocess = p.lifetime
+	return p
 
 
 func _show_caption(index: int) -> void:
