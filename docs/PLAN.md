@@ -231,3 +231,11 @@ Dernière mise à jour : 13 octobre 2026.
 **Pour la suite**
 - L'équipe prépare le storyboard (tableaux, ce qu'on voit, calques, textes, ambiance), puis les images en 320 x 180 (ou plus larges pour glisser).
 - Idée : un programme de conversion des images au format de la cinématique, comme `convert_sheet.py`.
+
+### 14 octobre 2026 : cinématique d'ouverture (storyboard de l'équipe)
+**Décisions**
+- Storyboard : 15 tableaux en 4 actes, dans un document partagé (https://claude.ai/code/artifact/28862921-52a9-45b1-b8b5-2f43ebc04022), avec la traduction anglaise proposée par Claude (à valider).
+- Cohérence avec l'histoire (option b) : la légende dit que les jumeaux ont été trouvés abandonnés ; la révélation des chapitres 6 et 12 devient l'enlèvement. Passages ajustés en modification suivie dans `docs/dialogues_corrige_claude.docx`.
+- Pas de nom d'acte à l'écran : un passage par le noir marque chaque début d'acte (tableaux 1, 5, 9, 14), fondu enchaîné ailleurs.
+- Rythme : `auto_advance_seconds` = 4, soit 5,5 à 7,3 s par tableau, environ 1 min 40 au total.
+- Images encore provisoires (calques de test et fonds de couleur) ; chaque tableau porte une `_note` en français pour s'y retrouver.
