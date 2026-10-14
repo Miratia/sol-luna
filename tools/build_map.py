@@ -19,6 +19,10 @@
 #   K petit meuble   M commode   f plante en pot   P étagère à pots   O four   Q fourneau   w établi
 #   1 2 3 4 maisons (petite, large, grande, violette)   V puits   U fontaine   G panneau
 #   t arbre rond   r grand arbre   v buisson   j petit buisson
+# Fleurs animées (on marche dessus, posées sur le sol qui les entoure) :
+#   e massif de fleurs rouges   y massif de fleurs blanches   (2 x 2 cases : la lettre est la case
+#                               en haut à gauche, les 3 autres cases restent en "g")
+#   i fleur rouge   q fleur blanche   (1 case)
 #   A portail de la muraille (5 cases de large, on passe entre les piliers)
 #   Y trône      D grande porte (4 cases de large, la lettre sur la 2e case ; sans collision : ajouter une ligne ;door=)
 # Les lignes qui commencent par ";" sont des réglages (cases comptées en partant de 0) :
@@ -53,6 +57,8 @@ SOURCE_PLACEHOLDERS = 1  # assets/placeholders/castle_placeholders.png
 SOURCE_GRASS = 2         # Tileset_Ground.png du pack
 SOURCE_INTERIOR = 3      # assets/tiles_ninja/interior_floor.png (Ninja Adventure, CC0)
 SOURCE_WALLS = 4         # assets/placeholders/castle_walls.png (16 versions de mur, voir make_placeholders.py)
+SOURCE_FLOWERS_RED = 5   # Flowers_Red.png du pack (tuiles animées, 8 images)
+SOURCE_FLOWERS_WHITE = 6 # Flowers_White.png du pack
 
 # Les tuiles "pleines" du pack, utilisées en alternance pour un sol moins répétitif.
 FLOOR_VARIANTS = [(0, 8), (1, 8), (2, 8), (0, 9), (1, 9), (2, 9)]
@@ -87,7 +93,16 @@ LEGEND = {
 }
 # Sols sur lesquels un objet peut être posé (on reprend celui qui l'entoure).
 GROUND_LETTERS = ".gR,:"
-LAYERS = ["Floor", "Walls"]
+# Calques, du dessous vers le dessus : sol, décor posé sur le sol (fleurs), murs.
+LAYERS = ["Floor", "Decor", "Walls"]
+
+# Fleurs : lettre -> (source, tuiles à poser : (décalage x, décalage y, tuile dans l'image)).
+FLOWERS = {
+    "e": (SOURCE_FLOWERS_RED, [(0, 0, (0, 0)), (1, 0, (1, 0)), (0, 1, (0, 1)), (1, 1, (1, 1))]),
+    "y": (SOURCE_FLOWERS_WHITE, [(0, 0, (0, 0)), (1, 0, (1, 0)), (0, 1, (0, 1)), (1, 1, (1, 1))]),
+    "i": (SOURCE_FLOWERS_RED, [(0, 0, (5, 0))]),
+    "q": (SOURCE_FLOWERS_WHITE, [(0, 0, (5, 0))]),
+}
 
 # Tuiles d'escalier avec rampe (collision fine sur le côté), dans castle_placeholders.png
 STAIRS_LEFT_RAIL = (4, 0)
@@ -160,6 +175,11 @@ def build(layout_path, out_path):
                 continue
             if char in PROPS:
                 props.append((PROPS[char], x, y))
+                char = ground_around(rows, x, y)
+            if char in FLOWERS:
+                source, tiles = FLOWERS[char]
+                for dx, dy, atlas in tiles:
+                    cells["Decor"].append((x + dx, y + dy, source, atlas))
                 char = ground_around(rows, x, y)
             if char not in LEGEND:
                 sys.exit(f"Lettre inconnue {char!r} ligne {y + 1}, colonne {x + 1}")

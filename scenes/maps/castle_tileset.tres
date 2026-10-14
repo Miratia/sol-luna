@@ -3,8 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://cvqvipdcef0l1" path="res://assets/tiles/Art/Ground Tileset/Tileset_Road.png" id="1_road"]
 [ext_resource type="Texture2D" uid="uid://0duc2fpind1v" path="res://assets/placeholders/castle_placeholders.png" id="2_placeholders"]
 [ext_resource type="Texture2D" uid="uid://vjcru665n4rs" path="res://assets/tiles/Art/Ground Tileset/Tileset_Ground.png" id="3_grass"]
-[ext_resource type="Texture2D" path="res://assets/tiles_ninja/interior_floor.png" id="4_interior_floor"]
-[ext_resource type="Texture2D" path="res://assets/placeholders/castle_walls.png" id="5_castle_walls"]
+[ext_resource type="Texture2D" uid="uid://cigy7nrh7ih4d" path="res://assets/tiles_ninja/interior_floor.png" id="4_interior_floor"]
+[ext_resource type="Texture2D" uid="uid://dosmle7osqdax" path="res://assets/placeholders/castle_walls.png" id="5_castle_walls"]
+[ext_resource type="Texture2D" path="res://assets/tiles/Art/Props/Animation/Flowers_Red.png" id="6_flowers_red"]
+[ext_resource type="Texture2D" path="res://assets/tiles/Art/Props/Animation/Flowers_White.png" id="7_flowers_white"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_floor"]
 texture = ExtResource("1_road")
@@ -159,6 +161,122 @@ texture = ExtResource("5_castle_walls")
 3:3/0 = 0
 3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_flowers_red"]
+texture = ExtResource("6_flowers_red")
+0:0/animation_separation = Vector2i(5, 0)
+0:0/animation_frames_count = 8
+0:0/animation_frame_0/duration = 0.15
+0:0/animation_frame_1/duration = 0.15
+0:0/animation_frame_2/duration = 0.15
+0:0/animation_frame_3/duration = 0.15
+0:0/animation_frame_4/duration = 0.15
+0:0/animation_frame_5/duration = 0.15
+0:0/animation_frame_6/duration = 0.15
+0:0/animation_frame_7/duration = 0.15
+0:0/0 = 0
+1:0/animation_separation = Vector2i(5, 0)
+1:0/animation_frames_count = 8
+1:0/animation_frame_0/duration = 0.15
+1:0/animation_frame_1/duration = 0.15
+1:0/animation_frame_2/duration = 0.15
+1:0/animation_frame_3/duration = 0.15
+1:0/animation_frame_4/duration = 0.15
+1:0/animation_frame_5/duration = 0.15
+1:0/animation_frame_6/duration = 0.15
+1:0/animation_frame_7/duration = 0.15
+1:0/0 = 0
+5:0/animation_separation = Vector2i(5, 0)
+5:0/animation_frames_count = 8
+5:0/animation_frame_0/duration = 0.15
+5:0/animation_frame_1/duration = 0.15
+5:0/animation_frame_2/duration = 0.15
+5:0/animation_frame_3/duration = 0.15
+5:0/animation_frame_4/duration = 0.15
+5:0/animation_frame_5/duration = 0.15
+5:0/animation_frame_6/duration = 0.15
+5:0/animation_frame_7/duration = 0.15
+5:0/0 = 0
+0:1/animation_separation = Vector2i(5, 0)
+0:1/animation_frames_count = 8
+0:1/animation_frame_0/duration = 0.15
+0:1/animation_frame_1/duration = 0.15
+0:1/animation_frame_2/duration = 0.15
+0:1/animation_frame_3/duration = 0.15
+0:1/animation_frame_4/duration = 0.15
+0:1/animation_frame_5/duration = 0.15
+0:1/animation_frame_6/duration = 0.15
+0:1/animation_frame_7/duration = 0.15
+0:1/0 = 0
+1:1/animation_separation = Vector2i(5, 0)
+1:1/animation_frames_count = 8
+1:1/animation_frame_0/duration = 0.15
+1:1/animation_frame_1/duration = 0.15
+1:1/animation_frame_2/duration = 0.15
+1:1/animation_frame_3/duration = 0.15
+1:1/animation_frame_4/duration = 0.15
+1:1/animation_frame_5/duration = 0.15
+1:1/animation_frame_6/duration = 0.15
+1:1/animation_frame_7/duration = 0.15
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_flowers_white"]
+texture = ExtResource("7_flowers_white")
+0:0/animation_separation = Vector2i(5, 0)
+0:0/animation_frames_count = 8
+0:0/animation_frame_0/duration = 0.15
+0:0/animation_frame_1/duration = 0.15
+0:0/animation_frame_2/duration = 0.15
+0:0/animation_frame_3/duration = 0.15
+0:0/animation_frame_4/duration = 0.15
+0:0/animation_frame_5/duration = 0.15
+0:0/animation_frame_6/duration = 0.15
+0:0/animation_frame_7/duration = 0.15
+0:0/0 = 0
+1:0/animation_separation = Vector2i(5, 0)
+1:0/animation_frames_count = 8
+1:0/animation_frame_0/duration = 0.15
+1:0/animation_frame_1/duration = 0.15
+1:0/animation_frame_2/duration = 0.15
+1:0/animation_frame_3/duration = 0.15
+1:0/animation_frame_4/duration = 0.15
+1:0/animation_frame_5/duration = 0.15
+1:0/animation_frame_6/duration = 0.15
+1:0/animation_frame_7/duration = 0.15
+1:0/0 = 0
+5:0/animation_separation = Vector2i(5, 0)
+5:0/animation_frames_count = 8
+5:0/animation_frame_0/duration = 0.15
+5:0/animation_frame_1/duration = 0.15
+5:0/animation_frame_2/duration = 0.15
+5:0/animation_frame_3/duration = 0.15
+5:0/animation_frame_4/duration = 0.15
+5:0/animation_frame_5/duration = 0.15
+5:0/animation_frame_6/duration = 0.15
+5:0/animation_frame_7/duration = 0.15
+5:0/0 = 0
+0:1/animation_separation = Vector2i(5, 0)
+0:1/animation_frames_count = 8
+0:1/animation_frame_0/duration = 0.15
+0:1/animation_frame_1/duration = 0.15
+0:1/animation_frame_2/duration = 0.15
+0:1/animation_frame_3/duration = 0.15
+0:1/animation_frame_4/duration = 0.15
+0:1/animation_frame_5/duration = 0.15
+0:1/animation_frame_6/duration = 0.15
+0:1/animation_frame_7/duration = 0.15
+0:1/0 = 0
+1:1/animation_separation = Vector2i(5, 0)
+1:1/animation_frames_count = 8
+1:1/animation_frame_0/duration = 0.15
+1:1/animation_frame_1/duration = 0.15
+1:1/animation_frame_2/duration = 0.15
+1:1/animation_frame_3/duration = 0.15
+1:1/animation_frame_4/duration = 0.15
+1:1/animation_frame_5/duration = 0.15
+1:1/animation_frame_6/duration = 0.15
+1:1/animation_frame_7/duration = 0.15
+1:1/0 = 0
+
 [resource]
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_floor")
@@ -166,3 +284,5 @@ sources/1 = SubResource("TileSetAtlasSource_placeholders")
 sources/2 = SubResource("TileSetAtlasSource_grass")
 sources/3 = SubResource("TileSetAtlasSource_interior_floor")
 sources/4 = SubResource("TileSetAtlasSource_castle_walls")
+sources/5 = SubResource("TileSetAtlasSource_flowers_red")
+sources/6 = SubResource("TileSetAtlasSource_flowers_white")

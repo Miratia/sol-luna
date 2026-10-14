@@ -12,20 +12,20 @@
 #############SSSS#############
 #############SSSS#############
 #pggggggggggg....gggggggggggp#
-#gggggggggggg....ggggggggoocg#
+#ggggggggiggg....gggqggggoocg#
 #gggggggggggL....Lggggggggggg#
-#gggggggggggg....gggggggggggg#
+#ggeggggggggg....gggggggegggg#
 #gggggggggggg....gggggggggggg#
 #ggggggggggpg....gpgggggggggg#
 #ggggggg..............ggggggg#
-#ggggggg.b..........b.ggggggg#
-#ggggggg..............ggggggg#
+#ggggggg.b..........b.gggqggg#
+#ggigggg..............ggggggg#
 #ggggggg..............ggggggg#
 #gggggggggggg....gggggggggggg#
-#gggggggggggL....Lggggggggggg#
+#ggggyggggggL....Lgiggggggggg#
 #gggggggggggg....gggggggggggg#
-#ggoggggggggg....gggggggggCgg#
-#ggcggggggggg....gggggggggggg#
+#ggoggggggggg....ggggyggggCgg#
+#ggcggggqgggg....gggggggggggg#
 #pggggggggggg....gggggggggggp#
 #gggggggggggg....gggggggggggg#
 #############    #############
