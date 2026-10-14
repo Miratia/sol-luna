@@ -39,6 +39,13 @@ func _ready() -> void:
 	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(fade_rect)
 
+	# Brillance (glow) : les pixels "plus blancs que blanc" débordent en halo lumineux.
+	# La recette (seuil, intensité, taille du halo) est dans scenes/glow_environment.tres.
+	# Le WorldEnvironment reste ici, dans Game, donc il s'applique à toutes les cartes.
+	var world_environment := WorldEnvironment.new()
+	world_environment.environment = preload("res://scenes/glow_environment.tres")
+	add_child(world_environment)
+
 
 # Change de carte avec un fondu au noir.
 # Exemple : Game.change_map("res://scenes/maps/courtyard.tscn", "FromHall")

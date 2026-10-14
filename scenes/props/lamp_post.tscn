@@ -4,6 +4,10 @@
 [ext_resource type="Texture2D" path="res://scenes/props/light_glow.tres" id="2_glow"]
 [ext_resource type="Script" path="res://scripts/flicker_light.gd" id="3_flicker"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+light_mode = 1
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
 size = Vector2(6, 4)
 
@@ -31,3 +35,15 @@ color = Color(1, 0.78, 0.45, 1)
 energy = 0.45
 texture = ExtResource("2_glow")
 script = ExtResource("3_flicker")
+
+[node name="FlameGlow" type="Sprite2D" parent="LightLeft"]
+modulate = Color(2.2, 1.6, 0.7, 0.6)
+material = SubResource("CanvasItemMaterial_add")
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("2_glow")
+
+[node name="FlameGlow" type="Sprite2D" parent="LightRight"]
+modulate = Color(2.2, 1.6, 0.7, 0.6)
+material = SubResource("CanvasItemMaterial_add")
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("2_glow")
