@@ -3,6 +3,8 @@
 extends StaticBody2D
 
 const SPEECH_BUBBLE_SCENE := preload("res://scenes/ui/speech_bubble.tscn")
+# Contour lumineux affiché quand le joueur peut parler au PNJ.
+const OUTLINE_SHADER := preload("res://scenes/characters/outline.gdshader")
 
 # Identifiant du personnage dans dialogues/characters.json (ex. "baker") : sert à afficher son nom.
 @export var character_id: String = ""
@@ -45,7 +47,14 @@ func _ready() -> void:
 	name_label.position.y = -(head_height + 11)
 	# Les bulles "..." flottent au-dessus du nom, et restent cachées tant que le joueur est loin.
 	talk_indicator.position.y = -(head_height + 20)
-	talk_indicator.visible = false
+	# Chaque PNJ a son propre "matériau" de contour, pour l'allumer sans allumer les autres.
+	var outline := ShaderMaterial.new()
+	outline.shader = OUTLINE_SHADER
+	sprite.material = outline
+	sprite.frame_changed.connect(_update_outline_region)
+	sprite.animation_changed.connect(_update_outline_region)
+	_update_outline_region()
+	_set_talk_hint(false)
 	# TalkZone est une zone invisible autour du PNJ : on est prévenu quand le joueur y entre ou en sort.
 	talk_zone.body_entered.connect(_on_body_entered)
 	talk_zone.body_exited.connect(_on_body_exited)
@@ -58,14 +67,13 @@ func _on_body_entered(body: Node2D) -> void:
 			# Un PNJ "bulle" parle tout seul quand on s'approche : pas besoin des "...".
 			show_bubble()
 		else:
-			talk_indicator.visible = true
-			talk_indicator.play("default")
+			_set_talk_hint(true)
 
 
 func _on_body_exited(body: Node2D) -> void:
 	if body == player_nearby:
 		player_nearby = null
-		talk_indicator.visible = false
+		_set_talk_hint(false)
 
 
 # Quand le joueur est tout près et appuie sur la touche d'action, on lui parle.
@@ -82,12 +90,31 @@ func interact() -> void:
 	player_nearby.face(_opposite(facing))
 	if mode == "conversation":
 		# Les "..." disparaissent pendant la conversation, puis reviennent si le joueur est encore là.
-		talk_indicator.visible = false
+		_set_talk_hint(false)
 		await Dialogue.start_conversation(dialogue_id)
-		talk_indicator.visible = player_nearby != null
+		_set_talk_hint(player_nearby != null)
 		face(start_facing)
 	else:
 		show_bubble()
+
+
+# Montre (ou cache) ce qui indique qu'on peut parler au PNJ : les bulles "..." et le contour lumineux.
+func _set_talk_hint(on: bool) -> void:
+	talk_indicator.visible = on
+	if on:
+		talk_indicator.play("default")
+	(sprite.material as ShaderMaterial).set_shader_parameter("enabled", on)
+
+
+# Donne au contour la zone de l'image en cours dans la planche de sprites (voir outline.gdshader).
+func _update_outline_region() -> void:
+	var texture := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	if texture is AtlasTexture:
+		var sheet_size := Vector2(texture.atlas.get_size())
+		var region: Rect2 = texture.region
+		(sprite.material as ShaderMaterial).set_shader_parameter("frame_region",
+			Vector4(region.position.x / sheet_size.x, region.position.y / sheet_size.y,
+				region.size.x / sheet_size.x, region.size.y / sheet_size.y))
 
 
 # Affiche les répliques du PNJ dans une bulle au-dessus de sa tête (si aucune bulle n'est déjà là).
