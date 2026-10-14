@@ -35,6 +35,8 @@
 #        PNJ : nom du nœud (en minuscules, c'est aussi son identifiant dans dialogues/characters.json), colonne, ligne, animations (scenes/characters/<nom>_frames.tres),
 #        dialogue (dialogues/<id>.json), mode (conversation ou bubble), direction, hauteur en pixels
 #   ;cutscene=ch1_fresco             scène scriptée (scripts/cutscenes/<nom>.gd), lancée si besoin à l'arrivée
+#   ;ambient=#a89c90                 ambiance : couleur qui teinte toute la carte (nœud CanvasModulate).
+#                                   Plus elle est sombre, plus les lumières (lampadaires...) ressortent.
 # Il peut y avoir plusieurs lignes ;spawn, ;door, ;npc et ;cutscene.
 import base64
 import struct
@@ -229,6 +231,10 @@ def build(layout_path, out_path):
             f'tile_map_data = PackedByteArray("{encode_cells(cells[layer])}")',
             'tile_set = ExtResource("1_tileset")',
         ]
+    if "ambient" in settings:
+        # Ambiance : teinte toute la carte (sauf l'interface, qui est sur un autre calque).
+        r, g, b = (int(settings["ambient"].lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4))
+        lines += ["", '[node name="Ambient" type="CanvasModulate" parent="."]', f"color = Color({r:.3f}, {g:.3f}, {b:.3f}, 1)"]
     lines += [
         "",
         '[node name="Player" parent="." instance=ExtResource("2_player")]',

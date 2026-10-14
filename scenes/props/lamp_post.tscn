@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/tiles/Art/Props/LampPost_3.png" id="1_texture"]
+[ext_resource type="Texture2D" path="res://scenes/props/light_glow.tres" id="2_glow"]
+[ext_resource type="Script" path="res://scripts/flicker_light.gd" id="3_flicker"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
 size = Vector2(6, 4)
@@ -15,3 +17,17 @@ offset = Vector2(-23, -62)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_base")
+
+[node name="LightLeft" type="PointLight2D" parent="."]
+position = Vector2(-19, -36)
+color = Color(1, 0.78, 0.45, 1)
+energy = 0.45
+texture = ExtResource("2_glow")
+script = ExtResource("3_flicker")
+
+[node name="LightRight" type="PointLight2D" parent="."]
+position = Vector2(18, -36)
+color = Color(1, 0.78, 0.45, 1)
+energy = 0.45
+texture = ExtResource("2_glow")
+script = ExtResource("3_flicker")
