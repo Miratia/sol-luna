@@ -88,22 +88,46 @@ amount = 0.15
 }
 
 
+# Objets dont le feuillage ondule dans le vent (scenes/props/wind_sway.gdshader) :
+# force des vagues de lumière (0.1 = 10 %), vitesse, écart entre deux vagues.
+WIND = {
+    "tree_round": (0.16, 1.2, 0.25),
+    "tree_tall": (0.16, 1.0, 0.25),
+    "bush": (0.12, 1.6, 0.35),
+    "bush_small": (0.12, 1.8, 0.35),
+}
+
+
 def write_scene(name, texture_path, size, collision):
     w, h = size
     cw, ch = collision
     resources, extra_nodes = EXTRAS.get(name, ([], ""))
     extra_resources = "".join("\n" + line for line in resources)
+    # Vent : un "matériau" qui applique le shader au Sprite2D, avec ses réglages.
+    wind_material, wind_line = "", ""
+    if name in WIND:
+        strength, speed, wave_size = WIND[name]
+        extra_resources += '\n[ext_resource type="Shader" path="res://scenes/props/wind_sway.gdshader" id="5_wind"]'
+        wind_material = f'''
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wind"]
+shader = ExtResource("5_wind")
+shader_parameter/target = 0
+shader_parameter/strength = {strength}
+shader_parameter/speed = {speed}
+shader_parameter/wave_size = {wave_size}
+'''
+        wind_line = 'material = SubResource("ShaderMaterial_wind")\n'
     scene = f'''[gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://{texture_path.as_posix()}" id="1_texture"]{extra_resources}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
 size = Vector2({cw}, {ch})
-
+{wind_material}
 [node name="{pascal(name)}" type="StaticBody2D"]
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("1_texture")
+{wind_line}texture = ExtResource("1_texture")
 centered = false
 offset = Vector2({-(w // 2)}, {-h})
 
