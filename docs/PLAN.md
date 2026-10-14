@@ -16,7 +16,7 @@ Dernière mise à jour : 13 octobre 2026.
 - [x] Première carte de test avec quelques tuiles (placeholders acceptés)
 
 ## Étape 1 bis : ouverture du jeu
-- [x] Cinématique d'ouverture (diapositives lues dans `dialogues/intro.json`, textes et images provisoires)
+- [x] Cinématique d'ouverture : moteur complet (tableaux à calques en parallaxe, textes, fondus, particules, titre du jeu) ; contenu provisoire
 - [x] Écran de choix du jumeau (Sol ou Luna)
 - [x] Le jumeau choisi est le personnage joué sur toutes les cartes
 - [ ] Textes et illustrations définitifs de la cinématique (équipe)
@@ -218,3 +218,16 @@ Dernière mise à jour : 13 octobre 2026.
 **Problèmes rencontrés**
 - En GDScript, une fonction « lambda » reçoit une copie des nombres : pour un compteur partagé, utiliser un dictionnaire.
 - Godot utilise Tab pour la navigation au clavier : lire la touche dans `_input()` et retirer le focus du bouton.
+
+### 14 octobre 2026 : moteur de la cinématique d'ouverture
+**Décisions**
+- Images fixes animées dans Godot plutôt que des vidéos (style pixel art cohérent, textes modifiables, pas de format vidéo à gérer).
+- `dialogues/intro.json` : une liste de tableaux. Chaque tableau a des calques (`layers` : image ou couleur, glissement de `from` à `to` ; les calques lointains bougent moins = parallaxe), des textes (`captions`, plusieurs par tableau), une transition (`crossfade` ou `black`) et des particules (`petals`, `embers`, `dust`, `rain`). `auto_advance_seconds` : pause après chaque texte (0 = attendre une touche).
+- Pas de zoom sur les images (un zoom fait trembler les pixels) : seulement des glissements.
+- Défilement fluide : pendant la cinématique seulement, rendu à la taille de l'écran (`content_scale_mode = canvas_items`) et pas d'arrondi des positions au pixel ; mouvement en courbe douce (TRANS_SINE, EASE_IN_OUT). Les réglages normaux reviennent à la sortie.
+- Fin de la cinématique : carton « The Sun and The Moon's Quest » (`game_title` dans `dialogues/titles.json`), puis choix du jumeau. Flèche clignotante quand un texte est complet. Échap passe tout (titre compris).
+- Calques provisoires dans `assets/placeholders/intro/` ; particules dans `assets/ui/particles/`.
+
+**Pour la suite**
+- L'équipe prépare le storyboard (tableaux, ce qu'on voit, calques, textes, ambiance), puis les images en 320 x 180 (ou plus larges pour glisser).
+- Idée : un programme de conversion des images au format de la cinématique, comme `convert_sheet.py`.

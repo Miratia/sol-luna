@@ -7,6 +7,7 @@
 #   - une transition d'entrée : "crossfade" (fondu enchaîné) ou "black" (passage par le noir) ;
 #   - des particules ("particles") : "petals" (pétales de lys), "embers" (braises),
 #     "dust" (poussière dorée), "rain" (pluie). On peut en mettre plusieurs : ["dust", "petals"].
+# À la fin : le titre du jeu (carton "game_title" de dialogues/titles.json), puis l'écran de choix.
 # Espace / Entrée : afficher tout le texte, puis passer à la suite.  Échap : passer la cinématique.
 # Sans appui, la suite arrive toute seule ("auto_advance_seconds" après la fin d'un texte).
 extends Control
@@ -39,9 +40,18 @@ var current_view: Control = null
 @onready var stage: Control = $Stage
 @onready var text_box: ColorRect = $TextBox
 @onready var text_label: Label = $TextBox/Text
+@onready var next_arrow: TextureRect = $TextBox/NextArrow
 
 
 func _ready() -> void:
+	# Défilement fluide : pendant la cinématique, Godot dessine directement à la taille de l'écran
+	# ("canvas_items") au lieu de dessiner en 320 x 180 puis d'agrandir ("viewport").
+	# Les pixels des images restent aussi gros et nets, mais les calques peuvent glisser d'un pixel
+	# d'ÉCRAN à la fois (6 fois plus fin qu'un pixel du jeu) : plus de petits sauts saccadés.
+	get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	# On désactive aussi l'arrondi des positions au pixel entier (réglage pixel art du projet) :
+	# les calques peuvent se placer ENTRE deux pixels d'écran, le glissement devient continu.
+	get_tree().root.snap_2d_transforms_to_pixel = false
 	_load()
 	if tableaux.is_empty():
 		push_warning("Aucun tableau dans " + INTRO_FILE)
@@ -72,8 +82,11 @@ func _process(delta: float) -> void:
 	if not _is_caption_complete():
 		shown_letters += LETTERS_PER_SECOND * delta
 		text_label.visible_characters = int(shown_letters)
+		next_arrow.visible = false
 		return
-	# Texte complet : on attend un peu, puis on continue tout seul.
+	# Texte complet : la petite flèche clignote ("Espace pour continuer"), visible une demi-seconde sur deux.
+	next_arrow.visible = fmod(Time.get_ticks_msec() / 500.0, 2.0) < 1.0
+	# On attend un peu, puis on continue tout seul.
 	hold_time += delta
 	if auto_advance_seconds > 0.0 and hold_time >= auto_advance_seconds:
 		_next()
@@ -101,7 +114,21 @@ func _next() -> void:
 	elif tableau_index + 1 < tableaux.size():
 		_go_to_tableau(tableau_index + 1)
 	else:
-		finish()
+		_end_with_title()
+
+
+# Fin normale : fondu au noir, titre du jeu, puis l'écran de choix.
+func _end_with_title() -> void:
+	is_busy = true
+	await Game.fade_to(1.0)
+	text_box.visible = false
+	if current_view != null:
+		current_view.queue_free()
+	# Le fond de la cinématique est noir lui aussi : on peut enlever le noir du fondu sans que ça se voie,
+	# puis afficher le carton de titre.
+	Game.fade_rect.color.a = 0.0
+	await Cutscene.title_card("game_title")
+	finish()
 
 
 func _go_to_tableau(index: int) -> void:
@@ -138,7 +165,9 @@ func _build_view(index: int, crossfade: bool = false) -> void:
 		if layer.has("from"):
 			node.position = _to_vector(layer["from"])
 			if tween == null:
-				tween = view.create_tween().set_parallel(true)
+				# TRANS_SINE + EASE_IN_OUT : le calque démarre doucement, prend sa vitesse, puis ralentit
+				# avant de s'arrêter (au lieu de démarrer et de s'arrêter d'un coup).
+				tween = view.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 			tween.tween_property(node, "position", _to_vector(layer.get("to", layer["from"])), seconds)
 
 	# Particules, par-dessus les calques (elles apparaissent et disparaissent avec le tableau).
@@ -247,6 +276,7 @@ func _make_particles(preset: String) -> CPUParticles2D:
 
 
 func _show_caption(index: int) -> void:
+	next_arrow.visible = false
 	caption_index = index
 	text_label.text = captions[index]
 	text_box.visible = captions[index] != ""
@@ -275,3 +305,9 @@ func _to_vector(values: Array) -> Vector2:
 func finish() -> void:
 	is_busy = true
 	Game.change_map(NEXT_SCENE, "")
+
+
+# Quand la cinématique disparaît (changement de scène), on remet le réglage habituel du jeu.
+func _exit_tree() -> void:
+	get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
+	get_tree().root.snap_2d_transforms_to_pixel = true
