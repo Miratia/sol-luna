@@ -21,6 +21,12 @@ const LETTERS_PER_SECOND := 30.0
 const CROSSFADE_SECONDS := 1.0
 # Durée minimale d'un tableau (pour le glissement des calques), en secondes.
 const MIN_TABLEAU_SECONDS := 4.0
+# Particules qui brillent : leur couleur dépasse le blanc (valeurs au-dessus de 1),
+# donc la brillance du jeu (scenes/glow_environment.tres) les fait rayonner.
+const GLOWING_PARTICLES := {
+	"embers": Color(2.4, 1.5, 0.9),  # braises : orange vif
+	"dust": Color(2.6, 2.2, 1.3),    # poussière dorée
+}
 
 var tableaux: Array = []
 # Secondes d'attente après un texte complet avant de continuer tout seul (0 = attendre une touche).
@@ -270,6 +276,8 @@ func _make_particles(preset: String) -> CPUParticles2D:
 			p.particle_flag_align_y = true   # les gouttes s'alignent sur leur direction
 		_:
 			push_warning("Particules inconnues : " + preset)
+	if GLOWING_PARTICLES.has(preset):
+		p.modulate = GLOWING_PARTICLES[preset]
 	# "preprocess" : l'effet est déjà lancé quand le tableau apparaît (l'écran n'est pas vide au début).
 	p.preprocess = p.lifetime
 	return p
