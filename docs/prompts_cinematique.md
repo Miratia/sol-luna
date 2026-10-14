@@ -38,10 +38,11 @@ Queen Lily: young woman, short wavy bright blue hair with a small green leaf-sha
 Twin newborn babies with a little golden hair, wrapped in pale cloth.
 ```
 
-**Les jumeaux enfants** (tableaux 9, 11, 12, 15)
+**Les jumeaux enfants, 3 ou 4 ans** (tableaux 9, 11, 12, 15)
 ```
-Twin young children with golden blond hair: a boy with short tousled hair in a red tunic, and a girl with long wavy hair in a red and gold dress.
+Twin small children about 3 or 4 years old with golden blond hair: a boy with short tousled hair in a red tunic, and a girl with long wavy hair in a red and gold dress.
 ```
+Entre les tableaux 8 et 9, il se passe 3 ou 4 ans : les jumeaux sont trouvés bébés, la guerre a lieu quand ils ont 3 ou 4 ans (voir `docs/PLAN.md`).
 
 **L'emblème du royaume** : `a golden stag emblem on red banners`.
 

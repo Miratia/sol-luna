@@ -239,3 +239,20 @@ Dernière mise à jour : 13 octobre 2026.
 - Pas de nom d'acte à l'écran : un passage par le noir marque chaque début d'acte (tableaux 1, 5, 9, 14), fondu enchaîné ailleurs.
 - Rythme : `auto_advance_seconds` = 4, soit 5,5 à 7,3 s par tableau, environ 1 min 40 au total.
 - Images encore provisoires (calques de test et fonds de couleur) ; chaque tableau porte une `_note` en français pour s'y retrouver.
+
+### 14 octobre 2026 (suite) : effets visuels, GitHub, images de la cinématique
+**Décisions**
+- Âge des jumeaux (décision de l'équipe) : ils sont trouvés bébés (tableaux 6 à 8) ; la guerre et la mort de Lily ont lieu quand ils ont 3 ou 4 ans (tableaux 9 à 13). Trop jeunes pour en garder de vrais souvenirs, ce qui va avec « I wish I could remember her better » / « You were very young » (chapitre 1). Les images 9 et 11 sont gardées telles quelles.
+- Images de la cinématique : tableaux 1 à 11 faits par l'équipe. Originaux dans `assets/cinematic/sources/` (non importés par Godot), réduits par `tools/convert_cinematic.py` en 320 x 180 (16:9), 320 x 240 (4:3, tableau 1 qui descend) ou 420 x 180 (panoramique, tableaux 5 et 10 qui glissent). Tableaux 12 à 15 : couleurs provisoires en attendant les images. Prompts : `docs/prompts_cinematique.md`.
+- Cinématique centrée (bandes noires des deux côtés) quand la fenêtre n'est pas en 16:9.
+- Effets visuels (étape 12, un commit par effet) : ombre sous les personnages ; ambiance de couleur par carte (`;ambient=`) ; lumières des lanternes et des feux qui vacillent ; brillance (glow, `hdr_2d`) ; vignette sur les cartes ; particules d'ambiance (`;particles=`, fontaine, forge, feux) ; contour doré des PNJ à qui on peut parler ; foyers allumés ; vent (vagues de lumière sur le feuillage et les bannières) ; fleurs animées (lettres e, y, i, q) ; reflets sur l'eau de la fontaine.
+- Dépôt privé GitHub : https://github.com/Miratia/sol-luna (push après chaque commit). Les packs Fan-tasy et Ninja Adventure complet restent hors du dépôt.
+
+**Problèmes rencontrés**
+- Dans un shader `canvas_item`, `COLOR` contient déjà la couleur de l'image : la multiplier encore par `texture(TEXTURE, UV)` assombrit tout.
+- Avec `hdr_2d`, une capture d'écran faite par script est en couleurs « linéaires » (trop sombre) : la convertir avec `linear_to_srgb()`.
+- Déplacer des lignes de pixels pour simuler le vent donne un effet saccadé : on fait varier la lumière à la place.
+
+**Pour la suite**
+- Images des tableaux 12 à 15.
+- Plus tard : conversion plus nette des planches de personnages (couleurs dominantes au lieu de la moyenne).
