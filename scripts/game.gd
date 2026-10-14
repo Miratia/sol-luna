@@ -21,6 +21,9 @@ var is_changing_map: bool = false
 # Rectangle noir qui couvre tout l'écran pendant le fondu.
 var fade_rect: ColorRect
 
+# Vignette : bords de l'écran légèrement assombris, seulement sur les cartes.
+var vignette: TextureRect
+
 
 # Godot appelle _ready() une seule fois, au lancement du jeu.
 func _ready() -> void:
@@ -45,6 +48,35 @@ func _ready() -> void:
 	var world_environment := WorldEnvironment.new()
 	world_environment.environment = preload("res://scenes/glow_environment.tres")
 	add_child(world_environment)
+
+	# Vignette : un dégradé circulaire, transparent au centre et sombre sur les bords.
+	# Son calque (10) passe au-dessus de la carte, mais sous les objectifs (40) et les dialogues (50).
+	var vignette_layer := CanvasLayer.new()
+	vignette_layer.layer = 10
+	add_child(vignette_layer)
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+	gradient.colors = PackedColorArray([Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 0.6)])
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)  # centre de l'écran
+	texture.fill_to = Vector2(1.0, 0.5)    # bord droit : le dégradé est fini là
+	vignette = TextureRect.new()
+	vignette.texture = texture
+	vignette.set_anchors_preset(Control.PRESET_FULL_RECT)
+	vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vignette_layer.add_child(vignette)
+	# À chaque changement de scène, on montre la vignette sur les cartes seulement
+	# (pas sur la cinématique ni sur le choix du jumeau).
+	get_tree().scene_changed.connect(_update_vignette)
+	_update_vignette.call_deferred()
+
+
+# Une carte se reconnaît à son nœud SpawnPoints (voir tools/build_map.py).
+func _update_vignette() -> void:
+	var scene := get_tree().current_scene
+	vignette.visible = scene != null and scene.has_node("SpawnPoints")
 
 
 # Change de carte avec un fondu au noir.
