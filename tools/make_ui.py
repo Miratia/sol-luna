@@ -10,6 +10,7 @@
 # et dans assets/ui/ :
 #   quest_icon.png          parchemin du bouton des objectifs (copie de Ninja Adventure, CC0)
 #   particles/*.png         particules de la cinématique : pétale, braise, poussière, pluie
+#   shadow.png              ombre sous les pieds des personnages (18 x 6, noir transparent)
 import shutil
 from pathlib import Path
 
@@ -101,8 +102,22 @@ def make_particles():
         print(f"Créé : {PARTICLES_OUT / name}.png")
 
 
+# Ombre au sol : une ellipse noire transparente, plus foncée au centre ("o") qu'au bord ("e").
+SHADOW = [
+    "...eeeeeeeeeeee...",
+    ".eeeooooooooooeee.",
+    "eeooooooooooooooee",
+    "eeooooooooooooooee",
+    ".eeeooooooooooeee.",
+    "...eeeeeeeeeeee...",
+]
+SHADOW_PALETTE = {".": CLEAR, "e": (0, 0, 0, 60), "o": (0, 0, 0, 110)}
+
+
 def main():
     make_particles()
+    draw(SHADOW, SHADOW_PALETTE).save(OUT.parent / "shadow.png")
+    print("Créé : assets/ui/shadow.png")
     OUT.mkdir(parents=True, exist_ok=True)
     draw(BUBBLE, PALETTE).save(OUT / "speech_bubble.png")
     draw(TAIL, PALETTE).save(OUT / "speech_bubble_tail.png")
