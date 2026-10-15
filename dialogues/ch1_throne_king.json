@@ -1,0 +1,28 @@
+{
+  "id": "ch1_throne_king",
+  "mode": "conversation",
+  "variants": [
+    {
+      "if": {
+        "quest": "ch1_kings_summons",
+        "state": "done"
+      },
+      "lines": [
+        {
+          "speaker": "Auberon",
+          "text": "The blacksmith has finished your swords. Collect them at the forge before you leave.",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "speaker": "Auberon",
+          "text": "[PLACEHOLDER] Not now.",
+          "crown": null
+        }
+      ]
+    }
+  ]
+}

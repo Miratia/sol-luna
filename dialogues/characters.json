@@ -57,5 +57,9 @@
   "agatha": {
     "name": "Agatha",
     "portrait": "res://assets/characters/portraits/agatha.png"
+  },
+  "guard": {
+    "name": "Guard",
+    "portrait": "res://assets/characters/portraits/soldier.png"
   }
 }

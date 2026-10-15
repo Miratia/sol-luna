@@ -1,0 +1,111 @@
+{
+  "id": "ch1_omen",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Sage 1",
+      "text": "Your Majesty, we have seen an omen.",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "What kind of omen?",
+      "crown": null
+    },
+    {
+      "speaker": "Sage 2",
+      "text": "A severe catastrophe will fall upon Deervalor,",
+      "crown": null
+    },
+    {
+      "speaker": "Sage 1",
+      "text": "...without any of its subjects seeing it coming.",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "A catastrophe?",
+      "crown": null
+    },
+    {
+      "speaker": "Sage 2",
+      "text": "We do not know when it will happen.",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "Then you must find out.",
+      "crown": null
+    },
+    {
+      "speaker": "Sage 1",
+      "text": "The signs are unclear, Your Majesty.",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "...The old woman.",
+      "crown": null
+    },
+    {
+      "speaker": "Sage 2",
+      "text": "What woman?",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "Someone who once threatened me.",
+      "crown": null
+    },
+    {
+      "speaker": "Sage 1",
+      "text": "Do you believe she is responsible?",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "I don't know.",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "Summon the Raid.",
+      "crown": null
+    },
+    {
+      "speaker": "Guard",
+      "text": "Your Majesty?",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "I want them to find her.",
+      "crown": null
+    },
+    {
+      "speaker": "Guard",
+      "text": "And if they find her?",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "Kill her.",
+      "crown": null
+    },
+    {
+      "speaker": "Sage 2",
+      "text": "Your Majesty, perhaps the omen means something else.",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "Perhaps.",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "But I will not take the risk.",
+      "crown": null
+    }
+  ]
+}

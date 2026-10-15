@@ -37,7 +37,7 @@
       "next": "ch1_forge"
     },
     "ch1_forge": {
-      "objective": "[PLACEHOLDER] Collect your equipment at the forge",
+      "objective": "[PLACEHOLDER] Collect your swords at the forge",
       "valor": 10,
       "next": "ch1_cook_request"
     },

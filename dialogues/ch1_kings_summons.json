@@ -1,0 +1,99 @@
+{
+  "id": "ch1_kings_summons",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Auberon",
+      "text": "Sol. Luna. Come here.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "You called for us, Father?",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "Yes. You will be leaving the castle today.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "Leaving? Where are we going?",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "You will accompany the Raid.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "The Raid?",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "They have been given an important task.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "What kind of task?",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "That is not for you to worry about. Stay with them and follow their instructions.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Why do we have to go with them?",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "Your presence will allow them to pass through the neighbouring villages and kingdoms more easily.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "How long will we be gone?",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "I don't know.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "And what are we supposed to do?",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "Stay with the group. That is all.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "Alright, Father.",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "Good. Prepare yourselves.",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "The blacksmith has finished your swords. Collect them at the forge before you leave.",
+      "crown": null
+    }
+  ],
+  "on_end": {
+    "complete_quest": "ch1_kings_summons"
+  }
+}
