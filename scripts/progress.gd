@@ -16,10 +16,13 @@ signal quest_completed(quest_id: String)
 signal valor_changed(amount: int)
 # Signal envoyé pour afficher un court message au joueur (ex. "il faut 15 points de valeur").
 signal notice(text: String)
+# Signal envoyé pour demander un message du tutoriel (voir tutorial_hint.gd et dialogues/tutorial.json).
+signal hint_requested(hint_id: String)
 
 const QUESTS_FILE := "res://dialogues/quests.json"
 const QUEST_HUD_SCENE := preload("res://scenes/ui/quest_hud.tscn")
 const VALOR_BAR_SCENE := preload("res://scenes/ui/valor_bar.tscn")
+const TUTORIAL_HINT_SCENE := preload("res://scenes/ui/tutorial_hint.tscn")
 
 # Les trois états possibles d'une quête.
 const NOT_STARTED := "not_started"
@@ -62,6 +65,7 @@ func _ready() -> void:
 	add_child(layer)
 	layer.add_child(QUEST_HUD_SCENE.instantiate())
 	layer.add_child(VALOR_BAR_SCENE.instantiate())
+	layer.add_child(TUTORIAL_HINT_SCENE.instantiate())
 
 
 # ---------- Quêtes ----------
@@ -160,11 +164,18 @@ func add_valor(amount: int) -> void:
 		return
 	valor = clampi(valor + amount, 0, valor_max)
 	valor_changed.emit(amount)
+	if amount > 0:
+		request_hint("valor")
 
 
 # Vrai si la jauge a atteint le seuil demandé pour la fin.
 func has_enough_valor() -> bool:
 	return valor >= valor_threshold
+
+
+# Demande un message du tutoriel (il n'est montré qu'une fois, voir tutorial_hint.gd).
+func request_hint(hint_id: String) -> void:
+	hint_requested.emit(hint_id)
 
 
 # ---------- Drapeaux ----------

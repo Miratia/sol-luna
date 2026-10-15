@@ -38,6 +38,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		var text: String = Progress.ui_texts.get("valor_gate", "")
 		Progress.notice.emit(text.format([Progress.get_required_valor(quest_id)]))
+		Progress.request_hint("valor")
 
 
 func _update_shapes() -> void:

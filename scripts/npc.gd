@@ -68,6 +68,8 @@ func _on_body_entered(body: Node2D) -> void:
 			show_bubble()
 		else:
 			_set_talk_hint(true)
+			# Tutoriel : la première fois, on apprend au joueur la touche pour parler.
+			Progress.request_hint("talk")
 
 
 func _on_body_exited(body: Node2D) -> void:

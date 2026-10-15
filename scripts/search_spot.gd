@@ -47,6 +47,9 @@ func can_search() -> bool:
 func _process(_delta: float) -> void:
 	# Le scintillement indique au joueur qu'il y a quelque chose à fouiller ici.
 	sparkle.emitting = can_search()
+	# Tutoriel : la première fois qu'il est devant un endroit à fouiller, on lui apprend la touche.
+	if player_nearby != null and sparkle.emitting:
+		Progress.request_hint("search")
 
 
 func _unhandled_input(event: InputEvent) -> void:
