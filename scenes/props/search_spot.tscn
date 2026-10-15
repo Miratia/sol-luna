@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/search_spot.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/ambient_particles.gd" id="2_particles"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zone"]
+size = Vector2(20, 16)
+
+[node name="SearchSpot" type="Area2D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_zone")
+
+[node name="Sparkle" type="CPUParticles2D" parent="."]
+position = Vector2(0, -14)
+script = ExtResource("2_particles")
+preset = "sparkle"

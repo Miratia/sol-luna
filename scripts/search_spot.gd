@@ -1,0 +1,59 @@
+# Endroit à fouiller (par exemple une étagère des archives) : une petite zone devant l'objet.
+# Quand on peut la fouiller, elle scintille ; le joueur s'en approche et appuie sur la touche
+# d'action : un dialogue se joue (avec ses effets, par exemple faire avancer une quête).
+# Chaque endroit ne se fouille qu'une fois (drapeau "searched_<spot_id>").
+# Ces endroits sont créés par tools/build_map.py (ligne ;search= dans un plan de carte).
+extends Area2D
+
+# Identifiant unique de l'endroit (sert au drapeau "déjà fouillé").
+@export var spot_id: String = ""
+# Dialogue joué quand on fouille (dialogues/<id>.json).
+@export var dialogue_id: String = ""
+# Quête qui doit être en cours pour pouvoir fouiller.
+@export var quest_id: String = ""
+# Drapeau qui doit être vrai pour pouvoir fouiller (vide = aucun). Ex. : la scène d'arrivée est jouée.
+@export var required_flag: String = ""
+
+# Le joueur, quand il est dans la zone (sinon null).
+var player_nearby: Node2D = null
+
+@onready var sparkle: CPUParticles2D = $Sparkle
+
+
+func _ready() -> void:
+	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		player_nearby = body
+
+
+func _on_body_exited(body: Node2D) -> void:
+	if body == player_nearby:
+		player_nearby = null
+
+
+# On ne peut fouiller que si la quête est en cours, le drapeau demandé est vrai, et pas encore fouillé.
+func can_search() -> bool:
+	if Progress.get_flag("searched_" + spot_id):
+		return false
+	if quest_id != "" and Progress.get_state(quest_id) != Progress.ACTIVE:
+		return false
+	return required_flag == "" or Progress.get_flag(required_flag)
+
+
+func _process(_delta: float) -> void:
+	# Le scintillement indique au joueur qu'il y a quelque chose à fouiller ici.
+	sparkle.emitting = can_search()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if player_nearby == null or Dialogue.is_active or Cutscene.is_playing or not can_search():
+		return
+	if event.is_action_pressed("interact"):
+		get_viewport().set_input_as_handled()
+		# Le drapeau est mis AVANT le dialogue : on ne peut pas relancer la fouille pendant qu'il se joue.
+		Progress.set_flag("searched_" + spot_id)
+		Dialogue.start_conversation(dialogue_id)

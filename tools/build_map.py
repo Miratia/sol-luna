@@ -46,9 +46,12 @@
 #   ;valor_gate=24,8,2,1,ch1_archivist_books
 #        passage fermé par la jauge de valeur : colonne, ligne, largeur, hauteur (en cases), quête à laquelle
 #        il mène. Le passage s'ouvre quand le joueur a le "required_valor" de cette quête (quests.json).
+#   ;search=20,2,archives_1,ch1_archives_search,ch1_archivist_books,ch1_archives_intro_done
+#        endroit à fouiller (scenes/props/search_spot.tscn) : colonne, ligne, identifiant unique, dialogue joué,
+#        quête qui doit être en cours, drapeau qui doit être vrai (facultatif)
 #   ;particles=leaves               particules d'ambiance sur toute la carte : leaves (feuilles qui tombent)
 #                                   ou motes (poussière qui flotte) ; voir scripts/ambient_particles.gd
-# Il peut y avoir plusieurs lignes ;spawn, ;door, ;npc, ;cutscene, ;valor_gate et ;particles.
+# Il peut y avoir plusieurs lignes ;spawn, ;door, ;npc, ;cutscene, ;valor_gate, ;search et ;particles.
 import base64
 import struct
 import sys
@@ -130,14 +133,14 @@ PROPS = {
 
 
 def read_layout(path):
-    settings, rows = {"spawn": [], "door": [], "npc": [], "cutscene": [], "particles": [], "valor_gate": []}, []
+    settings, rows = {"spawn": [], "door": [], "npc": [], "cutscene": [], "particles": [], "valor_gate": [], "search": []}, []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         # L'éditeur de texte de Godot remplace 4 espaces par une tabulation : on les remet.
         line = line.expandtabs(4)
         if line.startswith(";"):
             key, _, value = line[1:].partition("=")
             key, value = key.strip(), value.strip()
-            if key in ("spawn", "door", "npc", "cutscene", "particles", "valor_gate"):
+            if key in ("spawn", "door", "npc", "cutscene", "particles", "valor_gate", "search"):
                 settings[key].append([v.strip() for v in value.split(",")])
             else:
                 settings[key] = value
@@ -259,6 +262,8 @@ def build(layout_path, out_path):
         lines.append(f'[ext_resource type="SpriteFrames" path="res://scenes/characters/{frames}_frames.tres" id="frames_{frames}"]')
     if settings["valor_gate"]:
         lines.append('[ext_resource type="PackedScene" path="res://scenes/maps/valor_gate.tscn" id="7_valor_gate"]')
+    if settings["search"]:
+        lines.append('[ext_resource type="PackedScene" path="res://scenes/props/search_spot.tscn" id="8_search_spot"]')
     if settings["particles"]:
         lines.append('[ext_resource type="Script" path="res://scripts/ambient_particles.gd" id="6_ambient_particles"]')
     used_scenes = sorted({scene for scene, _, _ in props})
@@ -328,6 +333,21 @@ def build(layout_path, out_path):
                 f"position = Vector2({gx * TILE + gw * TILE // 2}, {gy * TILE + gh * TILE // 2})",
                 f'quest_id = "{gate_quest}"',
                 f"size = Vector2({gw * TILE}, {gh * TILE})",
+            ]
+    # Endroits à fouiller, rangés dans SearchSpots.
+    if settings["search"]:
+        lines += ["", '[node name="SearchSpots" type="Node2D" parent="."]']
+        for values in settings["search"]:
+            sx, sy, spot_id, dialogue_id, quest_id = values[:5]
+            required_flag = values[5] if len(values) > 5 else ""
+            lines += [
+                "",
+                f'[node name="{pascal(spot_id)}" parent="SearchSpots" instance=ExtResource("8_search_spot")]',
+                f"position = Vector2({int(sx) * TILE + TILE // 2}, {int(sy) * TILE + TILE // 2})",
+                f'spot_id = "{spot_id}"',
+                f'dialogue_id = "{dialogue_id}"',
+                f'quest_id = "{quest_id}"',
+                f'required_flag = "{required_flag}"',
             ]
     # PNJ : des instances de scenes/characters/npc.tscn, enfants directs de la carte (tri en profondeur).
     for npc_name, nx, ny, frames, dialogue_id, mode, facing, height in settings["npc"]:

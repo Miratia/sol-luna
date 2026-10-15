@@ -6,6 +6,10 @@
 ;spawn=FromHall,30,10,left
 ;door=32,9,1,2,fresco_hall,FromWing
 ;valor_gate=24,8,2,1,ch1_archivist_books
+;npc=Archivist,29,5,archivist,ch1_archives_archivist,conversation,down,42
+;search=20,2,archives_1,ch1_archives_search,ch1_archivist_books,ch1_archives_intro_done
+;search=31,2,archives_2,ch1_archives_search,ch1_archivist_books,ch1_archives_intro_done
+;search=23,5,archives_3,ch1_archives_search,ch1_archivist_books,ch1_archives_intro_done
 ##################################
 #,,O,,PP,,,KK,,,##::B::B:nn:B::B:#
 #,,,,,,,,,,,,,,,##:::::::::::::::#

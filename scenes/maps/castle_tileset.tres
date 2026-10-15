@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dosmle7osqdax" path="res://assets/placeholders/castle_walls.png" id="5_castle_walls"]
 [ext_resource type="Texture2D" uid="uid://b16533saew53r" path="res://assets/tiles/Art/Props/Animation/Flowers_Red.png" id="6_flowers_red"]
 [ext_resource type="Texture2D" uid="uid://hjct5xtusgfq" path="res://assets/tiles/Art/Props/Animation/Flowers_White.png" id="7_flowers_white"]
-[ext_resource type="Texture2D" path="res://assets/placeholders/carpet.png" id="8_carpet"]
+[ext_resource type="Texture2D" uid="uid://83mecuo0l1vs" path="res://assets/placeholders/carpet.png" id="8_carpet"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_floor"]
 texture = ExtResource("1_road")

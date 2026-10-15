@@ -1,0 +1,218 @@
+{
+  "id": "ch1_archives_search",
+  "mode": "conversation",
+  "_note": "Ce qu'on trouve dépend du nombre d'étagères déjà fouillées, pas de l'étagère.",
+  "variants": [
+    {
+      "if": {
+        "quest": "ch1_archivist_books",
+        "state": "active",
+        "count_at_least": 2
+      },
+      "lines": [
+        {
+          "speaker": "Sol",
+          "text": "Here are the others. That should be all of them.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Let's bring them to the archivist.",
+          "crown": null
+        }
+      ],
+      "on_end": {
+        "advance_quest": "ch1_archivist_books"
+      }
+    },
+    {
+      "if": {
+        "quest": "ch1_archivist_books",
+        "state": "active",
+        "count_at_least": 1
+      },
+      "lines": [
+        {
+          "speaker": "Luna",
+          "text": "Sol, wait. What's that?",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "Where?",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Behind these books.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "A crown?",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "It looks familiar.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "There is a pearl in it.",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "Where did you find that, Your Highness?",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "Behind the books.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Do you know who it belonged to?",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "Yes. That crown belonged to Queen Lily.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Mama's?",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "Yes.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "What is special about it?",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "There is an old belief surrounding the crown. The pearl is said to reveal whether someone is being sincere.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "How does it work?",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "When someone speaks sincerely, the pearl glows green. When someone lies knowingly, it turns purple.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "So it can tell when someone is lying?",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "More precisely, it measures sincerity.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "What's the difference?",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "Someone may believe something that isn't true. If they genuinely believe what they are saying, the pearl will still glow green.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "So the crown shows what they believe, not necessarily what is true.",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "Exactly.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "I see.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Mama really had this?",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "She did.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "We should take it with us.",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "Be careful with it. It is an important part of Queen Lily's history.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "We will.",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "Now, have you found all the books?",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "Not yet.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Let's finish the search.",
+          "crown": null
+        }
+      ],
+      "on_end": {
+        "advance_quest": "ch1_archivist_books",
+        "set_flag": "crown_found"
+      }
+    },
+    {
+      "if": {
+        "quest": "ch1_archivist_books",
+        "state": "active"
+      },
+      "lines": [
+        {
+          "speaker": "Luna",
+          "text": "I think these might be the books the archivist mentioned.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "Let's keep looking. There might be more.",
+          "crown": null
+        }
+      ],
+      "on_end": {
+        "advance_quest": "ch1_archivist_books"
+      }
+    }
+  ]
+}

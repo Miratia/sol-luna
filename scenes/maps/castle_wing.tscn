@@ -5,7 +5,9 @@
 [ext_resource type="Script" path="res://scripts/map.gd" id="3_map_script"]
 [ext_resource type="PackedScene" path="res://scenes/maps/door.tscn" id="4_door"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc.tscn" id="5_npc"]
+[ext_resource type="SpriteFrames" path="res://scenes/characters/archivist_frames.tres" id="frames_archivist"]
 [ext_resource type="PackedScene" path="res://scenes/maps/valor_gate.tscn" id="7_valor_gate"]
+[ext_resource type="PackedScene" path="res://scenes/props/search_spot.tscn" id="8_search_spot"]
 [ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="prop_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/props/basket.tscn" id="prop_basket"]
 [ext_resource type="PackedScene" path="res://scenes/props/bookshelf_narrow.tscn" id="prop_bookshelf_narrow"]
@@ -157,3 +159,35 @@ size = Vector2(16, 32)
 position = Vector2(400, 136)
 quest_id = "ch1_archivist_books"
 size = Vector2(32, 16)
+
+[node name="SearchSpots" type="Node2D" parent="."]
+
+[node name="Archives1" parent="SearchSpots" instance=ExtResource("8_search_spot")]
+position = Vector2(328, 40)
+spot_id = "archives_1"
+dialogue_id = "ch1_archives_search"
+quest_id = "ch1_archivist_books"
+required_flag = "ch1_archives_intro_done"
+
+[node name="Archives2" parent="SearchSpots" instance=ExtResource("8_search_spot")]
+position = Vector2(504, 40)
+spot_id = "archives_2"
+dialogue_id = "ch1_archives_search"
+quest_id = "ch1_archivist_books"
+required_flag = "ch1_archives_intro_done"
+
+[node name="Archives3" parent="SearchSpots" instance=ExtResource("8_search_spot")]
+position = Vector2(376, 88)
+spot_id = "archives_3"
+dialogue_id = "ch1_archives_search"
+quest_id = "ch1_archivist_books"
+required_flag = "ch1_archives_intro_done"
+
+[node name="Archivist" parent="." instance=ExtResource("5_npc")]
+position = Vector2(472, 92)
+character_id = "archivist"
+sprite_frames = ExtResource("frames_archivist")
+facing = "down"
+dialogue_id = "ch1_archives_archivist"
+mode = "conversation"
+head_height = 42

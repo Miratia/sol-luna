@@ -22,7 +22,10 @@
       "next": ""
     },
     "ch1_archivist_books": {
-      "objective": "[PLACEHOLDER] Find the archivist's books in the archives",
+      "objective": "[PLACEHOLDER] Search the older shelves in the archives",
+      "goal": 3,
+      "auto_complete": false,
+      "objective_done": "[PLACEHOLDER] Bring the books back to the archivist",
       "required_valor": 15,
       "valor": 15,
       "next": "ch1_kings_summons"

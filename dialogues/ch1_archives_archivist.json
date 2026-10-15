@@ -1,0 +1,208 @@
+{
+  "id": "ch1_archives_archivist",
+  "mode": "conversation",
+  "variants": [
+    {
+      "if": {
+        "flag": "ch1_books_returned"
+      },
+      "lines": [
+        {
+          "speaker": "Archivist",
+          "text": "The king wishes to see you both in the throne room.",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "quest": "ch1_archivist_books",
+        "state": "active",
+        "count_at_least": 3
+      },
+      "lines": [
+        {
+          "speaker": "Sol",
+          "text": "We found the forgotten books.",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "Ah, finally. Let me see.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Are these the ones you were looking for?",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "Yes. These have been sitting untouched for quite some time.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "Why were they forgotten?",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "The archives hold more stories than anyone has time to read.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "So, what should we do with them?",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "Put them here. I will take care of the rest.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "Alright.",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "Thank you, both of you. You have been a great help today.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "You're welcome.",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "Oh, one more thing. A guard came by while you were searching.",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "The king wishes to see you both in the throne room.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Then we should not keep him waiting.",
+          "crown": null
+        }
+      ],
+      "on_end": {
+        "complete_quest": "ch1_archivist_books",
+        "set_flag": "ch1_books_returned"
+      }
+    },
+    {
+      "if": {
+        "flag": "ch1_archives_intro_done"
+      },
+      "lines": [
+        {
+          "speaker": "Archivist",
+          "text": "Take your time. And be careful with the older books. Some of them are very fragile.",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "quest": "ch1_archivist_books",
+        "state": "active"
+      },
+      "lines": [
+        {
+          "speaker": "Luna",
+          "text": "There are so many books.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "And we are supposed to find the forgotten ones.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "The archivist could have been a little more specific.",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "Ah, you're here.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "We came for the books you asked us to find.",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "Good. They are somewhere on the older shelves.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Somewhere?",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "I have not had time to organise that section properly.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "So we are looking for books that you don't know where you put?",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "I know they are here. That's enough of a start.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "We will find them.",
+          "crown": null
+        },
+        {
+          "speaker": "Archivist",
+          "text": "Take your time. And be careful with the older books. Some of them are very fragile.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Understood.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "Let's split up.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Good idea. We will find them faster that way.",
+          "crown": null
+        }
+      ],
+      "on_end": {
+        "set_flag": "ch1_archives_intro_done"
+      }
+    },
+    {
+      "lines": [
+        {
+          "speaker": "Archivist",
+          "text": "Take your time. And be careful with the older books. Some of them are very fragile.",
+          "crown": null
+        }
+      ]
+    }
+  ]
+}
