@@ -1,26 +1,61 @@
 {
   "villager": {
-    "name": "Villager"
+    "name": "Villager",
+    "portrait": "res://assets/characters/portraits/villager.png"
   },
   "baker": {
-    "name": "Baker"
+    "name": "Baker",
+    "portrait": "res://assets/characters/portraits/villager.png"
   },
   "archivist": {
-    "name": "Archivist"
+    "name": "Archivist",
+    "portrait": "res://assets/characters/portraits/archivist.png"
   },
   "blacksmith": {
-    "name": "Blacksmith"
+    "name": "Blacksmith",
+    "portrait": "res://assets/characters/portraits/blacksmith.png"
   },
   "lily": {
-    "name": "Queen Lily"
+    "name": "Queen Lily",
+    "portrait": "res://assets/characters/portraits/lily.png"
   },
   "auberon": {
-    "name": "Auberon"
+    "name": "Auberon",
+    "portrait": "res://assets/characters/portraits/auberon.png"
   },
   "florist": {
-    "name": "Florist"
+    "name": "Florist",
+    "portrait": "res://assets/characters/portraits/villager.png"
   },
   "little_boy": {
     "name": "Little boy"
+  },
+  "sol": {
+    "name": "Sol",
+    "portrait": "res://assets/characters/portraits/sol.png"
+  },
+  "luna": {
+    "name": "Luna",
+    "portrait": "res://assets/characters/portraits/luna.png"
+  },
+  "cook": {
+    "name": "Cook",
+    "portrait": "res://assets/characters/portraits/cook.png"
+  },
+  "sage_1": {
+    "name": "Sage 1",
+    "portrait": "res://assets/characters/portraits/sage_1.png"
+  },
+  "sage_2": {
+    "name": "Sage 2",
+    "portrait": "res://assets/characters/portraits/sage_2.png"
+  },
+  "soldier": {
+    "name": "Soldier",
+    "portrait": "res://assets/characters/portraits/soldier.png"
+  },
+  "agatha": {
+    "name": "Agatha",
+    "portrait": "res://assets/characters/portraits/agatha.png"
   }
 }

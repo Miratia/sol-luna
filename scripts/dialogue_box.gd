@@ -1,5 +1,6 @@
-# Boîte de conversation en bas de l'écran : le nom de celui qui parle dans l'onglet,
-# le texte qui s'écrit lettre par lettre, et une petite flèche quand on peut continuer.
+# Boîte de conversation en bas de l'écran : le portrait de celui qui parle à gauche (s'il en a un,
+# voir "portrait" dans characters.json), son nom dans l'onglet, le texte qui s'écrit lettre par
+# lettre, et une petite flèche quand on peut continuer.
 #   Touche d'action : afficher tout le texte d'un coup, puis passer à la réplique suivante.
 extends Control
 
@@ -19,9 +20,12 @@ var shown_letters: float = 0.0
 # ne fasse aussi passer la première réplique.
 var ignore_input: bool = true
 
-@onready var name_label: Label = $Box/Name
-@onready var text_label: Label = $Box/Text
-@onready var next_arrow: TextureRect = $Box/NextArrow
+@onready var portrait_frame: TextureRect = $Area/PortraitFrame
+@onready var portrait: TextureRect = $Area/PortraitFrame/Portrait
+@onready var box: NinePatchRect = $Area/Box
+@onready var name_label: Label = $Area/Box/Name
+@onready var text_label: Label = $Area/Box/Text
+@onready var next_arrow: TextureRect = $Area/Box/NextArrow
 
 
 func show_lines(new_lines: Array) -> void:
@@ -34,7 +38,9 @@ func show_lines(new_lines: Array) -> void:
 
 func _show_line(index: int) -> void:
 	current = index
-	name_label.text = lines[index].get("speaker", "")
+	var speaker: String = lines[index].get("speaker", "")
+	name_label.text = speaker
+	_show_portrait(Dialogue.get_portrait(speaker))
 	text_label.text = lines[index].get("text", "")
 	# visible_characters = nombre de lettres visibles : on commence à 0 et on augmente petit à petit.
 	shown_letters = 0.0
@@ -64,6 +70,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		_show_line(current + 1)
 	else:
 		finished.emit()
+
+
+# Affiche le portrait à gauche de la boîte. Sans portrait, le cadre disparaît et la boîte
+# reprend toute la largeur (46 pixels de plus à gauche).
+func _show_portrait(texture: Texture2D) -> void:
+	portrait.texture = texture
+	portrait_frame.visible = texture != null
+	var left := 46.0 if texture != null else 0.0
+	box.position.x = left
+	box.size.x = 300.0 - left
+	text_label.size.x = box.size.x - 16.0
+	next_arrow.position.x = box.size.x - 14.0
 
 
 func _is_line_complete() -> bool:

@@ -11,6 +11,7 @@
 #   quest_icon.png          parchemin du bouton des objectifs (copie de Ninja Adventure, CC0)
 #   particles/*.png         particules : pétale, braise, poussière, pluie, feuille, gouttelette
 #   shadow.png              ombre sous les pieds des personnages (18 x 6, noir transparent)
+#   dialog/portrait_frame.png  cadre du portrait dans la boîte de dialogue (42 x 42)
 import shutil
 from pathlib import Path
 
@@ -118,8 +119,31 @@ SHADOW = [
 SHADOW_PALETTE = {".": CLEAR, "e": (0, 0, 0, 60), "o": (0, 0, 0, 110)}
 
 
+def portrait_frame(size=42):
+    # Cadre du portrait, dans le style de la boîte de dialogue : contour foncé, bordure orange
+    # avec une ombre brune en bas, fond crème. Coins arrondis d'un pixel.
+    img = Image.new("RGBA", (size, size), CLEAR)
+    last = size - 1
+    for y in range(size):
+        for x in range(size):
+            edge = min(x, y, last - x, last - y)
+            corner = (x in (0, last)) and (y in (0, last))
+            if corner:
+                continue
+            if edge == 0:
+                color = OUTLINE
+            elif edge <= 2:
+                color = BROWN if y >= last - 2 else ORANGE
+            else:
+                color = CREAM
+            img.putpixel((x, y), color)
+    return img
+
+
 def main():
     make_particles()
+    OUT.mkdir(parents=True, exist_ok=True)
+    portrait_frame().save(OUT / "portrait_frame.png")
     draw(SHADOW, SHADOW_PALETTE).save(OUT.parent / "shadow.png")
     print("Créé : assets/ui/shadow.png")
     OUT.mkdir(parents=True, exist_ok=True)

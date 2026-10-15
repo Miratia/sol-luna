@@ -37,6 +37,16 @@ func get_character_name(character_id: String) -> String:
 	return characters.get(character_id, {}).get("name", "")
 
 
+# Renvoie le portrait (une image) du personnage dont le nom affiché est "speaker" (ex. "Archivist"),
+# ou null s'il n'a pas de portrait dans characters.json.
+func get_portrait(speaker: String) -> Texture2D:
+	for character_id in characters:
+		var character: Dictionary = characters[character_id]
+		if character.get("name", "") == speaker and character.get("portrait", "") != "":
+			return load(character["portrait"])
+	return null
+
+
 # Lit dialogues/<dialogue_id>.json et renvoie son contenu (un dictionnaire), ou {} en cas de problème.
 func load_dialogue(dialogue_id: String) -> Dictionary:
 	var path := DIALOGUES_FOLDER + dialogue_id + ".json"
