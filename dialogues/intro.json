@@ -3,6 +3,13 @@
   "auto_advance_seconds": 4.0,
   "opening_color": "#ffffff",
   "opening_fade_seconds": 2.0,
+  "music": {
+    "_note": "The Village Watch (musique de l'équipe, faite avec Suno), 1 min 40 : toute la cinématique.",
+    "file": "res://assets/audio/music/the_village_watch.mp3",
+    "start_tableau": 1,
+    "fade_in_seconds": 2.0,
+    "volume_db": -4.0
+  },
   "_note": "Storyboard de l'équipe : 15 tableaux en 4 actes (pas de nom d'acte à l'écran, passage par le noir à chaque début d'acte). Textes anglais = traduction proposée, à valider. Images : tableaux 1 à 11 de l'équipe (assets/cinematic/, voir tools/convert_cinematic.py), 12 à 15 encore provisoires.",
   "tableaux": [
     {

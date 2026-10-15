@@ -34,6 +34,13 @@ var auto_advance_seconds: float = 3.0
 # Ouverture : couleur de départ de l'écran (blanc par défaut) et durée du fondu vers le premier tableau.
 var opening_color: Color = Color.WHITE
 var opening_fade_seconds: float = 2.0
+# Musique (réglages "music" dans intro.json) : le lecteur, le fichier, le tableau où elle démarre
+# (numéroté à partir de 1, comme les notes du JSON), la durée du fondu d'arrivée et le volume.
+var music_player: AudioStreamPlayer = null
+var music_file: String = ""
+var music_start_tableau: int = 1
+var music_fade_in_seconds: float = 2.0
+var music_volume_db: float = 0.0
 var tableau_index: int = -1
 var caption_index: int = 0
 var captions: Array = []
@@ -88,6 +95,11 @@ func _load() -> void:
 		auto_advance_seconds = float(data.get("auto_advance_seconds", 3.0))
 		opening_color = Color(data.get("opening_color", "#ffffff"))
 		opening_fade_seconds = float(data.get("opening_fade_seconds", 2.0))
+		var music: Dictionary = data.get("music", {})
+		music_file = music.get("file", "")
+		music_start_tableau = int(music.get("start_tableau", 1))
+		music_fade_in_seconds = float(music.get("fade_in_seconds", 2.0))
+		music_volume_db = float(music.get("volume_db", 0.0))
 
 
 # Godot appelle _process() à chaque image ("delta" = temps écoulé depuis la précédente).
@@ -162,6 +174,8 @@ func _go_to_tableau(index: int) -> void:
 func _build_view(index: int, crossfade: bool = false) -> void:
 	tableau_index = index
 	var tableau: Dictionary = tableaux[index]
+	if index + 1 >= music_start_tableau:
+		_start_music()
 	captions = tableau.get("captions", [])
 	if captions.is_empty():
 		captions = [""]   # tableau sans texte : un "texte vide" qui dure le temps d'attente
@@ -321,7 +335,25 @@ func _to_vector(values: Array) -> Vector2:
 # Fin de la cinématique : on passe à l'écran de choix (avec le fondu du gestionnaire Game).
 func finish() -> void:
 	is_busy = true
+	# La musique s'éteint en fondu pendant que l'écran passe au noir (sinon elle serait coupée net).
+	if music_player != null:
+		var fade := create_tween()
+		fade.tween_property(music_player, "volume_db", -60.0, Game.FADE_DURATION)
 	Game.change_map(NEXT_SCENE, "")
+
+
+# Lance la musique en fondu (une seule fois, au tableau prévu dans intro.json).
+func _start_music() -> void:
+	if music_player != null or music_file == "":
+		return
+	music_player = AudioStreamPlayer.new()
+	music_player.stream = load(music_file)
+	# Le fondu d'arrivée part d'un volume presque nul (-60 dB) jusqu'au volume choisi.
+	music_player.volume_db = -60.0
+	add_child(music_player)
+	music_player.play()
+	var fade := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	fade.tween_property(music_player, "volume_db", music_volume_db, music_fade_in_seconds)
 
 
 # Quand la cinématique disparaît (changement de scène), on remet le réglage habituel du jeu.
