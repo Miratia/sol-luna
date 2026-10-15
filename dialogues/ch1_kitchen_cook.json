@@ -1,0 +1,94 @@
+{
+  "id": "ch1_kitchen_cook",
+  "mode": "conversation",
+  "variants": [
+    {
+      "if": {
+        "quest": "ch1_cook_request",
+        "state": "active"
+      },
+      "lines": [
+        {
+          "speaker": "Cook",
+          "text": "You two are leaving already?",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "Yes. Father told us to accompany the Raid.",
+          "crown": null
+        },
+        {
+          "speaker": "Cook",
+          "text": "Then, before you go, could you bring me some cyrthantus?",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Cyrthantus?",
+          "crown": null
+        },
+        {
+          "speaker": "Cook",
+          "text": "Yes. I need it for the kitchen.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "Where can we find it?",
+          "crown": null
+        },
+        {
+          "speaker": "Cook",
+          "text": "Bring some back if you come across it.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Alright. We will try.",
+          "crown": null
+        },
+        {
+          "speaker": "Cook",
+          "text": "Be careful out there.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "We will.",
+          "crown": null
+        }
+      ],
+      "on_end": {
+        "complete_quest": "ch1_cook_request"
+      }
+    },
+    {
+      "if": {
+        "quest": "ch5_cyrthantus",
+        "state": "active"
+      },
+      "lines": [
+        {
+          "speaker": "Cook",
+          "text": "Bring some back if you come across it.",
+          "crown": null
+        },
+        {
+          "speaker": "Cook",
+          "text": "Be careful out there.",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "speaker": "Cook",
+          "text": "[PLACEHOLDER] Not now, the kitchen is busy.",
+          "crown": null
+        }
+      ]
+    }
+  ]
+}

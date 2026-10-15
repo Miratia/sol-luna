@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/maps/door.tscn" id="4_door"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc.tscn" id="5_npc"]
 [ext_resource type="SpriteFrames" path="res://scenes/characters/archivist_frames.tres" id="frames_archivist"]
+[ext_resource type="SpriteFrames" path="res://scenes/characters/cook_frames.tres" id="frames_cook"]
 [ext_resource type="PackedScene" path="res://scenes/maps/valor_gate.tscn" id="7_valor_gate"]
 [ext_resource type="PackedScene" path="res://scenes/props/search_spot.tscn" id="8_search_spot"]
 [ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="prop_barrel"]
@@ -182,6 +183,15 @@ spot_id = "archives_3"
 dialogue_id = "ch1_archives_search"
 quest_id = "ch1_archivist_books"
 required_flag = "ch1_archives_intro_done"
+
+[node name="Cook" parent="." instance=ExtResource("5_npc")]
+position = Vector2(88, 60)
+character_id = "cook"
+sprite_frames = ExtResource("frames_cook")
+facing = "down"
+dialogue_id = "ch1_kitchen_cook"
+mode = "conversation"
+head_height = 42
 
 [node name="Archivist" parent="." instance=ExtResource("5_npc")]
 position = Vector2(472, 92)

@@ -6,6 +6,7 @@
 ;spawn=FromHall,30,10,left
 ;door=32,9,1,2,fresco_hall,FromWing
 ;valor_gate=24,8,2,1,ch1_archivist_books
+;npc=Cook,5,3,cook,ch1_kitchen_cook,conversation,down,42
 ;npc=Archivist,29,5,archivist,ch1_archives_archivist,conversation,down,42
 ;search=20,2,archives_1,ch1_archives_search,ch1_archivist_books,ch1_archives_intro_done
 ;search=31,2,archives_2,ch1_archives_search,ch1_archivist_books,ch1_archives_intro_done

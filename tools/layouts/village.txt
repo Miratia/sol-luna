@@ -3,6 +3,7 @@
 ;ambient=#f2ebe0
 ;spawn=FromCourtyard,23,3,down
 ;door=22,0,4,1,courtyard,FromVillage
+;npc=Blacksmith,39,22,blacksmith,ch1_forge_blacksmith,conversation,down,42
 vgvgvgvgvgvgvgvgvgvgvg....vgvgvgvgvgvgvgvgvgvgvg
 vggggegggggggggggggggg....ggggggggggggyggggggggv
 vggggggggggggggggggggg....gggggggggggggggggggggv

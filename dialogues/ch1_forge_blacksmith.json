@@ -1,0 +1,200 @@
+{
+  "id": "ch1_forge_blacksmith",
+  "mode": "conversation",
+  "variants": [
+    {
+      "if": {
+        "quest": "ch1_forge",
+        "state": "done"
+      },
+      "lines": [
+        {
+          "speaker": "Blacksmith",
+          "text": "You're welcome. Now, be careful around the forge.",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "quest": "ch1_forge",
+        "state": "active"
+      },
+      "lines": [
+        {
+          "speaker": "Luna",
+          "text": "It's much hotter here than I expected.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "That's a forge for you.",
+          "crown": null
+        },
+        {
+          "speaker": "Blacksmith",
+          "text": "There you are. Your swords are almost ready.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "Great. How long will it take?",
+          "crown": null
+        },
+        {
+          "speaker": "Blacksmith",
+          "text": "Just a moment. I only need to finish a few things.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "We will wait.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "It's really hot.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "You said that already.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "And it's still true.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "Wait... what's happening to your arm?",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "My arm?",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "What?",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "The mark. It's... running.",
+          "crown": null
+        },
+        {
+          "speaker": "Blacksmith",
+          "text": "Hmm?",
+          "crown": null
+        },
+        {
+          "speaker": "Blacksmith",
+          "text": "Ah. Cider ink.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Cider ink?",
+          "crown": null
+        },
+        {
+          "speaker": "Blacksmith",
+          "text": "Yes. Heat makes it melt.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "So that's why it's smudging?",
+          "crown": null
+        },
+        {
+          "speaker": "Blacksmith",
+          "text": "Exactly. Nothing to worry about. Just keep your arm away from the fire.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Right...",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "Strange.",
+          "crown": null
+        },
+        {
+          "speaker": "Blacksmith",
+          "text": "Your swords are ready.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Thank you.",
+          "crown": null
+        },
+        {
+          "speaker": "Blacksmith",
+          "text": "You're welcome. Now, be careful around the forge.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "We will.",
+          "crown": null
+        },
+        {
+          "speaker": "Blacksmith",
+          "text": "Oh, before you go. The cook came by this morning.",
+          "crown": null
+        },
+        {
+          "speaker": "Blacksmith",
+          "text": "She has one last request for you before you leave.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Then we will go and see her.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "At least that's done.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "We have our swords.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Now let's see what the cook needs.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "To the kitchen, then.",
+          "crown": null
+        }
+      ],
+      "on_end": {
+        "complete_quest": "ch1_forge",
+        "set_flag": "has_swords"
+      }
+    },
+    {
+      "lines": [
+        {
+          "speaker": "Blacksmith",
+          "text": "[PLACEHOLDER] Your swords are not ready yet. Come back later.",
+          "crown": null
+        }
+      ]
+    }
+  ]
+}

@@ -42,9 +42,9 @@
       "next": "ch1_cook_request"
     },
     "ch1_cook_request": {
-      "objective": "[PLACEHOLDER] Go and see the cook",
+      "objective": "[PLACEHOLDER] Go and see the cook in the kitchen",
       "valor": 15,
-      "next": ""
+      "next": "ch5_cyrthantus"
     },
     "ch5_cyrthantus": {
       "objective": "[PLACEHOLDER] Bring some cyrthantus back to the cook",

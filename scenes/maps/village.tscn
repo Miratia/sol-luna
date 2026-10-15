@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/map.gd" id="3_map_script"]
 [ext_resource type="PackedScene" path="res://scenes/maps/door.tscn" id="4_door"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc.tscn" id="5_npc"]
+[ext_resource type="SpriteFrames" path="res://scenes/characters/blacksmith_frames.tres" id="frames_blacksmith"]
 [ext_resource type="Script" path="res://scripts/ambient_particles.gd" id="6_ambient_particles"]
 [ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="prop_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/props/bench.tscn" id="prop_bench"]
@@ -418,6 +419,15 @@ position = Vector2(384, 8)
 target_map = "res://scenes/maps/courtyard.tscn"
 target_spawn = "FromVillage"
 size = Vector2(64, 16)
+
+[node name="Blacksmith" parent="." instance=ExtResource("5_npc")]
+position = Vector2(632, 364)
+character_id = "blacksmith"
+sprite_frames = ExtResource("frames_blacksmith")
+facing = "down"
+dialogue_id = "ch1_forge_blacksmith"
+mode = "conversation"
+head_height = 42
 
 [node name="AmbientLeaves" type="CPUParticles2D" parent="."]
 position = Vector2(384, 288)

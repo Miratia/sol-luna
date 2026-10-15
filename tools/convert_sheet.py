@@ -1,7 +1,7 @@
 # Convertit une planche de personnage (générée sur fond magenta) au format du jeu.
 #
 # Utilisation (depuis le dossier du projet) :
-#   python tools/convert_sheet.py <planche_source.png> <sortie.png> [hauteur]
+#   python tools/convert_sheet.py <planche_source.png> <sortie.png> [hauteur] [--inverser]
 # Exemple :
 #   python tools/convert_sheet.py assets/characters/sources/sol/sol_walk1.png assets/characters/sol_walk_40x48.png 36
 #
@@ -11,6 +11,8 @@
 # Sortie : cases de 40 x 48 px, lignes dans l'ordre du jeu (gauche, droite, haut, bas).
 #   - Marche : 4 colonnes x 4 lignes. Attente : 1 colonne x 4 lignes.
 # Hauteur : taille du personnage en pixels dans le jeu (36 pour les jumeaux, par défaut).
+# --inverser : à ajouter si, sur la planche, la ligne "gauche" et la ligne "droite" sont échangées.
+# Planche de marche carrée dont les rangées se touchent : elle est découpée en 4 bandes égales.
 #
 # Ce que fait le programme pour chaque personnage de la planche :
 #   1. retire le fond magenta (et les bords teintés de magenta) ;
@@ -59,17 +61,31 @@ def remove_magenta(path):
     return Image.fromarray(rgba, "RGBA"), character
 
 
-def convert(src, dst, target_height=36):
+def convert(src, dst, target_height=36, swap_left_right=False):
     img, mask = remove_magenta(src)
     cols = segments(mask.sum(0) > 2)
     rows = segments(mask.sum(1) > 2)
+    # Planche de marche carrée dont les rangées se touchent presque (on n'en trouve pas 4) :
+    # on la découpe en 4 bandes égales (chaque personnage est ensuite recadré au plus juste).
+    height, width = mask.shape
+    equal_bands = len(rows) != 4 and abs(height - width) < width * 0.1
+    if equal_bands:
+        rows = [(i * height // 4, (i + 1) * height // 4 - 1) for i in range(4)]
     if len(cols) != 4 or len(rows) not in (1, 4):
         sys.exit(f"Grille non reconnue dans {src} : {len(cols)} colonnes, {len(rows)} lignes")
 
     crops = {}
     for r, (y0, y1) in enumerate(rows):
         for c, (x0, x1) in enumerate(cols):
-            box = img.crop((x0, y0, x1 + 1, y1 + 1)).getchannel("A").getbbox()
+            cell = img.crop((x0, y0, x1 + 1, y1 + 1))
+            if equal_bands:
+                # Bandes égales : un morceau du personnage voisin (chapeau, pieds) peut dépasser dans la case.
+                # On ne garde que la plus grande bande verticale pleine : le personnage de la case.
+                filled = np.asarray(cell.getchannel("A")).sum(1) > 0
+                top, bottom = max(segments(filled, min_len=1, min_gap=2), key=lambda seg: seg[1] - seg[0])
+                cell = cell.crop((0, top, cell.width, bottom + 1))
+                y0 += top
+            box = cell.getchannel("A").getbbox()
             crops[(r, c)] = img.crop((x0 + box[0], y0 + box[1], x0 + box[2], y0 + box[3]))
 
     scale = target_height / max(crop.height for crop in crops.values())
@@ -87,6 +103,9 @@ def convert(src, dst, target_height=36):
         left = min(max(round(CELL_W / 2 - head_x), 0), CELL_W - w)
         top = FEET_Y + 1 - h
         direction = c if is_idle else r
+        # Planche dont la gauche et la droite sont dans l'autre ordre (option --inverser) : on les échange.
+        if swap_left_right and direction in (2, 3):
+            direction = 5 - direction
         column = 0 if is_idle else c
         out.alpha_composite(small, (column * CELL_W + left, SRC_TO_DST_ROW[direction] * CELL_H + top))
     out.save(dst)
@@ -94,6 +113,7 @@ def convert(src, dst, target_height=36):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (3, 4):
-        sys.exit("Utilisation : python tools/convert_sheet.py <source.png> <sortie.png> [hauteur]")
-    convert(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) == 4 else 36)
+    args = [a for a in sys.argv[1:] if a != "--inverser"]
+    if len(args) not in (2, 3):
+        sys.exit("Utilisation : python tools/convert_sheet.py <source.png> <sortie.png> [hauteur] [--inverser]")
+    convert(args[0], args[1], int(args[2]) if len(args) == 3 else 36, "--inverser" in sys.argv)
