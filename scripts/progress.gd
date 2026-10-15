@@ -1,7 +1,9 @@
 # Gestionnaire de progression : il retient ce que le joueur a fait pendant la partie.
 # C'est un autoload : on l'appelle "Progress" partout dans le code.
 #   - l'état de chaque quête : pas commencée, en cours (avec un compteur), terminée ;
-#   - des "drapeaux" : de petites informations, par exemple "la couronne est trouvée".
+#   - des "drapeaux" : de petites informations, par exemple "la couronne est trouvée" ;
+#   - la jauge de valeur ("Valor") : des points gagnés avec les quêtes, certains dialogues et
+#     les objets ramassés. À la fin, il en faut au moins "threshold" (voir quests.json).
 # Rien n'est enregistré sur le disque (pas de sauvegarde dans la démo) : tout repart de zéro
 # quand on relance le jeu.
 extends Node
@@ -10,9 +12,12 @@ extends Node
 signal quests_changed
 # Signal envoyé quand une quête est terminée.
 signal quest_completed(quest_id: String)
+# Signal envoyé quand la jauge de valeur change ("amount" = points gagnés, ex. 15).
+signal valor_changed(amount: int)
 
 const QUESTS_FILE := "res://dialogues/quests.json"
 const QUEST_HUD_SCENE := preload("res://scenes/ui/quest_hud.tscn")
+const VALOR_BAR_SCENE := preload("res://scenes/ui/valor_bar.tscn")
 
 # Les trois états possibles d'une quête.
 const NOT_STARTED := "not_started"
@@ -29,6 +34,11 @@ var quest_states: Dictionary = {}
 var quest_counts: Dictionary = {}
 # Drapeaux : nom -> valeur.
 var flags: Dictionary = {}
+# Jauge de valeur : points actuels, maximum, seuil à atteindre à la fin, points par objet ramassé.
+var valor: int = 0
+var valor_max: int = 100
+var valor_threshold: int = 70
+var valor_per_pickup: int = 2
 
 
 func _ready() -> void:
@@ -40,11 +50,16 @@ func _ready() -> void:
 		if data is Dictionary:
 			quest_definitions = data.get("quests", {})
 			ui_texts = data.get("ui", {})
+			var valor_settings: Dictionary = data.get("valor", {})
+			valor_max = int(valor_settings.get("max", 100))
+			valor_threshold = int(valor_settings.get("threshold", 70))
+			valor_per_pickup = int(valor_settings.get("pickup", 2))
 	# L'objectif affiché à l'écran, sur un calque au-dessus du jeu (sous les dialogues).
 	var layer := CanvasLayer.new()
 	layer.layer = 40
 	add_child(layer)
 	layer.add_child(QUEST_HUD_SCENE.instantiate())
+	layer.add_child(VALOR_BAR_SCENE.instantiate())
 
 
 # ---------- Quêtes ----------
@@ -88,6 +103,8 @@ func complete_quest(quest_id: String) -> void:
 		return
 	quest_states[quest_id] = DONE
 	quest_completed.emit(quest_id)
+	# Chaque quête terminée rapporte des points de valeur ("valor" dans quests.json).
+	add_valor(int(quest_definitions.get(quest_id, {}).get("valor", 0)))
 	var next_quest: String = quest_definitions.get(quest_id, {}).get("next", "")
 	if next_quest != "":
 		start_quest(next_quest)
@@ -120,6 +137,21 @@ func get_objective_text(quest_id: String) -> String:
 	return text
 
 
+# ---------- Jauge de valeur ----------
+
+# Ajoute des points à la jauge (sans dépasser le maximum).
+func add_valor(amount: int) -> void:
+	if amount == 0:
+		return
+	valor = clampi(valor + amount, 0, valor_max)
+	valor_changed.emit(amount)
+
+
+# Vrai si la jauge a atteint le seuil demandé pour la fin.
+func has_enough_valor() -> bool:
+	return valor >= valor_threshold
+
+
 # ---------- Drapeaux ----------
 
 func set_flag(flag_name: String, value: Variant = true) -> void:
@@ -133,6 +165,7 @@ func get_flag(flag_name: String, default: Variant = false) -> Variant:
 # ---------- Touches de test (uniquement quand on lance le jeu depuis Godot) ----------
 # Touches 1, 2, 3 de la rangée du haut (sur un clavier AZERTY : &, é, ") :
 #   1 : commencer la première quête   2 : faire avancer la quête en cours   3 : la terminer
+#   4 : +5 points de valeur
 # On utilise la POSITION de la touche (physical_keycode), comme pour ZQSD.
 # (Pas F1-F3 : l'éditeur Godot et beaucoup d'ordinateurs portables les utilisent déjà.)
 func _unhandled_input(event: InputEvent) -> void:
@@ -148,3 +181,5 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_3:
 			if not active.is_empty():
 				complete_quest(active[0])
+		KEY_4:
+			add_valor(5)
