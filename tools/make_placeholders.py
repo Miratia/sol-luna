@@ -107,6 +107,47 @@ def make_castle_walls():
     print(f"Créé : {WALLS_OUT}")
 
 
+# ---------- Tapis rouge à motifs ----------
+# Comme les murs : 16 versions, une par combinaison de voisins (haut*1 + droite*2 + bas*4 + gauche*8),
+# où chaque direction vaut 1 si la case voisine est aussi du tapis. Bordure dorée sur les bords libres,
+# petit losange doré au centre de chaque case. Image : 4 x 4 tuiles (version n en colonne n % 4, ligne n // 4).
+CARPET_OUT = Path("assets/placeholders/carpet.png")
+CARPET_RED = (150, 30, 40)
+CARPET_DARK = (105, 18, 28)
+CARPET_GOLD = (215, 170, 70)
+
+
+def carpet_tile(d, x0, y0, mask):
+    up, right, down, left = (mask & 1, mask & 2, mask & 4, mask & 8)
+    d.rectangle([x0, y0, x0 + 15, y0 + 15], fill=CARPET_RED)
+    # Losange doré au centre, avec un point foncé au milieu.
+    for dx, dy in ((7, 5), (6, 6), (8, 6), (5, 7), (9, 7), (6, 8), (8, 8), (7, 9)):
+        d.point((x0 + dx, y0 + dy + 1), fill=CARPET_GOLD)
+    d.point((x0 + 7, y0 + 8), fill=CARPET_DARK)
+    # Bords libres : un liseré foncé au bord, puis un filet doré deux pixels plus loin.
+    if not up:
+        d.line([x0, y0, x0 + 15, y0], fill=CARPET_DARK)
+        d.line([x0, y0 + 2, x0 + 15, y0 + 2], fill=CARPET_GOLD)
+    if not down:
+        d.line([x0, y0 + 15, x0 + 15, y0 + 15], fill=CARPET_DARK)
+        d.line([x0, y0 + 13, x0 + 15, y0 + 13], fill=CARPET_GOLD)
+    if not left:
+        d.line([x0, y0, x0, y0 + 15], fill=CARPET_DARK)
+        d.line([x0 + 2, y0 + (2 if not up else 0), x0 + 2, y0 + (13 if not down else 15)], fill=CARPET_GOLD)
+    if not right:
+        d.line([x0 + 15, y0, x0 + 15, y0 + 15], fill=CARPET_DARK)
+        d.line([x0 + 13, y0 + (2 if not up else 0), x0 + 13, y0 + (13 if not down else 15)], fill=CARPET_GOLD)
+
+
+def make_carpet():
+    img = Image.new("RGBA", (TILE * 4, TILE * 4), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for mask in range(16):
+        carpet_tile(d, (mask % 4) * TILE, (mask // 4) * TILE, mask)
+    img.save(CARPET_OUT)
+    print(f"Créé : {CARPET_OUT}")
+
+
 # ---------- Trône provisoire (24 x 32), à remplacer par un vrai sprite ----------
 THRONE_OUT = Path("assets/placeholders/throne.png")
 THRONE = [
@@ -323,6 +364,7 @@ def make_intro_layers():
 def main():
     make_intro_layers()
     make_castle_walls()
+    make_carpet()
     make_throne()
     make_big_door()
     make_fountain()

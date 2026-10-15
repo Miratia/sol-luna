@@ -25,6 +25,8 @@
 #   i fleur rouge   q fleur blanche   (1 case)
 #   A portail de la muraille (5 cases de large, on passe entre les piliers)
 #   Y trône      D grande porte (4 cases de large, la lettre sur la 2e case ; sans collision : ajouter une ligne ;door=)
+#   H fresque de la légende (10 x 3 cases ; la lettre sur la 5e case de la rangée du bas, les autres en "F")
+#   J barrière de musée (8 cases de large ; la lettre sur la 4e case)
 # Les lignes qui commencent par ";" sont des réglages (cases comptées en partant de 0) :
 #   ;start=20,21                    case où le joueur apparaît au lancement de la carte
 #   ;floor_b=bricks_yellow / ;floor_c=medallion_green : sols des lettres "," et ":" (une carte peut
@@ -62,6 +64,7 @@ SOURCE_INTERIOR = 3      # assets/tiles_ninja/interior_floor.png (Ninja Adventur
 SOURCE_WALLS = 4         # assets/placeholders/castle_walls.png (16 versions de mur, voir make_placeholders.py)
 SOURCE_FLOWERS_RED = 5   # Flowers_Red.png du pack (tuiles animées, 8 images)
 SOURCE_FLOWERS_WHITE = 6 # Flowers_White.png du pack
+SOURCE_CARPET = 7        # assets/placeholders/carpet.png (16 versions du tapis à motifs, voir make_placeholders.py)
 
 # Les tuiles "pleines" du pack, utilisées en alternance pour un sol moins répétitif.
 FLOOR_VARIANTS = [(0, 8), (1, 8), (2, 8), (0, 9), (1, 9), (2, 9)]
@@ -122,6 +125,7 @@ PROPS = {
     "1": "house_small", "2": "house_wide", "3": "house_big", "4": "house_purple", "V": "well",
     "A": "city_gate",
     "t": "tree_round", "r": "tree_tall", "v": "bush", "j": "bush_small", "G": "sign", "U": "fountain",
+    "H": "fresco", "J": "museum_rope",
 }
 
 
@@ -170,6 +174,15 @@ def build(layout_path, out_path):
     def is_wall(x, y):
         return 0 <= y < len(rows) and 0 <= x < len(rows[y]) and rows[y][x] in WALL_LETTERS
 
+    def is_carpet(x, y):
+        # Tapis, ou objet posé sur le tapis (le tapis continue sous l'objet, sans bordure).
+        if not (0 <= y < len(rows) and 0 <= x < len(rows[y])):
+            return False
+        char = rows[y][x]
+        if char in PROPS:
+            char = ground_around(rows, x, y)
+        return char == "R"
+
     cells = {name: [] for name in LAYERS}
     props = []  # (scène, x, y)
     for y, row in enumerate(rows):
@@ -205,6 +218,10 @@ def build(layout_path, out_path):
                 # Mur : on choisit la version qui se raccorde aux murs voisins (haut, droite, bas, gauche).
                 mask = is_wall(x, y - 1) * 1 + is_wall(x + 1, y) * 2 + is_wall(x, y + 1) * 4 + is_wall(x - 1, y) * 8
                 source, atlas = SOURCE_WALLS, (mask % 4, mask // 4)
+            elif char == "R":
+                # Tapis : on choisit la version dont la bordure dorée suit les bords libres du tapis.
+                mask = is_carpet(x, y - 1) * 1 + is_carpet(x + 1, y) * 2 + is_carpet(x, y + 1) * 4 + is_carpet(x - 1, y) * 8
+                source, atlas = SOURCE_CARPET, (mask % 4, mask // 4)
             elif char in floors and floors[char] in FLOOR_PATTERNS:
                 px, py, pw, ph = FLOOR_PATTERNS[floors[char]]
                 source, atlas = SOURCE_INTERIOR, (px + x % pw, py + y % ph)
