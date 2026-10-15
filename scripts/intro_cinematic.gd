@@ -9,7 +9,8 @@
 #     "dust" (poussière dorée), "rain" (pluie). On peut en mettre plusieurs : ["dust", "petals"].
 # À la fin : le titre du jeu (carton "game_title" de dialogues/titles.json), puis l'écran de choix.
 # Espace / Entrée : afficher tout le texte, puis passer à la suite.  Échap : passer la cinématique.
-# Sans appui, la suite arrive toute seule ("auto_advance_seconds" après la fin d'un texte).
+# Sans appui, la suite arrive toute seule, après un temps qui dépend de la longueur du texte
+# ("reading_letters_per_second" et "auto_advance_seconds" dans intro.json).
 extends Control
 
 const INTRO_FILE := "res://dialogues/intro.json"
@@ -31,6 +32,10 @@ const GLOWING_PARTICLES := {
 var tableaux: Array = []
 # Secondes d'attente après un texte complet avant de continuer tout seul (0 = attendre une touche).
 var auto_advance_seconds: float = 3.0
+# Vitesse de lecture du joueur, en lettres par seconde ("reading_letters_per_second" dans intro.json).
+# Un texte complet reste affiché (longueur / vitesse) secondes, et au moins auto_advance_seconds :
+# un long texte reste donc plus longtemps qu'un court. 0 = toujours auto_advance_seconds.
+var reading_letters_per_second: float = 0.0
 # Ouverture : couleur de départ de l'écran (blanc par défaut) et durée du fondu vers le premier tableau.
 var opening_color: Color = Color.WHITE
 var opening_fade_seconds: float = 2.0
@@ -93,6 +98,7 @@ func _load() -> void:
 	if data is Dictionary:
 		tableaux = data.get("tableaux", [])
 		auto_advance_seconds = float(data.get("auto_advance_seconds", 3.0))
+		reading_letters_per_second = float(data.get("reading_letters_per_second", 0.0))
 		opening_color = Color(data.get("opening_color", "#ffffff"))
 		opening_fade_seconds = float(data.get("opening_fade_seconds", 2.0))
 		var music: Dictionary = data.get("music", {})
@@ -115,8 +121,19 @@ func _process(delta: float) -> void:
 	next_arrow.visible = fmod(Time.get_ticks_msec() / 500.0, 2.0) < 1.0
 	# On attend un peu, puis on continue tout seul.
 	hold_time += delta
-	if auto_advance_seconds > 0.0 and hold_time >= auto_advance_seconds:
+	if auto_advance_seconds > 0.0 and hold_time >= _hold_seconds(text_label.text):
 		_next()
+
+
+# Temps d'affichage d'un texte complet avant de passer à la suite (voir reading_letters_per_second).
+# Un tableau peut allonger ou raccourcir ce temps avec "hold_adjust_seconds" (ex. -1.0 = une seconde de moins).
+func _hold_seconds(text: String) -> float:
+	var seconds := auto_advance_seconds
+	if reading_letters_per_second > 0.0:
+		seconds = max(auto_advance_seconds, text.length() / reading_letters_per_second)
+	if tableau_index >= 0:
+		seconds += float(tableaux[tableau_index].get("hold_adjust_seconds", 0.0))
+	return max(seconds, 1.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -320,7 +337,7 @@ func _show_caption(index: int) -> void:
 func _estimate_seconds(texts: Array) -> float:
 	var total := 0.0
 	for text in texts:
-		total += String(text).length() / LETTERS_PER_SECOND + max(auto_advance_seconds, 1.5)
+		total += String(text).length() / LETTERS_PER_SECOND + max(_hold_seconds(String(text)), 1.5)
 	return max(total, MIN_TABLEAU_SECONDS)
 
 
