@@ -27,6 +27,9 @@ func _ready() -> void:
 	# On est prévenu quand les quêtes changent (signaux du gestionnaire Progress).
 	Progress.quests_changed.connect(_on_quests_changed)
 	Progress.quest_completed.connect(_on_quest_completed)
+	Progress.notice.connect(_on_notice)
+	# Quand la valeur change, la mention "(15 Valor needed)" peut disparaître : on réécrit la liste.
+	Progress.valor_changed.connect(func(_amount): _refresh())
 	# "pressed" est le signal envoyé par un bouton quand on clique dessus.
 	button.pressed.connect(_toggle)
 	_refresh()
@@ -79,9 +82,20 @@ func _on_quests_changed() -> void:
 
 # Une quête est terminée : message pendant quelques secondes, puis l'objectif suivant.
 func _on_quest_completed(_quest_id: String) -> void:
+	await _show_message(Progress.ui_texts.get("quest_complete", ""))
+	auto_open_time = AUTO_OPEN_SECONDS
+
+
+# Court message envoyé par Progress (ex. passage fermé : il faut plus de valeur).
+func _on_notice(text: String) -> void:
+	if not showing_message:
+		await _show_message(text)
+
+
+# Affiche un message dans le cadre pendant quelques secondes, puis remet les objectifs.
+func _show_message(text: String) -> void:
 	showing_message = true
-	text_label.text = Progress.ui_texts.get("quest_complete", "")
+	text_label.text = text
 	await get_tree().create_timer(COMPLETE_MESSAGE_SECONDS).timeout
 	showing_message = false
 	_refresh()
-	auto_open_time = AUTO_OPEN_SECONDS

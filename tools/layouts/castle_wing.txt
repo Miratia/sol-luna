@@ -5,6 +5,7 @@
 ;ambient=#a8a0a0
 ;spawn=FromHall,30,10,left
 ;door=32,9,1,2,fresco_hall,FromWing
+;valor_gate=24,8,2,1,ch1_archivist_books
 ##################################
 #,,O,,PP,,,KK,,,##::B::B:nn:B::B:#
 #,,,,,,,,,,,,,,,##:::::::::::::::#

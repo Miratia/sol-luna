@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/map.gd" id="3_map_script"]
 [ext_resource type="PackedScene" path="res://scenes/maps/door.tscn" id="4_door"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc.tscn" id="5_npc"]
+[ext_resource type="PackedScene" path="res://scenes/maps/valor_gate.tscn" id="7_valor_gate"]
 [ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="prop_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/props/basket.tscn" id="prop_basket"]
 [ext_resource type="PackedScene" path="res://scenes/props/bookshelf_narrow.tscn" id="prop_bookshelf_narrow"]
@@ -149,3 +150,10 @@ position = Vector2(520, 160)
 target_map = "res://scenes/maps/fresco_hall.tscn"
 target_spawn = "FromWing"
 size = Vector2(16, 32)
+
+[node name="Gates" type="Node2D" parent="."]
+
+[node name="ValorGate1" parent="Gates" instance=ExtResource("7_valor_gate")]
+position = Vector2(400, 136)
+quest_id = "ch1_archivist_books"
+size = Vector2(32, 16)

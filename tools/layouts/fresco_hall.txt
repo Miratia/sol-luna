@@ -9,6 +9,7 @@
 ;spawn=FromWing,2,12,right
 ;door=18,2,4,1,throne_room,FromHall
 ;spawn=FromThroneRoom,19,4,down
+;valor_gate=17,2,6,2,ch1_kings_summons
          ######################
          ######################
 ##########..p...N..D...N...p..##########

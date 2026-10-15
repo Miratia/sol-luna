@@ -14,6 +14,8 @@ signal quests_changed
 signal quest_completed(quest_id: String)
 # Signal envoyé quand la jauge de valeur change ("amount" = points gagnés, ex. 15).
 signal valor_changed(amount: int)
+# Signal envoyé pour afficher un court message au joueur (ex. "il faut 15 points de valeur").
+signal notice(text: String)
 
 const QUESTS_FILE := "res://dialogues/quests.json"
 const QUEST_HUD_SCENE := preload("res://scenes/ui/quest_hud.tscn")
@@ -134,7 +136,20 @@ func get_objective_text(quest_id: String) -> String:
 	var text: String = definition.get("objective", "")
 	if goal > 1:
 		text += " (%d/%d)" % [quest_counts.get(quest_id, 0), goal]
+	# Pas encore assez de valeur pour y accéder : on le précise (ex. "(15 Valor needed)").
+	if not can_access(quest_id):
+		text += " " + String(ui_texts.get("valor_required", "")).format([get_required_valor(quest_id)])
 	return text
+
+
+# Points de valeur nécessaires pour accéder à une quête ("required_valor" dans quests.json, 0 par défaut).
+func get_required_valor(quest_id: String) -> int:
+	return int(quest_definitions.get(quest_id, {}).get("required_valor", 0))
+
+
+# Vrai si le joueur a assez de valeur pour accéder à la quête (et ouvrir le passage qui y mène).
+func can_access(quest_id: String) -> bool:
+	return valor >= get_required_valor(quest_id)
 
 
 # ---------- Jauge de valeur ----------

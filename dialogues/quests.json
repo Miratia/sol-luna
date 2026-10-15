@@ -1,6 +1,6 @@
 {
   "valor": {
-    "_note": "Jauge de valeur : points gagnés avec les quêtes (champ \"valor\" de chaque quête), les dialogues (effet \"add_valor\") et les objets ramassés. Il faut au moins \"threshold\" points à la fin.",
+    "_note": "Jauge de valeur : points gagnés avec les quêtes (champ \"valor\" de chaque quête), les dialogues (effet \"add_valor\") et les objets ramassés. \"required_valor\" d'une quête : points nécessaires pour ouvrir le passage qui y mène (ligne ;valor_gate= dans un plan de carte). Il faut au moins \"threshold\" points à la fin.",
     "max": 100,
     "threshold": 70,
     "pickup": 2
@@ -8,7 +8,9 @@
   "ui": {
     "valor": "Valor",
     "quest_complete": "[PLACEHOLDER] Quest complete!",
-    "no_quest": "[PLACEHOLDER] No current objective."
+    "no_quest": "[PLACEHOLDER] No current objective.",
+    "valor_required": "[PLACEHOLDER] ({0} Valor needed)",
+    "valor_gate": "[PLACEHOLDER] You need {0} Valor to go further."
   },
   "quests": {
     "ch1_help_villagers": {
@@ -17,15 +19,27 @@
       "auto_complete": false,
       "objective_done": "[PLACEHOLDER] Go back to the villager",
       "valor": 15,
-      "next": "ch2_swords"
+      "next": ""
     },
-    "ch2_swords": {
-      "objective": "[PLACEHOLDER] Collect your swords at the forge",
+    "ch1_archivist_books": {
+      "objective": "[PLACEHOLDER] Find the archivist's books in the archives",
+      "required_valor": 15,
+      "valor": 15,
+      "next": "ch1_kings_summons"
+    },
+    "ch1_kings_summons": {
+      "objective": "[PLACEHOLDER] Answer the king's summons in the throne room",
+      "required_valor": 30,
+      "valor": 20,
+      "next": "ch1_forge"
+    },
+    "ch1_forge": {
+      "objective": "[PLACEHOLDER] Collect your equipment at the forge",
       "valor": 10,
-      "next": "ch3_books"
+      "next": "ch1_cook_request"
     },
-    "ch3_books": {
-      "objective": "[PLACEHOLDER] Find the forgotten books in the archives",
+    "ch1_cook_request": {
+      "objective": "[PLACEHOLDER] Go and see the cook",
       "valor": 15,
       "next": ""
     },

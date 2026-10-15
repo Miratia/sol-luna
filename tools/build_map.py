@@ -41,9 +41,12 @@
 #   ;cutscene=ch1_fresco             scène scriptée (scripts/cutscenes/<nom>.gd), lancée si besoin à l'arrivée
 #   ;ambient=#a89c90                 ambiance : couleur qui teinte toute la carte (nœud CanvasModulate).
 #                                   Plus elle est sombre, plus les lumières (lampadaires...) ressortent.
+#   ;valor_gate=24,8,2,1,ch1_archivist_books
+#        passage fermé par la jauge de valeur : colonne, ligne, largeur, hauteur (en cases), quête à laquelle
+#        il mène. Le passage s'ouvre quand le joueur a le "required_valor" de cette quête (quests.json).
 #   ;particles=leaves               particules d'ambiance sur toute la carte : leaves (feuilles qui tombent)
 #                                   ou motes (poussière qui flotte) ; voir scripts/ambient_particles.gd
-# Il peut y avoir plusieurs lignes ;spawn, ;door, ;npc, ;cutscene et ;particles.
+# Il peut y avoir plusieurs lignes ;spawn, ;door, ;npc, ;cutscene, ;valor_gate et ;particles.
 import base64
 import struct
 import sys
@@ -123,14 +126,14 @@ PROPS = {
 
 
 def read_layout(path):
-    settings, rows = {"spawn": [], "door": [], "npc": [], "cutscene": [], "particles": []}, []
+    settings, rows = {"spawn": [], "door": [], "npc": [], "cutscene": [], "particles": [], "valor_gate": []}, []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         # L'éditeur de texte de Godot remplace 4 espaces par une tabulation : on les remet.
         line = line.expandtabs(4)
         if line.startswith(";"):
             key, _, value = line[1:].partition("=")
             key, value = key.strip(), value.strip()
-            if key in ("spawn", "door", "npc", "cutscene", "particles"):
+            if key in ("spawn", "door", "npc", "cutscene", "particles", "valor_gate"):
                 settings[key].append([v.strip() for v in value.split(",")])
             else:
                 settings[key] = value
@@ -237,6 +240,8 @@ def build(layout_path, out_path):
         lines.append(f'[ext_resource type="Script" path="res://scripts/cutscenes/{cutscene_name}.gd" id="cutscene_{cutscene_name}"]')
     for frames in sorted({n[3] for n in settings["npc"]}):
         lines.append(f'[ext_resource type="SpriteFrames" path="res://scenes/characters/{frames}_frames.tres" id="frames_{frames}"]')
+    if settings["valor_gate"]:
+        lines.append('[ext_resource type="PackedScene" path="res://scenes/maps/valor_gate.tscn" id="7_valor_gate"]')
     if settings["particles"]:
         lines.append('[ext_resource type="Script" path="res://scripts/ambient_particles.gd" id="6_ambient_particles"]')
     used_scenes = sorted({scene for scene, _, _ in props})
@@ -295,6 +300,18 @@ def build(layout_path, out_path):
             f'target_spawn = "{target_spawn}"',
             f"size = Vector2({dw * TILE}, {dh * TILE})",
         ]
+    # Passages fermés par la jauge de valeur, rangés dans Gates.
+    if settings["valor_gate"]:
+        lines += ["", '[node name="Gates" type="Node2D" parent="."]']
+        for i, (gx, gy, gw, gh, gate_quest) in enumerate(settings["valor_gate"], start=1):
+            gx, gy, gw, gh = int(gx), int(gy), int(gw), int(gh)
+            lines += [
+                "",
+                f'[node name="ValorGate{i}" parent="Gates" instance=ExtResource("7_valor_gate")]',
+                f"position = Vector2({gx * TILE + gw * TILE // 2}, {gy * TILE + gh * TILE // 2})",
+                f'quest_id = "{gate_quest}"',
+                f"size = Vector2({gw * TILE}, {gh * TILE})",
+            ]
     # PNJ : des instances de scenes/characters/npc.tscn, enfants directs de la carte (tri en profondeur).
     for npc_name, nx, ny, frames, dialogue_id, mode, facing, height in settings["npc"]:
         nx, ny = int(nx), int(ny)

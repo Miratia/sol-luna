@@ -49,6 +49,6 @@
     }
   ],
   "on_end": {
-    "start_quest": "ch3_books"
+    "start_quest": "ch1_archivist_books"
   }
 }
