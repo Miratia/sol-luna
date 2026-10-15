@@ -265,3 +265,19 @@ Dernière mise à jour : 13 octobre 2026.
 **Problèmes rencontrés**
 - Faire défiler une image en pixel art quand la fenêtre n'est pas un multiple exact de 320 x 180 la fait scintiller : le tableau 1 est resté fixe.
 - Fermer Godot pendant que la musique joue affiche « resources still in use at exit » : sans conséquence (particularité de Godot).
+
+### 15 octobre 2026 (suite) : quêtes du chapitre 1, jauge de valeur, portraits
+**Décisions**
+- Jauge de valeur (*Valor*, en haut à droite) : sur 100, seuil de 70 pour gagner à la fin. Points par quête (`valor` dans `quests.json`), effet de dialogue `add_valor`, 2 points par objet ramassé (objets pas encore choisis).
+- Seuils d'accès : une quête peut demander un minimum de valeur (`required_valor`). Le passage qui y mène reste fermé jusque-là (ligne `;valor_gate=` des plans) : archives à 15, salle du trône à 30. La cour et le village sont toujours ouverts.
+- Nouvel ordre du chapitre 1 : fresque (l'archiviste donne la quête des livres) → villageois (+15) → archives : 3 étagères à fouiller, couronne de Lily, retour des livres (+15) → salle du trône : présage puis appel du roi (+20) → forge : épées et marque H qui coule (+10) → cuisinière : demande de cyrthantus (+15). Total : 75.
+- Répliques ajoutées ou adaptées pour ce nouvel ordre, et chapitre 2 scène 2 réécrit : en modification suivie dans `docs/dialogues_corrige_claude.docx`, à relire par l'équipe.
+- Tutoriel : messages montrés une fois chacun (`dialogues/tutorial.json`), avec les touches du clavier du joueur.
+- Boîte de dialogue plus petite avec le portrait de celui qui parle (`tools/convert_portraits.py`, 36 x 36). Le portrait et les sprites « Agatha the witch » ne servent pas avant le chapitre de la révélation.
+- Hall : fresque de la légende (tableau 15), bannières, barrière de musée, tapis à motifs.
+
+**Pour la suite**
+- Objets à ramasser (+2) : quand l'équipe aura choisi les objets.
+- Pâtisserie volée (chapitre 3, scène 4) : mécanique « présenter la couronne » (F4).
+- Sprite du garde (pour le présage).
+
