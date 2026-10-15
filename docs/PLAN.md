@@ -254,5 +254,14 @@ Dernière mise à jour : 13 octobre 2026.
 - Déplacer des lignes de pixels pour simuler le vent donne un effet saccadé : on fait varier la lumière à la place.
 
 **Pour la suite**
-- Images des tableaux 12 à 15.
 - Plus tard : conversion plus nette des planches de personnages (couleurs dominantes au lieu de la moyenne).
+
+### 15 octobre 2026 : cinématique terminée
+**Décisions**
+- Les 15 tableaux ont leurs images (équipe). Tableau 1 fixe, cadré sur le château, après un fondu depuis le blanc (`opening_color`, `opening_fade_seconds`). Glissements : tableaux 5 et 10 vers la droite, 13 vers la gauche. Pas de pluie au tableau 14 (scène d'intérieur).
+- Temps de lecture : chaque texte reste affiché selon sa longueur (`reading_letters_per_second` = 12, au moins `auto_advance_seconds` = 4 s) ; un tableau peut ajuster ce temps (`hold_adjust_seconds`, tableau 1 : -1 s). Durée totale : environ 2 min 03.
+- Musique : *The Village Watch* (musique de l'équipe, Suno), version prolongée de 2 min 05, du tout début jusqu'à l'écran de choix (bloc `music` de `intro.json` : fichier, tableau de départ, fondu, volume). Fondu de sortie à la fin ou avec Échap.
+
+**Problèmes rencontrés**
+- Faire défiler une image en pixel art quand la fenêtre n'est pas un multiple exact de 320 x 180 la fait scintiller : le tableau 1 est resté fixe.
+- Fermer Godot pendant que la musique joue affiche « resources still in use at exit » : sans conséquence (particularité de Godot).
