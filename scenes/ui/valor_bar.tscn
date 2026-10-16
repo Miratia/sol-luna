@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/valor_bar.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/montserrat/Montserrat-SemiBold.ttf" id="2_font"]
 
 [node name="ValorBar" type="Control"]
 layout_mode = 3
@@ -32,6 +33,7 @@ theme_override_colors/font_color = Color(0.949, 0.918, 0.945, 1)
 theme_override_colors/font_shadow_color = Color(0.078, 0.106, 0.106, 1)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("2_font")
 horizontal_alignment = 2
 vertical_alignment = 1
 

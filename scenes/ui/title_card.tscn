@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/title_card.gd" id="1_script"]
-[ext_resource type="FontFile" path="res://assets/ui/fonts/PixelOperator.ttf" id="2_big_font"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/cinzel/Cinzel-Bold.otf" id="2_big_font"]
 
 [node name="TitleCard" type="Control"]
 layout_mode = 3
