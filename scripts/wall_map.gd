@@ -21,6 +21,8 @@ var player_nearby: Node2D = null
 func _ready() -> void:
 	zone.body_entered.connect(_on_body_entered)
 	zone.body_exited.connect(_on_body_exited)
+	# Devant le tableau, le mot « › Look » s'affiche à côté (voir scripts/interact_prompt.gd).
+	add_to_group("interactable")
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -31,6 +33,14 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_body_exited(body: Node2D) -> void:
 	if body == player_nearby:
 		player_nearby = null
+
+
+func prompt_kind() -> String:
+	return "look" if player_nearby != null and not view.is_open else ""
+
+
+func prompt_anchor() -> Vector2:
+	return global_position + Vector2(16, -24)
 
 
 func _process(_delta: float) -> void:

@@ -32,6 +32,7 @@ const VALOR_BAR_SCENE := preload("res://scenes/ui/valor_bar.tscn")
 const TUTORIAL_HINT_SCENE := preload("res://scenes/ui/tutorial_hint.tscn")
 const EVENT_BANNER_SCENE := preload("res://scenes/ui/event_banner.tscn")
 const QUEST_GUIDE_SCRIPT := preload("res://scripts/quest_guide.gd")
+const INTERACT_PROMPT_SCRIPT := preload("res://scripts/interact_prompt.gd")
 
 # Les trois états possibles d'une quête.
 const NOT_STARTED := "not_started"
@@ -80,6 +81,8 @@ func _ready() -> void:
 	layer.add_child(TUTORIAL_HINT_SCENE.instantiate())
 	# Les flèches qui montrent où aller pour une quête (champ "guide" dans quests.json).
 	layer.add_child(QUEST_GUIDE_SCRIPT.new())
+	# Le mot « › Talk », « › Search »... à côté de ce avec quoi le joueur peut interagir.
+	layer.add_child(INTERACT_PROMPT_SCRIPT.new())
 	# Les bandeaux d'événement passent au-dessus de tout (même des dialogues), sous le fondu de Game.
 	var banner_layer := CanvasLayer.new()
 	banner_layer.layer = 80

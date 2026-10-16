@@ -23,6 +23,8 @@ var player_nearby: Node2D = null
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	# Quand on peut fouiller, le mot « › Search » s'affiche à côté (voir scripts/interact_prompt.gd).
+	add_to_group("interactable")
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -42,6 +44,14 @@ func can_search() -> bool:
 	if quest_id != "" and Progress.get_state(quest_id) != Progress.ACTIVE:
 		return false
 	return required_flag == "" or Progress.get_flag(required_flag)
+
+
+func prompt_kind() -> String:
+	return "search" if player_nearby != null and can_search() else ""
+
+
+func prompt_anchor() -> Vector2:
+	return global_position + Vector2(11, -12)
 
 
 func _process(_delta: float) -> void:

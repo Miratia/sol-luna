@@ -308,6 +308,8 @@ Dernière mise à jour : 13 octobre 2026.
 - Quête de la carte obligatoire : les sorties du hall (cour, aile) restent fermées tant qu'elle est en cours (ligne `;quest_gate=` des plans, message `gate_notice` de la quête).
 - Flèches de guidage (`scripts/quest_guide.gd`) : pour une quête en cours qui a un champ `guide` (carte, nœud visé, hauteur), une flèche dorée rebondit au-dessus de la cible, ou se colle au bord de l'écran quand la cible est hors de vue.
 
+- Indication d'interaction (`scripts/interact_prompt.gd`) : une pastille « E › Talk / Search / Look » à côté de l'objet le plus proche avec lequel on peut interagir (groupe `interactable`, fonctions `prompt_kind()` et `prompt_anchor()`). Textes : `prompt_*` dans `quests.json` (`ui`). Les bulles « … » au-dessus des PNJ sont retirées (le contour doré reste).
+
 **Pour la suite**
 - Titre de la carte, quête et texte de l'encadré à écrire par l'équipe (`[PLACEHOLDER]`).
 - Flèches vers une autre carte (pointer la bonne porte) : pas encore géré.

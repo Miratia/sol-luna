@@ -29,7 +29,10 @@
     "event_new_quest": "New quest",
     "event_quest_complete": "Quest complete",
     "event_item": "Item",
-    "event_item_found": "Item found"
+    "event_item_found": "Item found",
+    "prompt_talk": "Talk",
+    "prompt_search": "Search",
+    "prompt_look": "Look"
   },
   "quests": {
     "ch1_kingdom_map": {
