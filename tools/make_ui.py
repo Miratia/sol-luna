@@ -13,6 +13,7 @@
 #   shadow.png              ombre sous les pieds des personnages (18 x 6, noir transparent)
 #   dialog/portrait_frame.png  cadre du portrait dans la boîte de dialogue (42 x 42)
 #   journal_paper.png       papier du panneau des quêtes (16 x 16, à étirer en "9-slice", marges de 5 px)
+#   event_emblem.png        emblème des bandeaux d'événement (23 x 23) : étoile dorée à 4 branches, pierre rouge au centre
 #   quest_shields.png       icônes des quêtes, 4 images de 7 x 9 : principale (rouge), secondaire (vert), terminée (gris), toutes (losange doré)
 import shutil
 from pathlib import Path
@@ -207,8 +208,51 @@ def quest_shields():
     return img
 
 
+# Emblème des bandeaux d'événement (quête commencée ou terminée, objet trouvé) : une étoile dorée
+# à 4 branches, avec une petite pierre rouge au centre.
+GOLD = (220, 175, 70, 255)
+GOLD_LIGHT = (250, 225, 140, 255)
+GOLD_DARK = (150, 100, 40, 255)
+
+
+def event_emblem(size=23):
+    img = Image.new("RGBA", (size, size), CLEAR)
+    c = size // 2
+
+    def inside(x, y):
+        # Un losange plein au centre, et 4 pointes qui s'affinent vers l'extérieur.
+        dx, dy = abs(x - c), abs(y - c)
+        if dx > c - 1 or dy > c - 1:
+            return False
+        return dx + dy <= 6 or dy <= (c - 1 - dx) / 2 or dx <= (c - 1 - dy) / 2
+
+    for y in range(size):
+        for x in range(size):
+            if not inside(x, y):
+                continue
+            edge = not all(inside(x + ox, y + oy) for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            if edge:
+                color = OUTLINE
+            elif x - c + y - c < 0:
+                color = GOLD_LIGHT       # reflet en haut à gauche
+            elif x - c + y - c > 2:
+                color = GOLD_DARK        # ombre en bas à droite
+            else:
+                color = GOLD
+            img.putpixel((x, y), color)
+    # Une petite pierre au centre : un losange foncé avec un point clair.
+    for ox, oy in ((0, -2), (-1, -1), (1, -1), (-2, 0), (2, 0), (-1, 1), (1, 1), (0, 2)):
+        img.putpixel((c + ox, c + oy), OUTLINE)
+    for ox, oy in ((0, -1), (-1, 0), (1, 0), (0, 1)):
+        img.putpixel((c + ox, c + oy), (120, 30, 40, 255))
+    img.putpixel((c, c), (240, 120, 110, 255))
+    return img
+
+
 def main():
     make_particles()
+    event_emblem().save(OUT.parent / "event_emblem.png")
+    print("Créé : assets/ui/event_emblem.png")
     journal_paper().save(OUT.parent / "journal_paper.png")
     quest_shields().save(OUT.parent / "quest_shields.png")
     print("Créé : assets/ui/journal_paper.png, assets/ui/quest_shields.png")

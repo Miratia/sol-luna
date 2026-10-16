@@ -1,0 +1,9 @@
+{
+  "_note": "Objets importants. Quand on en trouve un (effet de dialogue \"find_item\"), un bandeau \"Item found\" s'affiche.",
+  "items": {
+    "lily_crown": {
+      "name": "Queen Lily's Crown",
+      "description": "[PLACEHOLDER] Item description."
+    }
+  }
+}

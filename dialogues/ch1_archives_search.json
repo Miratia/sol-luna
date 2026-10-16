@@ -190,7 +190,8 @@
       ],
       "on_end": {
         "advance_quest": "ch1_archivist_books",
-        "set_flag": "crown_found"
+        "set_flag": "crown_found",
+        "find_item": "lily_crown"
       }
     },
     {

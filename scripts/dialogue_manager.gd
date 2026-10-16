@@ -95,6 +95,7 @@ func _conditions_met(conditions: Dictionary) -> bool:
 # Effets à la fin d'un dialogue ("on_end") :
 #   "start_quest", "advance_quest", "complete_quest" : "<id de quête>"
 #   "add_valor" : <nombre de points> (jauge de valeur)
+#   "find_item" : "<id d'objet>" (dialogues/items.json) : l'objet est trouvé, un bandeau s'affiche
 #   "set_flag" : "<nom>" (le drapeau vaut true), ou un dictionnaire {"<nom>": <valeur>, ...}
 func apply_effects(effects: Dictionary) -> void:
 	if effects.has("start_quest"):
@@ -105,6 +106,8 @@ func apply_effects(effects: Dictionary) -> void:
 		Progress.complete_quest(effects["complete_quest"])
 	if effects.has("add_valor"):
 		Progress.add_valor(int(effects["add_valor"]))
+	if effects.has("find_item"):
+		Progress.find_item(effects["find_item"])
 	if effects.has("set_flag"):
 		var flags_to_set = effects["set_flag"]
 		if flags_to_set is String:

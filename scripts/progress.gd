@@ -12,6 +12,10 @@ extends Node
 signal quests_changed
 # Signal envoyé quand une quête est terminée.
 signal quest_completed(quest_id: String)
+# Signal envoyé quand une quête commence.
+signal quest_started(quest_id: String)
+# Signal envoyé quand on trouve un objet important (voir dialogues/items.json).
+signal item_found(item_id: String)
 # Signal envoyé quand la jauge de valeur change ("amount" = points gagnés, ex. 15).
 signal valor_changed(amount: int)
 # Signal envoyé pour afficher un court message au joueur (ex. "il faut 15 points de valeur").
@@ -20,9 +24,11 @@ signal notice(text: String)
 signal hint_requested(hint_id: String)
 
 const QUESTS_FILE := "res://dialogues/quests.json"
+const ITEMS_FILE := "res://dialogues/items.json"
 const QUEST_HUD_SCENE := preload("res://scenes/ui/quest_hud.tscn")
 const VALOR_BAR_SCENE := preload("res://scenes/ui/valor_bar.tscn")
 const TUTORIAL_HINT_SCENE := preload("res://scenes/ui/tutorial_hint.tscn")
+const EVENT_BANNER_SCENE := preload("res://scenes/ui/event_banner.tscn")
 
 # Les trois états possibles d'une quête.
 const NOT_STARTED := "not_started"
@@ -39,6 +45,9 @@ var quest_states: Dictionary = {}
 var quest_counts: Dictionary = {}
 # Drapeaux : nom -> valeur.
 var flags: Dictionary = {}
+# Objets importants : description (lue dans items.json), et objets trouvés.
+var item_definitions: Dictionary = {}
+var items_found: Array[String] = []
 # Jauge de valeur : points actuels, maximum, seuil à atteindre à la fin, points par objet ramassé.
 var valor: int = 0
 var valor_max: int = 100
@@ -66,6 +75,16 @@ func _ready() -> void:
 	layer.add_child(QUEST_HUD_SCENE.instantiate())
 	layer.add_child(VALOR_BAR_SCENE.instantiate())
 	layer.add_child(TUTORIAL_HINT_SCENE.instantiate())
+	# Les bandeaux d'événement passent au-dessus de tout (même des dialogues), sous le fondu de Game.
+	var banner_layer := CanvasLayer.new()
+	banner_layer.layer = 80
+	add_child(banner_layer)
+	banner_layer.add_child(EVENT_BANNER_SCENE.instantiate())
+	var items_file := FileAccess.open(ITEMS_FILE, FileAccess.READ)
+	if items_file != null:
+		var items_data = JSON.parse_string(items_file.get_as_text())
+		if items_data is Dictionary:
+			item_definitions = items_data.get("items", {})
 
 
 # ---------- Quêtes ----------
@@ -82,6 +101,7 @@ func start_quest(quest_id: String) -> void:
 		return
 	quest_states[quest_id] = ACTIVE
 	quest_counts[quest_id] = 0
+	quest_started.emit(quest_id)
 	quests_changed.emit()
 
 
@@ -176,6 +196,22 @@ func has_enough_valor() -> bool:
 # Demande un message du tutoriel (il n'est montré qu'une fois, voir tutorial_hint.gd).
 func request_hint(hint_id: String) -> void:
 	hint_requested.emit(hint_id)
+
+
+# ---------- Objets ----------
+
+# Le joueur trouve un objet important (une seule fois par objet).
+func find_item(item_id: String) -> void:
+	if items_found.has(item_id):
+		return
+	if not item_definitions.has(item_id):
+		push_warning("Objet inconnu : " + item_id)
+	items_found.append(item_id)
+	item_found.emit(item_id)
+
+
+func has_item(item_id: String) -> bool:
+	return items_found.has(item_id)
 
 
 # ---------- Drapeaux ----------

@@ -24,7 +24,12 @@
     "journal_reward": "Valor reward",
     "journal_keys_select": "Select",
     "journal_keys_tabs": "Tabs",
-    "journal_keys_close": "Close"
+    "journal_keys_close": "Close",
+    "event_main_quest": "Main quest",
+    "event_new_quest": "New quest",
+    "event_quest_complete": "Quest complete",
+    "event_item": "Item",
+    "event_item_found": "Item found"
   },
   "quests": {
     "ch1_help_villagers": {
