@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/journal_tutorial.gd" id="1_script"]
+[ext_resource type="Shader" path="res://scenes/ui/spotlight.gdshader" id="2_spotlight"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/montserrat/Montserrat-SemiBold.ttf" id="3_semibold"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_spotlight"]
+shader = ExtResource("2_spotlight")
+shader_parameter/area_size = Vector2(320, 180)
+shader_parameter/hole = Vector4(0, 0, 0, 0)
+shader_parameter/radius = 3.0
+shader_parameter/darkness = 0.72
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.97, 0.84, 0.52, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_box"]
+content_margin_left = 7.0
+content_margin_top = 5.0
+content_margin_right = 7.0
+content_margin_bottom = 5.0
+bg_color = Color(0.09, 0.11, 0.17, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.97, 0.84, 0.52, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="JournalTutorial" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Shade" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_spotlight")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Frame" type="Panel" parent="."]
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="Box" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_right = 130.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_box")
+
+[node name="Content" type="VBoxContainer" parent="Box"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Step" type="Label" parent="Box/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.68, 0.64, 1)
+theme_override_font_sizes/font_size = 5
+
+[node name="Title" type="Label" parent="Box/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.84, 0.52, 1)
+theme_override_fonts/font = ExtResource("3_semibold")
+theme_override_font_sizes/font_size = 7
+
+[node name="Text" type="Label" parent="Box/Content"]
+custom_minimum_size = Vector2(116, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.93, 0.9, 1)
+theme_override_constants/line_spacing = -1
+theme_override_font_sizes/font_size = 6
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Box/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 2

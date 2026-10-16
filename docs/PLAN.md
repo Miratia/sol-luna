@@ -288,6 +288,8 @@ Dernière mise à jour : 13 octobre 2026.
 - Boîte de dialogue sur 2 lignes ; une réplique trop longue est coupée en pages automatiquement (phrases entières, puis après une virgule).
 - Panneau des quêtes (Tab ou J) : fond flouté, onglets en icônes, cartes de quête par catégorie, détail à droite (lieu, objectif, description, récompense). Champs `title`, `category`, `location`, `description` dans `quests.json`.
 - Bandeaux d'événement : début ou fin d'une quête principale, objet trouvé (`dialogues/items.json`, effet `find_item`).
+- Suivi de quête en haut à gauche : une bande glisse quand une quête commence, avance ou se termine.
+- Tutoriel du panneau des quêtes à la première ouverture : 6 étapes, tout s'assombrit sauf la zone expliquée (shader `spotlight.gdshader`), Échap pour passer. Textes dans `tutorial.json` (`journal_steps`).
 
 **Problèmes rencontrés**
 - Une police pixel ne se réduit pas sans abîmer les lettres : d'où le passage à des polices lisses en haute définition.
@@ -295,4 +297,5 @@ Dernière mise à jour : 13 octobre 2026.
 
 **Pour la suite**
 - Titres, lieux et descriptions des quêtes à écrire par l'équipe (`[PLACEHOLDER]` dans `quests.json`).
+- Textes du tutoriel du panneau des quêtes à écrire par l'équipe (`journal_steps` dans `tutorial.json`).
 

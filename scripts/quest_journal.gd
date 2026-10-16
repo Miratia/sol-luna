@@ -42,6 +42,7 @@ var selected_card: Control = null
 @onready var detail: VBoxContainer = $Detail
 @onready var footer: HBoxContainer = $Footer
 @onready var counter: Label = $Counter
+@onready var tutorial: Control = $Tutorial
 
 
 func _ready() -> void:
@@ -73,6 +74,10 @@ func open() -> void:
 	var tween := create_tween().set_parallel(true)
 	tween.tween_property(self, "modulate:a", 1.0, FADE_SECONDS)
 	tween.tween_property(list, "position:x", 10.0, FADE_SECONDS * 2.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	# La première fois : le tutoriel du panneau (une fois l'apparition finie et la mise en page calculée).
+	if not Progress.get_flag("tutorial_journal"):
+		await tween.finished
+		tutorial.start(self)
 
 
 func close() -> void:
@@ -266,6 +271,7 @@ func _build_detail() -> void:
 	detail.add_child(line)
 	# L'objectif, dans un encadré.
 	var objective_box := PanelContainer.new()
+	objective_box.name = "ObjectiveBox"   # le tutoriel du panneau le retrouve par ce nom
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(1, 1, 1, 0.07)
 	style.set_corner_radius_all(2)
@@ -281,6 +287,7 @@ func _build_detail() -> void:
 	var reward := int(definition.get("valor", 0))
 	if reward > 0:
 		var reward_row := HBoxContainer.new()
+		reward_row.name = "RewardRow"
 		reward_row.add_theme_constant_override("separation", 4)
 		reward_row.add_child(_make_label(Progress.ui_texts.get("journal_reward", ""), FONT_MEDIUM, 6, TEXT_DIM))
 		reward_row.add_child(_make_label("+%d %s" % [reward, Progress.ui_texts.get("valor", "")], FONT_SEMIBOLD, 7, GOLD))

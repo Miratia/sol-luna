@@ -1,5 +1,5 @@
 {
-  "_note": "Messages du tutoriel, montrés une seule fois chacun (voir scripts/tutorial_hint.gd). Dans un texte, {keys:ACTION} est remplacé par toutes les touches de l'action (ex. \"Space / Enter / E\") et {letter:ACTION} par sa touche-lettre, avec les lettres du clavier du joueur (Z Q S D sur un clavier AZERTY). \"until\" : ce qui fait disparaître le message (move = le joueur a marché, ou le nom d'une action), ou \"seconds\" : durée d'affichage.",
+  "_note": "Messages du tutoriel, montrés une seule fois chacun (voir scripts/tutorial_hint.gd). Dans un texte, {keys:ACTION} est remplacé par toutes les touches de l'action (ex. \"Space / Enter / E\") et {letter:ACTION} par sa touche-lettre, avec les lettres du clavier du joueur (Z Q S D sur un clavier AZERTY). \"until\" : ce qui fait disparaître le message (move = le joueur a marché, ou le nom d'une action), ou \"seconds\" : durée d'affichage. \"journal_steps\" : étapes du tutoriel du panneau des quêtes (première ouverture) ; \"target\" = zone éclairée (tabs, list, detail, objective, reward, footer).",
   "hints": {
     "move": {
       "text": "[PLACEHOLDER] Move with {letter:move_up} {letter:move_left} {letter:move_down} {letter:move_right} or the arrow keys.",
@@ -21,5 +21,42 @@
       "text": "[PLACEHOLDER] Quests fill your Valor. Some places only open when you have enough.",
       "seconds": 7
     }
+  },
+  "journal_steps": [
+    {
+      "target": "tabs",
+      "title": "[PLACEHOLDER] Tabs",
+      "text": "[PLACEHOLDER] Sort your quests: all, main, side or completed. Use the keys on each side to switch."
+    },
+    {
+      "target": "list",
+      "title": "[PLACEHOLDER] Your quests",
+      "text": "[PLACEHOLDER] All the quests you are working on. Move up and down to choose one."
+    },
+    {
+      "target": "detail",
+      "title": "[PLACEHOLDER] Quest details",
+      "text": "[PLACEHOLDER] The name of the chosen quest and where it takes place."
+    },
+    {
+      "target": "objective",
+      "title": "[PLACEHOLDER] Objective",
+      "text": "[PLACEHOLDER] What you need to do now to move the quest forward."
+    },
+    {
+      "target": "reward",
+      "title": "[PLACEHOLDER] Valor reward",
+      "text": "[PLACEHOLDER] Finishing the quest fills your Valor. You will need enough Valor at the end of your journey."
+    },
+    {
+      "target": "footer",
+      "title": "[PLACEHOLDER] Controls",
+      "text": "[PLACEHOLDER] The keys of this menu, and how many quests are in progress or completed."
+    }
+  ],
+  "journal_buttons": {
+    "next": "Next",
+    "skip": "Skip",
+    "done": "Got it"
   }
 }
