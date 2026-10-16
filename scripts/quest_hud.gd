@@ -1,49 +1,57 @@
-# Objectifs en haut à gauche de l'écran : un petit bouton (un parchemin) toujours visible
-# sur les cartes, et un petit cadre qui s'ouvre tout seul quelques secondes quand une quête change.
-# Le bouton, ou la touche Tab ou J (action "toggle_quests"), ouvre le panneau des quêtes
-# (scenes/ui/quest_journal.tscn).
+# En haut à gauche de l'écran, sur les cartes :
+#   - un petit bouton (un parchemin) qui ouvre le panneau des quêtes (scenes/ui/quest_journal.tscn),
+#     comme la touche Tab ou J (action "toggle_quests") ;
+#   - le suivi de quête, façon Genshin Impact : quand une quête commence, avance ou se termine,
+#     une bande sombre glisse depuis la gauche avec l'écusson de la quête, son titre en doré et
+#     l'objectif en cours, puis repart après quelques secondes. Plusieurs changements à la suite
+#     s'affichent l'un après l'autre. Les courts messages (ex. "il faut 15 points de valeur")
+#     passent par la même bande.
 extends Control
 
-# Durée du message "quête terminée", en secondes.
-const COMPLETE_MESSAGE_SECONDS := 2.0
-# Durée d'ouverture automatique du cadre quand une quête change, en secondes.
-const AUTO_OPEN_SECONDS := 4.0
+# Temps d'affichage d'un changement de quête, en secondes.
+const SHOW_SECONDS := 3.5
+const SLIDE_SECONDS := 0.3
+# Image de chaque écusson dans quest_shields.png (7 x 9 chacun).
+const ICON_INDEX := {"main": 0, "side": 1, "done": 2, "notice": 3}
+const ICONS := preload("res://assets/ui/quest_shields.png")
+const GOLD := Color(0.97, 0.84, 0.52)
+const WHITE := Color(0.96, 0.95, 0.92)
 
-# Temps restant d'ouverture automatique (0 = pas d'ouverture automatique en cours).
-var auto_open_time: float = 0.0
-# Vrai pendant l'affichage du message "quête terminée".
-var showing_message: bool = false
+# Changements en attente : {"icon": ..., "title": ..., "text": ..., "highlight": vrai/faux}.
+var queue: Array[Dictionary] = []
+var showing: bool = false
 
 @onready var button_frame: PanelContainer = $ButtonFrame
 @onready var button: TextureButton = $ButtonFrame/Button
-@onready var panel: PanelContainer = $Panel
-@onready var text_label: Label = $Panel/Text
+@onready var tracker: Control = $Tracker
+@onready var icon: TextureRect = $Tracker/Icon
+@onready var title_label: Label = $Tracker/Texts/Title
+@onready var objective_label: Label = $Tracker/Texts/Objective
 @onready var journal: Control = $Journal
 
 
 func _ready() -> void:
 	# On est prévenu quand les quêtes changent (signaux du gestionnaire Progress).
-	Progress.quests_changed.connect(_on_quests_changed)
-	Progress.quest_completed.connect(_on_quest_completed)
+	Progress.quest_started.connect(func(id): _add_quest(id, Progress.get_objective_text(id), false))
+	Progress.quest_advanced.connect(func(id): _add_quest(id, Progress.get_objective_text(id), true))
+	Progress.quest_completed.connect(func(id): _add_quest(id, Progress.ui_texts.get("quest_complete", ""), true))
 	Progress.notice.connect(_on_notice)
-	# Quand la valeur change, la mention "(15 Valor needed)" peut disparaître : on réécrit la liste.
-	Progress.valor_changed.connect(func(_amount): _refresh())
 	# "pressed" est le signal envoyé par un bouton quand on clique dessus.
 	button.pressed.connect(_toggle)
 	# Le bouton et la touche doivent marcher même quand le jeu est en pause (panneau ouvert).
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_refresh()
+	tracker.visible = false
 
 
 # Godot appelle _process() à chaque image : on décide ce qui est visible.
-func _process(delta: float) -> void:
-	auto_open_time = max(0.0, auto_open_time - delta)
+func _process(_delta: float) -> void:
 	# Rien n'est affiché hors des cartes (les cartes font partie du groupe "map", voir map.gd).
 	var scene := get_tree().current_scene
 	var on_map := scene != null and scene.is_in_group("map")
 	button_frame.visible = on_map
-	var is_open := auto_open_time > 0.0 or showing_message
-	panel.visible = on_map and is_open and not journal.is_open
+	# Le suivi attend son tour : sur une carte, panneau des quêtes fermé, jeu pas en pause.
+	if not showing and not queue.is_empty() and on_map and not journal.is_open and not get_tree().paused:
+		_show(queue.pop_front())
 
 
 # _input() reçoit les touches AVANT l'interface de Godot. C'est important pour Tab :
@@ -56,45 +64,51 @@ func _input(event: InputEvent) -> void:
 
 # Ouvre ou ferme le panneau des quêtes.
 func _toggle() -> void:
-	auto_open_time = 0.0
 	journal.toggle()
 
 
-# Réécrit la liste des objectifs en cours (un par ligne).
-func _refresh() -> void:
-	if showing_message:
-		return
-	var lines: Array[String] = []
-	for quest_id in Progress.get_active_quests():
-		lines.append("- " + Progress.get_objective_text(quest_id))
-	if lines.is_empty():
-		# Aucune quête en cours : on le dit, pour que le cadre ne soit jamais vide.
-		lines.append(Progress.ui_texts.get("no_quest", ""))
-	text_label.text = "\n".join(lines)
+func _add_quest(quest_id: String, text: String, highlight: bool) -> void:
+	var definition: Dictionary = Progress.quest_definitions.get(quest_id, {})
+	var kind: String = "done" if Progress.get_state(quest_id) == Progress.DONE else definition.get("category", "side")
+	queue.append({"icon": kind, "title": definition.get("title", quest_id), "text": text, "highlight": highlight})
 
 
-func _on_quests_changed() -> void:
-	_refresh()
-	# Le cadre s'ouvre tout seul quelques secondes, pour que le joueur voie le changement.
-	auto_open_time = AUTO_OPEN_SECONDS
-
-
-# Une quête est terminée : message pendant quelques secondes, puis l'objectif suivant.
-func _on_quest_completed(_quest_id: String) -> void:
-	await _show_message(Progress.ui_texts.get("quest_complete", ""))
-	auto_open_time = AUTO_OPEN_SECONDS
-
-
-# Court message envoyé par Progress (ex. passage fermé : il faut plus de valeur).
+# Court message (ex. passage fermé : il faut plus de valeur), s'il n'est pas déjà affiché ou en attente.
 func _on_notice(text: String) -> void:
-	if not showing_message:
-		await _show_message(text)
+	for waiting in queue:
+		if waiting["text"] == text:
+			return
+	if showing and objective_label.text == text:
+		return
+	queue.append({"icon": "notice", "title": "", "text": text, "highlight": false})
 
 
-# Affiche un message dans le cadre pendant quelques secondes, puis remet les objectifs.
-func _show_message(text: String) -> void:
-	showing_message = true
-	text_label.text = text
-	await get_tree().create_timer(COMPLETE_MESSAGE_SECONDS).timeout
-	showing_message = false
-	_refresh()
+func _show(change: Dictionary) -> void:
+	showing = true
+	var atlas := AtlasTexture.new()
+	atlas.atlas = ICONS
+	atlas.region = Rect2(ICON_INDEX[change["icon"]] * 7, 0, 7, 9)
+	icon.texture = atlas
+	title_label.text = change["title"]
+	title_label.visible = change["title"] != ""
+	objective_label.text = change["text"]
+	objective_label.add_theme_color_override("font_color", GOLD if change["highlight"] else WHITE)
+	tracker.visible = true
+
+	# La bande glisse depuis la gauche en apparaissant.
+	tracker.modulate.a = 0.0
+	tracker.position.x = -20.0
+	var tween := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween.tween_property(tracker, "modulate:a", 1.0, SLIDE_SECONDS)
+	tween.tween_property(tracker, "position:x", 28.0, SLIDE_SECONDS)
+	# Un objectif qui avance s'allume en doré, puis redevient blanc.
+	if change["highlight"]:
+		tween.tween_method(func(c): objective_label.add_theme_color_override("font_color", c), GOLD, WHITE, 1.2).set_delay(0.8)
+
+	await get_tree().create_timer(SHOW_SECONDS).timeout
+	var away := create_tween().set_parallel(true)
+	away.tween_property(tracker, "modulate:a", 0.0, SLIDE_SECONDS)
+	away.tween_property(tracker, "position:x", 8.0, SLIDE_SECONDS)
+	await away.finished
+	tracker.visible = false
+	showing = false

@@ -14,6 +14,8 @@ signal quests_changed
 signal quest_completed(quest_id: String)
 # Signal envoyé quand une quête commence.
 signal quest_started(quest_id: String)
+# Signal envoyé quand une quête en cours avance sans être terminée (ex. 1 villageois aidé de plus).
+signal quest_advanced(quest_id: String)
 # Signal envoyé quand on trouve un objet important (voir dialogues/items.json).
 signal item_found(item_id: String)
 # Signal envoyé quand la jauge de valeur change ("amount" = points gagnés, ex. 15).
@@ -116,6 +118,7 @@ func advance_quest(quest_id: String, amount: int = 1) -> void:
 	if quest_counts[quest_id] >= get_goal(quest_id) and auto_complete:
 		complete_quest(quest_id)
 	else:
+		quest_advanced.emit(quest_id)
 		quests_changed.emit()
 
 
