@@ -281,3 +281,18 @@ Dernière mise à jour : 13 octobre 2026.
 - Pâtisserie volée (chapitre 3, scène 4) : mécanique « présenter la couronne » (F4).
 - Sprite du garde (pour le présage).
 
+### 16 octobre 2026 : interface façon Genshin Impact
+**Décisions**
+- Affichage en mode `canvas_items` (project.godot) : le décor et les personnages restent en pixel art, mais l'interface est dessinée à la résolution de l'écran (texte fin et lisse).
+- Polices : Montserrat pour les textes (thème `main_theme.tres`, taille 7), Cinzel pour les grands titres (bandeaux, carton de titre). Licence OFL, fichiers dans `assets/ui/fonts/`.
+- Boîte de dialogue sur 2 lignes ; une réplique trop longue est coupée en pages automatiquement (phrases entières, puis après une virgule).
+- Panneau des quêtes (Tab ou J) : fond flouté, onglets en icônes, cartes de quête par catégorie, détail à droite (lieu, objectif, description, récompense). Champs `title`, `category`, `location`, `description` dans `quests.json`.
+- Bandeaux d'événement : début ou fin d'une quête principale, objet trouvé (`dialogues/items.json`, effet `find_item`).
+
+**Problèmes rencontrés**
+- Une police pixel ne se réduit pas sans abîmer les lettres : d'où le passage à des polices lisses en haute définition.
+- Dans un conteneur horizontal, un texte avec retour à la ligne reçoit une largeur nulle (lettres en colonne) : ne l'activer que pour les textes qui ont une largeur.
+
+**Pour la suite**
+- Titres, lieux et descriptions des quêtes à écrire par l'équipe (`[PLACEHOLDER]` dans `quests.json`).
+
