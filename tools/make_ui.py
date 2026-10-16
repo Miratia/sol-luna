@@ -14,6 +14,9 @@
 #   dialog/portrait_frame.png  cadre du portrait dans la boîte de dialogue (42 x 42)
 #   journal_paper.png       papier du panneau des quêtes (16 x 16, à étirer en "9-slice", marges de 5 px)
 #   event_emblem.png        emblème des bandeaux d'événement (23 x 23) : étoile dorée à 4 branches, pierre rouge au centre
+#   kingdom_map.png         carte du royaume de Deervalor (224 x 140), sans les noms (le jeu les écrit)
+#   kingdom_map_wall.png    le petit tableau de cette carte accroché au mur du hall (28 x 16, avec une marge pour le contour)
+#   map_marker.png          repère "vous êtes ici" sur la carte (7 x 9)
 #   quest_shields.png       icônes des quêtes, 4 images de 7 x 9 : principale (rouge), secondaire (vert), terminée (gris), toutes (losange doré)
 import shutil
 from pathlib import Path
@@ -249,8 +252,208 @@ def event_emblem(size=23):
     return img
 
 
+# ---------- Carte du royaume (tableau du hall de la fresque) ----------
+# Plan de masse de Deervalor vu de dessus, sur un parchemin. Du nord au sud : salle du trône,
+# hall de la fresque (avec l'aile à l'ouest : cuisines et archives), cour, village (fontaine,
+# forge), muraille et portail. Les noms ne sont PAS dessinés : le jeu les écrit par-dessus
+# (dialogues/kingdom_map.json, avec la position de chaque nom sur cette image).
+INK = (92, 64, 44, 255)
+INK_LIGHT = (160, 126, 92, 255)
+STONE = (186, 176, 160, 255)
+STONE_LIGHT = (214, 206, 190, 255)
+STONE_DARK = (120, 108, 96, 255)
+ROOF = (168, 74, 58, 255)
+ROOF_LIGHT = (204, 112, 88, 255)
+SLATE = (96, 104, 132, 255)
+SLATE_LIGHT = (132, 142, 170, 255)
+GRASS = (188, 196, 128, 255)
+GRASS_DARK = (150, 166, 96, 255)
+TREE = (102, 132, 74, 255)
+TREE_LIGHT = (140, 168, 96, 255)
+ROAD = (214, 190, 140, 255)
+WATER = (104, 158, 190, 255)
+WATER_LIGHT = (168, 206, 224, 255)
+FIRE = (236, 132, 52, 255)
+
+
+def kingdom_map(width=224, height=140):
+    from PIL import ImageDraw
+    import random
+
+    img = Image.new("RGBA", (width, height), PAPER)
+    d = ImageDraw.Draw(img)
+    rng = random.Random(7)  # toujours le même tirage : l'image ne change pas d'une fois à l'autre
+
+    # Grain du papier : quelques taches plus foncées, et des bords un peu brunis.
+    for _ in range(420):
+        x, y = rng.randrange(width), rng.randrange(height)
+        img.putpixel((x, y), PAPER_SHADE)
+    for y in range(height):
+        for x in range(width):
+            edge = min(x, y, width - 1 - x, height - 1 - y)
+            if edge < 6 and rng.random() < (6 - edge) / 9:
+                img.putpixel((x, y), PAPER_SHADE)
+
+    def building(x0, y0, x1, y1, fill, light, outline=INK):
+        # Un bâtiment vu de dessus : contour encre, une ligne claire en haut (la lumière vient du nord-ouest).
+        d.rectangle((x0, y0, x1, y1), fill=fill, outline=outline)
+        d.line((x0 + 1, y0 + 1, x1 - 1, y0 + 1), fill=light)
+        d.line((x0 + 1, y0 + 1, x0 + 1, y1 - 1), fill=light)
+
+    def tree(x, y):
+        d.rectangle((x - 1, y - 1, x + 1, y + 1), fill=TREE)
+        img.putpixel((x - 1, y - 1), TREE_LIGHT)
+        img.putpixel((x, y + 2), INK_LIGHT)
+
+    def house(x, y, w=9, h=6):
+        building(x, y, x + w, y + h, ROOF, ROOF_LIGHT)
+        d.line((x + 1, y + h // 2, x + w - 1, y + h // 2), fill=INK_LIGHT)  # faîte du toit
+
+    # Arbres hors de la muraille.
+    for _ in range(70):
+        x, y = rng.randrange(8, width - 8), rng.randrange(8, height - 8)
+        if 18 <= x <= 206 and 4 <= y <= 132:
+            continue
+        if x > 204 and y > 104:   # la place de la rose des vents
+            continue
+        tree(x, y)
+
+    # Muraille du royaume (avec des tours aux coins), et l'herbe à l'intérieur.
+    WX0, WY0, WX1, WY1 = 22, 8, 202, 128
+    d.rectangle((WX0, WY0, WX1, WY1), fill=GRASS)
+    for _ in range(160):
+        x, y = rng.randrange(WX0 + 3, WX1 - 2), rng.randrange(WY0 + 3, WY1 - 2)
+        img.putpixel((x, y), GRASS_DARK)
+    d.rectangle((WX0, WY0, WX1, WY1), outline=INK)
+    d.rectangle((WX0 + 1, WY0 + 1, WX1 - 1, WY1 - 1), outline=STONE_DARK)
+    d.rectangle((WX0 + 2, WY0 + 2, WX1 - 2, WY1 - 2), outline=INK)
+    for tx, ty in ((WX0, WY0), (WX1, WY0), (WX0, WY1), (WX1, WY1)):
+        building(tx - 3, ty - 3, tx + 3, ty + 3, STONE, STONE_LIGHT)
+
+    # Chemin principal : du portail (en bas) jusqu'au château, en passant par la cour.
+    d.rectangle((108, 56, 116, WY1 + 8), fill=ROAD)
+    d.line((107, 84, 107, WY1 + 8), fill=INK_LIGHT)
+    d.line((117, 84, 117, WY1 + 8), fill=INK_LIGHT)
+    # Rue du village (est-ouest) et petite place autour de la fontaine.
+    d.rectangle((30, 98, 194, 104), fill=ROAD)
+    d.line((30, 97, 107, 97), fill=INK_LIGHT)
+    d.line((117, 97, 194, 97), fill=INK_LIGHT)
+    d.line((30, 105, 107, 105), fill=INK_LIGHT)
+    d.line((117, 105, 194, 105), fill=INK_LIGHT)
+    d.ellipse((100, 92, 124, 110), fill=ROAD)
+
+    # Portail : une ouverture dans la muraille, entre deux tours.
+    d.rectangle((107, WY1 - 2, 117, WY1), fill=ROAD)
+    building(102, WY1 - 4, 106, WY1 + 3, STONE, STONE_LIGHT)
+    building(118, WY1 - 4, 122, WY1 + 3, STONE, STONE_LIGHT)
+
+    # Cour du château : pelouse entourée d'un muret, allée au milieu, arbres aux coins.
+    d.rectangle((84, 58, 140, 84), fill=GRASS_DARK, outline=INK)
+    d.rectangle((85, 59, 139, 83), outline=STONE)
+    d.rectangle((108, 59, 116, 84), fill=ROAD)
+    d.rectangle((98, 66, 126, 76), fill=ROAD)
+    for tx, ty in ((89, 63), (135, 63), (89, 79), (135, 79)):
+        tree(tx, ty)
+
+    # Château : salle du trône au nord, hall de la fresque, aile ouest (cuisines | archives).
+    building(26, 30, 82, 50, STONE, STONE_LIGHT)
+    d.line((54, 31, 54, 49), fill=INK)            # mur entre les cuisines et les archives
+    d.rectangle((28, 46, 81, 49), fill=STONE_DARK)  # couloir de l'aile
+    for sx in (60, 66, 72, 78):                   # étagères des archives
+        d.line((sx, 34, sx, 42), fill=INK_LIGHT)
+    d.rectangle((30, 34, 34, 37), fill=INK_LIGHT)   # four des cuisines
+    img.putpixel((32, 35), FIRE)
+    building(82, 24, 142, 56, STONE, STONE_LIGHT)
+    d.rectangle((102, 26, 122, 28), fill=GOLD, outline=GOLD_DARK)  # la fresque
+    d.rectangle((110, 30, 114, 55), fill=ROOF)                   # tapis rouge
+    building(94, 12, 130, 24, SLATE, SLATE_LIGHT)
+    d.rectangle((110, 15, 114, 18), fill=GOLD, outline=GOLD_DARK)  # le trône
+    for tx, ty in ((82, 24), (142, 24), (82, 56), (142, 56), (26, 30)):
+        building(tx - 3, ty - 3, tx + 3, ty + 3, SLATE, SLATE_LIGHT)
+    d.rectangle((110, 56, 114, 58), fill=ROAD)   # porte du hall vers la cour
+
+    # Village : maisons de part et d'autre de la rue, fontaine au centre, forge au sud-est.
+    for hx, hy in ((34, 88), (50, 86), (70, 88), (150, 86), (168, 88), (184, 86),
+                   (36, 110), (56, 112), (78, 110), (130, 112)):
+        house(hx, hy)
+    d.ellipse((105, 94, 119, 107), fill=STONE, outline=INK)
+    d.ellipse((108, 97, 116, 104), fill=WATER)
+    img.putpixel((110, 99), WATER_LIGHT)
+    img.putpixel((112, 100), WATER_LIGHT)
+    building(156, 108, 188, 122, STONE_DARK, STONE)            # forge
+    d.rectangle((160, 111, 165, 115), fill=INK)                 # foyer
+    d.rectangle((161, 112, 164, 114), fill=FIRE)
+    d.rectangle((178, 110, 181, 113), fill=INK)                 # cheminée
+    for tx, ty in ((96, 116), (142, 118), (26, 100), (196, 112), (70, 122), (150, 102)):
+        tree(tx, ty)
+
+    # Rose des vents dans le coin en bas à droite : un N au-dessus d'une croix.
+    cx, cy = 213, 122
+    d.line((cx, cy - 5, cx, cy + 5), fill=INK)
+    d.line((cx - 5, cy, cx + 5, cy), fill=INK)
+    d.line((cx - 1, cy - 1, cx + 1, cy + 1), fill=INK)
+    d.line((cx - 1, cy + 1, cx + 1, cy - 1), fill=INK)
+    for px, py in ((cx - 1, cy - 12), (cx - 1, cy - 11), (cx - 1, cy - 10), (cx - 1, cy - 9),
+                   (cx, cy - 11), (cx + 1, cy - 10),
+                   (cx + 2, cy - 12), (cx + 2, cy - 11), (cx + 2, cy - 10), (cx + 2, cy - 9)):
+        img.putpixel((px, py), INK)
+
+    # Cadre : contour foncé, filet brun, puis un fin filet doré à l'intérieur.
+    d.rectangle((0, 0, width - 1, height - 1), outline=OUTLINE)
+    d.rectangle((1, 1, width - 2, height - 2), outline=PAPER_EDGE)
+    d.rectangle((2, 2, width - 3, height - 3), outline=PAPER_EDGE)
+    d.rectangle((4, 4, width - 5, height - 5), outline=GOLD_DARK)
+    return img
+
+
+# Le petit tableau accroché au mur du hall (26 x 14, plus une marge transparente d'un pixel) : cadre de bois doré, parchemin, la carte en tout petit.
+def wall_map():
+    from PIL import ImageDraw
+    img = Image.new("RGBA", (26, 14), CLEAR)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, 25, 13), fill=PAPER_EDGE, outline=OUTLINE)
+    d.line((1, 1, 24, 1), fill=GOLD_LIGHT)
+    d.line((1, 12, 24, 12), fill=GOLD_DARK)
+    d.rectangle((2, 2, 23, 11), fill=PAPER)
+    d.rectangle((4, 3, 21, 10), fill=GRASS, outline=INK_LIGHT)   # la muraille
+    d.rectangle((11, 3, 14, 4), fill=SLATE)                        # salle du trône
+    d.rectangle((9, 5, 16, 6), fill=STONE)                         # hall
+    d.rectangle((5, 5, 8, 6), fill=STONE)                          # aile
+    d.line((12, 7, 12, 10), fill=ROAD)                             # chemin
+    d.line((5, 8, 20, 8), fill=ROAD)                               # rue du village
+    for x, y in ((6, 9), (9, 9), (16, 9), (19, 9), (7, 7), (18, 7)):
+        img.putpixel((x, y), ROOF)                                 # maisons
+    img.putpixel((12, 8), WATER)                                   # fontaine
+    # Une marge transparente d'un pixel tout autour : la place du contour doré (outline.gdshader).
+    framed = Image.new("RGBA", (28, 16), CLEAR)
+    framed.paste(img, (1, 1))
+    return framed
+
+
+# Repère "vous êtes ici" (7 x 9) : une goutte dorée pointée vers le bas, avec un point foncé.
+MARKER = [
+    "..###..",
+    ".#hcc#.",
+    "#hc#cc#",
+    "#c###c#",
+    "#cc#cs#",
+    ".#ccs#.",
+    ".#cs#..",
+    "..#s#..",
+    "...#...",
+]
+
+
+def map_marker():
+    return draw(MARKER, {".": CLEAR, "#": OUTLINE, "c": GOLD, "h": GOLD_LIGHT, "s": GOLD_DARK})
+
+
 def main():
     make_particles()
+    kingdom_map().save(OUT.parent / "kingdom_map.png")
+    wall_map().save(OUT.parent / "kingdom_map_wall.png")
+    map_marker().save(OUT.parent / "map_marker.png")
+    print("Créé : assets/ui/kingdom_map.png, assets/ui/kingdom_map_wall.png, assets/ui/map_marker.png")
     event_emblem().save(OUT.parent / "event_emblem.png")
     print("Créé : assets/ui/event_emblem.png")
     journal_paper().save(OUT.parent / "journal_paper.png")

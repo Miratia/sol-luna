@@ -1,0 +1,22 @@
+{
+  "_note": "Carte du royaume (tableau du hall de la fresque, voir scripts/kingdom_map_view.gd). \"places\" : chaque nom écrit sur la carte, avec sa position (x, y) sur l'image assets/ui/kingdom_map.png (224 x 140, le centre du nom) ; \"pin\" (facultatif) : où poser le repère quand on est dans ce lieu (sinon sur le nom). \"here\" sur un tableau = l'identifiant du lieu où le repère « You are here » est posé. \"tutorial\" : l'encadré montré la première fois qu'on regarde la carte.",
+  "title": "[PLACEHOLDER] The Kingdom of Deervalor",
+  "you_are_here": "You are here",
+  "close": "Close",
+  "places": [
+    {"id": "throne_room", "name": "Throne room", "x": 112, "y": 21},
+    {"id": "fresco_hall", "name": "Fresco hall", "x": 112, "y": 40, "pin": [133, 53]},
+    {"id": "kitchens", "name": "Kitchens", "x": 40, "y": 41},
+    {"id": "archives", "name": "Archives", "x": 68, "y": 41},
+    {"id": "courtyard", "name": "Courtyard", "x": 112, "y": 71},
+    {"id": "village", "name": "Village", "x": 60, "y": 82},
+    {"id": "fountain", "name": "Fountain", "x": 132, "y": 108},
+    {"id": "forge", "name": "Forge", "x": 172, "y": 104},
+    {"id": "gate", "name": "Kingdom gate", "x": 112, "y": 134}
+  ],
+  "tutorial": {
+    "title": "[PLACEHOLDER] The kingdom map",
+    "text": "[PLACEHOLDER] This map shows the whole kingdom of Deervalor. Come back here whenever you need to find your way.",
+    "button": "Got it"
+  }
+}

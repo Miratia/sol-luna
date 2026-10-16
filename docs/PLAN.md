@@ -299,3 +299,12 @@ Dernière mise à jour : 13 octobre 2026.
 - Titres, lieux et descriptions des quêtes à écrire par l'équipe (`[PLACEHOLDER]` dans `quests.json`).
 - Textes du tutoriel du panneau des quêtes à écrire par l'équipe (`journal_steps` dans `tutorial.json`).
 
+### 16 octobre 2026 (suite) : carte du royaume
+**Décisions**
+- Plan de masse de Deervalor (vu de dessus, sur parchemin) dessiné par `tools/make_ui.py` (`assets/ui/kingdom_map.png`), d'après les cartes du jeu : salle du trône, hall, aile (cuisines, archives), cour, village (fontaine, forge), muraille et portail. Les noms sont écrits par le jeu (`dialogues/kingdom_map.json`, avec leur position sur l'image) : l'équipe peut remplacer l'image par une illustration, en ajustant les positions.
+- Tableau accroché au mur de la petite salle en haut à droite du hall (lettre `m` dans les plans, `scenes/props/wall_map.tscn`) : contour doré quand on est devant, touche d'action pour ouvrir la carte en grand, repère « You are here ».
+- Tutoriel : à la fin de la scène de la fresque, quête secondaire `ch1_kingdom_map` (0 point de valeur) ; la première fois qu'on regarde la carte, un encadré explique qu'on peut revenir s'y repérer, puis la quête est terminée.
+
+**Pour la suite**
+- Titre de la carte, quête et texte de l'encadré à écrire par l'équipe (`[PLACEHOLDER]`).
+

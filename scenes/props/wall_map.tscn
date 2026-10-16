@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/wall_map.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/kingdom_map_wall.png" id="2_texture"]
+[ext_resource type="Shader" path="res://scenes/characters/outline.gdshader" id="3_outline"]
+[ext_resource type="PackedScene" path="res://scenes/ui/kingdom_map_view.tscn" id="4_view"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_outline"]
+shader = ExtResource("3_outline")
+shader_parameter/outline_color = Color(1, 0.85, 0.4, 1)
+shader_parameter/glow = 1.6
+shader_parameter/pulse_speed = 3.0
+shader_parameter/enabled = false
+shader_parameter/frame_region = Vector4(0, 0, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zone"]
+size = Vector2(28, 14)
+
+[node name="WallMap" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_script")
+
+[node name="Frame" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_outline")
+position = Vector2(0, -16)
+texture = ExtResource("2_texture")
+centered = false
+offset = Vector2(-14, -16)
+
+[node name="Zone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Zone"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_zone")
+
+[node name="Layer" type="CanvasLayer" parent="."]
+layer = 45
+
+[node name="KingdomMapView" parent="Layer" instance=ExtResource("4_view")]

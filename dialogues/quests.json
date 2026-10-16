@@ -32,6 +32,15 @@
     "event_item_found": "Item found"
   },
   "quests": {
+    "ch1_kingdom_map": {
+      "title": "[PLACEHOLDER] Finding Your Way",
+      "category": "side",
+      "location": "Deervalor Castle - Fresco hall",
+      "description": "[PLACEHOLDER] Quest description.",
+      "objective": "[PLACEHOLDER] Look at the kingdom map in the fresco hall",
+      "valor": 0,
+      "next": ""
+    },
     "ch1_help_villagers": {
       "title": "[PLACEHOLDER] Festival Preparations",
       "category": "side",

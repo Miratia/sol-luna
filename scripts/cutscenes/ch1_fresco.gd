@@ -74,3 +74,5 @@ func play(map: Node2D) -> void:
 
 	Progress.set_flag(DONE_FLAG)
 	Cutscene.finish()
+	# Tutoriel : le joueur est invité à regarder la carte du royaume accrochée au mur du hall.
+	Progress.start_quest("ch1_kingdom_map")

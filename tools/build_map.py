@@ -27,6 +27,8 @@
 #   Y trône      D grande porte (4 cases de large, la lettre sur la 2e case ; sans collision : ajouter une ligne ;door=)
 #   H fresque de la légende (10 x 3 cases ; la lettre sur la 5e case de la rangée du bas, les autres en "F")
 #   J barrière de musée (8 cases de large ; la lettre sur la 4e case)
+#   m carte du royaume accrochée au mur (la lettre sur la case de sol juste sous le mur ; on la regarde
+#     avec la touche d'action, voir scripts/wall_map.gd)
 # Les lignes qui commencent par ";" sont des réglages (cases comptées en partant de 0) :
 #   ;start=20,21                    case où le joueur apparaît au lancement de la carte
 #   ;floor_b=bricks_yellow / ;floor_c=medallion_green : sols des lettres "," et ":" (une carte peut
@@ -128,7 +130,7 @@ PROPS = {
     "1": "house_small", "2": "house_wide", "3": "house_big", "4": "house_purple", "V": "well",
     "A": "city_gate",
     "t": "tree_round", "r": "tree_tall", "v": "bush", "j": "bush_small", "G": "sign", "U": "fountain",
-    "H": "fresco", "J": "museum_rope",
+    "H": "fresco", "J": "museum_rope", "m": "wall_map",
 }
 
 
