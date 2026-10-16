@@ -13,7 +13,7 @@
 #   shadow.png              ombre sous les pieds des personnages (18 x 6, noir transparent)
 #   dialog/portrait_frame.png  cadre du portrait dans la boîte de dialogue (42 x 42)
 #   journal_paper.png       papier du panneau des quêtes (16 x 16, à étirer en "9-slice", marges de 5 px)
-#   quest_shields.png       écussons des quêtes, 3 images de 7 x 9 : principale (rouge), secondaire (vert), terminée (gris)
+#   quest_shields.png       icônes des quêtes, 4 images de 7 x 9 : principale (rouge), secondaire (vert), terminée (gris), toutes (losange doré)
 import shutil
 from pathlib import Path
 
@@ -183,13 +183,27 @@ SHIELD = [
 SHIELD_COLORS = [((190, 45, 45, 255), (235, 110, 100, 255)),   # principale : rouge
                  ((80, 140, 60, 255), (150, 200, 110, 255)),   # secondaire : vert
                  ((150, 145, 140, 255), (205, 200, 195, 255))]  # terminée : gris
+# 4e image : losange doré, l'icône de l'onglet "toutes les quêtes".
+ALL_ICON = [
+    "...#...",
+    "..#h#..",
+    ".#hcc#.",
+    "#hcccc#",
+    ".#ccc#.",
+    "..#c#..",
+    "...#...",
+    ".......",
+    ".......",
+]
 
 
 def quest_shields():
-    img = Image.new("RGBA", (7 * len(SHIELD_COLORS), 9), CLEAR)
+    img = Image.new("RGBA", (7 * (len(SHIELD_COLORS) + 1), 9), CLEAR)
     for i, (color, light) in enumerate(SHIELD_COLORS):
         shield = draw(SHIELD, {".": CLEAR, "#": OUTLINE, "c": color, "h": light})
         img.paste(shield, (i * 7, 0))
+    diamond = draw(ALL_ICON, {".": CLEAR, "#": OUTLINE, "c": (220, 175, 70, 255), "h": (250, 225, 140, 255)})
+    img.paste(diamond, (len(SHIELD_COLORS) * 7, 1))
     return img
 
 

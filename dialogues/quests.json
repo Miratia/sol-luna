@@ -1,6 +1,6 @@
 {
   "valor": {
-    "_note": "Jauge de valeur : points gagnés avec les quêtes (champ \"valor\" de chaque quête), les dialogues (effet \"add_valor\") et les objets ramassés. \"required_valor\" d'une quête : points nécessaires pour ouvrir le passage qui y mène (ligne ;valor_gate= dans un plan de carte). Il faut au moins \"threshold\" points à la fin. Chaque quête a un titre (\"title\") et une catégorie (\"category\" : main = principale, side = secondaire) pour le panneau des quêtes.",
+    "_note": "Jauge de valeur : points gagnés avec les quêtes (champ \"valor\" de chaque quête), les dialogues (effet \"add_valor\") et les objets ramassés. \"required_valor\" d'une quête : points nécessaires pour ouvrir le passage qui y mène (ligne ;valor_gate= dans un plan de carte). Il faut au moins \"threshold\" points à la fin. Chaque quête a un titre (\"title\") et une catégorie (\"category\" : main = principale, side = secondaire) pour le panneau des quêtes. \"location\" (lieu) et \"description\" s'affichent dans le détail de la quête, à droite du panneau.",
     "max": 100,
     "threshold": 70,
     "pickup": 2
@@ -19,12 +19,19 @@
     "journal_section_side": "Side quests",
     "journal_section_done": "Completed",
     "journal_counter": "Active / Completed  {0} / {1}",
-    "journal_empty": "[PLACEHOLDER] Nothing here yet."
+    "journal_empty": "[PLACEHOLDER] Nothing here yet.",
+    "journal_heading": "In progress",
+    "journal_reward": "Valor reward",
+    "journal_keys_select": "Select",
+    "journal_keys_tabs": "Tabs",
+    "journal_keys_close": "Close"
   },
   "quests": {
     "ch1_help_villagers": {
       "title": "[PLACEHOLDER] Festival Preparations",
       "category": "side",
+      "location": "Deervalor Castle - Courtyard",
+      "description": "[PLACEHOLDER] Quest description.",
       "objective": "[PLACEHOLDER] Help the villagers prepare the festival",
       "goal": 3,
       "auto_complete": false,
@@ -35,6 +42,8 @@
     "ch1_archivist_books": {
       "title": "[PLACEHOLDER] The Forgotten Books",
       "category": "main",
+      "location": "Deervalor Castle - Archives",
+      "description": "[PLACEHOLDER] Quest description.",
       "objective": "[PLACEHOLDER] Search the older shelves in the archives",
       "goal": 3,
       "auto_complete": false,
@@ -46,6 +55,8 @@
     "ch1_kings_summons": {
       "title": "[PLACEHOLDER] The King's Summons",
       "category": "main",
+      "location": "Deervalor Castle - Throne room",
+      "description": "[PLACEHOLDER] Quest description.",
       "objective": "[PLACEHOLDER] Answer the king's summons in the throne room",
       "required_valor": 30,
       "valor": 20,
@@ -54,6 +65,8 @@
     "ch1_forge": {
       "title": "[PLACEHOLDER] Swords of the Forge",
       "category": "main",
+      "location": "Deervalor - Forge",
+      "description": "[PLACEHOLDER] Quest description.",
       "objective": "[PLACEHOLDER] Collect your swords at the forge",
       "valor": 10,
       "next": "ch1_cook_request"
@@ -61,6 +74,8 @@
     "ch1_cook_request": {
       "title": "[PLACEHOLDER] The Cook's Request",
       "category": "main",
+      "location": "Deervalor Castle - Kitchen",
+      "description": "[PLACEHOLDER] Quest description.",
       "objective": "[PLACEHOLDER] Go and see the cook in the kitchen",
       "valor": 15,
       "next": "ch5_cyrthantus"
@@ -68,6 +83,8 @@
     "ch5_cyrthantus": {
       "title": "[PLACEHOLDER] A Flower for the Cook",
       "category": "side",
+      "location": "[PLACEHOLDER]",
+      "description": "[PLACEHOLDER] Quest description.",
       "objective": "[PLACEHOLDER] Bring some cyrthantus back to the cook",
       "valor": 15,
       "next": ""
@@ -75,6 +92,8 @@
     "ch6_tournament": {
       "title": "[PLACEHOLDER] The Archery Tournament",
       "category": "main",
+      "location": "Windlead",
+      "description": "[PLACEHOLDER] Quest description.",
       "objective": "[PLACEHOLDER] Beat the Windlead champion at archery",
       "next": ""
     }

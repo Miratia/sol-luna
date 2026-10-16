@@ -98,33 +98,12 @@ func _dismiss() -> void:
 	box.visible = false
 
 
-# Remplace {keys:ACTION} et {letter:ACTION} par les noms des touches.
+# Remplace {keys:ACTION} et {letter:ACTION} par les noms des touches (voir scripts/keys.gd).
 func _fill_keys(text: String) -> String:
 	var result := text
 	for action in InputMap.get_actions():
 		if result.contains("{keys:%s}" % action):
-			result = result.replace("{keys:%s}" % action, " / ".join(_key_names(action, false)))
+			result = result.replace("{keys:%s}" % action, " / ".join(Keys.names(action)))
 		if result.contains("{letter:%s}" % action):
-			var letters := _key_names(action, true)
-			result = result.replace("{letter:%s}" % action, letters[0] if not letters.is_empty() else "?")
+			result = result.replace("{letter:%s}" % action, Keys.letter(action))
 	return result
-
-
-# Noms des touches d'une action, avec les lettres du clavier du joueur.
-# Les actions utilisent la POSITION des touches (physical_keycode) : Godot donne la lettre
-# qui est à cette position sur le clavier du joueur (ex. W sur QWERTY devient Z sur AZERTY).
-func _key_names(action: String, letters_only: bool) -> Array[String]:
-	var names: Array[String] = []
-	for event in InputMap.action_get_events(action):
-		if not event is InputEventKey:
-			continue
-		var key: Key = event.physical_keycode if event.physical_keycode != KEY_NONE else event.keycode
-		var shown_key := DisplayServer.keyboard_get_label_from_physical(key)
-		if shown_key == KEY_NONE:
-			shown_key = key
-		var key_name := OS.get_keycode_string(shown_key)
-		if letters_only and key_name.length() != 1:
-			continue
-		if not names.has(key_name):
-			names.append(key_name)
-	return names
