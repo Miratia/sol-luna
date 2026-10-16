@@ -12,6 +12,8 @@
 #   particles/*.png         particules : pétale, braise, poussière, pluie, feuille, gouttelette
 #   shadow.png              ombre sous les pieds des personnages (18 x 6, noir transparent)
 #   dialog/portrait_frame.png  cadre du portrait dans la boîte de dialogue (42 x 42)
+#   journal_paper.png       papier du panneau des quêtes (16 x 16, à étirer en "9-slice", marges de 5 px)
+#   quest_shields.png       écussons des quêtes, 3 images de 7 x 9 : principale (rouge), secondaire (vert), terminée (gris)
 import shutil
 from pathlib import Path
 
@@ -140,8 +142,62 @@ def portrait_frame(size=42):
     return img
 
 
+# Papier du panneau des quêtes : parchemin beige, bordure brune, coins arrondis d'un pixel.
+PAPER = (232, 214, 172, 255)
+PAPER_SHADE = (214, 192, 146, 255)
+PAPER_EDGE = (120, 82, 52, 255)
+
+
+def journal_paper(size=16):
+    img = Image.new("RGBA", (size, size), CLEAR)
+    last = size - 1
+    for y in range(size):
+        for x in range(size):
+            if x in (0, last) and y in (0, last):
+                continue
+            edge = min(x, y, last - x, last - y)
+            if edge == 0:
+                color = OUTLINE
+            elif edge == 1:
+                color = PAPER_EDGE
+            elif edge == 2:
+                color = PAPER_SHADE
+            else:
+                color = PAPER
+            img.putpixel((x, y), color)
+    return img
+
+
+# Écussons des quêtes (7 x 9) : contour foncé, couleur de la catégorie, reflet clair à gauche.
+SHIELD = [
+    "#######",
+    "#hcccc#",
+    "#hcccc#",
+    "#hcccc#",
+    "#hcccc#",
+    ".#hcc#.",
+    ".#ccc#.",
+    "..#c#..",
+    "...#...",
+]
+SHIELD_COLORS = [((190, 45, 45, 255), (235, 110, 100, 255)),   # principale : rouge
+                 ((80, 140, 60, 255), (150, 200, 110, 255)),   # secondaire : vert
+                 ((150, 145, 140, 255), (205, 200, 195, 255))]  # terminée : gris
+
+
+def quest_shields():
+    img = Image.new("RGBA", (7 * len(SHIELD_COLORS), 9), CLEAR)
+    for i, (color, light) in enumerate(SHIELD_COLORS):
+        shield = draw(SHIELD, {".": CLEAR, "#": OUTLINE, "c": color, "h": light})
+        img.paste(shield, (i * 7, 0))
+    return img
+
+
 def main():
     make_particles()
+    journal_paper().save(OUT.parent / "journal_paper.png")
+    quest_shields().save(OUT.parent / "quest_shields.png")
+    print("Créé : assets/ui/journal_paper.png, assets/ui/quest_shields.png")
     OUT.mkdir(parents=True, exist_ok=True)
     portrait_frame().save(OUT / "portrait_frame.png")
     draw(SHADOW, SHADOW_PALETTE).save(OUT.parent / "shadow.png")

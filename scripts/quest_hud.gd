@@ -1,8 +1,7 @@
 # Objectifs en haut à gauche de l'écran : un petit bouton (un parchemin) toujours visible
-# sur les cartes, et un cadre avec les quêtes en cours qu'on ouvre ou ferme :
-#   - en cliquant sur le bouton,
-#   - avec la touche Tab ou J (action "toggle_quests"),
-#   - automatiquement, quelques secondes, quand une quête change.
+# sur les cartes, et un petit cadre qui s'ouvre tout seul quelques secondes quand une quête change.
+# Le bouton, ou la touche Tab ou J (action "toggle_quests"), ouvre le panneau des quêtes
+# (scenes/ui/quest_journal.tscn).
 extends Control
 
 # Durée du message "quête terminée", en secondes.
@@ -10,8 +9,6 @@ const COMPLETE_MESSAGE_SECONDS := 2.0
 # Durée d'ouverture automatique du cadre quand une quête change, en secondes.
 const AUTO_OPEN_SECONDS := 4.0
 
-# Vrai quand le joueur a ouvert le cadre lui-même (il reste ouvert jusqu'à ce qu'il le ferme).
-var opened_by_player: bool = false
 # Temps restant d'ouverture automatique (0 = pas d'ouverture automatique en cours).
 var auto_open_time: float = 0.0
 # Vrai pendant l'affichage du message "quête terminée".
@@ -21,6 +18,7 @@ var showing_message: bool = false
 @onready var button: TextureButton = $ButtonFrame/Button
 @onready var panel: PanelContainer = $Panel
 @onready var text_label: Label = $Panel/Text
+@onready var journal: Control = $Journal
 
 
 func _ready() -> void:
@@ -32,6 +30,8 @@ func _ready() -> void:
 	Progress.valor_changed.connect(func(_amount): _refresh())
 	# "pressed" est le signal envoyé par un bouton quand on clique dessus.
 	button.pressed.connect(_toggle)
+	# Le bouton et la touche doivent marcher même quand le jeu est en pause (panneau ouvert).
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_refresh()
 
 
@@ -42,23 +42,22 @@ func _process(delta: float) -> void:
 	var scene := get_tree().current_scene
 	var on_map := scene != null and scene.is_in_group("map")
 	button_frame.visible = on_map
-	var is_open := opened_by_player or auto_open_time > 0.0 or showing_message
-	panel.visible = on_map and is_open
+	var is_open := auto_open_time > 0.0 or showing_message
+	panel.visible = on_map and is_open and not journal.is_open
 
 
 # _input() reçoit les touches AVANT l'interface de Godot. C'est important pour Tab :
 # sinon Godot l'utilise pour passer d'un bouton à l'autre ("focus") et elle ne nous arrive jamais.
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("toggle_quests") and button_frame.visible:
+	if event.is_action_pressed("toggle_quests") and button_frame.visible and not journal.is_open:
 		get_viewport().set_input_as_handled()
 		_toggle()
 
 
-# Ouvre ou ferme le cadre des objectifs.
+# Ouvre ou ferme le panneau des quêtes.
 func _toggle() -> void:
-	var is_open := opened_by_player or auto_open_time > 0.0
-	opened_by_player = not is_open
 	auto_open_time = 0.0
+	journal.toggle()
 
 
 # Réécrit la liste des objectifs en cours (un par ligne).

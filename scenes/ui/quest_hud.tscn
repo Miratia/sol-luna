@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/quest_hud.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/ui/dialog/speech_bubble.png" id="2_panel"]
 [ext_resource type="Texture2D" path="res://assets/ui/quest_icon.png" id="3_icon"]
+[ext_resource type="PackedScene" path="res://scenes/ui/quest_journal.tscn" id="4_journal"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_panel"]
 content_margin_left = 5.0
@@ -66,3 +67,6 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.16, 0.12, 0.2, 1)
 theme_override_constants/line_spacing = 1
 autowrap_mode = 3
+
+[node name="Journal" parent="." instance=ExtResource("4_journal")]
+layout_mode = 1
