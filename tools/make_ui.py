@@ -16,6 +16,9 @@
 #   event_emblem.png        emblème des bandeaux d'événement (23 x 23) : étoile dorée à 4 branches, pierre rouge au centre
 #   kingdom_map.png         carte du royaume de Deervalor (224 x 140), sans les noms (le jeu les écrit)
 #   kingdom_map_wall.png    le petit tableau de cette carte accroché au mur du hall (28 x 16, avec une marge pour le contour)
+#   crown.png               couronne de Lily (21 x 15), avec un trou pour la perle
+#   crown_pearl.png         perle de la couronne (5 x 5, gris clair : le jeu la colore en vert ou violet)
+#   particles/sparkle.png   étincelle en croix (5 x 5) autour de la perle
 #   map_marker.png          repère "vous êtes ici" sur la carte (7 x 9)
 #   quest_shields.png       icônes des quêtes, 4 images de 7 x 9 : principale (rouge), secondaire (vert), terminée (gris), toutes (losange doré)
 import shutil
@@ -448,11 +451,90 @@ def map_marker():
     return draw(MARKER, {".": CLEAR, "#": OUTLINE, "c": GOLD, "h": GOLD_LIGHT, "s": GOLD_DARK})
 
 
+# ---------- Couronne de Lily (présentée pendant un dialogue) ----------
+# La couronne (21 x 15) : 5 pointes dorées sur un bandeau, deux pierres rouges ; au centre du bandeau,
+# un trou pour la perle, dessinée à part (5 x 5, gris clair) : le jeu la colore en vert ou en violet.
+CROWN_W, CROWN_H = 21, 15
+CROWN_TIPS = [(3, 2), (6, 5), (10, 1), (14, 5), (17, 2)]
+CROWN_BAND = (1, 8, 19, 13)  # x0, y0, x1, y1
+
+
+def crown_icon():
+    img = Image.new("RGBA", (CROWN_W, CROWN_H), CLEAR)
+    bx0, by0, bx1, by1 = CROWN_BAND
+
+    def inside(x, y):
+        if bx0 <= x <= bx1 and by0 <= y <= by1:
+            return True
+        # Pointes : un triangle qui s'élargit de la pointe jusqu'au bandeau.
+        return any(ty <= y < by0 and abs(x - tx) <= 1 + (y - ty) * 0.4 for tx, ty in CROWN_TIPS)
+
+    for y in range(CROWN_H):
+        for x in range(CROWN_W):
+            if not inside(x, y):
+                continue
+            edge = not all(inside(x + ox, y + oy) for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            if edge:
+                color = OUTLINE
+            elif y == by1 - 1:
+                color = GOLD_DARK            # bas du bandeau dans l'ombre
+            elif y == by0 + 1 or any(x < tx for tx, ty in CROWN_TIPS if ty <= y < by0 and abs(x - tx) <= 1 + (y - ty) * 0.4):
+                color = GOLD_LIGHT           # reflet : haut du bandeau, côté gauche des pointes
+            else:
+                color = GOLD
+            img.putpixel((x, y), color)
+    # Petites boules claires au bout des pointes (sous le contour).
+    for tx, ty in CROWN_TIPS:
+        img.putpixel((tx, ty + 1), GOLD_LIGHT)
+    # Deux pierres rouges sur le bandeau.
+    for gx in (5, 15):
+        img.putpixel((gx, 10), (170, 40, 50, 255))
+        img.putpixel((gx, 11), (120, 25, 40, 255))
+    # Le trou de la perle (sombre), au centre du bandeau.
+    for x in range(8, 13):
+        for y in range(8, 13):
+            if (x - 10) ** 2 + (y - 10) ** 2 <= 5:
+                img.putpixel((x, y), OUTLINE)
+    return img
+
+
+PEARL = [
+    ".###.",
+    "#hcc#",
+    "#ccc#",
+    "#ccs#",
+    ".###.",
+]
+
+
+def crown_pearl():
+    return draw(PEARL, {".": CLEAR, "#": (40, 40, 48, 255), "h": (255, 255, 255, 255),
+                        "c": (225, 225, 232, 255), "s": (170, 170, 185, 255)})
+
+
+# Petite étincelle en croix (5 x 5), pour les particules autour de la perle.
+SPARKLE = [
+    "..w..",
+    "..w..",
+    "wwWww",
+    "..w..",
+    "..w..",
+]
+
+
+def sparkle():
+    return draw(SPARKLE, {".": CLEAR, "w": (255, 255, 255, 170), "W": (255, 255, 255, 255)})
+
+
 def main():
     make_particles()
     kingdom_map().save(OUT.parent / "kingdom_map.png")
     wall_map().save(OUT.parent / "kingdom_map_wall.png")
     map_marker().save(OUT.parent / "map_marker.png")
+    crown_icon().save(OUT.parent / "crown.png")
+    crown_pearl().save(OUT.parent / "crown_pearl.png")
+    sparkle().save(PARTICLES_OUT / "sparkle.png")
+    print("Créé : assets/ui/crown.png, assets/ui/crown_pearl.png, assets/ui/particles/sparkle.png")
     print("Créé : assets/ui/kingdom_map.png, assets/ui/kingdom_map_wall.png, assets/ui/map_marker.png")
     event_emblem().save(OUT.parent / "event_emblem.png")
     print("Créé : assets/ui/event_emblem.png")

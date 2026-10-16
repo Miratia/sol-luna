@@ -1,0 +1,22 @@
+{
+  "id": "test_crown",
+  "_note": "Dialogue d'ESSAI de la couronne (touche de test 5, en mode debug). À supprimer quand la vraie scène de la pâtisserie volée sera là. Pendant chaque réplique, appuyer sur C pour présenter la couronne.",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Villager",
+      "text": "[PLACEHOLDER] Test line: the pearl should turn green.",
+      "crown": "green"
+    },
+    {
+      "speaker": "Villager",
+      "text": "[PLACEHOLDER] Test line: the pearl should turn purple.",
+      "crown": "purple"
+    },
+    {
+      "speaker": "Villager",
+      "text": "[PLACEHOLDER] Test line: the pearl should stay white.",
+      "crown": null
+    }
+  ]
+}

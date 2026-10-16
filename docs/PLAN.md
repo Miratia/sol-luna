@@ -32,9 +32,9 @@ Dernière mise à jour : 13 octobre 2026.
 - [ ] PNJ du château (placeholders puis sprites définitifs) : PNJ réutilisable prêt (`scenes/characters/npc.tscn`), sprites d'Auberon prêts
 
 ## Étape 3 : la couronne
-- [ ] Objet « couronne » récupérable aux archives
-- [ ] Action « présenter la couronne » et lecture du champ `crown`
-- [ ] Effet visuel de la perle (vert, violet) et sons
+- [x] Objet « couronne » récupérable aux archives
+- [x] Action « présenter la couronne » et lecture du champ `crown`
+- [x] Effet visuel de la perle (vert, violet) et sons (sons provisoires)
 - [ ] Test avec le villageois voleur de pâtisserie
 
 ## Étape 4 : Windlead
@@ -314,3 +314,13 @@ Dernière mise à jour : 13 octobre 2026.
 - Titre de la carte, quête et texte de l'encadré à écrire par l'équipe (`[PLACEHOLDER]`).
 - Flèches vers une autre carte (pointer la bonne porte) : pas encore géré.
 
+### 16 octobre 2026 (suite) : mécanique de la couronne
+**Décisions**
+- Touche C (action `present_crown`), seulement quand le joueur a la couronne (`lily_crown`) : pendant une réplique, la couronne apparaît au-dessus de la boîte de dialogue et sa perle s'allume selon le champ `crown` de la réplique : vert (`green`), violet (`purple`), blanc (`null`, rien à révéler). Halo, étincelles, la couronne tremble pour un mensonge ; son pour chaque cas (`scripts/crown_reveal.gd`).
+- Indication « C › Present the crown » en bas à droite de la boîte tant qu'on a la couronne ; message du tutoriel quand on la trouve.
+- Ce qu'a montré la perle est noté dans le drapeau `crown_<id du dialogue>` (`green` ou `purple`) : un autre dialogue peut en tenir compte avec ses conditions.
+- Image de la couronne et de la perle (`tools/make_ui.py`) et sons (`tools/make_sfx.py`, `assets/audio/sfx/`) : provisoires, à remplacer.
+- Essai : touche de test 5 (mode debug) : donne la couronne et lance `dialogues/test_crown.json` (à supprimer quand la vraie scène sera là).
+
+**Pour la suite**
+- Scène de la pâtisserie volée (chapitre 3, scène 4) : répliques de l'équipe, avec `"crown": "purple"` sur le mensonge.

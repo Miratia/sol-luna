@@ -3,6 +3,8 @@
 # par lettre, et une petite flèche dorée quand on peut continuer. Le portrait du personnage
 # (s'il en a un, voir "portrait" dans characters.json) est posé en bas à gauche.
 #   Touche d'action : afficher tout le texte d'un coup, puis passer à la réplique suivante.
+#   Touche C (si le joueur a la couronne de Lily) : présenter la couronne ; la perle s'allume selon le
+#   champ "crown" de la réplique (voir scripts/crown_reveal.gd).
 # La boîte contient 2 lignes : une réplique plus longue est coupée en pages (voir _split_into_pages).
 extends Control
 
@@ -21,6 +23,8 @@ var lines: Array = []
 var current: int = 0
 # Nombre de lettres déjà affichées (avec une virgule, pour avancer en douceur).
 var shown_letters: float = 0.0
+# Identifiant du dialogue affiché (donné par dialogue_manager.gd) : sert à noter ce qu'a montré la perle.
+var dialogue_id: String = ""
 # Vrai pendant la toute première image : évite que l'appui qui a lancé la conversation
 # ne fasse aussi passer la première réplique.
 var ignore_input: bool = true
@@ -30,6 +34,7 @@ var ignore_input: bool = true
 @onready var name_label: Label = $NameRow/Name
 @onready var text_label: Label = $Text
 @onready var next_arrow: TextureRect = $NextArrow
+@onready var crown_reveal: Control = $CrownReveal
 
 
 func show_lines(new_lines: Array) -> void:
@@ -51,6 +56,8 @@ func _show_line(index: int) -> void:
 	shown_letters = 0.0
 	text_label.visible_characters = 0
 	next_arrow.visible = false
+	# La couronne présentée pendant la réplique précédente se range.
+	crown_reveal.hide_reveal()
 
 
 # Godot appelle _process() à chaque image ; "delta" est le temps écoulé depuis l'image précédente.
@@ -64,6 +71,10 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not ignore_input and event.is_action_pressed("present_crown") and crown_reveal.can_present():
+		get_viewport().set_input_as_handled()
+		_present_crown()
+		return
 	if ignore_input or not event.is_action_pressed("interact"):
 		return
 	get_viewport().set_input_as_handled()
@@ -75,6 +86,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		_show_line(current + 1)
 	else:
 		finished.emit()
+
+
+# Présente la couronne pendant la réplique affichée. Ce qu'a montré la perle est noté dans un drapeau
+# "crown_<id du dialogue>" ("green" ou "purple"), pour que d'autres dialogues puissent en tenir compte.
+func _present_crown() -> void:
+	var result = lines[current].get("crown")
+	var color: String = result if result is String else ""
+	if color != "" and dialogue_id != "":
+		Progress.set_flag("crown_" + dialogue_id, color)
+	crown_reveal.present(color)
 
 
 # Découpe chaque réplique trop longue en pages de LINES_PER_PAGE lignes (même personnage,

@@ -32,7 +32,8 @@
     "event_item_found": "Item found",
     "prompt_talk": "Talk",
     "prompt_search": "Search",
-    "prompt_look": "Look"
+    "prompt_look": "Look",
+    "prompt_crown": "Present the crown"
   },
   "quests": {
     "ch1_kingdom_map": {

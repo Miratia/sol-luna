@@ -217,6 +217,9 @@ func find_item(item_id: String) -> void:
 		push_warning("Objet inconnu : " + item_id)
 	items_found.append(item_id)
 	item_found.emit(item_id)
+	# Tutoriel : la couronne de Lily se présente pendant un dialogue (touche C).
+	if item_id == "lily_crown":
+		request_hint("crown")
 
 
 func has_item(item_id: String) -> bool:
@@ -237,6 +240,7 @@ func get_flag(flag_name: String, default: Variant = false) -> Variant:
 # Touches 1, 2, 3 de la rangée du haut (sur un clavier AZERTY : &, é, ") :
 #   1 : commencer la première quête   2 : faire avancer la quête en cours   3 : la terminer
 #   4 : +5 points de valeur
+#   5 : recevoir la couronne de Lily et lancer le dialogue d'essai de la couronne (dialogues/test_crown.json)
 # On utilise la POSITION de la touche (physical_keycode), comme pour ZQSD.
 # (Pas F1-F3 : l'éditeur Godot et beaucoup d'ordinateurs portables les utilisent déjà.)
 func _unhandled_input(event: InputEvent) -> void:
@@ -254,3 +258,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				complete_quest(active[0])
 		KEY_4:
 			add_valor(5)
+		KEY_5:
+			find_item("lily_crown")
+			Dialogue.start_conversation("test_crown")

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/dialogue_box.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/ui/dialog/next_arrow.png" id="2_arrow"]
 [ext_resource type="FontFile" path="res://assets/ui/fonts/montserrat/Montserrat-SemiBold.ttf" id="3_name_font"]
+[ext_resource type="PackedScene" path="res://scenes/ui/crown_reveal.tscn" id="4_crown"]
 
 [sub_resource type="Gradient" id="Gradient_shade"]
 offsets = PackedFloat32Array(0, 0.3, 0.6, 1)
@@ -125,3 +126,6 @@ grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 texture = ExtResource("2_arrow")
+
+[node name="CrownReveal" parent="." instance=ExtResource("4_crown")]
+layout_mode = 1

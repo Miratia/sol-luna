@@ -127,6 +127,7 @@ func start_conversation(dialogue_id: String) -> void:
 		return
 	is_active = true
 	var box := DIALOGUE_BOX_SCENE.instantiate()
+	box.dialogue_id = dialogue_id
 	ui_layer.add_child(box)
 	box.show_lines(variant["lines"])
 	# "await" attend que la boîte envoie son signal "finished" (dernière réplique lue).

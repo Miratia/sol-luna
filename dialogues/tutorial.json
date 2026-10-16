@@ -20,6 +20,10 @@
     "valor": {
       "text": "[PLACEHOLDER] Quests fill your Valor. Some places only open when you have enough.",
       "seconds": 7
+    },
+    "crown": {
+      "text": "[PLACEHOLDER] During a conversation, press {letter:present_crown} to present the crown.",
+      "seconds": 8
     }
   },
   "journal_steps": [
