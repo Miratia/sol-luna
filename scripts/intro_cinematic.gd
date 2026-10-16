@@ -65,12 +65,9 @@ var current_view: Control = null
 
 
 func _ready() -> void:
-	# Défilement fluide : pendant la cinématique, Godot dessine directement à la taille de l'écran
-	# ("canvas_items") au lieu de dessiner en 320 x 180 puis d'agrandir ("viewport").
-	# Les pixels des images restent aussi gros et nets, mais les calques peuvent glisser d'un pixel
-	# d'ÉCRAN à la fois (6 fois plus fin qu'un pixel du jeu) : plus de petits sauts saccadés.
-	get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
-	# On désactive aussi l'arrondi des positions au pixel entier (réglage pixel art du projet) :
+	# Défilement fluide : le jeu dessine directement à la taille de l'écran (mode "canvas_items",
+	# voir project.godot), donc les calques peuvent glisser d'un pixel d'ÉCRAN à la fois.
+	# Pendant la cinématique, on désactive en plus l'arrondi des positions au pixel entier :
 	# les calques peuvent se placer ENTRE deux pixels d'écran, le glissement devient continu.
 	get_tree().root.snap_2d_transforms_to_pixel = false
 	_load()
@@ -373,7 +370,6 @@ func _start_music() -> void:
 	fade.tween_property(music_player, "volume_db", music_volume_db, music_fade_in_seconds)
 
 
-# Quand la cinématique disparaît (changement de scène), on remet le réglage habituel du jeu.
+# Quand la cinématique disparaît (changement de scène), on remet l'arrondi au pixel du jeu.
 func _exit_tree() -> void:
-	get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
 	get_tree().root.snap_2d_transforms_to_pixel = true
