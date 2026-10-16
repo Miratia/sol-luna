@@ -216,6 +216,16 @@ position = Vector2(320, 48)
 quest_id = "ch1_kings_summons"
 size = Vector2(96, 32)
 
+[node name="QuestGate1" parent="Gates" instance=ExtResource("7_valor_gate")]
+position = Vector2(320, 376)
+finish_first = "ch1_kingdom_map"
+size = Vector2(64, 16)
+
+[node name="QuestGate2" parent="Gates" instance=ExtResource("7_valor_gate")]
+position = Vector2(24, 208)
+finish_first = "ch1_kingdom_map"
+size = Vector2(16, 32)
+
 [node name="AmbientMotes" type="CPUParticles2D" parent="."]
 position = Vector2(320, 208)
 script = ExtResource("6_ambient_particles")

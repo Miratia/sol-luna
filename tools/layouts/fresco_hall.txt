@@ -10,6 +10,8 @@
 ;door=18,2,4,1,throne_room,FromHall
 ;spawn=FromThroneRoom,19,4,down
 ;valor_gate=17,2,6,2,ch1_kings_summons
+;quest_gate=18,23,4,1,ch1_kingdom_map
+;quest_gate=1,12,1,2,ch1_kingdom_map
          ######################
          ######################
 ##########..p...N..D...N...p..##########

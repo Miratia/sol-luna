@@ -305,6 +305,10 @@ Dernière mise à jour : 13 octobre 2026.
 - Tableau accroché au mur de la petite salle en haut à droite du hall (lettre `m` dans les plans, `scenes/props/wall_map.tscn`) : contour doré quand on est devant, touche d'action pour ouvrir la carte en grand, repère « You are here ».
 - Tutoriel : à la fin de la scène de la fresque, quête secondaire `ch1_kingdom_map` (0 point de valeur) ; la première fois qu'on regarde la carte, un encadré explique qu'on peut revenir s'y repérer, puis la quête est terminée.
 
+- Quête de la carte obligatoire : les sorties du hall (cour, aile) restent fermées tant qu'elle est en cours (ligne `;quest_gate=` des plans, message `gate_notice` de la quête).
+- Flèches de guidage (`scripts/quest_guide.gd`) : pour une quête en cours qui a un champ `guide` (carte, nœud visé, hauteur), une flèche dorée rebondit au-dessus de la cible, ou se colle au bord de l'écran quand la cible est hors de vue.
+
 **Pour la suite**
 - Titre de la carte, quête et texte de l'encadré à écrire par l'équipe (`[PLACEHOLDER]`).
+- Flèches vers une autre carte (pointer la bonne porte) : pas encore géré.
 
