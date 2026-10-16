@@ -59,6 +59,16 @@
       "valor": 15,
       "next": ""
     },
+    "ch1_stolen_pastry": {
+      "title": "[PLACEHOLDER] The Stolen Pastry",
+      "category": "side",
+      "location": "Deervalor Castle - Courtyard",
+      "description": "[PLACEHOLDER] Quest description.",
+      "objective": "[PLACEHOLDER] Present the crown to the villager",
+      "guide": {"map": "courtyard", "target": "Pastry_villager", "height": 50},
+      "valor": 5,
+      "next": ""
+    },
     "ch1_archivist_books": {
       "title": "[PLACEHOLDER] The Forgotten Books",
       "category": "main",

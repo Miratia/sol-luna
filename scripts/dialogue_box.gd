@@ -25,6 +25,8 @@ var current: int = 0
 var shown_letters: float = 0.0
 # Identifiant du dialogue affiché (donné par dialogue_manager.gd) : sert à noter ce qu'a montré la perle.
 var dialogue_id: String = ""
+# Dernière couleur montrée par la perle pendant ce dialogue ("green", "purple" ou "" si rien).
+var crown_result: String = ""
 # Vrai pendant la toute première image : évite que l'appui qui a lancé la conversation
 # ne fasse aussi passer la première réplique.
 var ignore_input: bool = true
@@ -93,8 +95,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func _present_crown() -> void:
 	var result = lines[current].get("crown")
 	var color: String = result if result is String else ""
-	if color != "" and dialogue_id != "":
-		Progress.set_flag("crown_" + dialogue_id, color)
+	if color != "":
+		crown_result = color
+		if dialogue_id != "":
+			Progress.set_flag("crown_" + dialogue_id, color)
 	crown_reveal.present(color)
 
 

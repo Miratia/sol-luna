@@ -23,6 +23,10 @@
     "name": "Auberon",
     "portrait": "res://assets/characters/portraits/auberon.png"
   },
+  "pastry_villager": {
+    "name": "Villager",
+    "portrait": "res://assets/characters/portraits/villager.png"
+  },
   "florist": {
     "name": "Florist",
     "portrait": "res://assets/characters/portraits/villager.png"

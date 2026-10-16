@@ -87,7 +87,10 @@ func _conditions_met(conditions: Dictionary) -> bool:
 		if conditions.has("count_at_least") and Progress.get_count(quest_id) < int(conditions["count_at_least"]):
 			return false
 	if conditions.has("flag"):
-		if Progress.get_flag(conditions["flag"]) != conditions.get("value", true):
+		var flag_value = Progress.get_flag(conditions["flag"])
+		var wanted = conditions.get("value", true)
+		# On compare d'abord le type : Godot refuse de comparer, par exemple, false et "purple".
+		if typeof(flag_value) != typeof(wanted) or flag_value != wanted:
 			return false
 	return true
 
@@ -119,6 +122,8 @@ func apply_effects(effects: Dictionary) -> void:
 
 # Lance une conversation : la boîte apparaît en bas de l'écran et affiche les répliques une par une.
 # À la fin, on applique les effets de la version jouée (commencer une quête, etc.).
+# "on_crown" (facultatif) : {"purple": "<id>", "green": "<id>"} : si le joueur a présenté la couronne
+# pendant ce dialogue et que la perle a pris cette couleur, le dialogue "<id>" suit aussitôt.
 func start_conversation(dialogue_id: String) -> void:
 	if is_active:
 		return
@@ -132,7 +137,11 @@ func start_conversation(dialogue_id: String) -> void:
 	box.show_lines(variant["lines"])
 	# "await" attend que la boîte envoie son signal "finished" (dernière réplique lue).
 	await box.finished
+	var crown_result: String = box.crown_result
 	box.queue_free()
 	is_active = false
 	apply_effects(variant.get("on_end", {}))
 	conversation_finished.emit(dialogue_id)
+	var next_dialogue: String = variant.get("on_crown", {}).get(crown_result, "")
+	if next_dialogue != "":
+		await start_conversation(next_dialogue)

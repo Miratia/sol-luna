@@ -35,7 +35,7 @@ Dernière mise à jour : 13 octobre 2026.
 - [x] Objet « couronne » récupérable aux archives
 - [x] Action « présenter la couronne » et lecture du champ `crown`
 - [x] Effet visuel de la perle (vert, violet) et sons (sons provisoires)
-- [ ] Test avec le villageois voleur de pâtisserie
+- [x] Test avec le villageois voleur de pâtisserie (chapitre 3, scène 4)
 
 ## Étape 4 : Windlead
 - [ ] Tuiles et cartes de Windlead (village, place du tournoi, forêt)
@@ -320,7 +320,12 @@ Dernière mise à jour : 13 octobre 2026.
 - Indication « C › Present the crown » en bas à droite de la boîte tant qu'on a la couronne ; message du tutoriel quand on la trouve.
 - Ce qu'a montré la perle est noté dans le drapeau `crown_<id du dialogue>` (`green` ou `purple`) : un autre dialogue peut en tenir compte avec ses conditions.
 - Image de la couronne et de la perle (`tools/make_ui.py`) et sons (`tools/make_sfx.py`, `assets/audio/sfx/`) : provisoires, à remplacer.
-- Essai : touche de test 5 (mode debug) : donne la couronne et lance `dialogues/test_crown.json` (à supprimer quand la vraie scène sera là).
+
+- Dialogue qui en suit un autre selon la perle : champ `on_crown` (ex. `{"purple": "<id>"}`).
+- Pâtisserie volée (chapitre 3, scène 4, texte de l'équipe) : scène jouée en arrivant dans la cour après le retour des livres (`scripts/cutscenes/ch1_stolen_pastry.gd`), partie 1 puis partie 2 si la perle devient violette. Sinon, quête secondaire `ch1_stolen_pastry` (+5 de valeur, flèche vers le villageois) : il répète ses deux mensonges jusqu'à ce qu'on lui présente la couronne. Total possible du chapitre 1 : 80 points.
+
+**Problèmes rencontrés**
+- Dans une condition de dialogue, comparer un drapeau absent (false) à un texte ("purple") faisait planter Godot : on compare d'abord le type.
 
 **Pour la suite**
-- Scène de la pâtisserie volée (chapitre 3, scène 4) : répliques de l'équipe, avec `"crown": "purple"` sur le mensonge.
+- Titre et objectif de la quête de la pâtisserie à écrire par l'équipe (`[PLACEHOLDER]`).

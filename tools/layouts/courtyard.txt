@@ -7,6 +7,8 @@
 ;npc=Baker,18,10,villager,ch1_courtyard_baker,conversation,down,42
 ;npc=Florist,7,5,villager,ch1_courtyard_florist,conversation,right,42
 ;npc=Little_boy,22,14,villager,ch1_courtyard_boy,conversation,left,42
+;npc=Pastry_villager,20,10,villager,ch1_courtyard_pastry_villager,conversation,left,42
+;cutscene=ch1_stolen_pastry
 ;door=13,19,4,1,village,FromCourtyard
 ;spawn=FromVillage,14,16,up
 #############SSSS#############

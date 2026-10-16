@@ -1,0 +1,55 @@
+{
+  "id": "ch1_courtyard_pastry_villager",
+  "_note": "Chapitre 3, scène 4 : The Stolen Pastry. Texte de l'équipe (docs/dialogues_corrige_claude.docx), découpé pour le jeu. Le villageois de la cour : tant que la quête est en cours, il répète ses deux répliques (perle violette) ; si le joueur présente la couronne, la partie 2 suit.",
+  "mode": "conversation",
+  "variants": [
+    {
+      "if": {
+        "quest": "ch1_stolen_pastry",
+        "state": "done"
+      },
+      "lines": [
+        {
+          "speaker": "Villager",
+          "text": "[PLACEHOLDER] I put the pastry back, I promise.",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "quest": "ch1_stolen_pastry",
+        "state": "active"
+      },
+      "lines": [
+        {
+          "speaker": "Villager",
+          "text": "I didn't take anything!",
+          "crown": "purple"
+        },
+        {
+          "speaker": "Sol",
+          "text": "We didn't say you did.",
+          "crown": null
+        },
+        {
+          "speaker": "Villager",
+          "text": "I... I mean, I didn't take that pastry.",
+          "crown": "purple"
+        }
+      ],
+      "on_crown": {
+        "purple": "ch1_stolen_pastry_b"
+      }
+    },
+    {
+      "lines": [
+        {
+          "speaker": "Villager",
+          "text": "[PLACEHOLDER] Busy day, isn't it?",
+          "crown": null
+        }
+      ]
+    }
+  ]
+}

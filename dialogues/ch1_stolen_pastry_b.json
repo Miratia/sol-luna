@@ -1,0 +1,85 @@
+{
+  "id": "ch1_stolen_pastry_b",
+  "_note": "Chapitre 3, scène 4 : The Stolen Pastry. Texte de l'équipe (docs/dialogues_corrige_claude.docx), découpé pour le jeu. Partie 2 : après la perle violette. À la fin, la quête est terminée.",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Luna",
+      "text": "Look! The pearl changed colour!",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Purple...",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "So he was lying.",
+      "crown": null
+    },
+    {
+      "speaker": "Villager",
+      "text": "Wait! How did you know your highness?",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "The crown.",
+      "crown": null
+    },
+    {
+      "speaker": "Villager",
+      "text": "That crown can tell when someone is lying?",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "Apparently.",
+      "crown": null
+    },
+    {
+      "speaker": "Villager",
+      "text": "That's unsettling...",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Don't worry. We are not here to punish you.",
+      "crown": null
+    },
+    {
+      "speaker": "Villager",
+      "text": "Then... I will put the pastry back.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "Good choice.",
+      "crown": null
+    },
+    {
+      "speaker": "Baker",
+      "text": "Thank you, Your Highnesses!",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Maybe the archivist was right.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "About the crown?",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Yes. It really does react to what people say.",
+      "crown": null
+    }
+  ],
+  "on_end": {
+    "complete_quest": "ch1_stolen_pastry"
+  }
+}

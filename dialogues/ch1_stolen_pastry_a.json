@@ -1,0 +1,48 @@
+{
+  "id": "ch1_stolen_pastry_a",
+  "_note": "Chapitre 3, scène 4 : The Stolen Pastry. Texte de l'équipe (docs/dialogues_corrige_claude.docx), découpé pour le jeu. Partie 1 : scène jouée en arrivant dans la cour (scripts/cutscenes/ch1_stolen_pastry.gd). Si le joueur présente la couronne pendant une réplique violette, la partie 2 suit (\"on_crown\").",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Luna",
+      "text": "That crown was strange.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "The archivist said it shows whether people believe what they are saying.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "I wonder if it really works.",
+      "crown": null
+    },
+    {
+      "speaker": "Baker",
+      "text": "One of my pastries is missing!",
+      "crown": null
+    },
+    {
+      "speaker": "Villager",
+      "text": "I didn't take anything!",
+      "crown": "purple"
+    },
+    {
+      "speaker": "Sol",
+      "text": "We didn't say you did.",
+      "crown": null
+    },
+    {
+      "speaker": "Villager",
+      "text": "I... I mean, I didn't take that pastry.",
+      "crown": "purple"
+    }
+  ],
+  "on_end": {
+    "start_quest": "ch1_stolen_pastry"
+  },
+  "on_crown": {
+    "purple": "ch1_stolen_pastry_b"
+  }
+}
