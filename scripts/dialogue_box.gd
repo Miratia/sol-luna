@@ -2,6 +2,7 @@
 # voir "portrait" dans characters.json), son nom dans l'onglet, le texte qui s'écrit lettre par
 # lettre, et une petite flèche quand on peut continuer.
 #   Touche d'action : afficher tout le texte d'un coup, puis passer à la réplique suivante.
+# La boîte contient 2 lignes : une réplique plus longue est coupée en pages (voir _split_into_pages).
 extends Control
 
 # Signal envoyé après la dernière réplique.
@@ -9,6 +10,9 @@ signal finished
 
 # Vitesse d'écriture du texte, en lettres par seconde.
 const LETTERS_PER_SECOND := 40.0
+# Nombre de lignes de texte dans la boîte. Une réplique plus longue est coupée en plusieurs
+# "pages" : la suite s'affiche au prochain appui sur la touche d'action.
+const LINES_PER_PAGE := 2
 
 # Les répliques à afficher : chacune est un dictionnaire {"speaker": ..., "text": ...}.
 var lines: Array = []
@@ -29,7 +33,7 @@ var ignore_input: bool = true
 
 
 func show_lines(new_lines: Array) -> void:
-	lines = new_lines
+	lines = _split_into_pages(new_lines)
 	_show_line(0)
 	# On attend une image avant d'écouter la touche d'action.
 	await get_tree().process_frame
@@ -70,6 +74,89 @@ func _unhandled_input(event: InputEvent) -> void:
 		_show_line(current + 1)
 	else:
 		finished.emit()
+
+
+# Découpe chaque réplique trop longue en pages de LINES_PER_PAGE lignes (même personnage,
+# même portrait). On coupe entre deux mots, jamais au milieu d'un mot.
+func _split_into_pages(raw_lines: Array) -> Array:
+	var pages := []
+	for line in raw_lines:
+		var speaker: String = line.get("speaker", "")
+		# La largeur du texte dépend de la présence d'un portrait (voir _show_portrait).
+		# (2 pixels de marge : Godot ne doit jamais avoir besoin de couper la ligne lui-même.)
+		var width := 300.0 - (46.0 if Dialogue.get_portrait(speaker) != null else 0.0) - 16.0 - 2.0
+		for page_text in _page_texts(String(line.get("text", "")), width):
+			var page: Dictionary = line.duplicate()
+			page["text"] = page_text
+			pages.append(page)
+	return pages
+
+
+# Remplit les pages phrase par phrase (une page ne finit pas au milieu d'une phrase).
+# Une phrase trop longue pour une page entière est coupée après une virgule ;
+# s'il n'y a pas de virgule qui convienne, elle est coupée entre deux lignes.
+func _page_texts(text: String, width: float) -> Array[String]:
+	var sentences: Array[String] = []
+	# Une phrase : des caractères jusqu'à un point (ou ! ou ?), puis les espaces qui suivent.
+	var regex := RegEx.create_from_string("[^.!?]+[.!?]*\\s*")
+	for found in regex.search_all(text):
+		sentences.append(found.get_string().strip_edges())
+	var pages: Array[String] = []
+	_pack(sentences, width, pages)
+	return pages
+
+
+# Range des morceaux de texte dans les pages, le plus possible par page, sans les couper.
+func _pack(pieces: Array[String], width: float, pages: Array[String]) -> void:
+	var current := ""
+	for piece in pieces:
+		var attempt := piece if current == "" else current + " " + piece
+		if _fits(attempt, width):
+			current = attempt
+			continue
+		if current != "":
+			pages.append(current)
+			current = ""
+		if _fits(piece, width):
+			current = piece
+		elif piece.contains(", "):
+			# Trop long : on coupe après les virgules, puis on range ces morceaux plus petits.
+			var clauses: Array[String] = []
+			for clause in piece.split(", "):
+				clauses.append(clause + ",")
+			clauses[-1] = clauses[-1].trim_suffix(",")
+			_pack(clauses, width, pages)
+		else:
+			# Pas de virgule : on coupe entre deux lignes.
+			var wrapped := _wrap(piece, width)
+			while wrapped.size() > LINES_PER_PAGE:
+				pages.append(" ".join(wrapped.slice(0, LINES_PER_PAGE)))
+				wrapped = wrapped.slice(LINES_PER_PAGE)
+			current = " ".join(wrapped)
+	if current != "":
+		pages.append(current)
+
+
+func _fits(text: String, width: float) -> bool:
+	return _wrap(text, width).size() <= LINES_PER_PAGE
+
+
+# Coupe un texte en lignes qui tiennent dans "width" pixels, avec la police de la boîte.
+func _wrap(text: String, width: float) -> Array[String]:
+	var font := text_label.get_theme_font("font")
+	var size := text_label.get_theme_font_size("font_size")
+	var result: Array[String] = []
+	var current_line := ""
+	for word in text.split(" ", false):
+		var attempt := word if current_line == "" else current_line + " " + word
+		if current_line != "" and font.get_string_size(attempt, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width:
+			result.append(current_line)
+			current_line = word
+		else:
+			current_line = attempt
+	if current_line != "":
+		result.append(current_line)
+	return result
 
 
 # Affiche le portrait à gauche de la boîte. Sans portrait, le cadre disparaît et la boîte
