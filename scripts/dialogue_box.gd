@@ -1,6 +1,7 @@
-# Boîte de conversation en bas de l'écran : le portrait de celui qui parle à gauche (s'il en a un,
-# voir "portrait" dans characters.json), son nom dans l'onglet, le texte qui s'écrit lettre par
-# lettre, et une petite flèche quand on peut continuer.
+# Boîte de conversation façon Genshin Impact, en bas de l'écran : un dégradé sombre, le nom de celui
+# qui parle en doré au centre (entre deux petits traits), le texte blanc centré qui s'écrit lettre
+# par lettre, et une petite flèche dorée quand on peut continuer. Le portrait du personnage
+# (s'il en a un, voir "portrait" dans characters.json) est posé en bas à gauche.
 #   Touche d'action : afficher tout le texte d'un coup, puis passer à la réplique suivante.
 # La boîte contient 2 lignes : une réplique plus longue est coupée en pages (voir _split_into_pages).
 extends Control
@@ -24,12 +25,11 @@ var shown_letters: float = 0.0
 # ne fasse aussi passer la première réplique.
 var ignore_input: bool = true
 
-@onready var portrait_frame: TextureRect = $Area/PortraitFrame
-@onready var portrait: TextureRect = $Area/PortraitFrame/Portrait
-@onready var box: NinePatchRect = $Area/Box
-@onready var name_label: Label = $Area/Box/Name
-@onready var text_label: Label = $Area/Box/Text
-@onready var next_arrow: TextureRect = $Area/Box/NextArrow
+@onready var portrait: TextureRect = $Portrait
+@onready var name_row: HBoxContainer = $NameRow
+@onready var name_label: Label = $NameRow/Name
+@onready var text_label: Label = $Text
+@onready var next_arrow: TextureRect = $NextArrow
 
 
 func show_lines(new_lines: Array) -> void:
@@ -44,6 +44,7 @@ func _show_line(index: int) -> void:
 	current = index
 	var speaker: String = lines[index].get("speaker", "")
 	name_label.text = speaker
+	name_row.visible = speaker != ""
 	_show_portrait(Dialogue.get_portrait(speaker))
 	text_label.text = lines[index].get("text", "")
 	# visible_characters = nombre de lettres visibles : on commence à 0 et on augmente petit à petit.
@@ -81,10 +82,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _split_into_pages(raw_lines: Array) -> Array:
 	var pages := []
 	for line in raw_lines:
-		var speaker: String = line.get("speaker", "")
-		# La largeur du texte dépend de la présence d'un portrait (voir _show_portrait).
-		# (2 pixels de marge : Godot ne doit jamais avoir besoin de couper la ligne lui-même.)
-		var width := 300.0 - (46.0 if Dialogue.get_portrait(speaker) != null else 0.0) - 16.0 - 2.0
+		# Largeur du texte : l'écran moins les marges de chaque côté (56 pixels, la place du portrait).
+		# (2 pixels de marge en plus : Godot ne doit jamais avoir besoin de couper la ligne lui-même.)
+		var width := get_viewport_rect().size.x - 2.0 * 56.0 - 2.0
 		for page_text in _page_texts(String(line.get("text", "")), width):
 			var page: Dictionary = line.duplicate()
 			page["text"] = page_text
@@ -159,16 +159,10 @@ func _wrap(text: String, width: float) -> Array[String]:
 	return result
 
 
-# Affiche le portrait à gauche de la boîte. Sans portrait, le cadre disparaît et la boîte
-# reprend toute la largeur (46 pixels de plus à gauche).
+# Affiche le portrait en bas à gauche (sans cadre, posé sur le dégradé), s'il y en a un.
 func _show_portrait(texture: Texture2D) -> void:
 	portrait.texture = texture
-	portrait_frame.visible = texture != null
-	var left := 46.0 if texture != null else 0.0
-	box.position.x = left
-	box.size.x = 300.0 - left
-	text_label.size.x = box.size.x - 16.0
-	next_arrow.position.x = box.size.x - 14.0
+	portrait.visible = texture != null
 
 
 func _is_line_complete() -> bool:
