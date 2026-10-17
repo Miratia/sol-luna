@@ -1,10 +1,14 @@
 {
   "game_title": {
-    "subtitle": "",
-    "title": "The Sun and The Moon's Quest"
+	"subtitle": "",
+	"title": "The Sun and The Moon's Quest"
   },
   "act1_scene1": {
-    "subtitle": "Act I - Scene I",
-    "title": "The Fresco"
+	"subtitle": "Act I - Scene I",
+	"title": "The Fresco"
+  },
+  "to_be_continued": {
+	"subtitle": "",
+	"title": "[PLACEHOLDER] To be continued"
   }
 }

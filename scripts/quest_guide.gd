@@ -2,6 +2,7 @@
 # qui a un champ "guide" dans quests.json ({"map": ..., "target": ..., "height": ...}).
 #   - Cible visible à l'écran : une flèche dorée flotte au-dessus d'elle en rebondissant doucement.
 #   - Cible hors de l'écran : la flèche se colle au bord de l'écran et pointe dans sa direction.
+#   - Cible sur une autre carte : la flèche montre la porte qui mène directement à cette carte (s'il y en a une).
 # Les flèches se cachent pendant les dialogues, les scènes scriptées et quand le jeu est en pause
 # (panneau des quêtes, carte ouverte...). Ce nœud est ajouté au-dessus du jeu par progress.gd.
 extends Control
@@ -38,7 +39,8 @@ func _process(_delta: float) -> void:
 	queue_redraw()
 
 
-# La cible de la première quête en cours qui a un guide sur la carte actuelle (sinon null).
+# La cible de la première quête en cours qui a un guide : sur la carte actuelle, le nœud visé ;
+# sur une carte voisine, la porte qui y mène (sinon null).
 func _find_target() -> Node2D:
 	if Dialogue.is_active or Cutscene.is_playing or get_tree().paused:
 		return null
@@ -53,6 +55,22 @@ func _find_target() -> Node2D:
 			if target != null:
 				target.set_meta("guide_height", float(guide.get("height", 0)))
 				return target
+		elif guide.has("map"):
+			var door := _door_to(scene, String(guide["map"]))
+			if door != null:
+				door.set_meta("guide_height", 0.0)
+				return door
+	return null
+
+
+# La porte de la carte "scene" qui mène à la carte "map_name" (rangées dans le nœud Doors), sinon null.
+func _door_to(scene: Node, map_name: String) -> Node2D:
+	var doors := scene.get_node_or_null("Doors")
+	if doors == null:
+		return null
+	for door in doors.get_children():
+		if String(door.get("target_map")).get_file().get_basename() == map_name:
+			return door
 	return null
 
 

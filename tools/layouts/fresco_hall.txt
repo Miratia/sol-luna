@@ -1,5 +1,6 @@
 ;start=19,21
 ;cutscene=ch1_fresco
+;cutscene=ch1_departure
 ;floor=tiles
 ;particles=motes
 ;ambient=#aaa09a

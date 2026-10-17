@@ -341,3 +341,12 @@ Dernière mise à jour : 13 octobre 2026.
 
 **Pour la suite**
 - Le sprite de la doyenne est un vieil homme barbu, alors que le PRD et les dialogues parlent d'une femme (« doyenne », « An elderly woman ») : à vérifier par l'équipe.
+
+### 17 octobre 2026 (suite) : la scène du départ
+**Décisions**
+- Chapitre 5, scène 3 (écrite par Claude avec l'accord de l'équipe, ajoutée en modification suivie dans `docs/dialogues_corrige_claude.docx`) : après la cuisinière, quête principale `ch1_departure` ; en entrant dans le hall, le roi Auberon et trois soldats du Raid (dont le « Raid Captain ») attendent devant la fresque ; dialogue `ch1_departure`, puis tout le monde descend le tapis et l'écran passe au noir (`scripts/cutscenes/ch1_departure.gd`).
+- En attendant Windleaf : carton provisoire « To be continued » (`titles.json`), puis retour dans le hall.
+- Flèches de guidage : quand le but est sur une autre carte, la flèche montre la porte qui y mène directement.
+
+**Pour la suite**
+- Étape 4 : remplacer le carton provisoire par l'arrivée à Windleaf.

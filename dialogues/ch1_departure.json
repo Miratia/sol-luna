@@ -1,0 +1,52 @@
+{
+  "id": "ch1_departure",
+  "_note": "Chapitre 5, scène 3 : le départ (hall de la fresque). Écrite par Claude avec l'accord de l'équipe (17 octobre 2026), à relire : voir docs/dialogues_corrige_claude.docx. Jouée par scripts/cutscenes/ch1_departure.gd.",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Auberon",
+      "text": "There you are.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "We're ready, Father.",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "Good. These men will escort you. Do as they say.",
+      "crown": null
+    },
+    {
+      "speaker": "Raid Captain",
+      "text": "Your Highnesses. We leave at once.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Where are we going first?",
+      "crown": null
+    },
+    {
+      "speaker": "Raid Captain",
+      "text": "Windleaf.",
+      "crown": null
+    },
+    {
+      "speaker": "Auberon",
+      "text": "Remember who you are. You speak for Deervalor now.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "We won't forget.",
+      "crown": null
+    },
+    {
+      "speaker": "Raid Captain",
+      "text": "Move out.",
+      "crown": null
+    }
+  ]
+}

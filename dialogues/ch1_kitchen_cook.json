@@ -60,6 +60,7 @@
         }
       ],
       "on_end": {
+        "start_quest": "ch1_departure",
         "complete_quest": "ch1_cook_request"
       }
     },
