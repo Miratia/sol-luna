@@ -34,6 +34,7 @@ const EVENT_BANNER_SCENE := preload("res://scenes/ui/event_banner.tscn")
 const QUEST_GUIDE_SCRIPT := preload("res://scripts/quest_guide.gd")
 const INTERACT_PROMPT_SCRIPT := preload("res://scripts/interact_prompt.gd")
 const ROYAL_LEAP_SCENE := preload("res://scenes/ui/royal_leap.tscn")
+const DEBUG_MENU_SCRIPT := preload("res://scripts/debug_menu.gd")
 
 # Les trois états possibles d'une quête.
 const NOT_STARTED := "not_started"
@@ -89,6 +90,9 @@ func _ready() -> void:
 	layer.add_child(INTERACT_PROMPT_SCRIPT.new())
 	# La carte du monde et le voyage rapide (touche M).
 	layer.add_child(ROYAL_LEAP_SCENE.instantiate())
+	# Menu de test « Aller à… » (F9), seulement quand on lance le jeu depuis Godot.
+	if OS.is_debug_build():
+		layer.add_child(DEBUG_MENU_SCRIPT.new())
 	# Les bandeaux d'événement passent au-dessus de tout (même des dialogues), sous le fondu de Game.
 	var banner_layer := CanvasLayer.new()
 	banner_layer.layer = 80
@@ -99,6 +103,21 @@ func _ready() -> void:
 		var items_data = JSON.parse_string(items_file.get_as_text())
 		if items_data is Dictionary:
 			item_definitions = items_data.get("items", {})
+
+
+# ---------- Remise à zéro ----------
+
+# Efface toute la progression (quêtes, drapeaux, objets, cartes visitées, valeur).
+# Utilisé par le menu de test (scripts/debug_menu.gd) ; servira aussi pour « Nouvelle partie ».
+func reset() -> void:
+	quest_states.clear()
+	quest_counts.clear()
+	flags.clear()
+	items_found.clear()
+	visited_maps.clear()
+	valor = 0
+	quests_changed.emit()
+	valor_changed.emit(0)
 
 
 # ---------- Quêtes ----------

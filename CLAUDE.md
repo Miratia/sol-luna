@@ -34,6 +34,7 @@ scripts/
 tools/           petits programmes Python (plan en lettres -> carte, tuiles provisoires, conversion des planches)
   layouts/       plans des cartes en lettres (voir tools/build_map.py)
 dialogues/       fichiers JSON écrits par l'équipe (voir PRD, section 8)
+debug/           outils de test (points de départ du menu F9 : checkpoints.json)
 docs/
 ```
 
@@ -53,3 +54,6 @@ docs/
 
 ## Vérifier que le projet charge
 `godot --headless --path . --quit` (à adapter selon l'installation de Godot).
+
+## Tester une scène sans tout rejouer
+Quand on lance le jeu depuis Godot, la touche ² (sous Échap) ou F9 ouvre le menu « Aller à… » (`scripts/debug_menu.gd`) : il met la partie dans l'état d'un moment de l'histoire et place le joueur au bon endroit. Pour chaque nouvelle scène, ajouter un point de départ dans `debug/checkpoints.json` (copier le plus proche et l'adapter).

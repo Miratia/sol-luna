@@ -442,3 +442,9 @@ Dernière mise à jour : 13 octobre 2026.
 
 **Problèmes rencontrés**
 - Après la partie, le mini-jeu (caché mais encore là pendant les dialogues) gardait toutes les touches : le dialogue ne pouvait plus avancer. Il les ignore maintenant dès qu'il est caché.
+
+### 17 octobre 2026 (suite) : menu de test « Aller à… »
+**Décisions**
+- La touche ² (sous Échap ; F9 aussi, mais sur beaucoup de portables F9 coupe le son) ouvre, seulement quand on lance le jeu depuis Godot, une liste de points de départ (`debug/checkpoints.json`) : choisir un point remet la partie à zéro (`Progress.reset()`), met les quêtes, drapeaux, valeur, objets et cartes visitées de ce moment, et place le joueur sur la bonne carte. Marche aussi depuis la cinématique d'ouverture.
+- 9 points pour l'instant : début du jeu, archives, pâtisserie volée, appel du roi, cuisinière, départ, arrivée à Windleaf, tournoi, après le tournoi. Règle (ajoutée à CLAUDE.md) : un point de départ par nouvelle scène.
+- La barre de valeur n'affiche plus « +0 » quand la valeur est remise à jour d'un coup.

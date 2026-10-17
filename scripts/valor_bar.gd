@@ -41,7 +41,9 @@ func _on_valor_changed(amount: int) -> void:
 	# La barre se remplit en douceur jusqu'à la nouvelle valeur.
 	var tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tween.tween_method(_set_shown_valor, shown_valor, float(Progress.valor), FILL_SECONDS)
-	_show_gain(amount)
+	# 0 : la valeur a été remise à jour d'un coup (ex. menu de test) ; pas de « +0 ».
+	if amount != 0:
+		_show_gain(amount)
 
 
 func _set_shown_valor(value: float) -> void:

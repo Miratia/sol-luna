@@ -1,0 +1,371 @@
+{
+  "_note": "Points de départ du menu de TEST (touche ² sous Échap, ou F9, seulement quand on lance le jeu depuis Godot ; voir scripts/debug_menu.gd). Choisir un point remet la partie à zéro puis met : les quêtes terminées (\"done\") et en cours (\"active\"), les drapeaux (\"flags\"), la Valor, les objets (\"items\"), les cartes visitées (\"visited\"), et place le joueur sur la carte \"map\" au point d'arrivée \"spawn\". \"common\" : ce qui est ajouté à tous les points (les messages du tutoriel, déjà vus), sauf si \"skip_tutorials\" vaut false. Pour une nouvelle scène : copier le point le plus proche et changer quelques lignes.",
+  "common": {
+    "flags": [
+      "tutorial_move",
+      "tutorial_objectives",
+      "tutorial_talk",
+      "tutorial_search",
+      "tutorial_valor",
+      "tutorial_crown",
+      "tutorial_journal",
+      "tutorial_kingdom_map"
+    ]
+  },
+  "checkpoints": [
+    {
+      "name": "1. Début du jeu (après la scène de la fresque)",
+      "map": "fresco_hall",
+      "spawn": "FromCourtyard",
+      "done": [],
+      "active": [
+        "ch1_kingdom_map",
+        "ch1_archivist_books"
+      ],
+      "flags": [
+        "ch1_fresco_scene_done"
+      ],
+      "valor": 0,
+      "items": [],
+      "visited": [
+        "fresco_hall"
+      ],
+      "skip_tutorials": false
+    },
+    {
+      "name": "2. Archives : chercher les livres",
+      "map": "castle_wing",
+      "spawn": "FromHall",
+      "done": [
+        "ch1_kingdom_map",
+        "ch1_help_villagers"
+      ],
+      "active": [
+        "ch1_archivist_books"
+      ],
+      "flags": [
+        "ch1_fresco_scene_done",
+        "ch1_helped_baker",
+        "ch1_helped_boy",
+        "ch1_helped_florist"
+      ],
+      "valor": 15,
+      "items": [],
+      "visited": [
+        "fresco_hall",
+        "courtyard",
+        "village",
+        "castle_wing"
+      ]
+    },
+    {
+      "name": "3. Pâtisserie volée (cour, avec la couronne)",
+      "map": "courtyard",
+      "spawn": "FromHall",
+      "done": [
+        "ch1_kingdom_map",
+        "ch1_help_villagers",
+        "ch1_archivist_books"
+      ],
+      "active": [
+        "ch1_kings_summons"
+      ],
+      "flags": [
+        "ch1_fresco_scene_done",
+        "ch1_helped_baker",
+        "ch1_helped_boy",
+        "ch1_helped_florist",
+        "ch1_archives_intro_done",
+        "ch1_books_returned",
+        "crown_found",
+        "searched_archives_1",
+        "searched_archives_2",
+        "searched_archives_3"
+      ],
+      "valor": 30,
+      "items": [
+        "lily_crown"
+      ],
+      "visited": [
+        "fresco_hall",
+        "courtyard",
+        "village",
+        "castle_wing"
+      ]
+    },
+    {
+      "name": "4. Avant l'appel du roi (entrée de la salle du trône)",
+      "map": "throne_room",
+      "spawn": "FromHall",
+      "done": [
+        "ch1_kingdom_map",
+        "ch1_help_villagers",
+        "ch1_archivist_books",
+        "ch1_stolen_pastry"
+      ],
+      "active": [
+        "ch1_kings_summons"
+      ],
+      "flags": [
+        "ch1_fresco_scene_done",
+        "ch1_helped_baker",
+        "ch1_helped_boy",
+        "ch1_helped_florist",
+        "ch1_archives_intro_done",
+        "ch1_books_returned",
+        "crown_found",
+        "searched_archives_1",
+        "searched_archives_2",
+        "searched_archives_3",
+        "ch1_stolen_pastry_scene_done"
+      ],
+      "valor": 35,
+      "items": [
+        "lily_crown"
+      ],
+      "visited": [
+        "fresco_hall",
+        "courtyard",
+        "village",
+        "castle_wing",
+        "throne_room"
+      ]
+    },
+    {
+      "name": "5. Avant la cuisinière (aile du château)",
+      "map": "castle_wing",
+      "spawn": "FromHall",
+      "done": [
+        "ch1_kingdom_map",
+        "ch1_help_villagers",
+        "ch1_archivist_books",
+        "ch1_stolen_pastry",
+        "ch1_kings_summons",
+        "ch1_forge"
+      ],
+      "active": [
+        "ch1_cook_request"
+      ],
+      "flags": [
+        "ch1_fresco_scene_done",
+        "ch1_helped_baker",
+        "ch1_helped_boy",
+        "ch1_helped_florist",
+        "ch1_archives_intro_done",
+        "ch1_books_returned",
+        "crown_found",
+        "searched_archives_1",
+        "searched_archives_2",
+        "searched_archives_3",
+        "ch1_stolen_pastry_scene_done",
+        "ch1_throne_scene_done",
+        "has_swords"
+      ],
+      "valor": 65,
+      "items": [
+        "lily_crown"
+      ],
+      "visited": [
+        "fresco_hall",
+        "courtyard",
+        "village",
+        "castle_wing",
+        "throne_room"
+      ]
+    },
+    {
+      "name": "6. Le départ (entrée du hall, depuis l'aile)",
+      "map": "fresco_hall",
+      "spawn": "FromWing",
+      "done": [
+        "ch1_kingdom_map",
+        "ch1_help_villagers",
+        "ch1_archivist_books",
+        "ch1_stolen_pastry",
+        "ch1_kings_summons",
+        "ch1_forge",
+        "ch1_cook_request"
+      ],
+      "active": [
+        "ch1_departure",
+        "ch5_cyrthantus"
+      ],
+      "flags": [
+        "ch1_fresco_scene_done",
+        "ch1_helped_baker",
+        "ch1_helped_boy",
+        "ch1_helped_florist",
+        "ch1_archives_intro_done",
+        "ch1_books_returned",
+        "crown_found",
+        "searched_archives_1",
+        "searched_archives_2",
+        "searched_archives_3",
+        "ch1_stolen_pastry_scene_done",
+        "ch1_throne_scene_done",
+        "has_swords"
+      ],
+      "valor": 80,
+      "items": [
+        "lily_crown"
+      ],
+      "visited": [
+        "fresco_hall",
+        "courtyard",
+        "village",
+        "castle_wing",
+        "throne_room"
+      ]
+    },
+    {
+      "name": "7. Arrivée à Windleaf",
+      "map": "windleaf_village",
+      "spawn": "FromDeervalor",
+      "done": [
+        "ch1_kingdom_map",
+        "ch1_help_villagers",
+        "ch1_archivist_books",
+        "ch1_stolen_pastry",
+        "ch1_kings_summons",
+        "ch1_forge",
+        "ch1_cook_request",
+        "ch1_departure"
+      ],
+      "active": [
+        "ch5_cyrthantus"
+      ],
+      "flags": [
+        "ch1_fresco_scene_done",
+        "ch1_helped_baker",
+        "ch1_helped_boy",
+        "ch1_helped_florist",
+        "ch1_archives_intro_done",
+        "ch1_books_returned",
+        "crown_found",
+        "searched_archives_1",
+        "searched_archives_2",
+        "searched_archives_3",
+        "ch1_stolen_pastry_scene_done",
+        "ch1_throne_scene_done",
+        "has_swords",
+        "ch1_departure_scene_done",
+        "royal_leap_unlocked",
+        "tutorial_royal_leap"
+      ],
+      "valor": 80,
+      "items": [
+        "lily_crown"
+      ],
+      "visited": [
+        "fresco_hall",
+        "courtyard",
+        "village",
+        "castle_wing",
+        "throne_room"
+      ]
+    },
+    {
+      "name": "8. Tournoi : prêt à défier le champion",
+      "map": "windleaf_archery",
+      "spawn": "FromVillage",
+      "done": [
+        "ch1_kingdom_map",
+        "ch1_help_villagers",
+        "ch1_archivist_books",
+        "ch1_stolen_pastry",
+        "ch1_kings_summons",
+        "ch1_forge",
+        "ch1_cook_request",
+        "ch1_departure"
+      ],
+      "active": [
+        "ch5_cyrthantus",
+        "ch6_tournament"
+      ],
+      "flags": [
+        "ch1_fresco_scene_done",
+        "ch1_helped_baker",
+        "ch1_helped_boy",
+        "ch1_helped_florist",
+        "ch1_archives_intro_done",
+        "ch1_books_returned",
+        "crown_found",
+        "searched_archives_1",
+        "searched_archives_2",
+        "searched_archives_3",
+        "ch1_stolen_pastry_scene_done",
+        "ch1_throne_scene_done",
+        "has_swords",
+        "ch1_departure_scene_done",
+        "royal_leap_unlocked",
+        "tutorial_royal_leap",
+        "ch6_arrival_scene_done",
+        "ch6_tournament_intro_done"
+      ],
+      "valor": 80,
+      "items": [
+        "lily_crown"
+      ],
+      "visited": [
+        "fresco_hall",
+        "courtyard",
+        "village",
+        "castle_wing",
+        "throne_room",
+        "windleaf_village"
+      ]
+    },
+    {
+      "name": "9. Après le tournoi (village de Windleaf)",
+      "map": "windleaf_village",
+      "spawn": "FromArchery",
+      "done": [
+        "ch1_kingdom_map",
+        "ch1_help_villagers",
+        "ch1_archivist_books",
+        "ch1_stolen_pastry",
+        "ch1_kings_summons",
+        "ch1_forge",
+        "ch1_cook_request",
+        "ch1_departure",
+        "ch6_tournament"
+      ],
+      "active": [
+        "ch5_cyrthantus"
+      ],
+      "flags": [
+        "ch1_fresco_scene_done",
+        "ch1_helped_baker",
+        "ch1_helped_boy",
+        "ch1_helped_florist",
+        "ch1_archives_intro_done",
+        "ch1_books_returned",
+        "crown_found",
+        "searched_archives_1",
+        "searched_archives_2",
+        "searched_archives_3",
+        "ch1_stolen_pastry_scene_done",
+        "ch1_throne_scene_done",
+        "has_swords",
+        "ch1_departure_scene_done",
+        "royal_leap_unlocked",
+        "tutorial_royal_leap",
+        "ch6_arrival_scene_done",
+        "ch6_tournament_intro_done"
+      ],
+      "valor": 80,
+      "items": [
+        "lily_crown"
+      ],
+      "visited": [
+        "fresco_hall",
+        "courtyard",
+        "village",
+        "castle_wing",
+        "throne_room",
+        "windleaf_village",
+        "windleaf_archery"
+      ]
+    }
+  ]
+}
