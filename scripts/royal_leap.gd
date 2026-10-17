@@ -55,11 +55,15 @@ var choice: int = 0
 @onready var confirm_label: Label = $Confirm/Content/Question
 @onready var yes_button: Button = $Confirm/Content/Buttons/Yes
 @onready var no_button: Button = $Confirm/Content/Buttons/No
+@onready var tutorial: Control = $Tutorial
+# Ce qu'on cache pendant l'étape du tutoriel qui montre la boussole (pour la voir en haut à gauche).
+@onready var menu_parts: Array[CanvasItem] = [$Backdrop, $Title, $Map, $Info, $Footer]
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
+	add_to_group("royal_leap")
 	var file := FileAccess.open(DATA_FILE, FileAccess.READ)
 	if file != null:
 		var parsed = JSON.parse_string(file.get_as_text())
@@ -84,11 +88,18 @@ func _ready() -> void:
 
 # ---------- Ouvrir et fermer ----------
 
-# Le menu ne s'ouvre que sur une carte, quand rien d'autre n'est en cours (dialogue, scène, autre menu).
+# Le menu ne s'ouvre que s'il est débloqué (tutoriel du départ, drapeau "royal_leap_unlocked"), sur une carte,
+# quand rien d'autre n'est en cours (dialogue, scène, autre menu).
 func can_open() -> bool:
 	var scene := get_tree().current_scene
-	return scene != null and scene.is_in_group("map") and not Dialogue.is_active \
-		and not Cutscene.is_playing and not get_tree().paused
+	return Progress.get_flag("royal_leap_unlocked") and scene != null and scene.is_in_group("map") \
+		and not Dialogue.is_active and not Cutscene.is_playing and not get_tree().paused
+
+
+# Demandé par la boussole en haut à gauche (scripts/quest_hud.gd).
+func request_open() -> void:
+	if not is_open and can_open():
+		open()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -130,7 +141,7 @@ func close() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_open:
+	if not is_open or tutorial.running:
 		return
 	if confirming:
 		_confirm_input(event)
@@ -159,6 +170,42 @@ func _process(_delta: float) -> void:
 	var pulse := 1.0 + 0.15 * sin(Time.get_ticks_msec() / 160.0)
 	for i in markers.size():
 		markers[i].scale = Vector2.ONE * (pulse if i == selected else 1.0)
+
+
+# ---------- Tutoriel (pendant la scène du départ) ----------
+
+# Débloque le Royal Leap (drapeau "royal_leap_unlocked" : la boussole s'allume), ouvre le menu et montre
+# son tutoriel (une fois : drapeau "tutorial_royal_leap"), puis ferme le menu.
+# Appelé par scripts/cutscenes/ch1_departure.gd.
+func run_tutorial() -> void:
+	Progress.set_flag("royal_leap_unlocked")
+	if Progress.get_flag("tutorial_royal_leap"):
+		return
+	open()
+	tutorial.start(self, data.get("tutorial_steps", []), "tutorial_royal_leap")
+	if tutorial.running:
+		await tutorial.finished
+	for part in menu_parts:
+		part.modulate.a = 1.0
+	await close()
+
+
+# Au début de chaque étape : pour la boussole, on cache le menu pour la voir en haut à gauche.
+func tutorial_step(target: String) -> void:
+	for part in menu_parts:
+		part.modulate.a = 0.0 if target == "icon" else 1.0
+
+
+# Zone à éclairer pour une étape du tutoriel (en coordonnées de l'écran).
+func tutorial_target_rect(target: String) -> Rect2:
+	match target:
+		"icon":
+			var icon := get_tree().get_first_node_in_group("royal_leap_icon") as Control
+			return icon.get_global_rect() if icon != null else Rect2()
+		"map": return map_rect.get_global_rect()
+		"info": return ($Info as Control).get_global_rect()
+		"footer": return footer.get_global_rect()
+	return Rect2()
 
 
 # ---------- Voyager ----------

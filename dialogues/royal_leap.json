@@ -1,5 +1,5 @@
 {
-  "_note": "Menu « The Royal Leap » (voyage rapide, touche M, voir scripts/royal_leap.gd). \"regions\" : chaque région de la carte du monde (assets/placeholders/royal_leap_map.png, 240 x 144) avec son rectangle sur l'image [x0, y0, x1, y1] et \"playable\" (false = hors de la démo : grisée, avec un cadenas). La place des régions est PROVISOIRE (d'après l'image de référence de l'équipe). \"destinations\" : lieux où l'on peut voyager : \"map\" (fichier de scenes/maps/, sans .tscn), \"spawn\" (point d'arrivée dans cette carte), \"valor\" (Valor minimum demandée, sans dépense ; 10 = valeur provisoire), \"unlock_map\" (la destination se débloque quand on a visité cette carte), \"marker\" [x, y] (position du repère sur l'image). \"blocked_during_quests\" : quêtes pendant lesquelles on ne peut pas voyager (ex. le tutoriel de la carte du hall, sinon on sortirait du hall fermé).",
+  "_note": "Menu « The Royal Leap » (voyage rapide, touche M, voir scripts/royal_leap.gd). \"regions\" : chaque région de la carte du monde (assets/placeholders/royal_leap_map.png, 240 x 144) avec son rectangle sur l'image [x0, y0, x1, y1] et \"playable\" (false = hors de la démo : grisée, avec un cadenas). La place des régions est PROVISOIRE (d'après l'image de référence de l'équipe). \"destinations\" : lieux où l'on peut voyager : \"map\" (fichier de scenes/maps/, sans .tscn), \"spawn\" (point d'arrivée dans cette carte), \"valor\" (Valor minimum demandée, sans dépense ; 10 = valeur provisoire), \"unlock_map\" (la destination se débloque quand on a visité cette carte), \"marker\" [x, y] (position du repère sur l'image). \"blocked_during_quests\" : quêtes pendant lesquelles on ne peut pas voyager (ex. le tutoriel de la carte du hall, sinon on sortirait du hall fermé). \"tutorial_steps\" : tutoriel montré pendant la scène du départ (il débloque le Royal Leap) ; \"target\" = zone éclairée (icon : la boussole en haut à gauche, map, info, footer) ; {letter:ACTION} = la touche de l'action.",
   "texts": {
     "title": "The Royal Leap",
     "you_are_here": "You are here",
@@ -17,19 +17,149 @@
     "keys_close": "Close",
     "unavailable": "[PLACEHOLDER] You cannot use the Royal Leap right now."
   },
-  "blocked_during_quests": ["ch1_kingdom_map"],
+  "blocked_during_quests": [
+    "ch1_kingdom_map"
+  ],
   "regions": [
-    {"id": "deervalor", "name": "Deervalor", "rect": [22, 14, 98, 58], "playable": true},
-    {"id": "whispering_forest", "name": "Whispering Forest", "rect": [104, 10, 150, 52], "playable": false},
-    {"id": "ashenfall", "name": "Ashenfall", "rect": [158, 10, 222, 58], "playable": false},
-    {"id": "windleaf", "name": "Windleaf", "rect": [60, 62, 140, 100], "playable": true},
-    {"id": "sunfall", "name": "Sunfall", "rect": [158, 68, 222, 112], "playable": false},
-    {"id": "flouderland", "name": "FlouderLand", "rect": [96, 104, 154, 134], "playable": false},
-    {"id": "abyss", "name": "Abyss", "rect": [16, 98, 82, 134], "playable": false}
+    {
+      "id": "deervalor",
+      "name": "Deervalor",
+      "rect": [
+        22,
+        14,
+        98,
+        58
+      ],
+      "playable": true
+    },
+    {
+      "id": "whispering_forest",
+      "name": "Whispering Forest",
+      "rect": [
+        104,
+        10,
+        150,
+        52
+      ],
+      "playable": false
+    },
+    {
+      "id": "ashenfall",
+      "name": "Ashenfall",
+      "rect": [
+        158,
+        10,
+        222,
+        58
+      ],
+      "playable": false
+    },
+    {
+      "id": "windleaf",
+      "name": "Windleaf",
+      "rect": [
+        60,
+        62,
+        140,
+        100
+      ],
+      "playable": true
+    },
+    {
+      "id": "sunfall",
+      "name": "Sunfall",
+      "rect": [
+        158,
+        68,
+        222,
+        112
+      ],
+      "playable": false
+    },
+    {
+      "id": "flouderland",
+      "name": "FlouderLand",
+      "rect": [
+        96,
+        104,
+        154,
+        134
+      ],
+      "playable": false
+    },
+    {
+      "id": "abyss",
+      "name": "Abyss",
+      "rect": [
+        16,
+        98,
+        82,
+        134
+      ],
+      "playable": false
+    }
   ],
   "destinations": [
-    {"id": "fresco_hall", "name": "Fresco hall", "region": "deervalor", "map": "fresco_hall", "spawn": "FromCourtyard", "valor": 10, "unlock_map": "fresco_hall", "marker": [44, 28]},
-    {"id": "courtyard", "name": "Castle courtyard", "region": "deervalor", "map": "courtyard", "spawn": "FromHall", "valor": 10, "unlock_map": "courtyard", "marker": [62, 38]},
-    {"id": "village", "name": "Deervalor village", "region": "deervalor", "map": "village", "spawn": "FromCourtyard", "valor": 10, "unlock_map": "village", "marker": [78, 48]}
+    {
+      "id": "fresco_hall",
+      "name": "Fresco hall",
+      "region": "deervalor",
+      "map": "fresco_hall",
+      "spawn": "FromCourtyard",
+      "valor": 10,
+      "unlock_map": "fresco_hall",
+      "marker": [
+        44,
+        28
+      ]
+    },
+    {
+      "id": "courtyard",
+      "name": "Castle courtyard",
+      "region": "deervalor",
+      "map": "courtyard",
+      "spawn": "FromHall",
+      "valor": 10,
+      "unlock_map": "courtyard",
+      "marker": [
+        62,
+        38
+      ]
+    },
+    {
+      "id": "village",
+      "name": "Deervalor village",
+      "region": "deervalor",
+      "map": "village",
+      "spawn": "FromCourtyard",
+      "valor": 10,
+      "unlock_map": "village",
+      "marker": [
+        78,
+        48
+      ]
+    }
+  ],
+  "tutorial_steps": [
+    {
+      "target": "icon",
+      "title": "[PLACEHOLDER] The Royal Leap",
+      "text": "[PLACEHOLDER] This compass opens the Royal Leap. You can also press {letter:royal_leap}."
+    },
+    {
+      "target": "map",
+      "title": "[PLACEHOLDER] The world map",
+      "text": "[PLACEHOLDER] Choose a place you have already visited to travel there at once."
+    },
+    {
+      "target": "info",
+      "title": "[PLACEHOLDER] Valor",
+      "text": "[PLACEHOLDER] Each place needs some Valor. Your Valor is not spent."
+    },
+    {
+      "target": "footer",
+      "title": "[PLACEHOLDER] Controls",
+      "text": "[PLACEHOLDER] Choose a place, press {letter:interact} to leap, {letter:royal_leap} to close."
+    }
   ]
 }

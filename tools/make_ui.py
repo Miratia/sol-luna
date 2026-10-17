@@ -16,6 +16,7 @@
 #   event_emblem.png        emblème des bandeaux d'événement (23 x 23) : étoile dorée à 4 branches, pierre rouge au centre
 #   kingdom_map.png         carte du royaume de Deervalor (224 x 140), sans les noms (le jeu les écrit)
 #   kingdom_map_wall.png    le petit tableau de cette carte accroché au mur du hall (28 x 16, avec une marge pour le contour)
+#   royal_leap_icon.png     icône du Royal Leap (16 x 16) : boussole dorée, à côté du parchemin des quêtes
 #   crown.png               couronne de Lily (21 x 15), avec un trou pour la perle
 #   crown_pearl.png         perle de la couronne (5 x 5, gris clair : le jeu la colore en vert ou violet)
 #   particles/sparkle.png   étincelle en croix (5 x 5) autour de la perle
@@ -526,11 +527,40 @@ def sparkle():
     return draw(SPARKLE, {".": CLEAR, "w": (255, 255, 255, 170), "W": (255, 255, 255, 255)})
 
 
+# Icône du Royal Leap (16 x 16) : une boussole dorée, aiguille rouge vers le nord, à côté du parchemin.
+COMPASS = [
+    "................",
+    ".....######.....",
+    "...##hhhhhh##...",
+    "..#hhcccccccd#..",
+    ".#hccccrcccccd#.",
+    ".#hcccrrrccccd#.",
+    "#hccccrrrcccccd#",
+    "#hcccccrccccccd#",
+    "#hcccccOcccccdd#",
+    "#hccccccwcccccd#",
+    "#hcccccwwwccccd#",
+    ".#cccccwwwcccd#.",
+    ".#dccccswccdd#..",
+    "..#ddcccccdd#...",
+    "...##dddddd##...",
+    ".....######.....",
+]
+
+
+def royal_leap_icon():
+    return draw(COMPASS, {".": CLEAR, "#": OUTLINE, "h": GOLD_LIGHT, "c": GOLD, "d": GOLD_DARK,
+                          "r": (200, 50, 50, 255), "w": (236, 232, 222, 255), "s": (170, 166, 160, 255),
+                          "O": OUTLINE})
+
+
 def main():
     make_particles()
     kingdom_map().save(OUT.parent / "kingdom_map.png")
     wall_map().save(OUT.parent / "kingdom_map_wall.png")
     map_marker().save(OUT.parent / "map_marker.png")
+    royal_leap_icon().save(OUT.parent / "royal_leap_icon.png")
+    print("Créé : assets/ui/royal_leap_icon.png")
     crown_icon().save(OUT.parent / "crown.png")
     crown_pearl().save(OUT.parent / "crown_pearl.png")
     sparkle().save(PARTICLES_OUT / "sparkle.png")

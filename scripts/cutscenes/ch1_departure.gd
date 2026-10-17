@@ -1,8 +1,9 @@
 # Chapitre 5, scène 3 : le départ (dans le hall de la fresque).
 # Après la cuisinière (quête "ch1_departure"), quand les jumeaux entrent dans le hall : le roi Auberon,
 # le chef du Raid et trois soldats les attendent devant la fresque. Les jumeaux s'avancent, le dialogue se
-# joue (dialogues/ch1_departure.json), puis le Raid les guide vers la sortie : deux hommes devant, deux
-# derrière, les jumeaux au milieu ; ils descendent le tapis ensemble et l'écran passe au noir.
+# joue (dialogues/ch1_departure.json), le tutoriel du Royal Leap s'affiche, puis le Raid les guide vers la
+# sortie : deux hommes devant, deux derrière, les jumeaux au milieu ; ils descendent le tapis ensemble
+# et l'écran passe au noir.
 # En attendant Windleaf (étape 4), un carton provisoire « To be continued » s'affiche et le joueur
 # se retrouve dans le hall.
 # Jouée une seule fois.
@@ -57,6 +58,11 @@ func play(map: Node2D) -> void:
 	await Cutscene.wait(0.3)
 
 	await Cutscene.talk("ch1_departure")
+
+	# Tutoriel du Royal Leap (le voyage rapide) : il le débloque (voir scripts/royal_leap.gd).
+	var royal_leap := get_tree().get_first_node_in_group("royal_leap")
+	if royal_leap != null:
+		await royal_leap.run_tutorial()
 
 	# Le Raid se met en formation : le chef et un soldat passent devant les jumeaux (par les côtés du
 	# tapis), les deux autres soldats se placent derrière eux.

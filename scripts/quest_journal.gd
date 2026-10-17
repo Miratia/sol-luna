@@ -77,7 +77,7 @@ func open() -> void:
 	# La première fois : le tutoriel du panneau (une fois l'apparition finie et la mise en page calculée).
 	if not Progress.get_flag("tutorial_journal"):
 		await tween.finished
-		tutorial.start(self)
+		tutorial.start(self, tutorial.load_steps("journal_steps"), "tutorial_journal")
 
 
 func close() -> void:
@@ -308,6 +308,34 @@ func _build_footer() -> void:
 		row.add_child(_make_key_chip(hint[0]))
 		row.add_child(_make_label(Progress.ui_texts.get(hint[1], ""), FONT_MEDIUM, 6, TEXT_DIM))
 		footer.add_child(row)
+
+
+# ---------- Tutoriel (scripts/spotlight_tutorial.gd) ----------
+
+# Zone du panneau à éclairer pour une étape du tutoriel (en coordonnées de l'écran).
+func tutorial_target_rect(target: String) -> Rect2:
+	var node: Control = null
+	match target:
+		"tabs": node = tabs_box
+		"list": node = list
+		"detail": node = detail
+		"objective": node = detail.get_node_or_null("ObjectiveBox")
+		"reward": node = detail.get_node_or_null("RewardRow")
+		"footer":
+			# Les touches en bas à gauche et le compteur en bas à droite : toute la bande du bas.
+			return footer.get_global_rect().merge(counter.get_global_rect())
+	if node == null or not node.is_visible_in_tree():
+		return Rect2()
+	var rect := node.get_global_rect()
+	if target == "detail":
+		# Pour le détail, on éclaire seulement le titre et le lieu (le haut de la colonne).
+		var bottom := rect.position.y
+		for child in detail.get_children():
+			bottom = child.get_global_rect().end.y
+			if child is HBoxContainer:
+				break
+		rect.size.y = bottom - rect.position.y
+	return rect
 
 
 # ---------- Petits éléments ----------

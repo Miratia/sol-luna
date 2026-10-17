@@ -48,6 +48,7 @@ Dernière mise à jour : 13 octobre 2026.
 - [x] Données (`dialogues/royal_leap.json`), cartes visitées (`Progress.visited_maps`), carte provisoire
 - [x] Menu : affichage, navigation clavier et souris
 - [x] Confirmation, voyage et règles (Valor minimum, destinations verrouillées, moments interdits)
+- [x] Icône (boussole) en haut à gauche, et tutoriel pendant la scène du départ
 - [ ] Destinations de Windleaf (village, place du tournoi), avec l'étape 4
 - [ ] Vraie image de la carte du monde (équipe)
 
@@ -396,3 +397,9 @@ Dernière mise à jour : 13 octobre 2026.
 - Destinations de Windleaf : à ajouter quand ses cartes existeront.
 - Retour à Deervalor après le départ du Raid : permis (question pour l'équipe).
 - Pendant le fondu du voyage, le jeu n'est plus en pause : le joueur pourrait faire un pas (très court, sans conséquence connue).
+
+### 17 octobre 2026 (suite) : boussole et tutoriel du Royal Leap
+**Décisions**
+- Boussole dorée (`assets/ui/royal_leap_icon.png`, `tools/make_ui.py`) sous le parchemin des quêtes, en haut à gauche. Visible dès le début, mais terne et sans effet (touche M comprise) tant que le Royal Leap n'est pas débloqué (drapeau `royal_leap_unlocked`).
+- Tutoriel pendant la scène du départ, juste après « Move out » : la boussole s'allume, le menu s'ouvre, et 4 étapes éclairent la boussole, la carte, la fiche, les touches. Textes : `tutorial_steps` dans `royal_leap.json` (`[PLACEHOLDER]`).
+- Le tutoriel « projecteur » du panneau des quêtes est devenu commun (`scenes/ui/spotlight_tutorial.tscn`, `scripts/spotlight_tutorial.gd`) : chaque menu donne ses zones à éclairer (`tutorial_target_rect`). Dans ses textes, `{letter:ACTION}` devient la touche du joueur.

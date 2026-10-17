@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/placeholders/royal_leap_map.png" id="3_map"]
 [ext_resource type="FontFile" path="res://assets/ui/fonts/cinzel/Cinzel-Bold.otf" id="4_cinzel"]
 [ext_resource type="FontFile" path="res://assets/ui/fonts/montserrat/Montserrat-SemiBold.ttf" id="5_semibold"]
+[ext_resource type="PackedScene" path="res://scenes/ui/spotlight_tutorial.tscn" id="6_tutorial"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
 shader = ExtResource("2_blur")
@@ -267,3 +268,6 @@ theme_override_font_sizes/font_size = 6
 theme_override_styles/normal = SubResource("StyleBoxFlat_button")
 theme_override_styles/hover = SubResource("StyleBoxFlat_button")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_button")
+
+[node name="Tutorial" parent="." instance=ExtResource("6_tutorial")]
+layout_mode = 1
