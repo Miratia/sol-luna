@@ -38,7 +38,7 @@ Dernière mise à jour : 13 octobre 2026.
 - [x] Test avec le villageois voleur de pâtisserie (chapitre 3, scène 4)
 
 ## Étape 4 : Windleaf
-- [ ] Tuiles et cartes de Windleaf (village, place du tournoi, forêt)
+- [ ] Tuiles et cartes de Windleaf (village, place du tournoi, forêt) : village fait (provisoire), arrivée du Raid faite
 - [ ] Mini-jeu de tir à l'arc
 - [ ] Scène du soldat ivre
 - [ ] Scène de l'attaque des ours
@@ -409,3 +409,16 @@ Dernière mise à jour : 13 octobre 2026.
 - Image de l'équipe (« Floating Realms Fantasy Map ») : originale dans `assets/ui/sources/royal_leap_map.png` (non importée par Godot), réduite en 320 x 180 par `tools/convert_world_map.py` (`assets/ui/royal_leap_map.png`). La carte provisoire et son programme sont supprimés (il reste le cadenas : `tools/make_royal_leap_lock.py`).
 - Menu en plein écran : la carte remplit l'écran ; titre en haut à gauche, fiche en bas à droite, touches en bas à gauche, sur des fonds sombres. Noms des régions en blanc avec un contour sombre ; régions verrouillées sous une brume sombre (dégradé rond créé par le script), nom gris et cadenas.
 - Place des régions d'après l'image : Deervalor (château, en haut à gauche), Whispering Forest (arbre géant, en haut), Ashenfall (volcan, en haut à droite), Windleaf (cité elfique, au centre), Sunfall (ville dorée, à droite), FlouderLand (lac, en bas), Abyss (ravin, à gauche). Positions des noms et des repères dans `royal_leap.json`.
+
+### 17 octobre 2026 (suite) : Windleaf, le village et l'arrivée du Raid
+**Décisions**
+- Plans de l'équipe (village, terrain d'archerie, sentier des ours, repères W1 à W9) : option C, on construit avec le pack Fan-tasy et Ninja Adventure, avec des éléments provisoires que l'équipe remplacera.
+- Signification des repères, PROVISOIRE (à confirmer par l'équipe) : W9 portail (arrivée du Raid), W1 place, W2 terrain d'archerie (carte à part), W3 grande maison dans l'arbre, W4 camp du Raid, W5 festin, W6 grotte de l'ours, W7 sentier vers les bois, W8 maison perchée.
+- Carte `scenes/maps/windleaf_village.tscn` (plan `tools/layouts/windleaf_village.txt`, 40 x 30 cases) : forêt dense autour, portail en bas, place avec drapeaux et lampadaires, camp du Raid (tentes, feu, soldats), deux maisons dans les arbres, festin. Sorties vers le tournoi (est) et vers les bois (sud-est) fermées en attendant leurs cartes.
+- Nouveaux objets : tente, bosquets de pins et de feuillus, souche, rocher, drapeau vert animé (Ninja Adventure, `tools/make_props.py`) ; portail elfique et maison dans l'arbre provisoires (`tools/make_windleaf_placeholders.py`). Lettres du plan : `a h l z d 7 5 I` (voir `build_map.py`).
+- Fin de la scène du départ : voyage vers Windleaf (le carton « To be continued » est retiré). Arrivée (`scripts/cutscenes/ch6_arrival.gd`) : carton « Act II - Scene I / The Windleaf Tournament », les jumeaux montent jusqu'à la place, le Raid s'installe au camp.
+- Royal Leap : destination « Windleaf village ».
+
+**Pour la suite**
+- Pas encore d'eau ni de cascade sur les cartes (le programme de cartes ne sait pas encore les dessiner).
+- Cabanes perchées, passerelles, cibles, portail : provisoires, à remplacer par les éléments de l'équipe.

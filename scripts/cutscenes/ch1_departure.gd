@@ -4,8 +4,7 @@
 # joue (dialogues/ch1_departure.json), le tutoriel du Royal Leap s'affiche, puis le Raid les guide vers la
 # sortie : deux hommes devant, deux derrière, les jumeaux au milieu ; ils descendent le tapis ensemble
 # et l'écran passe au noir.
-# En attendant Windleaf (étape 4), un carton provisoire « To be continued » s'affiche et le joueur
-# se retrouve dans le hall.
+# Puis le voyage vers Windleaf (scenes/maps/windleaf_village.tscn).
 # Jouée une seule fois.
 extends Node
 
@@ -28,8 +27,8 @@ const BACK_LEFT := Vector2(308, 188)
 const BACK_RIGHT := Vector2(332, 188)
 # Distance parcourue ensemble vers la porte du bas (on s'arrête avant : elle changerait de carte).
 const MARCH := Vector2(0, 118)
-# Où le joueur se retrouve après le carton provisoire.
-const PLAYER_AFTER := Vector2(320, 260)
+# Carte où l'on arrive après le départ.
+const WINDLEAF := "res://scenes/maps/windleaf_village.tscn"
 
 
 # La carte demande si la scène doit être jouée (voir map.gd).
@@ -92,17 +91,8 @@ func play(map: Node2D) -> void:
 	])
 	await Game.fade_to(1.0)
 
-	# Provisoire, en attendant Windleaf : retour dans le hall (caché par le noir), puis un carton.
-	for npc in [king, captain, soldier_1, soldier_2, soldier_3]:
-		npc.queue_free()
-	player.position = PLAYER_AFTER
-	companion.position = PLAYER_AFTER + Vector2(0, -20)
-	player.face("down")
-	player.reset_trail(companion.FOLLOW_DISTANCE)
-	companion.follow(player)
-	# Le carton a son propre fond noir : on retire le noir de Game dès qu'il est affiché,
-	# sinon il cacherait le carton (il est au-dessus).
-	get_tree().create_timer(0.05).timeout.connect(Game.fade_to.bind(0.0))
-	await Cutscene.title_card("to_be_continued")
+	# Le voyage : la quête est terminée et l'on arrive au portail de Windleaf (l'arrivée s'y joue,
+	# voir scripts/cutscenes/ch6_arrival.gd). L'écran est déjà noir.
 	Progress.complete_quest(QUEST_ID)
 	Cutscene.finish()
+	Game.change_map(WINDLEAF, "FromDeervalor")

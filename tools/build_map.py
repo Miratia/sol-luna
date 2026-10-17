@@ -27,6 +27,10 @@
 #   Y trône      D grande porte (4 cases de large, la lettre sur la 2e case ; sans collision : ajouter une ligne ;door=)
 #   H fresque de la légende (10 x 3 cases ; la lettre sur la 5e case de la rangée du bas, les autres en "F")
 #   J barrière de musée (8 cases de large ; la lettre sur la 4e case)
+# Windleaf (village elfique) :
+#   a tente (camp du Raid)   h bosquet de pins (4 cases de large)   l bosquet de feuillus (4 cases)
+#   z souche   d rocher   7 drapeau vert   5 maison dans l'arbre (provisoire)
+#   I portail du village (provisoire, 5 cases de large, la lettre sur la case du milieu ; on passe entre les poteaux)
 #   m carte du royaume accrochée au mur (la lettre sur la case de sol juste sous le mur ; on la regarde
 #     avec la touche d'action, voir scripts/wall_map.gd)
 # Les lignes qui commencent par ";" sont des réglages (cases comptées en partant de 0) :
@@ -135,6 +139,8 @@ PROPS = {
     "A": "city_gate",
     "t": "tree_round", "r": "tree_tall", "v": "bush", "j": "bush_small", "G": "sign", "U": "fountain",
     "H": "fresco", "J": "museum_rope", "m": "wall_map",
+    "a": "tent", "h": "forest_pines", "l": "forest_oaks", "z": "stump", "d": "rock_brown",
+    "I": "elf_gate", "5": "treehouse", "7": "flag_green",
 }
 
 

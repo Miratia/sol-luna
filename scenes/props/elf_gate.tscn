@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/placeholders/elf_gate.png" id="1_texture"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_post"]
+size = Vector2(12, 10)
+
+[node name="ElfGate" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_texture")
+centered = false
+offset = Vector2(-40, -64)
+
+[node name="LeftPost" type="CollisionShape2D" parent="."]
+position = Vector2(-32.5, -5)
+shape = SubResource("RectangleShape2D_post")
+
+[node name="RightPost" type="CollisionShape2D" parent="."]
+position = Vector2(31.5, -5)
+shape = SubResource("RectangleShape2D_post")

@@ -166,6 +166,19 @@
         62,
         52
       ]
+    },
+    {
+      "id": "windleaf_village",
+      "name": "Windleaf village",
+      "region": "windleaf",
+      "map": "windleaf_village",
+      "spawn": "FromDeervalor",
+      "valor": 10,
+      "unlock_map": "windleaf_village",
+      "marker": [
+        156,
+        84
+      ]
     }
   ],
   "tutorial_steps": [

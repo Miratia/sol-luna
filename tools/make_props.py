@@ -29,6 +29,12 @@ PROPS = {
     # Forge (pour le village)
     "kiln": ("TilesetHouse.png", (498, 199, 526, 238), (26, 12)),
     "workbench": ("TilesetHouse.png", (466, 132, 494, 155), (26, 10)),
+    # Windleaf : camp du Raid et forêt dense autour du village
+    "tent": ("tileset_camp.png", (64, 0, 112, 48), (40, 14)),
+    "forest_pines": ("TilesetNature.png", (0, 32, 64, 80), (56, 14)),
+    "forest_oaks": ("TilesetNature.png", (64, 32, 128, 80), (56, 14)),
+    "stump": ("TilesetNature.png", (0, 128, 32, 160), (26, 8)),
+    "rock_brown": ("TilesetNature.png", (192, 128, 224, 160), (26, 10)),
 }
 
 # Objets du pack Fan-tasy (redistribution interdite) : on ne copie pas les images,
@@ -51,6 +57,8 @@ FANTASY_PROPS = {
 # Objets dessinés par nos soins (tools/make_placeholders.py).
 OWN_PROPS = {
     "fountain": (Path("assets/placeholders/fountain.png"), (56, 22)),
+    # Windleaf (tools/make_windleaf_placeholders.py)
+    "treehouse": (Path("assets/placeholders/treehouse.png"), (20, 10)),
 }
 
 
@@ -98,6 +106,8 @@ SHADERS = {
     "bush": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 1.6, "wave_size": 0.35}),
     "bush_small": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 1.8, "wave_size": 0.35}),
     "fountain": ("water_shimmer", {"strength": 0.35, "speed": 2.0}),
+    "forest_pines": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 0.9, "wave_size": 0.25}),
+    "forest_oaks": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 0.8, "wave_size": 0.25}),
 }
 
 
