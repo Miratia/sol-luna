@@ -5,6 +5,8 @@
 ;spawn=FromHall,14,16,up
 ;door=13,18,3,1,fresco_hall,FromThroneRoom
 ;npc=Auberon,14,4,auberon,ch1_throne_king,conversation,down,42
+;npc=Guard_left,11,4,soldier,-,conversation,down,42
+;npc=Guard_right,17,4,soldier,-,conversation,down,42
 ;cutscene=ch1_throne
 ##############################
 #............................#

@@ -1,6 +1,6 @@
 # Chapitres 4 et 5 : le présage, puis l'appel du roi (dans la salle du trône).
 # Quand les jumeaux arrivent pour la quête "ch1_kings_summons" :
-#   1. le présage : le roi, deux sages et un garde (les jumeaux ne sont pas là) ;
+#   1. le présage : le roi, deux sages et le chef du Raid (les jumeaux ne sont pas là) ;
 #   2. fondu au noir : les sages repartent, les jumeaux entrent et remontent jusqu'au roi ;
 #   3. l'appel du roi : la quête se termine (+20 de valeur) et la quête de la forge commence.
 # Jouée une seule fois.
@@ -12,6 +12,7 @@ const DONE_FLAG := "ch1_throne_scene_done"
 # Positions dans la salle du trône (en pixels). Le roi se tient devant le trône (case 14, 4).
 const SAGE_1_POSITION := Vector2(205, 116)      # devant le roi, à gauche
 const SAGE_2_POSITION := Vector2(259, 116)      # devant le roi, à droite
+const CAPTAIN_POSITION := Vector2(232, 138)     # le chef du Raid, derrière les sages
 const CAMERA_DURING_OMEN := Vector2(232, 104)   # le joueur, invisible, sert de caméra
 const PLAYER_START := Vector2(224, 284)         # les jumeaux entrent par le bas de la salle
 const COMPANION_START := Vector2(240, 284)
@@ -38,15 +39,17 @@ func play(map: Node2D) -> void:
 	companion.position = CAMERA_DURING_OMEN
 	var sage_1 := Cutscene.spawn_npc(map, "sage_1", "sage_1", SAGE_1_POSITION, "up")
 	var sage_2 := Cutscene.spawn_npc(map, "sage_2", "sage_2", SAGE_2_POSITION, "up")
+	var captain := Cutscene.spawn_npc(map, "soldier", "raid_captain", CAPTAIN_POSITION, "up")
 	king.face("down")
 	await Cutscene.wait(0.6)
 	await Cutscene.talk("ch1_omen")
 	await Cutscene.wait(0.4)
 
-	# 2. Fondu au noir : les sages partent, les jumeaux arrivent par le bas de la salle.
+	# 2. Fondu au noir : les sages et le chef du Raid partent, les jumeaux arrivent par le bas de la salle.
 	await Game.fade_to(1.0)
 	sage_1.queue_free()
 	sage_2.queue_free()
+	captain.queue_free()
 	player.position = PLAYER_START
 	companion.position = COMPANION_START
 	player.visible = true

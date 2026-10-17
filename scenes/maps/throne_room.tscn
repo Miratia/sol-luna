@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/characters/npc.tscn" id="5_npc"]
 [ext_resource type="Script" path="res://scripts/cutscenes/ch1_throne.gd" id="cutscene_ch1_throne"]
 [ext_resource type="SpriteFrames" path="res://scenes/characters/auberon_frames.tres" id="frames_auberon"]
+[ext_resource type="SpriteFrames" path="res://scenes/characters/soldier_frames.tres" id="frames_soldier"]
 [ext_resource type="Script" path="res://scripts/ambient_particles.gd" id="6_ambient_particles"]
 [ext_resource type="PackedScene" path="res://scenes/props/banner.tscn" id="prop_banner"]
 [ext_resource type="PackedScene" path="res://scenes/props/lamp_post.tscn" id="prop_lamp_post"]
@@ -84,6 +85,26 @@ facing = "down"
 dialogue_id = "ch1_throne_king"
 mode = "conversation"
 head_height = 42
+
+[node name="Guard_left" parent="." instance=ExtResource("5_npc")]
+position = Vector2(184, 76)
+character_id = "guard_left"
+sprite_frames = ExtResource("frames_soldier")
+facing = "down"
+dialogue_id = ""
+mode = "conversation"
+head_height = 42
+interactive = false
+
+[node name="Guard_right" parent="." instance=ExtResource("5_npc")]
+position = Vector2(280, 76)
+character_id = "guard_right"
+sprite_frames = ExtResource("frames_soldier")
+facing = "down"
+dialogue_id = ""
+mode = "conversation"
+head_height = 42
+interactive = false
 
 [node name="AmbientMotes" type="CPUParticles2D" parent="."]
 position = Vector2(240, 160)

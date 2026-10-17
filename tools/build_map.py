@@ -41,7 +41,8 @@
 #        (nom du fichier dans scenes/maps/, sans .tscn), point d'arrivée dans cette carte
 #   ;npc=Baker,12,10,auberon,ch1_courtyard_baker,bubble,down,36
 #        PNJ : nom du nœud (en minuscules, c'est aussi son identifiant dans dialogues/characters.json), colonne, ligne, animations (scenes/characters/<nom>_frames.tres),
-#        dialogue (dialogues/<id>.json), mode (conversation ou bubble), direction, hauteur en pixels
+#        dialogue (dialogues/<id>.json), mode (conversation ou bubble), direction, hauteur en pixels.
+#        Dialogue "-" : personnage de décor (ex. un garde à son poste), on ne peut pas lui parler.
 #   ;cutscene=ch1_fresco             scène scriptée (scripts/cutscenes/<nom>.gd), lancée si besoin à l'arrivée
 #   ;ambient=#a89c90                 ambiance : couleur qui teinte toute la carte (nœud CanvasModulate).
 #                                   Plus elle est sombre, plus les lumières (lampadaires...) ressortent.
@@ -373,10 +374,12 @@ def build(layout_path, out_path):
             f'character_id = "{npc_name.lower()}"',
             f'sprite_frames = ExtResource("frames_{frames}")',
             f'facing = "{facing}"',
-            f'dialogue_id = "{dialogue_id}"',
+            f'dialogue_id = "{"" if dialogue_id == "-" else dialogue_id}"',
             f'mode = "{mode}"',
             f"head_height = {int(height)}",
         ]
+        if dialogue_id == "-":
+            lines.append("interactive = false")
     # Particules d'ambiance : un émetteur qui couvre toute la carte.
     map_w, map_h = max(len(r) for r in rows) * TILE, len(rows) * TILE
     for (preset,) in settings["particles"]:

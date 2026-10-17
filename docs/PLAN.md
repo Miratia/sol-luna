@@ -348,5 +348,9 @@ Dernière mise à jour : 13 octobre 2026.
 - En attendant Windleaf : carton provisoire « To be continued » (`titles.json`), puis retour dans le hall.
 - Flèches de guidage : quand le but est sur une autre carte, la flèche montre la porte qui y mène directement.
 
+- Présage : les répliques du garde sont dites par le Raid Captain, présent dans la scène avec les deux sages (modification suivie dans le document).
+- Gardes de décor (soldats sans dialogue : `-` à la place du dialogue dans une ligne `;npc=`) : deux de chaque côté du roi dans la salle du trône, deux à l'escalier de la cour qui monte au hall.
+- Départ : le Raid (le chef et trois soldats) guide les jumeaux vers la sortie, deux devant, deux derrière.
+
 **Pour la suite**
 - Étape 4 : remplacer le carton provisoire par l'arrivée à Windleaf.
