@@ -1,0 +1,12 @@
+{
+  "id": "ch6_tournament_lose",
+  "_note": "Chapitre 6, scène 1 (texte de l'équipe, docs/dialogues_corrige_claude.docx), après le mini-jeu de tir à l'arc (scripts/archery_game.gd). Défaite : on peut reparler au champion pour réessayer.",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Champion",
+      "text": "Not bad... but not good enough. Try again whenever you are ready.",
+      "crown": null
+    }
+  ]
+}

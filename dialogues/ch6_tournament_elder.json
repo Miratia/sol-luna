@@ -1,0 +1,25 @@
+{
+  "id": "ch6_tournament_elder",
+  "_note": "Chapitre 6, scène 1 (texte de l'équipe, docs/dialogues_corrige_claude.docx), après le mini-jeu de tir à l'arc (scripts/archery_game.gd). La doyenne sort de la foule ; à la fin, la quête du tournoi est terminée.",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Elder",
+      "text": "Well shot, young ones. Windleaf will remember your names.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "We should find the Raid.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "Yes. Let's go.",
+      "crown": null
+    }
+  ],
+  "on_end": {
+    "complete_quest": "ch6_tournament"
+  }
+}

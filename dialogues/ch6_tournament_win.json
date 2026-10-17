@@ -1,0 +1,27 @@
+{
+  "id": "ch6_tournament_win",
+  "_note": "Chapitre 6, scène 1 (texte de l'équipe, docs/dialogues_corrige_claude.docx), après le mini-jeu de tir à l'arc (scripts/archery_game.gd). Victoire ; ensuite la foule réagit et la doyenne parle (ch6_tournament_elder).",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Champion",
+      "text": "You defeated me.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "We did our best.",
+      "crown": null
+    },
+    {
+      "speaker": "Champion",
+      "text": "You are both very skilled.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "Thank you.",
+      "crown": null
+    }
+  ]
+}

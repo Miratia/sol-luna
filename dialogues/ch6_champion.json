@@ -1,0 +1,45 @@
+{
+  "id": "ch6_champion",
+  "_note": "Le champion de Windleaf (terrain d'archerie). Pendant la quête du tournoi, lui parler lance le mini-jeu de tir à l'arc (texte provisoire).",
+  "mode": "conversation",
+  "variants": [
+    {
+      "if": {
+        "quest": "ch6_tournament",
+        "state": "done"
+      },
+      "lines": [
+        {
+          "speaker": "Champion",
+          "text": "[PLACEHOLDER] Well played, both of you.",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "quest": "ch6_tournament",
+        "state": "active"
+      },
+      "lines": [
+        {
+          "speaker": "Champion",
+          "text": "[PLACEHOLDER] So you want to challenge me? Five arrows each. Let's see what you can do.",
+          "crown": null
+        }
+      ],
+      "on_end": {
+        "minigame": "archery"
+      }
+    },
+    {
+      "lines": [
+        {
+          "speaker": "Champion",
+          "text": "[PLACEHOLDER] I am preparing for the tournament.",
+          "crown": null
+        }
+      ]
+    }
+  ]
+}

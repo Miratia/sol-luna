@@ -39,7 +39,7 @@ Dernière mise à jour : 13 octobre 2026.
 
 ## Étape 4 : Windleaf
 - [ ] Tuiles et cartes de Windleaf (village, place du tournoi, forêt) : village et terrain d'archerie faits (provisoires), arrivée du Raid et scène 1 du chapitre 6 faites ; reste la forêt aux ours
-- [ ] Mini-jeu de tir à l'arc
+- [x] Mini-jeu de tir à l'arc
 - [ ] Scène du soldat ivre
 - [ ] Scène de l'attaque des ours
 - [ ] Sortie du village avec la doyenne
@@ -432,3 +432,13 @@ Dernière mise à jour : 13 octobre 2026.
 
 **Pour la suite**
 - Le mini-jeu de tir à l'arc (parler au champion pour commencer).
+
+### 17 octobre 2026 (suite) : le mini-jeu de tir à l'arc
+**Décisions**
+- Lancé en parlant au champion pendant la quête du tournoi (effet de dialogue `"minigame": "archery"`, réutilisable : il ouvre `scenes/ui/<nom>_game.tscn`).
+- Duel au tour par tour, 5 flèches chacun ; viseur en 2 temps (touche d'action : arrêter à gauche-droite, puis tirer en haut-bas) ; points 10, 9, 8, 6, 4, 0 selon l'anneau ; le viseur accélère à chaque flèche ; le champion fait environ 40 sur 50 (difficulté moyenne). Égalité = défaite. Échap : abandonner. Réglages en haut de `scripts/archery_game.gd` (SPEED, SPEED_STEP, CHAMPION_SHOTS).
+- Défaite : réplique du champion (texte de l'équipe), on peut réessayer. Victoire : texte de l'équipe, la foule sautille, la doyenne sort de la foule (« Well shot, young ones… »), puis la quête du tournoi est terminée.
+- Textes de l'écran : `dialogues/archery.json` (`[PLACEHOLDER]`). Grande cible et flèche provisoires (`tools/make_windleaf_placeholders.py`), sons provisoires du tir et de l'impact (`tools/make_sfx.py`).
+
+**Problèmes rencontrés**
+- Après la partie, le mini-jeu (caché mais encore là pendant les dialogues) gardait toutes les touches : le dialogue ne pouvait plus avancer. Il les ignore maintenant dès qu'il est caché.

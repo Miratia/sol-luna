@@ -6,6 +6,9 @@
 #   archery_target.png  cible de tir à l'arc (28 x 34) : une botte de paille ronde peinte, sur un trépied
 #   canopy.png      auvent des spectateurs (56 x 44) : toile blanche à bord vert sur quatre poteaux
 #   banner_green.png    bannière verte de Windleaf sur un mât (16 x 48)
+#   archery_target_big.png  grande cible du mini-jeu de tir à l'arc (100 x 100) ; ses anneaux suivent les
+#                       points de scripts/archery_game.gd (RINGS) : 10 doré, 9, 8 rouge, 6 blanc, 4 paille
+#   arrow_stuck.png     flèche plantée vue de face (9 x 9) : l'empennage en croix
 # Les scènes qui les utilisent : scenes/props/elf_gate.tscn (à la main), les autres par tools/make_props.py.
 from pathlib import Path
 
@@ -126,6 +129,39 @@ def banner_green():
     return img
 
 
+# Anneaux de la grande cible : (part du rayon, couleur), du bord vers le centre.
+# Mêmes limites que RINGS dans scripts/archery_game.gd.
+TARGET_RINGS = [
+    (1.0, (214, 184, 110, 255)),   # 4 points : paille
+    (0.68, (240, 236, 224, 255)),  # 6 points : blanc
+    (0.46, (200, 60, 50, 255)),    # 8 points : rouge
+    (0.28, (232, 120, 90, 255)),   # 9 points : rouge clair
+    (0.12, (230, 186, 70, 255)),   # 10 points : or
+]
+
+
+def archery_target_big():
+    size = 100
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    c = (size - 1) / 2
+    for part, color in TARGET_RINGS:
+        r = part * (size / 2 - 1)
+        d.ellipse((c - r, c - r, c + r, c + r), fill=color, outline=OUTLINE)
+    return img
+
+
+def arrow_stuck():
+    img = Image.new("RGBA", (9, 9), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.line((4, 0, 4, 8), fill=(236, 232, 222, 255))
+    d.line((0, 4, 8, 4), fill=(236, 232, 222, 255))
+    d.line((1, 1, 7, 7), fill=(60, 120, 70, 255))
+    d.line((1, 7, 7, 1), fill=(60, 120, 70, 255))
+    d.rectangle((3, 3, 5, 5), fill=WOOD_DARK, outline=OUTLINE)
+    return img
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     elf_gate().save(OUT / "elf_gate.png")
@@ -133,7 +169,9 @@ def main():
     archery_target().save(OUT / "archery_target.png")
     canopy().save(OUT / "canopy.png")
     banner_green().save(OUT / "banner_green.png")
-    print("Créé : elf_gate, treehouse, archery_target, canopy, banner_green (assets/placeholders/)")
+    archery_target_big().save(OUT / "archery_target_big.png")
+    arrow_stuck().save(OUT / "arrow_stuck.png")
+    print("Créé : elf_gate, treehouse, archery_target, canopy, banner_green, archery_target_big, arrow_stuck (assets/placeholders/)")
 
 
 if __name__ == "__main__":

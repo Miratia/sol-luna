@@ -4,7 +4,10 @@
 #   crown_true.wav     perle verte : trois notes claires qui montent (la personne croit ce qu'elle dit)
 #   crown_lie.wav      perle violette : deux notes graves et voisines qui « frottent », qui tremblent
 #   crown_neutral.wav  perle blanche : un petit son doux (rien à révéler)
+#   arrow_shoot.wav    tir à l'arc : un souffle court (bruit qui s'éteint vite)
+#   arrow_hit.wav      flèche qui se plante : un « toc » sourd
 import math
+import random
 import struct
 import wave
 from pathlib import Path
@@ -24,6 +27,20 @@ def note(freq, start, length, volume=0.5, tremolo=0.0):
         wobble = 1.0 - tremolo * (0.5 + 0.5 * math.sin(2 * math.pi * 9 * t))
         wave_value = math.sin(2 * math.pi * freq * t) + 0.3 * math.sin(4 * math.pi * freq * t)
         return volume * attack * decay * wobble * wave_value
+    return sample
+
+
+def noise(start, length, volume=0.4, smooth=0.0):
+    # Un souffle : du bruit qui s'éteint vite ("smooth" près de 1 = plus sourd, plus grave).
+    rng = random.Random(3)
+    state = {"last": 0.0}
+
+    def sample(t):
+        t -= start
+        if t < 0 or t > length:
+            return 0.0
+        state["last"] = state["last"] * smooth + rng.uniform(-1, 1) * (1 - smooth)
+        return volume * math.exp(-6.0 * t / length) * state["last"]
     return sample
 
 
@@ -52,6 +69,8 @@ def main():
     save("crown_lie.wav", [note(220.0, 0.0, 1.1, 0.5, tremolo=0.6), note(233.1, 0.0, 1.1, 0.45, tremolo=0.6),
                            note(110.0, 0.0, 1.1, 0.3)], 1.3)
     save("crown_neutral.wav", [note(784.0, 0.0, 0.35, 0.3)], 0.45)
+    save("arrow_shoot.wav", [noise(0.0, 0.25, 0.5, 0.55)], 0.3)
+    save("arrow_hit.wav", [note(140.0, 0.0, 0.18, 0.6), noise(0.0, 0.08, 0.5, 0.8)], 0.25)
 
 
 if __name__ == "__main__":

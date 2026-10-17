@@ -100,6 +100,7 @@ func _conditions_met(conditions: Dictionary) -> bool:
 #   "add_valor" : <nombre de points> (jauge de valeur)
 #   "find_item" : "<id d'objet>" (dialogues/items.json) : l'objet est trouvé, un bandeau s'affiche
 #   "set_flag" : "<nom>" (le drapeau vaut true), ou un dictionnaire {"<nom>": <valeur>, ...}
+#   "minigame" : "<nom>" : lance le mini-jeu scenes/ui/<nom>_game.tscn (ex. "archery", le tir à l'arc)
 func apply_effects(effects: Dictionary) -> void:
 	if effects.has("start_quest"):
 		Progress.start_quest(effects["start_quest"])
@@ -111,6 +112,9 @@ func apply_effects(effects: Dictionary) -> void:
 		Progress.add_valor(int(effects["add_valor"]))
 	if effects.has("find_item"):
 		Progress.find_item(effects["find_item"])
+	if effects.has("minigame"):
+		var game: Node = load("res://scenes/ui/%s_game.tscn" % effects["minigame"]).instantiate()
+		ui_layer.add_child(game)
 	if effects.has("set_flag"):
 		var flags_to_set = effects["set_flag"]
 		if flags_to_set is String:

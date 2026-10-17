@@ -1,0 +1,20 @@
+{
+  "_note": "Mini-jeu de tir à l'arc (scripts/archery_game.gd), lancé par l'effet de dialogue \"minigame\": \"archery\" (le champion de Windleaf). Textes de l'écran ; {letter:ACTION} = la touche de l'action. \"win_dialogue\" / \"lose_dialogue\" : dialogues joués après la partie ; \"elder_dialogue\" : la doyenne, après une victoire. \"quest\" : la quête terminée en cas de victoire.",
+  "texts": {
+    "title": "[PLACEHOLDER] Archery Tournament",
+    "champion": "Champion",
+    "you": "You",
+    "champion_turn": "[PLACEHOLDER] The champion takes aim...",
+    "your_turn": "[PLACEHOLDER] Your turn!",
+    "stop_left_right": "[PLACEHOLDER] Press {letter:interact} to stop the sight",
+    "stop_up_down": "[PLACEHOLDER] Press {letter:interact} to shoot",
+    "forfeit": "[PLACEHOLDER] Escape: give up",
+    "win": "[PLACEHOLDER] Victory!",
+    "lose": "[PLACEHOLDER] Defeat...",
+    "miss": "[PLACEHOLDER] Miss"
+  },
+  "win_dialogue": "ch6_tournament_win",
+  "lose_dialogue": "ch6_tournament_lose",
+  "elder_dialogue": "ch6_tournament_elder",
+  "quest": "ch6_tournament"
+}

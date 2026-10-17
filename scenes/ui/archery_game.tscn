@@ -1,0 +1,219 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/archery_game.gd" id="1_script"]
+[ext_resource type="Shader" path="res://scenes/ui/blur_backdrop.gdshader" id="2_blur"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/archery_target_big.png" id="3_target"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/cinzel/Cinzel-Bold.otf" id="4_cinzel"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/montserrat/Montserrat-SemiBold.ttf" id="5_semibold"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/arrow_shoot.wav" id="6_shoot"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/arrow_hit.wav" id="7_hit"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
+shader = ExtResource("2_blur")
+shader_parameter/blur = 3.0
+shader_parameter/tint = Color(0.05, 0.08, 0.06, 0.7)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_box"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+bg_color = Color(0.09, 0.11, 0.17, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.97, 0.84, 0.52, 0.5)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="ArcheryGame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_blur")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 4.0
+offset_bottom = 16.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.97, 0.84, 0.52, 1)
+theme_override_fonts/font = ExtResource("4_cinzel")
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+
+[node name="Target" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -48.0
+offset_right = 50.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_target")
+
+[node name="Turn" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 18.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_fonts/font = ExtResource("5_semibold")
+theme_override_font_sizes/font_size = 7
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -24.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.97, 0.84, 0.52, 1)
+theme_override_font_sizes/font_size = 6
+horizontal_alignment = 1
+
+[node name="Forfeit" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -12.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.74, 0.73, 0.7, 1)
+theme_override_font_sizes/font_size = 5
+horizontal_alignment = 1
+
+[node name="ChampionBox" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -30.0
+offset_right = 72.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_box")
+
+[node name="Content" type="VBoxContainer" parent="ChampionBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Name" type="Label" parent="ChampionBox/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.73, 0.7, 1)
+theme_override_font_sizes/font_size = 6
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="ChampionBox/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_fonts/font = ExtResource("4_cinzel")
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+
+[node name="Pips" type="HBoxContainer" parent="ChampionBox/Content"]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="PlayerBox" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -72.0
+offset_top = -30.0
+offset_right = -8.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_box")
+
+[node name="Content" type="VBoxContainer" parent="PlayerBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Name" type="Label" parent="PlayerBox/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.73, 0.7, 1)
+theme_override_font_sizes/font_size = 6
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="PlayerBox/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.84, 0.52, 1)
+theme_override_fonts/font = ExtResource("4_cinzel")
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+
+[node name="Pips" type="HBoxContainer" parent="PlayerBox/Content"]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Result" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -10.0
+offset_right = 80.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.97, 0.84, 0.52, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_cinzel")
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ShootSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_shoot")
+volume_db = -6.0
+
+[node name="HitSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_hit")
+volume_db = -4.0
