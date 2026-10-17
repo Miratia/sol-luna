@@ -49,6 +49,9 @@ var quest_states: Dictionary = {}
 var quest_counts: Dictionary = {}
 # Drapeaux : nom -> valeur.
 var flags: Dictionary = {}
+# Cartes déjà visitées (nom du fichier de scenes/maps/, sans .tscn) : elles débloquent les destinations
+# du voyage rapide « The Royal Leap » (voir dialogues/royal_leap.json).
+var visited_maps: Array[String] = []
 # Objets importants : description (lue dans items.json), et objets trouvés.
 var item_definitions: Dictionary = {}
 var items_found: Array[String] = []
@@ -224,6 +227,18 @@ func find_item(item_id: String) -> void:
 
 func has_item(item_id: String) -> bool:
 	return items_found.has(item_id)
+
+
+# ---------- Cartes visitées ----------
+
+# Appelé par chaque carte à l'arrivée (voir map.gd).
+func visit_map(map_name: String) -> void:
+	if not visited_maps.has(map_name):
+		visited_maps.append(map_name)
+
+
+func has_visited(map_name: String) -> bool:
+	return visited_maps.has(map_name)
 
 
 # ---------- Drapeaux ----------

@@ -44,6 +44,11 @@ Dernière mise à jour : 13 octobre 2026.
 - [ ] Scène de l'attaque des ours
 - [ ] Sortie du village avec la doyenne
 
+## Étape 4b : « The Royal Leap » (carte du monde et voyage rapide)
+- [x] Données (`dialogues/royal_leap.json`), cartes visitées (`Progress.visited_maps`), carte provisoire
+- [ ] Menu : affichage, navigation clavier et souris
+- [ ] Confirmation, voyage et règles (Valor minimum, destinations verrouillées, moments interdits)
+
 ## Étape 5 : finitions de la démo
 - [ ] Sons et musique
 - [ ] Écran titre et menu minimal
@@ -354,3 +359,16 @@ Dernière mise à jour : 13 octobre 2026.
 
 **Pour la suite**
 - Étape 4 : remplacer le carton provisoire par l'arrivée à Windleaf.
+
+### 17 octobre 2026 (suite) : « The Royal Leap », étape 1
+**Décisions**
+- Menu de carte du monde et de voyage rapide, ouvert avec la touche M (la lettre M, quel que soit le clavier).
+- Chaque destination demande un minimum de Valor, sans dépense (la jauge reste une jauge de progression).
+- Régions hors de la démo (Sunfall, Whispering Forest, FlouderLand, Abyss, Ashenfall) : visibles et nommées, mais verrouillées.
+- Destinations de la démo : hall de la fresque, cour, village de Deervalor ; Windleaf (village, place du tournoi) quand ses cartes existeront. Une destination se débloque à la première visite de sa carte (`Progress.visited_maps`, noté par `map.gd`).
+- Carte provisoire : `tools/make_royal_leap_map.py` -> `assets/placeholders/royal_leap_map.png` (une forme de couleur par région).
+
+**Provisoire**
+- Coût : 10 Valor par destination.
+- Place des régions sur la carte (d'après l'image de référence de l'équipe, à valider).
+- Retour à Deervalor après le départ du Raid : permis pour l'instant (question pour l'équipe).

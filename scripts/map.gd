@@ -11,6 +11,8 @@ func _ready() -> void:
 	# Le groupe "map" permet aux autres scripts de savoir qu'on est sur une carte
 	# (par exemple pour afficher l'objectif en cours, voir quest_hud.gd).
 	add_to_group("map")
+	# La carte est notée comme visitée (elle débloque sa destination du voyage rapide, « The Royal Leap »).
+	Progress.visit_map(scene_file_path.get_file().get_basename())
 	var player := $Player
 	_place_player(player)
 	_add_companion(player)
