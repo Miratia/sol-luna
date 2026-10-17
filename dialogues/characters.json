@@ -62,6 +62,22 @@
     "name": "Agatha",
     "portrait": "res://assets/characters/portraits/agatha.png"
   },
+  "raid_captain": {
+    "name": "Raid Captain",
+    "portrait": "res://assets/characters/portraits/soldier.png"
+  },
+  "champion": {
+    "name": "Champion",
+    "portrait": "res://assets/characters/portraits/champion.png"
+  },
+  "elder": {
+    "name": "Elder",
+    "portrait": "res://assets/characters/portraits/elder.png"
+  },
+  "windleaf_villager": {
+    "name": "Villager",
+    "portrait": "res://assets/characters/portraits/windleaf_villager.png"
+  },
   "guard": {
     "name": "Guard",
     "portrait": "res://assets/characters/portraits/soldier.png"

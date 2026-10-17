@@ -67,8 +67,9 @@ def convert(src, dst, target_height=36, swap_left_right=False):
     rows = segments(mask.sum(1) > 2)
     # Planche de marche carrée dont les rangées se touchent presque (on n'en trouve pas 4) :
     # on la découpe en 4 bandes égales (chaque personnage est ensuite recadré au plus juste).
+    # Une planche carrée avec UNE seule ligne de personnages est une planche d'attente : pas de bandes.
     height, width = mask.shape
-    equal_bands = len(rows) != 4 and abs(height - width) < width * 0.1
+    equal_bands = len(rows) not in (1, 4) and abs(height - width) < width * 0.1
     if equal_bands:
         rows = [(i * height // 4, (i + 1) * height // 4 - 1) for i in range(4)]
     if len(cols) != 4 or len(rows) not in (1, 4):
