@@ -1,5 +1,5 @@
 {
-  "_note": "Menu « The Royal Leap » (voyage rapide, touche M, voir scripts/royal_leap.gd). \"regions\" : chaque région de la carte du monde (assets/placeholders/royal_leap_map.png, 240 x 144) avec son rectangle sur l'image [x0, y0, x1, y1] et \"playable\" (false = hors de la démo : grisée, avec un cadenas). La place des régions est PROVISOIRE (d'après l'image de référence de l'équipe). \"destinations\" : lieux où l'on peut voyager : \"map\" (fichier de scenes/maps/, sans .tscn), \"spawn\" (point d'arrivée dans cette carte), \"valor\" (Valor minimum demandée, sans dépense ; 10 = valeur provisoire), \"unlock_map\" (la destination se débloque quand on a visité cette carte), \"marker\" [x, y] (position du repère sur l'image). \"blocked_during_quests\" : quêtes pendant lesquelles on ne peut pas voyager (ex. le tutoriel de la carte du hall, sinon on sortirait du hall fermé). \"tutorial_steps\" : tutoriel montré pendant la scène du départ (il débloque le Royal Leap) ; \"target\" = zone éclairée (icon : la boussole en haut à gauche, map, info, footer) ; {letter:ACTION} = la touche de l'action.",
+  "_note": "Menu « The Royal Leap » (voyage rapide, touche M ou la boussole en haut à gauche, voir scripts/royal_leap.gd). Carte : assets/ui/royal_leap_map.png (320 x 180, réduite depuis l'image de l'équipe par tools/convert_world_map.py). \"regions\" : chaque région, avec \"label\" [x, y] (centre de son nom sur la carte), \"rect\" [x0, y0, x1, y1] (sa zone : assombrie si elle est verrouillée) et \"playable\" (false = hors de la démo : grisée, avec un cadenas). \"destinations\" : lieux où l'on peut voyager : \"map\" (fichier de scenes/maps/, sans .tscn), \"spawn\" (point d'arrivée dans cette carte), \"valor\" (Valor minimum demandée, sans dépense ; 10 = valeur provisoire), \"unlock_map\" (la destination se débloque quand on a visité cette carte), \"marker\" [x, y] (pointe du repère sur la carte). \"blocked_during_quests\" : quêtes pendant lesquelles on ne peut pas voyager (ex. le tutoriel de la carte du hall). \"tutorial_steps\" : tutoriel montré pendant la scène du départ (il débloque le Royal Leap) ; \"target\" = zone éclairée (icon : la boussole en haut à gauche, map : les repères, info, footer) ; {letter:ACTION} = la touche de l'action.",
   "texts": {
     "title": "The Royal Leap",
     "you_are_here": "You are here",
@@ -25,78 +25,106 @@
       "id": "deervalor",
       "name": "Deervalor",
       "rect": [
-        22,
-        14,
-        98,
-        58
+        30,
+        4,
+        112,
+        72
       ],
-      "playable": true
+      "playable": true,
+      "label": [
+        82,
+        60
+      ]
     },
     {
       "id": "whispering_forest",
       "name": "Whispering Forest",
       "rect": [
-        104,
-        10,
-        150,
+        118,
+        0,
+        206,
         52
       ],
-      "playable": false
+      "playable": false,
+      "label": [
+        160,
+        48
+      ]
     },
     {
       "id": "ashenfall",
       "name": "Ashenfall",
       "rect": [
-        158,
-        10,
-        222,
-        58
+        206,
+        6,
+        306,
+        72
       ],
-      "playable": false
+      "playable": false,
+      "label": [
+        252,
+        62
+      ]
     },
     {
       "id": "windleaf",
       "name": "Windleaf",
       "rect": [
-        60,
-        62,
-        140,
-        100
+        118,
+        56,
+        206,
+        104
       ],
-      "playable": true
+      "playable": true,
+      "label": [
+        156,
+        100
+      ]
     },
     {
       "id": "sunfall",
       "name": "Sunfall",
       "rect": [
-        158,
-        68,
         222,
-        112
+        62,
+        310,
+        130
       ],
-      "playable": false
+      "playable": false,
+      "label": [
+        262,
+        90
+      ]
     },
     {
       "id": "flouderland",
       "name": "FlouderLand",
       "rect": [
-        96,
-        104,
-        154,
-        134
+        124,
+        108,
+        232,
+        168
       ],
-      "playable": false
+      "playable": false,
+      "label": [
+        178,
+        152
+      ]
     },
     {
       "id": "abyss",
       "name": "Abyss",
       "rect": [
-        16,
-        98,
-        82,
-        134
+        14,
+        76,
+        124,
+        148
       ],
-      "playable": false
+      "playable": false,
+      "label": [
+        64,
+        136
+      ]
     }
   ],
   "destinations": [
@@ -109,7 +137,7 @@
       "valor": 10,
       "unlock_map": "fresco_hall",
       "marker": [
-        44,
+        70,
         28
       ]
     },
@@ -122,8 +150,8 @@
       "valor": 10,
       "unlock_map": "courtyard",
       "marker": [
-        62,
-        38
+        82,
+        40
       ]
     },
     {
@@ -135,8 +163,8 @@
       "valor": 10,
       "unlock_map": "village",
       "marker": [
-        78,
-        48
+        62,
+        52
       ]
     }
   ],

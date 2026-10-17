@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uj2qo4on48tj"
-path="res://.godot/imported/royal_leap_map.png-3b65f938bf02b6cfa9175c8fa9ae4a67.ctex"
+uid="uid://c6vpyvaen7igt"
+path="res://.godot/imported/royal_leap_map.png-ef531116e03e031d3caefac20594149f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholders/royal_leap_map.png"
-dest_files=["res://.godot/imported/royal_leap_map.png-3b65f938bf02b6cfa9175c8fa9ae4a67.ctex"]
+source_file="res://assets/ui/royal_leap_map.png"
+dest_files=["res://.godot/imported/royal_leap_map.png-ef531116e03e031d3caefac20594149f.ctex"]
 
 [params]
 

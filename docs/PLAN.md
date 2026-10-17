@@ -50,7 +50,7 @@ Dernière mise à jour : 13 octobre 2026.
 - [x] Confirmation, voyage et règles (Valor minimum, destinations verrouillées, moments interdits)
 - [x] Icône (boussole) en haut à gauche, et tutoriel pendant la scène du départ
 - [ ] Destinations de Windleaf (village, place du tournoi), avec l'étape 4
-- [ ] Vraie image de la carte du monde (équipe)
+- [x] Vraie image de la carte du monde (équipe)
 
 ## Étape 5 : finitions de la démo
 - [ ] Sons et musique
@@ -403,3 +403,9 @@ Dernière mise à jour : 13 octobre 2026.
 - Boussole dorée (`assets/ui/royal_leap_icon.png`, `tools/make_ui.py`) sous le parchemin des quêtes, en haut à gauche. Visible dès le début, mais terne et sans effet (touche M comprise) tant que le Royal Leap n'est pas débloqué (drapeau `royal_leap_unlocked`).
 - Tutoriel pendant la scène du départ, juste après « Move out » : la boussole s'allume, le menu s'ouvre, et 4 étapes éclairent la boussole, la carte, la fiche, les touches. Textes : `tutorial_steps` dans `royal_leap.json` (`[PLACEHOLDER]`).
 - Le tutoriel « projecteur » du panneau des quêtes est devenu commun (`scenes/ui/spotlight_tutorial.tscn`, `scripts/spotlight_tutorial.gd`) : chaque menu donne ses zones à éclairer (`tutorial_target_rect`). Dans ses textes, `{letter:ACTION}` devient la touche du joueur.
+
+### 17 octobre 2026 (suite) : la carte du monde de l'équipe
+**Décisions**
+- Image de l'équipe (« Floating Realms Fantasy Map ») : originale dans `assets/ui/sources/royal_leap_map.png` (non importée par Godot), réduite en 320 x 180 par `tools/convert_world_map.py` (`assets/ui/royal_leap_map.png`). La carte provisoire et son programme sont supprimés (il reste le cadenas : `tools/make_royal_leap_lock.py`).
+- Menu en plein écran : la carte remplit l'écran ; titre en haut à gauche, fiche en bas à droite, touches en bas à gauche, sur des fonds sombres. Noms des régions en blanc avec un contour sombre ; régions verrouillées sous une brume sombre (dégradé rond créé par le script), nom gris et cadenas.
+- Place des régions d'après l'image : Deervalor (château, en haut à gauche), Whispering Forest (arbre géant, en haut), Ashenfall (volcan, en haut à droite), Windleaf (cité elfique, au centre), Sunfall (ville dorée, à droite), FlouderLand (lac, en bas), Abyss (ravin, à gauche). Positions des noms et des repères dans `royal_leap.json`.

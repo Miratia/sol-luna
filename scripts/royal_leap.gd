@@ -13,6 +13,7 @@ extends Control
 const DATA_FILE := "res://dialogues/royal_leap.json"
 const MARKER_TEXTURE := preload("res://assets/ui/map_marker.png")
 const LOCK_TEXTURE := preload("res://assets/placeholders/royal_leap_lock.png")
+
 const FONT_MEDIUM := preload("res://assets/ui/fonts/montserrat/Montserrat-Medium.ttf")
 const FONT_SEMIBOLD := preload("res://assets/ui/fonts/montserrat/Montserrat-SemiBold.ttf")
 const FADE_SECONDS := 0.15
@@ -26,6 +27,8 @@ const PAPER := Color(0.94, 0.88, 0.74)
 const UNDISCOVERED := Color(0.45, 0.45, 0.48)
 
 var data: Dictionary = {}
+# Brume sombre posée sur les régions verrouillées (un dégradé rond, du centre vers le bord).
+var fog_texture: GradientTexture2D
 var texts: Dictionary = {}
 var is_open: bool = false
 # Destinations (lues dans le fichier) et le bouton-repère de chacune, dans le même ordre.
@@ -40,6 +43,7 @@ var choice: int = 0
 
 @onready var title_label: Label = $Title
 @onready var map_rect: TextureRect = $Map
+@onready var fog_layer: Control = $Map/Fog
 @onready var region_layer: Control = $Map/Regions
 @onready var marker_layer: Control = $Map/Markers
 @onready var here_label: Label = $Map/Here
@@ -50,14 +54,14 @@ var choice: int = 0
 @onready var info_have: Label = $Info/Content/Have/Value
 @onready var info_have_text: Label = $Info/Content/Have/Text
 @onready var info_status: Label = $Info/Content/Status
-@onready var footer: HBoxContainer = $Footer
+@onready var footer: HBoxContainer = $FooterBox/Footer
 @onready var confirm_box: PanelContainer = $Confirm
 @onready var confirm_label: Label = $Confirm/Content/Question
 @onready var yes_button: Button = $Confirm/Content/Buttons/Yes
 @onready var no_button: Button = $Confirm/Content/Buttons/No
 @onready var tutorial: Control = $Tutorial
 # Ce qu'on cache pendant l'étape du tutoriel qui montre la boussole (pour la voir en haut à gauche).
-@onready var menu_parts: Array[CanvasItem] = [$Backdrop, $Title, $Map, $Info, $Footer]
+@onready var menu_parts: Array[CanvasItem] = [$Backdrop, $Title, $Map, $Info, $FooterBox]
 
 
 func _ready() -> void:
@@ -75,6 +79,7 @@ func _ready() -> void:
 	info_needed_text.text = texts.get("valor_needed", "")
 	info_have_text.text = texts.get("your_valor", "")
 	here_label.text = texts.get("you_are_here", "")
+	fog_texture = _make_fog_texture()
 	_build_regions()
 	_build_markers()
 	yes_button.text = texts.get("yes", "")
@@ -202,9 +207,14 @@ func tutorial_target_rect(target: String) -> Rect2:
 		"icon":
 			var icon := get_tree().get_first_node_in_group("royal_leap_icon") as Control
 			return icon.get_global_rect() if icon != null else Rect2()
-		"map": return map_rect.get_global_rect()
+		"map":
+			# Les repères des destinations (avec un peu de marge pour leurs noms).
+			var area := Rect2(markers[0].get_global_rect())
+			for marker in markers:
+				area = area.merge(marker.get_global_rect())
+			return area.grow(10)
 		"info": return ($Info as Control).get_global_rect()
-		"footer": return footer.get_global_rect()
+		"footer": return ($FooterBox as Control).get_global_rect()
 	return Rect2()
 
 
@@ -329,12 +339,23 @@ func _select(index: int) -> void:
 
 # ---------- Construction ----------
 
-# Le nom de chaque région, au centre de son rectangle (gris avec un cadenas si elle est hors de la démo).
+# Le nom de chaque région à sa place ("label"). Une région hors de la démo est assombrie (une brume
+# sombre sur sa zone "rect"), et son nom est gris, avec un cadenas.
 func _build_regions() -> void:
 	for region in data.get("regions", []):
 		var rect: Array = region.get("rect", [0, 0, 0, 0])
-		var center := Vector2((rect[0] + rect[2]) / 2.0, (rect[1] + rect[3]) / 2.0)
+		var label_point: Array = region.get("label", [(rect[0] + rect[2]) / 2.0, (rect[1] + rect[3]) / 2.0])
 		var playable: bool = region.get("playable", true)
+		if not playable:
+			var fog := TextureRect.new()
+			fog.texture = fog_texture
+			fog.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			fog.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			# Un peu plus grande que la zone : le bord de la brume est très doux.
+			var zone := Rect2(rect[0], rect[1], rect[2] - rect[0], rect[3] - rect[1]).grow(8)
+			fog.position = zone.position
+			fog.size = zone.size
+			fog_layer.add_child(fog)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 2)
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -344,14 +365,25 @@ func _build_regions() -> void:
 			lock.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			lock.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 			row.add_child(lock)
-		var label := _make_label(region.get("name", ""), FONT_SEMIBOLD, 6, INK if playable else Color(0.32, 0.3, 0.32))
-		label.add_theme_color_override("font_outline_color", PAPER if playable else Color(0.78, 0.76, 0.74))
-		label.add_theme_constant_override("outline_size", 2)
+		var label := _make_label(region.get("name", ""), FONT_SEMIBOLD, 6, TEXT if playable else Color(0.7, 0.69, 0.68))
+		label.add_theme_color_override("font_outline_color", Color(0.08, 0.06, 0.05))
+		label.add_theme_constant_override("outline_size", 3)
 		row.add_child(label)
 		region_layer.add_child(row)
 		row.reset_size()
-		# Le nom en haut de la région (les repères des destinations sont plus bas).
-		row.position = Vector2(center.x - row.size.x / 2.0, rect[1] + 1).round()
+		row.position = (Vector2(label_point[0], label_point[1]) - row.size / 2.0).round()
+
+
+func _make_fog_texture() -> GradientTexture2D:
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	gradient.colors = PackedColorArray([Color(0.04, 0.04, 0.07, 0.62), Color(0.04, 0.04, 0.07, 0.45), Color(0.04, 0.04, 0.07, 0.0)])
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)
+	texture.fill_to = Vector2(1.0, 0.5)
+	return texture
 
 
 # Un bouton-repère par destination : survol = choisir.

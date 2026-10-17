@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/royal_leap.gd" id="1_script"]
 [ext_resource type="Shader" path="res://scenes/ui/blur_backdrop.gdshader" id="2_blur"]
-[ext_resource type="Texture2D" path="res://assets/placeholders/royal_leap_map.png" id="3_map"]
+[ext_resource type="Texture2D" path="res://assets/ui/royal_leap_map.png" id="3_map"]
 [ext_resource type="FontFile" path="res://assets/ui/fonts/cinzel/Cinzel-Bold.otf" id="4_cinzel"]
 [ext_resource type="FontFile" path="res://assets/ui/fonts/montserrat/Montserrat-SemiBold.ttf" id="5_semibold"]
 [ext_resource type="PackedScene" path="res://scenes/ui/spotlight_tutorial.tscn" id="6_tutorial"]
@@ -27,6 +27,17 @@ corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 1.0
+bg_color = Color(0.06, 0.07, 0.11, 0.78)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_confirm"]
 content_margin_left = 10.0
@@ -76,32 +87,26 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Title" type="Label" parent="."]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_top = 3.0
-offset_bottom = 15.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(0.97, 0.84, 0.52, 1)
-theme_override_fonts/font = ExtResource("4_cinzel")
-theme_override_font_sizes/font_size = 9
-horizontal_alignment = 1
-
 [node name="Map" type="TextureRect" parent="."]
 texture_filter = 1
 layout_mode = 1
-anchors_preset = 4
+anchors_preset = 8
+anchor_left = 0.5
 anchor_top = 0.5
+anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 6.0
-offset_top = -74.0
-offset_right = 246.0
-offset_bottom = 70.0
+offset_left = -160.0
+offset_top = -90.0
+offset_right = 160.0
+offset_bottom = 90.0
+grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("3_map")
 
+[node name="Fog" type="Control" parent="Map"]
+anchors_preset = 0
+mouse_filter = 2
 [node name="Regions" type="Control" parent="Map"]
 anchors_preset = 0
 mouse_filter = 2
@@ -118,22 +123,31 @@ theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("5_semibold")
 theme_override_font_sizes/font_size = 5
 
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 4.0
+offset_bottom = 15.0
+theme_override_colors/font_color = Color(0.97, 0.84, 0.52, 1)
+theme_override_fonts/font = ExtResource("4_cinzel")
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
 [node name="Info" type="PanelContainer" parent="."]
 layout_mode = 1
-anchors_preset = 6
+anchors_preset = 3
 anchor_left = 1.0
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 1.0
-anchor_bottom = 0.5
+anchor_bottom = 1.0
 offset_left = -70.0
-offset_top = -74.0
+offset_top = -60.0
 offset_right = -4.0
-offset_bottom = -10.0
+offset_bottom = -4.0
 grow_horizontal = 0
-grow_vertical = 2
+grow_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_info")
-
 [node name="Content" type="VBoxContainer" parent="Info"]
 layout_mode = 2
 mouse_filter = 2
@@ -192,23 +206,23 @@ theme_override_constants/line_spacing = -1
 theme_override_font_sizes/font_size = 5
 autowrap_mode = 3
 
-[node name="Footer" type="HBoxContainer" parent="."]
+[node name="FooterBox" type="PanelContainer" parent="."]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
+anchors_preset = 2
 anchor_top = 1.0
-anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -120.0
-offset_top = -13.0
-offset_right = 120.0
-offset_bottom = -3.0
-grow_horizontal = 2
+offset_left = 4.0
+offset_top = -15.0
+offset_right = 4.0
+offset_bottom = -4.0
 grow_vertical = 0
 mouse_filter = 2
-theme_override_constants/separation = 12
-alignment = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
 
+[node name="Footer" type="HBoxContainer" parent="FooterBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
 [node name="Confirm" type="PanelContainer" parent="."]
 visible = false
 layout_mode = 1
