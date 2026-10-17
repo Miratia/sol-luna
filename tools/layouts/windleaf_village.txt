@@ -3,6 +3,8 @@
 ;particles=leaves
 ;ambient=#e6efe0
 ;spawn=FromDeervalor,19,26,up
+;spawn=FromArchery,37,13,left
+;door=39,13,1,2,windleaf_archery,FromVillage
 ;cutscene=ch6_arrival
 ;npc=Raid_captain,9,19,soldier,-,conversation,down,42
 ;npc=Raid_soldier_1,5,20,soldier,-,conversation,right,42
@@ -21,8 +23,8 @@ xgggggg..gggrgggvgg..gggv..W...W..gggggx
 xggggeg..gggggggggg..gggg...s...s.gggggx
 xghgggg..gggg7............7.gggggggjglgx
 xgggglg..gdgj...L......L...gjggggvgggggx
-xgggtgg..gggg..........................x
-xgggggg..gggg..........................x
+xgggtgg..gggg...........................
+xgggggg..gggg...........................
 xggg.......................ggggggrgggggx
 xggg.......................ggtggggeggggx
 xgjg.......................ggggrgggggggx

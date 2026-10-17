@@ -30,6 +30,7 @@
 # Windleaf (village elfique) :
 #   a tente (camp du Raid)   h bosquet de pins (4 cases de large)   l bosquet de feuillus (4 cases)
 #   z souche   d rocher   7 drapeau vert   5 maison dans l'arbre (provisoire)
+#   6 cible de tir   8 auvent des spectateurs   9 bannière verte (provisoires)
 #   I portail du village (provisoire, 5 cases de large, la lettre sur la case du milieu ; on passe entre les poteaux)
 #   m carte du royaume accrochée au mur (la lettre sur la case de sol juste sous le mur ; on la regarde
 #     avec la touche d'action, voir scripts/wall_map.gd)
@@ -141,6 +142,7 @@ PROPS = {
     "H": "fresco", "J": "museum_rope", "m": "wall_map",
     "a": "tent", "h": "forest_pines", "l": "forest_oaks", "z": "stump", "d": "rock_brown",
     "I": "elf_gate", "5": "treehouse", "7": "flag_green",
+    "6": "archery_target", "8": "canopy", "9": "banner_green",
 }
 
 

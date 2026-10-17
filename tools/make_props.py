@@ -59,6 +59,9 @@ OWN_PROPS = {
     "fountain": (Path("assets/placeholders/fountain.png"), (56, 22)),
     # Windleaf (tools/make_windleaf_placeholders.py)
     "treehouse": (Path("assets/placeholders/treehouse.png"), (20, 10)),
+    "archery_target": (Path("assets/placeholders/archery_target.png"), (18, 6)),
+    "canopy": (Path("assets/placeholders/canopy.png"), (52, 8)),
+    "banner_green": (Path("assets/placeholders/banner_green.png"), (6, 4)),
 }
 
 
@@ -106,6 +109,7 @@ SHADERS = {
     "bush": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 1.6, "wave_size": 0.35}),
     "bush_small": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 1.8, "wave_size": 0.35}),
     "fountain": ("water_shimmer", {"strength": 0.35, "speed": 2.0}),
+    "banner_green": ("wind_sway", {"target": 1, "strength": 0.35, "speed": 2.5, "wave_size": 0.35}),
     "forest_pines": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 0.9, "wave_size": 0.25}),
     "forest_oaks": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 0.8, "wave_size": 0.25}),
 }

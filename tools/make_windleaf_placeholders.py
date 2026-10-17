@@ -3,7 +3,10 @@
 # Résultat dans assets/placeholders/ :
 #   elf_gate.png    portail du village (80 x 64) : deux poteaux de bois, une poutre et des bannières vertes
 #   treehouse.png   maison dans un arbre (64 x 96) : un gros tronc, une cabane au toit vert, une échelle
-# Les scènes qui les utilisent : scenes/props/elf_gate.tscn (à la main) et treehouse.tscn (tools/make_props.py).
+#   archery_target.png  cible de tir à l'arc (28 x 34) : une botte de paille ronde peinte, sur un trépied
+#   canopy.png      auvent des spectateurs (56 x 44) : toile blanche à bord vert sur quatre poteaux
+#   banner_green.png    bannière verte de Windleaf sur un mât (16 x 48)
+# Les scènes qui les utilisent : scenes/props/elf_gate.tscn (à la main), les autres par tools/make_props.py.
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -86,11 +89,51 @@ def treehouse():
     return img
 
 
+def archery_target():
+    img = Image.new("RGBA", (28, 34), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    # Trépied.
+    d.line((6, 33, 12, 20), fill=OUTLINE, width=3)
+    d.line((22, 33, 16, 20), fill=OUTLINE, width=3)
+    d.line((6, 33, 12, 20), fill=WOOD)
+    d.line((22, 33, 16, 20), fill=WOOD)
+    # Botte de paille ronde et anneaux peints.
+    d.ellipse((1, 0, 26, 25), fill=(214, 184, 110, 255), outline=OUTLINE)
+    for r, color in ((10, (240, 236, 224, 255)), (7, (200, 60, 50, 255)), (4, (240, 236, 224, 255)), (2, (210, 170, 60, 255))):
+        d.ellipse((13.5 - r, 12.5 - r, 13.5 + r, 12.5 + r), fill=color)
+    return img
+
+
+def canopy():
+    img = Image.new("RGBA", (56, 44), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for x in (4, 50):
+        post(d, x, 14, x + 3, 43)
+    # Toile : un toit plat vu de face, avec des festons verts.
+    d.polygon([(0, 16), (8, 2), (47, 2), (55, 16)], fill=(236, 230, 214, 255), outline=OUTLINE)
+    d.line((9, 3, 46, 3), fill=(250, 248, 240, 255))
+    for x in range(1, 55, 6):
+        d.pieslice((x, 12, x + 6, 20), 0, 180, fill=GREEN, outline=OUTLINE)
+    return img
+
+
+def banner_green():
+    img = Image.new("RGBA", (16, 48), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    post(d, 7, 0, 9, 47)
+    d.ellipse((5, 0, 11, 5), fill=GOLD, outline=OUTLINE)
+    banner(d, 1, 6, 14, 22)
+    return img
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     elf_gate().save(OUT / "elf_gate.png")
     treehouse().save(OUT / "treehouse.png")
-    print("Créé : assets/placeholders/elf_gate.png, assets/placeholders/treehouse.png")
+    archery_target().save(OUT / "archery_target.png")
+    canopy().save(OUT / "canopy.png")
+    banner_green().save(OUT / "banner_green.png")
+    print("Créé : elf_gate, treehouse, archery_target, canopy, banner_green (assets/placeholders/)")
 
 
 if __name__ == "__main__":

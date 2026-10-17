@@ -38,7 +38,7 @@ Dernière mise à jour : 13 octobre 2026.
 - [x] Test avec le villageois voleur de pâtisserie (chapitre 3, scène 4)
 
 ## Étape 4 : Windleaf
-- [ ] Tuiles et cartes de Windleaf (village, place du tournoi, forêt) : village fait (provisoire), arrivée du Raid faite
+- [ ] Tuiles et cartes de Windleaf (village, place du tournoi, forêt) : village et terrain d'archerie faits (provisoires), arrivée du Raid et scène 1 du chapitre 6 faites ; reste la forêt aux ours
 - [ ] Mini-jeu de tir à l'arc
 - [ ] Scène du soldat ivre
 - [ ] Scène de l'attaque des ours
@@ -422,3 +422,13 @@ Dernière mise à jour : 13 octobre 2026.
 **Pour la suite**
 - Pas encore d'eau ni de cascade sur les cartes (le programme de cartes ne sait pas encore les dessiner).
 - Cabanes perchées, passerelles, cibles, portail : provisoires, à remplacer par les éléments de l'équipe.
+
+### 17 octobre 2026 (suite) : Windleaf, le terrain d'archerie
+**Décisions**
+- Carte `scenes/maps/windleaf_archery.tscn` (plan `tools/layouts/windleaf_archery.txt`, 32 x 22 cases), reliée au chemin est du village : clairière avec quatre cibles au fond, grand arbre, auvents et bancs des spectateurs, bannières vertes, drapeaux. Personnages : le villageois de Windleaf (près de l'entrée), le champion (près des cibles), trois spectateurs.
+- Nouveaux objets provisoires : cible, auvent, bannière verte (lettres `6 8 9`).
+- Chapitre 6, scène 1 (texte de l'équipe) : la première fois sur le terrain, les jumeaux s'avancent vers le villageois (`scripts/cutscenes/ch6_tournament_intro.gd`, `dialogues/ch6_tournament_intro.json`) ; à la fin, la quête `ch6_tournament` commence.
+- Royal Leap : destination « Archery ground ».
+
+**Pour la suite**
+- Le mini-jeu de tir à l'arc (parler au champion pour commencer).

@@ -1,0 +1,42 @@
+{
+  "id": "ch6_windleaf_villager",
+  "_note": "Le villageois du terrain d'archerie, quand on lui reparle après la scène 1 (texte provisoire).",
+  "mode": "conversation",
+  "variants": [
+    {
+      "if": {
+        "quest": "ch6_tournament",
+        "state": "done"
+      },
+      "lines": [
+        {
+          "speaker": "Villager",
+          "text": "[PLACEHOLDER] What a tournament!",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "quest": "ch6_tournament",
+        "state": "active"
+      },
+      "lines": [
+        {
+          "speaker": "Villager",
+          "text": "[PLACEHOLDER] The champion is waiting by the targets.",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "speaker": "Villager",
+          "text": "[PLACEHOLDER] Welcome to Windleaf.",
+          "crown": null
+        }
+      ]
+    }
+  ]
+}

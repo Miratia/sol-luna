@@ -179,6 +179,19 @@
         156,
         84
       ]
+    },
+    {
+      "id": "windleaf_archery",
+      "name": "Archery ground",
+      "region": "windleaf",
+      "map": "windleaf_archery",
+      "spawn": "FromVillage",
+      "valor": 10,
+      "unlock_map": "windleaf_archery",
+      "marker": [
+        176,
+        90
+      ]
     }
   ],
   "tutorial_steps": [
