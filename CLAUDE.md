@@ -42,7 +42,7 @@ docs/
 - Textes visibles (dialogues, noms, objectifs) : jamais écrits en dur dans le code. Ils viennent de `dialogues/`.
 - Langue : le jeu est en **anglais** (dialogues, noms, interface, textes provisoires). La documentation, les commentaires du code et nos échanges restent en français.
 - Une scène par carte, une scène par type de personnage. Réutiliser plutôt que dupliquer.
-- Noms de personnages et de lieux : respecter l'orthographe de `docs/PRD.md` (Deervalor, Windlead, Sunfall, Whispering Forest, FlouderLand, Abyss, Ashenfall).
+- Noms de personnages et de lieux : respecter l'orthographe de `docs/PRD.md` (Deervalor, Windleaf, Sunfall, Whispering Forest, FlouderLand, Abyss, Ashenfall).
 
 ## Règles de collaboration
 - Les dialogues sont écrits par l'équipe. **Ne réécris et n'invente jamais de dialogues ni d'éléments d'histoire.** Utilise du texte provisoire clairement marqué `[PLACEHOLDER]`.

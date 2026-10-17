@@ -12,15 +12,15 @@ Un RPG 2D en pixel art où le joueur reconstitue la vérité derrière une lége
 ## 3. Périmètre de la démo
 Chapitres 1 à 7 :
 - **Acte I, Deervalor** : 1 La fresque, 2 La forge, 3 Les archives, 4 Le présage, 5 L'appel du roi.
-- **Acte II, Windlead** : 6 Le tournoi, 7 Les ours.
+- **Acte II, Windleaf** : 6 Le tournoi, 7 Les ours.
 
-La démo se termine quand les jumeaux quittent Windlead guidés par la doyenne.
+La démo se termine quand les jumeaux quittent Windleaf guidés par la doyenne.
 
 ## 4. Contexte narratif (pour l'agent, à ne pas révéler dans le jeu)
 - Un mois avant la fête de la Victoire du Lys, les sages annoncent au roi Auberon une catastrophe. Il l'attribue à une vieille femme qui l'avait menacé et envoie le Raid pour la tuer. Sol et Luna les accompagnent, car une figure royale est nécessaire pour franchir les royaumes.
 - **Twist** : la sorcière, Agatha, est en réalité la cuisinière du château.
 - La **couronne de Lily** (trouvée aux archives) a une perle verte quand la personne qui la touche dit ce qu'elle croit vrai, violette quand elle ment.
-- Le **Raid** est composé des hommes qui ont jadis enlevé les jumeaux à leur mère Aurora. Ils sont tués par des ours à Windlead.
+- Le **Raid** est composé des hommes qui ont jadis enlevé les jumeaux à leur mère Aurora. Ils sont tués par des ours à Windleaf.
 - Les jumeaux portent sur le bras un H, le signe des Highcrest, à l'encre de cidre, qui cache la marque Lockwood. L'encre fond au feu.
 
 ## 5. Fonctionnalités
@@ -31,14 +31,14 @@ La démo se termine quand les jumeaux quittent Windlead guidés par la doyenne.
 | F3 | Quêtes : objectif courant affiché, états (non commencée, en cours, terminée) | Terminer une quête met à jour l'objectif suivant |
 | F4 | Couronne de Lily : après l'avoir récupérée, le joueur peut la « présenter » à un PNJ | La perle devient verte ou violette selon la donnée du dialogue, avec un effet visuel et un son |
 | F5 | Transitions entre cartes (portes, sorties) | On passe d'une carte à l'autre et on retrouve la bonne position |
-| F6 | Mini-jeu de tir à l'arc (Windlead) | Le joueur peut gagner ou perdre contre le champion ; la victoire débloque la doyenne |
+| F6 | Mini-jeu de tir à l'arc (Windleaf) | Le joueur peut gagner ou perdre contre le champion ; la victoire débloque la doyenne |
 | F7 | Séquences scriptées : le présage, la soirée du soldat ivre, l'attaque des ours | Chaque séquence se déclenche une fois, au bon moment |
 | F8 | État de partie : drapeaux d'avancement (quêtes, dialogues, couronne) | Les choix de progression persistent pendant la session |
 | F9 | Choix du jumeau jouable (Sol ou Luna), l'autre accompagne | Après la cinématique, le joueur choisit Sol ou Luna ; le jumeau choisi est celui qu'il dirige sur toutes les cartes. L'autre jumeau le suit partout (il marche sur ses traces) |
 | F10 | Cinématique d'ouverture : diapositives (image fixe, texte facultatif) avant le choix du jumeau | Elle se lance à chaque nouvelle partie, Espace/Entrée avance, Échap la passe ; le contenu vient de `dialogues/intro.json` |
 
 ## 6. Contenu
-**Cartes** : hall de la fresque, cour du château, forge, archives, salle du conseil, salle du trône, cuisines, village de Windlead, place du tournoi, forêt aux ours.
+**Cartes** : hall de la fresque, cour du château, forge, archives, salle du conseil, salle du trône, cuisines, village de Windleaf, place du tournoi, forêt aux ours.
 
 **Personnages** : Sol, Luna, archiviste, forgeron, cuisinière, boulangère, fleuriste, petit garçon, villageois voleur de pâtisserie, roi Auberon, sages du conseil, soldats du Raid (dont le soldat ivre), doyenne, champion d'archerie.
 
@@ -47,7 +47,7 @@ La démo se termine quand les jumeaux quittent Windlead guidés par la doyenne.
 2. Récupérer les épées chez le forgeron (l'encre du bras se brouille près de la forge).
 3. Rapporter les livres à l'archiviste, trouver la couronne.
 4. Rapporter un cyrthantus à la cuisinière (objectif de long terme, non terminé dans la démo).
-5. Battre le champion de Windlead au tir à l'arc.
+5. Battre le champion de Windleaf au tir à l'arc.
 
 **Réactions de la couronne dans la démo** : villageois voleur (violet), soldat ivre (vert), soldat dégrisé (violet), doyenne (vert).
 
@@ -82,12 +82,12 @@ Les dialogues sont des fichiers JSON dans `dialogues/`, écrits par l'équipe. F
 ## 9. Critères de réussite de la démo
 1. Le joueur peut traverser tout Deervalor, parler à chaque PNJ et finir les quêtes des chapitres 1 à 5.
 2. Il récupère la couronne et déclenche au moins une réaction verte et une violette.
-3. Il peut gagner le tournoi à Windlead, assister à la scène du soldat ivre et à l'attaque des ours, puis sortir du village avec la doyenne.
+3. Il peut gagner le tournoi à Windleaf, assister à la scène du soldat ivre et à l'attaque des ours, puis sortir du village avec la doyenne.
 4. Aucune erreur au chargement ; 60 images par seconde sur un ordinateur ordinaire.
 
 ## 10. Hors périmètre
-Combats, niveaux et statistiques, régions après Windlead (Sunfall, Whispering Forest, FlouderLand, Abyss, Ashenfall), fins multiples, sauvegarde sur disque, version mobile.
+Combats, niveaux et statistiques, régions après Windleaf (Sunfall, Whispering Forest, FlouderLand, Abyss, Ashenfall), fins multiples, sauvegarde sur disque, version mobile.
 
 ## 11. Questions ouvertes
 - Format final des dialogues, à valider avec les personnes qui les écrivent.
-- Cause exacte de l'attaque des ours à Windlead.
+- Cause exacte de l'attaque des ours à Windleaf.

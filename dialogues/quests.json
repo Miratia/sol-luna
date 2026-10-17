@@ -122,9 +122,9 @@
     "ch6_tournament": {
       "title": "[PLACEHOLDER] The Archery Tournament",
       "category": "main",
-      "location": "Windlead",
+      "location": "Windleaf",
       "description": "[PLACEHOLDER] Quest description.",
-      "objective": "[PLACEHOLDER] Beat the Windlead champion at archery",
+      "objective": "[PLACEHOLDER] Beat the Windleaf champion at archery",
       "next": ""
     }
   }

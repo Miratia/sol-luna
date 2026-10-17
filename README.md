@@ -5,7 +5,7 @@ RPG 2D en pixel art, développé avec Godot. Adaptation libre de « Sol, Luna et
 Sol et Luna, jumeaux et princes de Deervalor, doivent réciter la légende de la Victoire du Lys devant tout le royaume. Envoyés sur les traces d'une sorcière, ils découvrent que cette légende a été écrite par celui qui avait intérêt à ce qu'elle soit belle.
 
 ## Statut
-Démo en cours : Deervalor et Windlead (chapitres 1 à 7).
+Démo en cours : Deervalor et Windleaf (chapitres 1 à 7).
 
 ## ⚠️ Licence des assets : ne pas publier `assets/tiles/`
 Le dossier `assets/tiles/` contient le pack **The Fan-tasy Tileset** (version gratuite). Sa licence autorise un usage **non commercial** uniquement et **interdit de redistribuer** les fichiers du pack.

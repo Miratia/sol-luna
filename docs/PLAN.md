@@ -37,8 +37,8 @@ Dernière mise à jour : 13 octobre 2026.
 - [x] Effet visuel de la perle (vert, violet) et sons (sons provisoires)
 - [x] Test avec le villageois voleur de pâtisserie (chapitre 3, scène 4)
 
-## Étape 4 : Windlead
-- [ ] Tuiles et cartes de Windlead (village, place du tournoi, forêt)
+## Étape 4 : Windleaf
+- [ ] Tuiles et cartes de Windleaf (village, place du tournoi, forêt)
 - [ ] Mini-jeu de tir à l'arc
 - [ ] Scène du soldat ivre
 - [ ] Scène de l'attaque des ours
@@ -177,7 +177,7 @@ Dernière mise à jour : 13 octobre 2026.
 - Style du château : sols de Ninja Adventure (panneaux répétés, réglages `;floor=`, `;floor_b=` pour `,`, `;floor_c=` pour `:`), murs en pierre brune dessinés par `tools/make_placeholders.py` (16 versions raccordées automatiquement).
 - Salle du trône au-dessus du hall : dans le hall, les deux escaliers montent à une **galerie** dont la façade est la fresque ; la grande porte de la galerie mène à la salle du trône (entrée unique, en bas). Le palier séparé a été supprimé.
 - Aile du château (accès : ouverture dans la salle du milieu à gauche du hall) : cuisine et archives reliées par un couloir. Les chambres viendront plus tard.
-- Village (accès : bas de la cour) : 4 maisons de Fan-tasy, place avec fontaine, forge (fourneau, établi, feu), haie tout autour, **muraille et portail** du royaume en bas. Au-delà du portail, une barrière invisible (lettre `x`) en attendant la route vers Windlead.
+- Village (accès : bas de la cour) : 4 maisons de Fan-tasy, place avec fontaine, forge (fourneau, établi, feu), haie tout autour, **muraille et portail** du royaume en bas. Au-delà du portail, une barrière invisible (lettre `x`) en attendant la route vers Windleaf.
 - Objets : `tools/make_props.py` découpe les objets de Ninja Adventure (copiés dans `assets/tiles_ninja/props/`, CC0) et crée les scènes ; les objets Fan-tasy pointent vers `assets/tiles/` (non redistribuables).
 - Dessinés par nos soins (provisoires) : trône, grande porte, fontaine, muraille.
 - Nouvelles lettres des plans : voir l'en-tête de `tools/build_map.py`.
@@ -189,7 +189,7 @@ Dernière mise à jour : 13 octobre 2026.
 **Pour la suite**
 - Personnages à placer dans les nouveaux lieux (archiviste, cuisinière, forgeron, villageois) avec les dialogues des chapitres concernés.
 - Entrer dans les maisons et la forge ; salle du conseil ; chambres.
-- Remplacer la barrière invisible du portail par la route vers Windlead.
+- Remplacer la barrière invisible du portail par la route vers Windleaf.
 
 ### 13 octobre 2026 : le jumeau compagnon
 - Le jumeau non choisi suit le joueur sur sa trace (`scripts/companion.gd`, `scenes/characters/companion.tscn`) : le joueur enregistre ses dernières positions (`trail` dans `player.gd`) et le compagnon se place 20 px derrière, mesurés le long du chemin.
@@ -329,3 +329,15 @@ Dernière mise à jour : 13 octobre 2026.
 
 **Pour la suite**
 - Titre et objectif de la quête de la pâtisserie à écrire par l'équipe (`[PLACEHOLDER]`).
+
+### 17 octobre 2026 : nom de Windleaf, nouveaux personnages
+**Décisions**
+- Le village de l'acte II s'appelle **Windleaf** (décision de l'équipe) : corrigé partout (PRD, PLAN, CLAUDE.md, quests.json, et document de dialogues en modification suivie).
+- Nouveaux personnages convertis (`tools/convert_sheet.py`, 42 px de haut) : soldat de Deervalor (`soldier`, pour le Raid et les gardes), champion, doyenne (`elder`) et villageois de Windleaf (`windleaf_villager`), avec leurs portraits. Planches d'origine dans `assets/characters/sources/<nom>/` ; pour le soldat et la doyenne, la planche de marche la plus récente est utilisée.
+- Roi Leon et princesse de Sunfall : pas importés (chapitre 8, hors de la démo) ; les fichiers restent chez l'équipe.
+
+**Problèmes rencontrés**
+- Une planche d'attente carrée (une seule ligne de personnages, comme celle de la doyenne) était prise pour une planche de marche : corrigé dans `convert_sheet.py`.
+
+**Pour la suite**
+- Le sprite de la doyenne est un vieil homme barbu, alors que le PRD et les dialogues parlent d'une femme (« doyenne », « An elderly woman ») : à vérifier par l'équipe.
