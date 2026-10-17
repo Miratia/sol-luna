@@ -1,5 +1,5 @@
 {
-  "_note": "Menu « The Royal Leap » (voyage rapide, touche M, voir scripts/royal_leap.gd). \"regions\" : chaque région de la carte du monde (assets/placeholders/royal_leap_map.png, 240 x 144) avec son rectangle sur l'image [x0, y0, x1, y1] et \"playable\" (false = hors de la démo : grisée, avec un cadenas). La place des régions est PROVISOIRE (d'après l'image de référence de l'équipe). \"destinations\" : lieux où l'on peut voyager : \"map\" (fichier de scenes/maps/, sans .tscn), \"spawn\" (point d'arrivée dans cette carte), \"valor\" (Valor minimum demandée, sans dépense ; 10 = valeur provisoire), \"unlock_map\" (la destination se débloque quand on a visité cette carte), \"marker\" [x, y] (position du repère sur l'image).",
+  "_note": "Menu « The Royal Leap » (voyage rapide, touche M, voir scripts/royal_leap.gd). \"regions\" : chaque région de la carte du monde (assets/placeholders/royal_leap_map.png, 240 x 144) avec son rectangle sur l'image [x0, y0, x1, y1] et \"playable\" (false = hors de la démo : grisée, avec un cadenas). La place des régions est PROVISOIRE (d'après l'image de référence de l'équipe). \"destinations\" : lieux où l'on peut voyager : \"map\" (fichier de scenes/maps/, sans .tscn), \"spawn\" (point d'arrivée dans cette carte), \"valor\" (Valor minimum demandée, sans dépense ; 10 = valeur provisoire), \"unlock_map\" (la destination se débloque quand on a visité cette carte), \"marker\" [x, y] (position du repère sur l'image). \"blocked_during_quests\" : quêtes pendant lesquelles on ne peut pas voyager (ex. le tutoriel de la carte du hall, sinon on sortirait du hall fermé).",
   "texts": {
     "title": "The Royal Leap",
     "you_are_here": "You are here",
@@ -17,6 +17,7 @@
     "keys_close": "Close",
     "unavailable": "[PLACEHOLDER] You cannot use the Royal Leap right now."
   },
+  "blocked_during_quests": ["ch1_kingdom_map"],
   "regions": [
     {"id": "deervalor", "name": "Deervalor", "rect": [22, 14, 98, 58], "playable": true},
     {"id": "whispering_forest", "name": "Whispering Forest", "rect": [104, 10, 150, 52], "playable": false},

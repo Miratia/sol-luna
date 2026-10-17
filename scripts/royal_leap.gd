@@ -3,7 +3,10 @@
 #   - la carte du monde, avec le nom de chaque région (grisé, avec un cadenas, si elle est hors de la démo) ;
 #   - un repère par destination (gris si elle n'est pas encore découverte), et « You are here » ;
 #   - à droite, la destination choisie : son nom, la Valor demandée, la Valor du joueur, un message.
-# Choisir : flèches (ou ZQSD), ou la souris (survol). Fermer : M ou Échap (le joueur n'a pas bougé).
+# Choisir : flèches (ou ZQSD), ou la souris (survol). Voyager : touche d'action ou clic, puis « Yes ».
+# Fermer : M ou Échap (le joueur n'a pas bougé).
+# Règles : il faut avoir découvert la destination (visité sa carte), avoir assez de Valor (sans la dépenser),
+# et ne pas être pendant une quête qui l'interdit ("blocked_during_quests", ex. le tutoriel de la carte du hall).
 # Données et textes : dialogues/royal_leap.json.
 extends Control
 
@@ -31,6 +34,9 @@ var markers: Array[TextureButton] = []
 # Numéro de la destination choisie, et de celle où se trouve le joueur (-1 = aucune).
 var selected: int = 0
 var here: int = -1
+# Vrai pendant la question « Leap to … ? », et le bouton choisi (0 = Yes, 1 = No).
+var confirming: bool = false
+var choice: int = 0
 
 @onready var title_label: Label = $Title
 @onready var map_rect: TextureRect = $Map
@@ -45,6 +51,10 @@ var here: int = -1
 @onready var info_have_text: Label = $Info/Content/Have/Text
 @onready var info_status: Label = $Info/Content/Status
 @onready var footer: HBoxContainer = $Footer
+@onready var confirm_box: PanelContainer = $Confirm
+@onready var confirm_label: Label = $Confirm/Content/Question
+@onready var yes_button: Button = $Confirm/Content/Buttons/Yes
+@onready var no_button: Button = $Confirm/Content/Buttons/No
 
 
 func _ready() -> void:
@@ -63,7 +73,13 @@ func _ready() -> void:
 	here_label.text = texts.get("you_are_here", "")
 	_build_regions()
 	_build_markers()
-	_build_footer()
+	yes_button.text = texts.get("yes", "")
+	no_button.text = texts.get("no", "")
+	yes_button.pressed.connect(_answer.bind(true))
+	no_button.pressed.connect(_answer.bind(false))
+	yes_button.mouse_entered.connect(_set_choice.bind(0))
+	no_button.mouse_entered.connect(_set_choice.bind(1))
+	confirm_box.visible = false
 
 
 # ---------- Ouvrir et fermer ----------
@@ -91,6 +107,10 @@ func open() -> void:
 	for i in destinations.size():
 		if destinations[i].get("map", "") == map_name:
 			here = i
+	confirming = false
+	confirm_box.visible = false
+	# Les touches sont écrites à l'ouverture (et non au lancement) : elles suivent le clavier du joueur.
+	_build_footer()
 	_refresh_markers()
 	_select(here if here >= 0 else _first_discovered())
 	modulate.a = 0.0
@@ -112,7 +132,12 @@ func close() -> void:
 func _input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("royal_leap") or event.is_action_pressed("ui_cancel"):
+	if confirming:
+		_confirm_input(event)
+		return
+	if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
+		_try_leap(selected)
+	elif event.is_action_pressed("royal_leap") or event.is_action_pressed("ui_cancel"):
 		close()
 	elif event.is_action_pressed("move_left") or event.is_action_pressed("ui_left"):
 		_move(Vector2.LEFT)
@@ -134,6 +159,75 @@ func _process(_delta: float) -> void:
 	var pulse := 1.0 + 0.15 * sin(Time.get_ticks_msec() / 160.0)
 	for i in markers.size():
 		markers[i].scale = Vector2.ONE * (pulse if i == selected else 1.0)
+
+
+# ---------- Voyager ----------
+
+# Pourquoi on ne peut pas voyager vers cette destination ("" = on peut).
+func leap_problem(index: int) -> String:
+	for quest_id in data.get("blocked_during_quests", []):
+		if Progress.get_state(quest_id) == Progress.ACTIVE:
+			return texts.get("unavailable", "")
+	if index == here:
+		return texts.get("you_are_here", "")
+	if not is_discovered(index):
+		return texts.get("undiscovered", "")
+	var needed := int(destinations[index].get("valor", 0))
+	if Progress.valor < needed:
+		return String(texts.get("not_enough", "")).format([needed])
+	return ""
+
+
+# Touche d'action ou clic sur un repère : la question « Leap to … ? », ou le message qui dit pourquoi pas.
+func _try_leap(index: int) -> void:
+	_select(index)
+	if leap_problem(index) != "":
+		# Le message clignote pour attirer l'œil.
+		info_status.modulate.a = 0.2
+		create_tween().tween_property(info_status, "modulate:a", 1.0, 0.25)
+		return
+	confirming = true
+	confirm_label.text = String(texts.get("confirm", "")).format([destinations[index].get("name", "")])
+	_set_choice(0)
+	confirm_box.visible = true
+
+
+func _confirm_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("royal_leap"):
+		_answer(false)
+	elif event.is_action_pressed("move_left") or event.is_action_pressed("ui_left") 			or event.is_action_pressed("move_right") or event.is_action_pressed("ui_right"):
+		_set_choice(1 - choice)
+	elif event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
+		_answer(choice == 0)
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
+# Le bouton choisi est doré, l'autre est terne.
+func _set_choice(value: int) -> void:
+	choice = value
+	yes_button.modulate = Color.WHITE if choice == 0 else Color(0.6, 0.6, 0.6)
+	no_button.modulate = Color.WHITE if choice == 1 else Color(0.6, 0.6, 0.6)
+
+
+func _answer(yes: bool) -> void:
+	if not confirming:
+		return
+	confirming = false
+	confirm_box.visible = false
+	if yes:
+		_leap(selected)
+
+
+# Le voyage : le jeu reprend, l'écran passe au noir (Game.change_map), et le joueur apparaît
+# au point d'arrivée de la destination. Le menu se cache quand la nouvelle carte est là.
+func _leap(index: int) -> void:
+	var destination: Dictionary = destinations[index]
+	is_open = false
+	get_tree().paused = false
+	get_tree().scene_changed.connect(func(): visible = false, CONNECT_ONE_SHOT)
+	Game.change_map("res://scenes/maps/%s.tscn" % destination.get("map", ""), destination.get("spawn", ""))
 
 
 # ---------- Choisir une destination ----------
@@ -181,15 +275,8 @@ func _select(index: int) -> void:
 	info_needed.text = str(needed)
 	info_have.text = str(Progress.valor)
 	info_have.add_theme_color_override("font_color", TEXT if Progress.valor >= needed else RED)
-	# Le message en bas de la fiche : où l'on est, pas encore découvert, ou pas assez de Valor.
-	if selected == here:
-		info_status.text = texts.get("you_are_here", "")
-	elif not discovered:
-		info_status.text = texts.get("undiscovered", "")
-	elif Progress.valor < needed:
-		info_status.text = String(texts.get("not_enough", "")).format([needed])
-	else:
-		info_status.text = ""
+	# Le message en bas de la fiche : pourquoi on ne peut pas voyager (sinon rien).
+	info_status.text = leap_problem(selected)
 	_refresh_markers()
 
 
@@ -232,7 +319,8 @@ func _build_markers() -> void:
 		# La pointe du repère (en bas, au milieu) touche le point demandé ; il grandit depuis sa pointe.
 		button.position = Vector2(point[0], point[1]) - Vector2(button.size.x / 2.0, button.size.y)
 		button.pivot_offset = Vector2(button.size.x / 2.0, button.size.y)
-		button.mouse_entered.connect(_select.bind(i))
+		button.mouse_entered.connect(func(): if not confirming: _select(i))
+		button.pressed.connect(func(): if not confirming: _try_leap(i))
 		marker_layer.add_child(button)
 		markers.append(button)
 
@@ -264,6 +352,9 @@ func _region_name(region_id: String) -> String:
 
 # En bas : les touches (choisir, voyager, fermer).
 func _build_footer() -> void:
+	for child in footer.get_children():
+		footer.remove_child(child)
+		child.queue_free()
 	var hints := [
 		[Keys.letter("move_up") + Keys.letter("move_left") + Keys.letter("move_down") + Keys.letter("move_right"), "keys_select"],
 		[Keys.letter("interact"), "keys_leap"],

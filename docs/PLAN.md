@@ -47,7 +47,9 @@ Dernière mise à jour : 13 octobre 2026.
 ## Étape 4b : « The Royal Leap » (carte du monde et voyage rapide)
 - [x] Données (`dialogues/royal_leap.json`), cartes visitées (`Progress.visited_maps`), carte provisoire
 - [x] Menu : affichage, navigation clavier et souris
-- [ ] Confirmation, voyage et règles (Valor minimum, destinations verrouillées, moments interdits)
+- [x] Confirmation, voyage et règles (Valor minimum, destinations verrouillées, moments interdits)
+- [ ] Destinations de Windleaf (village, place du tournoi), avec l'étape 4
+- [ ] Vraie image de la carte du monde (équipe)
 
 ## Étape 5 : finitions de la démo
 - [ ] Sons et musique
@@ -381,3 +383,16 @@ Dernière mise à jour : 13 octobre 2026.
 
 **Problèmes rencontrés**
 - `keys.gd` traduisait toujours la position de la touche selon le clavier : la touche M s'affichait « Comma » (la virgule est à la place du M d'un clavier QWERTY sur un AZERTY).
+
+### 17 octobre 2026 (suite) : « The Royal Leap », étape 3
+**Décisions**
+- Voyager : touche d'action ou clic sur un repère, puis « Leap to … ? Yes / No » (flèches ou souris, Échap = non). Le jeu reprend, fondu au noir (`Game.change_map`) et arrivée au point d'arrivée de la destination. La Valor n'est pas dépensée.
+- Refus avec un message (qui clignote) : lieu actuel, lieu pas encore découvert, pas assez de Valor, ou quête en cours qui interdit le voyage (`blocked_during_quests` : le tutoriel de la carte du hall).
+
+**Encore provisoire**
+- Coût : 10 Valor par destination.
+- Carte du monde (formes de couleur) et place des régions : en attente de l'image de l'équipe.
+- Textes marqués `[PLACEHOLDER]` dans `royal_leap.json` (messages de refus, question de confirmation).
+- Destinations de Windleaf : à ajouter quand ses cartes existeront.
+- Retour à Deervalor après le départ du Raid : permis (question pour l'équipe).
+- Pendant le fondu du voyage, le jeu n'est plus en pause : le joueur pourrait faire un pas (très court, sans conséquence connue).
