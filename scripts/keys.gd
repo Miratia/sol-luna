@@ -10,10 +10,13 @@ static func names(action: String, letters_only: bool = false) -> Array[String]:
 	for event in InputMap.action_get_events(action):
 		if not event is InputEventKey:
 			continue
-		var key: Key = event.physical_keycode if event.physical_keycode != KEY_NONE else event.keycode
-		var shown_key := DisplayServer.keyboard_get_label_from_physical(key)
-		if shown_key == KEY_NONE:
-			shown_key = key
+		# Touche définie par sa POSITION (physical_keycode) : on demande la lettre qui est à cette place
+		# sur le clavier du joueur. Touche définie par sa LETTRE (keycode, ex. M) : on la garde telle quelle.
+		var shown_key: Key = event.keycode
+		if event.physical_keycode != KEY_NONE:
+			shown_key = DisplayServer.keyboard_get_label_from_physical(event.physical_keycode)
+			if shown_key == KEY_NONE:
+				shown_key = event.physical_keycode
 		var key_name := OS.get_keycode_string(shown_key)
 		if letters_only and key_name.length() != 1:
 			continue

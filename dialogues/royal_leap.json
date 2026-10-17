@@ -5,6 +5,7 @@
     "you_are_here": "You are here",
     "locked_region": "[PLACEHOLDER] Locked",
     "undiscovered": "[PLACEHOLDER] Not discovered yet",
+    "unknown_name": "???",
     "valor_needed": "Valor needed",
     "your_valor": "Your Valor",
     "not_enough": "[PLACEHOLDER] You need {0} Valor to leap here.",

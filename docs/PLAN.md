@@ -46,7 +46,7 @@ Dernière mise à jour : 13 octobre 2026.
 
 ## Étape 4b : « The Royal Leap » (carte du monde et voyage rapide)
 - [x] Données (`dialogues/royal_leap.json`), cartes visitées (`Progress.visited_maps`), carte provisoire
-- [ ] Menu : affichage, navigation clavier et souris
+- [x] Menu : affichage, navigation clavier et souris
 - [ ] Confirmation, voyage et règles (Valor minimum, destinations verrouillées, moments interdits)
 
 ## Étape 5 : finitions de la démo
@@ -372,3 +372,12 @@ Dernière mise à jour : 13 octobre 2026.
 - Coût : 10 Valor par destination.
 - Place des régions sur la carte (d'après l'image de référence de l'équipe, à valider).
 - Retour à Deervalor après le départ du Raid : permis pour l'instant (question pour l'équipe).
+
+### 17 octobre 2026 (suite) : « The Royal Leap », étape 2
+**Décisions**
+- Menu `scenes/ui/royal_leap.tscn` (`scripts/royal_leap.gd`), ajouté au-dessus du jeu par `progress.gd` : fond flouté, carte, nom des régions (cadenas et gris hors démo), un repère par destination (gris tant qu'elle n'est pas découverte, « ??? » à la place du nom), « You are here », fiche à droite (nom, région, Valor demandée, Valor du joueur, message).
+- Navigation : flèches ou ZQSD (destination la plus proche dans la direction), survol à la souris. Fermer : M ou Échap.
+- Touche M définie par sa lettre (et non par sa position) : `keys.gd` affiche maintenant la bonne lettre pour ce genre de touche.
+
+**Problèmes rencontrés**
+- `keys.gd` traduisait toujours la position de la touche selon le clavier : la touche M s'affichait « Comma » (la virgule est à la place du M d'un clavier QWERTY sur un AZERTY).

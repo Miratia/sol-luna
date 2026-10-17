@@ -1,6 +1,7 @@
 # Carte du monde PROVISOIRE pour le menu « The Royal Leap » (voyage rapide), en attendant une vraie image.
 # Utilisation (depuis le dossier du projet) : python tools/make_royal_leap_map.py
-# Résultat : assets/placeholders/royal_leap_map.png (240 x 144), un parchemin avec une grande île
+# Résultat : assets/placeholders/royal_leap_lock.png (7 x 8), petit cadenas des régions verrouillées, et
+# assets/placeholders/royal_leap_map.png (240 x 144), un parchemin avec une grande île
 # et une forme de couleur par région. Les noms ne sont PAS dessinés : le jeu les écrit par-dessus
 # (dialogues/royal_leap.json, qui donne aussi le rectangle de chaque région sur cette image).
 # ATTENTION : la place des régions est une proposition (d'après l'image de référence de l'équipe),
@@ -22,6 +23,7 @@ WATER = (104, 158, 190)
 ROAD = (214, 190, 140)
 
 # Région -> (rectangle x0, y0, x1, y1 sur l'image, couleur). Mêmes rectangles que dans royal_leap.json.
+# Les régions hors de la démo (LOCKED) sont dessinées ternes et grisées.
 REGIONS = {
     "deervalor": ((22, 14, 98, 58), (214, 178, 96)),
     "whispering_forest": ((104, 10, 150, 52), (70, 112, 70)),
@@ -33,6 +35,15 @@ REGIONS = {
 }
 
 
+LOCKED = {"whispering_forest", "ashenfall", "sunfall", "flouderland", "abyss"}
+
+
+def faded(color):
+    # Couleur grisée (mélangée avec un gris pierre) pour une région verrouillée.
+    grey = sum(color) / 3
+    return tuple(int(c * 0.35 + grey * 0.35 + 150 * 0.3) for c in color)
+
+
 def blob(d, rng, rect, color):
     # Une tache aux bords irréguliers : plusieurs ellipses qui se chevauchent dans le rectangle.
     x0, y0, x1, y1 = rect
@@ -42,7 +53,32 @@ def blob(d, rng, rect, color):
         d.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=color)
 
 
+LOCK = [
+    "..###..",
+    ".#...#.",
+    ".#...#.",
+    "#######",
+    "#ccccc#",
+    "#cc#cc#",
+    "#ccccc#",
+    "#######",
+]
+
+
+def make_lock():
+    img = Image.new("RGBA", (len(LOCK[0]), len(LOCK)), (0, 0, 0, 0))
+    for y, row in enumerate(LOCK):
+        for x, ch in enumerate(row):
+            if ch == "#":
+                img.putpixel((x, y), (40, 36, 44, 255))
+            elif ch == "c":
+                img.putpixel((x, y), (200, 196, 190, 255))
+    img.save(OUT.parent / "royal_leap_lock.png")
+    print(f"Créé : {OUT.parent / 'royal_leap_lock.png'}")
+
+
 def main():
+    make_lock()
     rng = random.Random(11)  # toujours le même tirage
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
@@ -59,9 +95,9 @@ def main():
     rd = ImageDraw.Draw(regions)
     owner = Image.new("L", (W, H), 0)   # numéro de la région de chaque pixel (0 = aucune)
     od = ImageDraw.Draw(owner)
-    for number, (rect, color) in enumerate(REGIONS.values(), start=1):
+    for number, (region_id, (rect, color)) in enumerate(REGIONS.items(), start=1):
         state = rng.getstate()
-        blob(rd, rng, rect, color)
+        blob(rd, rng, rect, faded(color) if region_id in LOCKED else color)
         rng.setstate(state)
         blob(od, rng, rect, number)
     land = Image.new("L", (W, H), 0)

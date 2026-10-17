@@ -1,0 +1,301 @@
+# Menu « The Royal Leap » : la carte du monde et le voyage rapide (touche M, action "royal_leap").
+# Le jeu est en pause et flouté derrière. On voit :
+#   - la carte du monde, avec le nom de chaque région (grisé, avec un cadenas, si elle est hors de la démo) ;
+#   - un repère par destination (gris si elle n'est pas encore découverte), et « You are here » ;
+#   - à droite, la destination choisie : son nom, la Valor demandée, la Valor du joueur, un message.
+# Choisir : flèches (ou ZQSD), ou la souris (survol). Fermer : M ou Échap (le joueur n'a pas bougé).
+# Données et textes : dialogues/royal_leap.json.
+extends Control
+
+const DATA_FILE := "res://dialogues/royal_leap.json"
+const MARKER_TEXTURE := preload("res://assets/ui/map_marker.png")
+const LOCK_TEXTURE := preload("res://assets/placeholders/royal_leap_lock.png")
+const FONT_MEDIUM := preload("res://assets/ui/fonts/montserrat/Montserrat-Medium.ttf")
+const FONT_SEMIBOLD := preload("res://assets/ui/fonts/montserrat/Montserrat-SemiBold.ttf")
+const FADE_SECONDS := 0.15
+const GOLD := Color(0.97, 0.84, 0.52)
+const TEXT := Color(0.96, 0.94, 0.88)
+const TEXT_DIM := Color(0.74, 0.73, 0.7)
+const RED := Color(0.95, 0.55, 0.5)
+const INK := Color(0.25, 0.16, 0.1)
+const PAPER := Color(0.94, 0.88, 0.74)
+# Repère d'une destination pas encore découverte.
+const UNDISCOVERED := Color(0.45, 0.45, 0.48)
+
+var data: Dictionary = {}
+var texts: Dictionary = {}
+var is_open: bool = false
+# Destinations (lues dans le fichier) et le bouton-repère de chacune, dans le même ordre.
+var destinations: Array = []
+var markers: Array[TextureButton] = []
+# Numéro de la destination choisie, et de celle où se trouve le joueur (-1 = aucune).
+var selected: int = 0
+var here: int = -1
+
+@onready var title_label: Label = $Title
+@onready var map_rect: TextureRect = $Map
+@onready var region_layer: Control = $Map/Regions
+@onready var marker_layer: Control = $Map/Markers
+@onready var here_label: Label = $Map/Here
+@onready var info_name: Label = $Info/Content/Name
+@onready var info_region: Label = $Info/Content/Region
+@onready var info_needed: Label = $Info/Content/Needed/Value
+@onready var info_needed_text: Label = $Info/Content/Needed/Text
+@onready var info_have: Label = $Info/Content/Have/Value
+@onready var info_have_text: Label = $Info/Content/Have/Text
+@onready var info_status: Label = $Info/Content/Status
+@onready var footer: HBoxContainer = $Footer
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	visible = false
+	var file := FileAccess.open(DATA_FILE, FileAccess.READ)
+	if file != null:
+		var parsed = JSON.parse_string(file.get_as_text())
+		if parsed is Dictionary:
+			data = parsed
+	texts = data.get("texts", {})
+	destinations = data.get("destinations", [])
+	title_label.text = texts.get("title", "")
+	info_needed_text.text = texts.get("valor_needed", "")
+	info_have_text.text = texts.get("your_valor", "")
+	here_label.text = texts.get("you_are_here", "")
+	_build_regions()
+	_build_markers()
+	_build_footer()
+
+
+# ---------- Ouvrir et fermer ----------
+
+# Le menu ne s'ouvre que sur une carte, quand rien d'autre n'est en cours (dialogue, scène, autre menu).
+func can_open() -> bool:
+	var scene := get_tree().current_scene
+	return scene != null and scene.is_in_group("map") and not Dialogue.is_active \
+		and not Cutscene.is_playing and not get_tree().paused
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_open and event.is_action_pressed("royal_leap") and can_open():
+		get_viewport().set_input_as_handled()
+		open()
+
+
+func open() -> void:
+	is_open = true
+	visible = true
+	get_tree().paused = true
+	# Le joueur est-il sur la carte d'une destination ? (« You are here »)
+	var map_name := get_tree().current_scene.scene_file_path.get_file().get_basename()
+	here = -1
+	for i in destinations.size():
+		if destinations[i].get("map", "") == map_name:
+			here = i
+	_refresh_markers()
+	_select(here if here >= 0 else _first_discovered())
+	modulate.a = 0.0
+	create_tween().tween_property(self, "modulate:a", 1.0, FADE_SECONDS)
+
+
+func close() -> void:
+	if not is_open:
+		return
+	is_open = false
+	get_tree().paused = false
+	var tween := create_tween()
+	tween.tween_property(self, "modulate:a", 0.0, FADE_SECONDS)
+	await tween.finished
+	if not is_open:
+		visible = false
+
+
+func _input(event: InputEvent) -> void:
+	if not is_open:
+		return
+	if event.is_action_pressed("royal_leap") or event.is_action_pressed("ui_cancel"):
+		close()
+	elif event.is_action_pressed("move_left") or event.is_action_pressed("ui_left"):
+		_move(Vector2.LEFT)
+	elif event.is_action_pressed("move_right") or event.is_action_pressed("ui_right"):
+		_move(Vector2.RIGHT)
+	elif event.is_action_pressed("move_up") or event.is_action_pressed("ui_up"):
+		_move(Vector2.UP)
+	elif event.is_action_pressed("move_down") or event.is_action_pressed("ui_down"):
+		_move(Vector2.DOWN)
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
+func _process(_delta: float) -> void:
+	if not is_open or markers.is_empty():
+		return
+	# Le repère choisi pulse doucement.
+	var pulse := 1.0 + 0.15 * sin(Time.get_ticks_msec() / 160.0)
+	for i in markers.size():
+		markers[i].scale = Vector2.ONE * (pulse if i == selected else 1.0)
+
+
+# ---------- Choisir une destination ----------
+
+func is_discovered(index: int) -> bool:
+	return Progress.has_visited(destinations[index].get("unlock_map", ""))
+
+
+func _first_discovered() -> int:
+	for i in destinations.size():
+		if is_discovered(i):
+			return i
+	return 0
+
+
+# Va à la destination la plus proche dans la direction demandée (dans un cône de 60° de chaque côté).
+func _move(direction: Vector2) -> void:
+	var from := _marker_point(selected)
+	var best := -1
+	var best_score := INF
+	for i in destinations.size():
+		if i == selected:
+			continue
+		var offset := _marker_point(i) - from
+		if offset.length() < 0.5 or offset.normalized().dot(direction) < 0.5:
+			continue
+		# Plus c'est loin, ou à côté de la direction, moins c'est intéressant.
+		var score := offset.length() * (2.0 - offset.normalized().dot(direction))
+		if score < best_score:
+			best = i
+			best_score = score
+	if best >= 0:
+		_select(best)
+
+
+func _select(index: int) -> void:
+	if destinations.is_empty():
+		return
+	selected = clampi(index, 0, destinations.size() - 1)
+	var destination: Dictionary = destinations[selected]
+	var discovered := is_discovered(selected)
+	var needed := int(destination.get("valor", 0))
+	info_name.text = destination.get("name", "") if discovered else texts.get("unknown_name", "")
+	info_region.text = _region_name(destination.get("region", ""))
+	info_needed.text = str(needed)
+	info_have.text = str(Progress.valor)
+	info_have.add_theme_color_override("font_color", TEXT if Progress.valor >= needed else RED)
+	# Le message en bas de la fiche : où l'on est, pas encore découvert, ou pas assez de Valor.
+	if selected == here:
+		info_status.text = texts.get("you_are_here", "")
+	elif not discovered:
+		info_status.text = texts.get("undiscovered", "")
+	elif Progress.valor < needed:
+		info_status.text = String(texts.get("not_enough", "")).format([needed])
+	else:
+		info_status.text = ""
+	_refresh_markers()
+
+
+# ---------- Construction ----------
+
+# Le nom de chaque région, au centre de son rectangle (gris avec un cadenas si elle est hors de la démo).
+func _build_regions() -> void:
+	for region in data.get("regions", []):
+		var rect: Array = region.get("rect", [0, 0, 0, 0])
+		var center := Vector2((rect[0] + rect[2]) / 2.0, (rect[1] + rect[3]) / 2.0)
+		var playable: bool = region.get("playable", true)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 2)
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if not playable:
+			var lock := TextureRect.new()
+			lock.texture = LOCK_TEXTURE
+			lock.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			lock.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+			row.add_child(lock)
+		var label := _make_label(region.get("name", ""), FONT_SEMIBOLD, 6, INK if playable else Color(0.32, 0.3, 0.32))
+		label.add_theme_color_override("font_outline_color", PAPER if playable else Color(0.78, 0.76, 0.74))
+		label.add_theme_constant_override("outline_size", 2)
+		row.add_child(label)
+		region_layer.add_child(row)
+		row.reset_size()
+		# Le nom en haut de la région (les repères des destinations sont plus bas).
+		row.position = Vector2(center.x - row.size.x / 2.0, rect[1] + 1).round()
+
+
+# Un bouton-repère par destination : survol = choisir.
+func _build_markers() -> void:
+	for i in destinations.size():
+		var point: Array = destinations[i].get("marker", [0, 0])
+		var button := TextureButton.new()
+		button.texture_normal = MARKER_TEXTURE
+		button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		button.focus_mode = Control.FOCUS_NONE
+		button.size = MARKER_TEXTURE.get_size()
+		# La pointe du repère (en bas, au milieu) touche le point demandé ; il grandit depuis sa pointe.
+		button.position = Vector2(point[0], point[1]) - Vector2(button.size.x / 2.0, button.size.y)
+		button.pivot_offset = Vector2(button.size.x / 2.0, button.size.y)
+		button.mouse_entered.connect(_select.bind(i))
+		marker_layer.add_child(button)
+		markers.append(button)
+
+
+# Couleur de chaque repère, et « You are here » sous celui du lieu actuel.
+func _refresh_markers() -> void:
+	for i in markers.size():
+		var color := Color.WHITE if is_discovered(i) else UNDISCOVERED
+		# Le repère choisi est plus lumineux que les autres.
+		markers[i].modulate = color * 1.35 if i == selected else color * Color(0.85, 0.85, 0.85)
+	here_label.visible = here >= 0
+	if here >= 0:
+		here_label.reset_size()
+		var point := _marker_point(here)
+		here_label.position = (point + Vector2(-here_label.size.x / 2.0, 1)).round()
+
+
+func _marker_point(index: int) -> Vector2:
+	var point: Array = destinations[index].get("marker", [0, 0])
+	return Vector2(point[0], point[1])
+
+
+func _region_name(region_id: String) -> String:
+	for region in data.get("regions", []):
+		if region.get("id", "") == region_id:
+			return region.get("name", "")
+	return ""
+
+
+# En bas : les touches (choisir, voyager, fermer).
+func _build_footer() -> void:
+	var hints := [
+		[Keys.letter("move_up") + Keys.letter("move_left") + Keys.letter("move_down") + Keys.letter("move_right"), "keys_select"],
+		[Keys.letter("interact"), "keys_leap"],
+		[Keys.letter("royal_leap"), "keys_close"],
+	]
+	for hint in hints:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 3)
+		row.add_child(_make_chip(hint[0]))
+		row.add_child(_make_label(texts.get(hint[1], ""), FONT_MEDIUM, 6, TEXT_DIM))
+		footer.add_child(row)
+
+
+func _make_label(text: String, font: Font, font_size: int, color: Color) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_override("font", font)
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	return label
+
+
+func _make_chip(text: String) -> Control:
+	var chip := PanelContainer.new()
+	chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.95, 0.93, 0.88)
+	style.set_corner_radius_all(2)
+	style.content_margin_left = 2
+	style.content_margin_right = 2
+	chip.add_theme_stylebox_override("panel", style)
+	chip.add_child(_make_label(text, FONT_SEMIBOLD, 6, Color(0.15, 0.17, 0.22)))
+	return chip
