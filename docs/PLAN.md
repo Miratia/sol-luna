@@ -456,5 +456,7 @@ Dernière mise à jour : 13 octobre 2026.
 - `tools/make_props.py` crée aussi les objets CraftPix (scènes qui pointent vers les images d'origine, zone d'une planche si besoin, posés sur le bas de leur partie visible, collision facultative pour les petites plantes). 16 objets : méga-arbre, arbre à boules de lumière, petit arbre lumineux, saule, champignons, 3 buissons à fleurs, 2 fougères, 2 râteliers d'armes, étagère de vivres, pile de caisses, sacs, grand tonneau. Lettres du plan : des symboles (`& % * $ + ( ) [ " ' { } = @ ~ 0`, voir `build_map.py`).
 - Village de Windleaf : méga-arbre au bout de l'allée nord (à la place de la grande maison provisoire W3), arbres lumineux autour, saules sur les bords, buissons à fleurs le long des chemins, fougères et champignons au pied de la forêt, bivouac au camp du Raid.
 
+- Terrain d'archerie : arbre à boules de lumière derrière les cibles (à la place de la maison provisoire), deux râteliers d'arcs sur la ligne de tir, vivres sous un auvent, tonneau, sacs, pile de caisses, buissons à fleurs à l'entrée, petits arbres lumineux, fougères et champignons au pied de la forêt.
+
 **Pour la suite (décoration)**
-- Terrain d'archerie, chemin des ours (à faire), village de Deervalor, cour, cuisine.
+- Chemin des ours (carte à faire), village de Deervalor, cour, cuisine.
