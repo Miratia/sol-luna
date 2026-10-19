@@ -63,6 +63,7 @@ CRAFTPIX = Path("assets/craftpix")
 BUSHES = CRAFTPIX / "craftpix-net-141354-free-top-down-bushes-pixel-art/PNG/Assets_shadow"
 FOREST = CRAFTPIX / "craftpix-net-505052-free-forest-objects-top-down-pixel-art/PNG/Assets"
 DUNGEON = CRAFTPIX / "craftpix-net-218281-free-pixel-art-dungeon-objects-asset-pack/PNG"
+ROCKY = CRAFTPIX / "craftpix-net-639143-free-rocky-area-objects-pixel-art/PNG/Objects_separately"
 CRAFTPIX_PROPS = {
     # Windleaf : arbres de la forêt elfique
     "mega_tree": (FOREST / "Mega_tree1.png", None, (60, 18)),
@@ -83,6 +84,17 @@ CRAFTPIX_PROPS = {
     "supply_pile": (DUNGEON / "supplies_objects.png", (144, 272, 208, 320), (44, 12)),
     "sacks": (DUNGEON / "supplies_objects.png", (96, 248, 144, 288), (24, 8)),
     "big_barrel": (DUNGEON / "Other_objects.png", (0, 48, 32, 96), (24, 12)),
+    # Chemin des bois des ours : forêt sombre et rocheuse
+    "cave_entrance": (ROCKY / "Cave_entrance3_grass_shadow.png", None, (50, 14)),
+    "rock_big": (ROCKY / "Oval_rock1_grass_shadow.png", None, (84, 22)),
+    "rock_medium": (ROCKY / "Oval_rock2_grass_shadow.png", None, (44, 14)),
+    "rock_small": (ROCKY / "Oval_rock4_grass_shadow.png", None, (28, 10)),
+    "mushrooms_black": (ROCKY / "Black_mushrooms1_grass_shadow.png", None, None),
+    "mushrooms_orange": (ROCKY / "Orange_mushrooms1_grass_shadow.png", None, None),
+    "curved_tree": (FOREST / "Curved_tree1.png", None, (20, 10)),
+    "curved_tree_small": (FOREST / "Curved_tree3.png", None, (14, 8)),
+    "white_tree": (FOREST / "White_tree1.png", None, (14, 8)),
+    "burned_tree": (BUSHES / "Burned_tree1.png", None, (12, 6)),
 }
 
 # Objets dessinés par nos soins (tools/make_placeholders.py).
@@ -149,6 +161,8 @@ SHADERS = {
     "bush_blue_flowers": ("wind_sway", {"target": 0, "strength": 0.1, "speed": 1.6, "wave_size": 0.35}),
     "bush_pink_flowers": ("wind_sway", {"target": 0, "strength": 0.1, "speed": 1.7, "wave_size": 0.35}),
     "bush_red_flowers": ("wind_sway", {"target": 0, "strength": 0.1, "speed": 1.5, "wave_size": 0.35}),
+    "curved_tree": ("wind_sway", {"target": 0, "strength": 0.08, "speed": 0.7, "wave_size": 0.25}),
+    "curved_tree_small": ("wind_sway", {"target": 0, "strength": 0.08, "speed": 0.8, "wave_size": 0.25}),
     "forest_pines": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 0.9, "wave_size": 0.25}),
     "forest_oaks": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 0.8, "wave_size": 0.25}),
 }

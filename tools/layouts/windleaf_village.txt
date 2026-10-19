@@ -5,6 +5,8 @@
 ;spawn=FromDeervalor,19,26,up
 ;spawn=FromArchery,37,13,left
 ;door=39,13,1,2,windleaf_archery,FromVillage
+;spawn=FromBearPath,35,27,up
+;door=35,29,2,1,windleaf_bear_path,FromVillage
 ;cutscene=ch6_arrival
 ;npc=Raid_captain,9,19,soldier,-,conversation,down,42
 ;npc=Raid_soldier_1,5,20,soldier,-,conversation,right,42
@@ -39,4 +41,4 @@ xghgggggggggtgggeg....gggggggggg..ggglgx
 xggggtggg"glgggg'g....)ghggggg)gg..tgggx
 xggggggg+ggggggggg..I.ggggg"gggggg..gggx
 xghggglggghggglggg....gggghggglgggg..ggx
-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..xxx

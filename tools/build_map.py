@@ -36,6 +36,8 @@
 #   $ saule   + champignons blancs et rouges   ( buisson à fleurs bleues   ) à fleurs roses   [ à fleurs rouges
 #   " fougère   ' petite fougère (on marche dessus, comme les champignons)
 #   { râtelier d'armes   } autre râtelier   = étagère de vivres   @ pile de caisses et tonneaux   ~ sacs   0 grand tonneau
+#   ! entrée de grotte   ? gros rochers   < rocher moyen   > petit rocher   - champignons noirs   ^ champignons orange
+#   / arbre tordu   \ petit arbre tordu   | arbre blanc   _ arbre brûlé
 #   I portail du village (provisoire, 5 cases de large, la lettre sur la case du milieu ; on passe entre les poteaux)
 #   m carte du royaume accrochée au mur (la lettre sur la case de sol juste sous le mur ; on la regarde
 #     avec la touche d'action, voir scripts/wall_map.gd)
@@ -152,6 +154,8 @@ PROPS = {
     "&": "mega_tree", "%": "light_balls_tree", "*": "luminous_tree", "$": "willow", "+": "mushroom_white_red",
     "(": "bush_blue_flowers", ")": "bush_pink_flowers", "[": "bush_red_flowers", '"': "fern", "'": "fern_small",
     "{": "weapon_rack", "}": "weapon_rack_2", "=": "supply_shelf", "@": "supply_pile", "~": "sacks", "0": "big_barrel",
+    "!": "cave_entrance", "?": "rock_big", "<": "rock_medium", ">": "rock_small", "-": "mushrooms_black",
+    "^": "mushrooms_orange", "/": "curved_tree", "\\": "curved_tree_small", "|": "white_tree", "_": "burned_tree",
 }
 
 

@@ -38,7 +38,7 @@ Dernière mise à jour : 13 octobre 2026.
 - [x] Test avec le villageois voleur de pâtisserie (chapitre 3, scène 4)
 
 ## Étape 4 : Windleaf
-- [ ] Tuiles et cartes de Windleaf (village, place du tournoi, forêt) : village et terrain d'archerie faits (provisoires), arrivée du Raid et scène 1 du chapitre 6 faites ; reste la forêt aux ours
+- [x] Tuiles et cartes de Windleaf (village, place du tournoi, forêt) : village, terrain d'archerie et chemin des bois des ours (sans eau pour l'instant)
 - [x] Mini-jeu de tir à l'arc
 - [ ] Scène du soldat ivre
 - [ ] Scène de l'attaque des ours
@@ -458,5 +458,8 @@ Dernière mise à jour : 13 octobre 2026.
 
 - Terrain d'archerie : arbre à boules de lumière derrière les cibles (à la place de la maison provisoire), deux râteliers d'arcs sur la ligne de tir, vivres sous un auvent, tonneau, sacs, pile de caisses, buissons à fleurs à l'entrée, petits arbres lumineux, fougères et champignons au pied de la forêt.
 
+- Chemin des bois des ours (`scenes/maps/windleaf_bear_path.tscn`, plan `tools/layouts/windleaf_bear_path.txt`, 36 x 30 cases), relié à la sortie sud-est du village (W7) : sentier en lacets jusqu'à la clairière de la grotte de l'ours (W6, en haut à droite) ; forêt sombre (ambiance plus foncée) : arbres tordus, arbres blancs dénudés, arbres brûlés, gros rochers, champignons noirs et orange, fougères. Les grands éléments sont tenus à l'écart du sentier pour qu'il reste lisible. Écartées : les grottes en forme de crâne ou de visage (lore). Pas encore d'eau ni de cascade (le programme de cartes ne sait pas les dessiner). Point de départ 10 du menu de test.
+
 **Pour la suite (décoration)**
-- Chemin des ours (carte à faire), village de Deervalor, cour, cuisine.
+- Village de Deervalor, cour, cuisine.
+- Eau et cascades (sentier des ours, village de Windleaf) : il faudra apprendre au programme de cartes à poser les tuiles d'eau.
