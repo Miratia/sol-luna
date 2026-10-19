@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/craftpix/craftpix-net-218281-free-pixel-art-dungeon-objects-asset-pack/PNG/supplies_objects.png" id="1_texture"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
+size = Vector2(44, 12)
+
+[node name="SupplyPile" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_texture")
+centered = false
+offset = Vector2(-30, -46)
+region_enabled = true
+region_rect = Rect2(144, 272, 64, 48)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_base")

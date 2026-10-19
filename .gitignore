@@ -6,6 +6,10 @@
 # Chacun le télécharge de son côté (voir README).
 assets/tiles/
 
+# Packs CraftPix (gratuits, redistribution interdite par la licence) : buissons, forêt magique,
+# zone rocheuse, objets de donjon. Chacun les télécharge de son côté (voir README).
+assets/craftpix/
+
 # Ninja Adventure (CC0, 89 Mo) : pack complet gardé hors de Git.
 # On copie dans le projet uniquement les fichiers utilisés (voir README).
 assets/ninja_adventure/

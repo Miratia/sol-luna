@@ -448,3 +448,13 @@ Dernière mise à jour : 13 octobre 2026.
 - La touche ² (sous Échap ; F9 aussi, mais sur beaucoup de portables F9 coupe le son) ouvre, seulement quand on lance le jeu depuis Godot, une liste de points de départ (`debug/checkpoints.json`) : choisir un point remet la partie à zéro (`Progress.reset()`), met les quêtes, drapeaux, valeur, objets et cartes visitées de ce moment, et place le joueur sur la bonne carte. Marche aussi depuis la cinématique d'ouverture.
 - 9 points pour l'instant : début du jeu, archives, pâtisserie volée, appel du roi, cuisinière, départ, arrivée à Windleaf, tournoi, après le tournoi. Règle (ajoutée à CLAUDE.md) : un point de départ par nouvelle scène.
 - La barre de valeur n'affiche plus « +0 » quand la valeur est remise à jour d'un coup.
+
+### 19 octobre 2026 : décoration avec les packs CraftPix, village de Windleaf
+**Décisions**
+- Nouveaux packs (CraftPix, gratuits) : buissons, forêt magique, zone rocheuse, objets de donjon. Licence : usage permis, même commercial, sans crédit ; redistribution des images interdite. Rangés tels quels dans `assets/craftpix/`, hors de Git (comme Fan-tasy) ; chacun les télécharge (voir README). Le pack d'icônes gothiques (AssetSmithy) n'est pas utilisé : illustrations peintes, pas du pixel art.
+- Écartés pour ne pas ajouter de lore : squelettes de dragon, statues, idoles dans les arbres, Ents ; et crânes, pièges, cactus, palmiers, neige, coquillages.
+- `tools/make_props.py` crée aussi les objets CraftPix (scènes qui pointent vers les images d'origine, zone d'une planche si besoin, posés sur le bas de leur partie visible, collision facultative pour les petites plantes). 16 objets : méga-arbre, arbre à boules de lumière, petit arbre lumineux, saule, champignons, 3 buissons à fleurs, 2 fougères, 2 râteliers d'armes, étagère de vivres, pile de caisses, sacs, grand tonneau. Lettres du plan : des symboles (`& % * $ + ( ) [ " ' { } = @ ~ 0`, voir `build_map.py`).
+- Village de Windleaf : méga-arbre au bout de l'allée nord (à la place de la grande maison provisoire W3), arbres lumineux autour, saules sur les bords, buissons à fleurs le long des chemins, fougères et champignons au pied de la forêt, bivouac au camp du Raid.
+
+**Pour la suite (décoration)**
+- Terrain d'archerie, chemin des ours (à faire), village de Deervalor, cour, cuisine.

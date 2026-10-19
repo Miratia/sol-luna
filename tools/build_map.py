@@ -31,6 +31,11 @@
 #   a tente (camp du Raid)   h bosquet de pins (4 cases de large)   l bosquet de feuillus (4 cases)
 #   z souche   d rocher   7 drapeau vert   5 maison dans l'arbre (provisoire)
 #   6 cible de tir   8 auvent des spectateurs   9 bannière verte (provisoires)
+# Packs CraftPix (toutes les lettres sont prises : ce sont des symboles) :
+#   & méga-arbre (16 cases de large, la base sur la lettre)   % arbre à boules de lumière   * petit arbre lumineux
+#   $ saule   + champignons blancs et rouges   ( buisson à fleurs bleues   ) à fleurs roses   [ à fleurs rouges
+#   " fougère   ' petite fougère (on marche dessus, comme les champignons)
+#   { râtelier d'armes   } autre râtelier   = étagère de vivres   @ pile de caisses et tonneaux   ~ sacs   0 grand tonneau
 #   I portail du village (provisoire, 5 cases de large, la lettre sur la case du milieu ; on passe entre les poteaux)
 #   m carte du royaume accrochée au mur (la lettre sur la case de sol juste sous le mur ; on la regarde
 #     avec la touche d'action, voir scripts/wall_map.gd)
@@ -143,6 +148,10 @@ PROPS = {
     "a": "tent", "h": "forest_pines", "l": "forest_oaks", "z": "stump", "d": "rock_brown",
     "I": "elf_gate", "5": "treehouse", "7": "flag_green",
     "6": "archery_target", "8": "canopy", "9": "banner_green",
+    # Packs CraftPix (forêt magique, buissons, objets de donjon)
+    "&": "mega_tree", "%": "light_balls_tree", "*": "luminous_tree", "$": "willow", "+": "mushroom_white_red",
+    "(": "bush_blue_flowers", ")": "bush_pink_flowers", "[": "bush_red_flowers", '"': "fern", "'": "fern_small",
+    "{": "weapon_rack", "}": "weapon_rack_2", "=": "supply_shelf", "@": "supply_pile", "~": "sacks", "0": "big_barrel",
 }
 
 

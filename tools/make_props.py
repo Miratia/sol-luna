@@ -54,6 +54,37 @@ FANTASY_PROPS = {
     "sign": (FANTASY / "Props/Sign_1.png", (6, 4)),
 }
 
+# Objets des packs CraftPix (redistribution interdite) : comme pour Fan-tasy, on ne copie pas les images,
+# les scènes pointent vers assets/craftpix/ (que chacun installe de son côté, voir README).
+# nom : (chemin de l'image, zone de la planche (x0, y0, x1, y1) ou None pour toute l'image,
+#        (largeur, hauteur) de la collision à la base, ou None : pas de collision, on marche dessus)
+# L'objet est posé sur le bas de sa partie visible (ombre comprise), centré.
+CRAFTPIX = Path("assets/craftpix")
+BUSHES = CRAFTPIX / "craftpix-net-141354-free-top-down-bushes-pixel-art/PNG/Assets_shadow"
+FOREST = CRAFTPIX / "craftpix-net-505052-free-forest-objects-top-down-pixel-art/PNG/Assets"
+DUNGEON = CRAFTPIX / "craftpix-net-218281-free-pixel-art-dungeon-objects-asset-pack/PNG"
+CRAFTPIX_PROPS = {
+    # Windleaf : arbres de la forêt elfique
+    "mega_tree": (FOREST / "Mega_tree1.png", None, (60, 18)),
+    "light_balls_tree": (FOREST / "Light_balls_tree1.png", None, (22, 10)),
+    "luminous_tree": (FOREST / "Luminous_tree3.png", None, (14, 8)),
+    "willow": (FOREST / "Willow1.png", None, (26, 10)),
+    "mushroom_white_red": (FOREST / "White-red_mushroom3.png", None, None),
+    # Buissons et fougères (on traverse les petites plantes)
+    "bush_blue_flowers": (BUSHES / "Bush_blue_flowers2.png", None, (22, 8)),
+    "bush_pink_flowers": (BUSHES / "Bush_pink_flowers2.png", None, (22, 8)),
+    "bush_red_flowers": (BUSHES / "Bush_red_flowers2.png", None, (22, 8)),
+    "fern": (BUSHES / "Fern1_2.png", None, None),
+    "fern_small": (BUSHES / "Fern2_3.png", None, None),
+    # Camp du Raid (objets de donjon)
+    "weapon_rack": (DUNGEON / "supplies_objects.png", (48, 368, 96, 416), (40, 8)),
+    "weapon_rack_2": (DUNGEON / "supplies_objects.png", (96, 368, 144, 416), (40, 8)),
+    "supply_shelf": (DUNGEON / "supplies_objects.png", (48, 16, 96, 64), (42, 10)),
+    "supply_pile": (DUNGEON / "supplies_objects.png", (144, 272, 208, 320), (44, 12)),
+    "sacks": (DUNGEON / "supplies_objects.png", (96, 248, 144, 288), (24, 8)),
+    "big_barrel": (DUNGEON / "Other_objects.png", (0, 48, 32, 96), (24, 12)),
+}
+
 # Objets dessinés par nos soins (tools/make_placeholders.py).
 OWN_PROPS = {
     "fountain": (Path("assets/placeholders/fountain.png"), (56, 22)),
@@ -110,14 +141,25 @@ SHADERS = {
     "bush_small": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 1.8, "wave_size": 0.35}),
     "fountain": ("water_shimmer", {"strength": 0.35, "speed": 2.0}),
     "banner_green": ("wind_sway", {"target": 1, "strength": 0.35, "speed": 2.5, "wave_size": 0.35}),
+    "mega_tree": ("wind_sway", {"target": 0, "strength": 0.08, "speed": 0.6, "wave_size": 0.2}),
+    "light_balls_tree": ("wind_sway", {"target": 0, "strength": 0.1, "speed": 0.9, "wave_size": 0.25}),
+    "luminous_tree": ("wind_sway", {"target": 0, "strength": 0.1, "speed": 1.0, "wave_size": 0.25}),
+    "willow": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 0.8, "wave_size": 0.3}),
+    "fern": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 1.6, "wave_size": 0.35}),
+    "bush_blue_flowers": ("wind_sway", {"target": 0, "strength": 0.1, "speed": 1.6, "wave_size": 0.35}),
+    "bush_pink_flowers": ("wind_sway", {"target": 0, "strength": 0.1, "speed": 1.7, "wave_size": 0.35}),
+    "bush_red_flowers": ("wind_sway", {"target": 0, "strength": 0.1, "speed": 1.5, "wave_size": 0.35}),
     "forest_pines": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 0.9, "wave_size": 0.25}),
     "forest_oaks": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 0.8, "wave_size": 0.25}),
 }
 
 
-def write_scene(name, texture_path, size, collision):
+def write_scene(name, texture_path, size, collision, region=None, offset=None):
+    # region : (x0, y0, x1, y1), la partie de l'image à montrer (None = toute l'image).
+    # offset : décalage de l'image par rapport à l'origine (None = image centrée, posée sur l'origine).
+    # collision : (largeur, hauteur) à la base, ou None (pas de collision : on marche dessus).
     w, h = size
-    cw, ch = collision
+    cw, ch = collision if collision else (0, 0)
     resources, extra_nodes = EXTRAS.get(name, ([], ""))
     extra_resources = "".join("\n" + line for line in resources)
     # Shader : un "matériau" qui l'applique au Sprite2D, avec ses réglages.
@@ -128,24 +170,31 @@ def write_scene(name, texture_path, size, collision):
         shader_material = '\n[sub_resource type="ShaderMaterial" id="ShaderMaterial_props"]\nshader = ExtResource("5_shader")\n'
         shader_material += "".join(f"shader_parameter/{key} = {value}\n" for key, value in params.items())
         material_line = 'material = SubResource("ShaderMaterial_props")\n'
+    ox, oy = offset if offset else (-(w // 2), -h)
+    shape_resource = f'''
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
+size = Vector2({cw}, {ch})
+''' if collision else ""
+    shape_node = f'''
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, {-(ch // 2)})
+shape = SubResource("RectangleShape2D_base")
+''' if collision else ""
+    region_lines = ""
+    if region:
+        x0, y0, x1, y1 = region
+        region_lines = f"region_enabled = true\nregion_rect = Rect2({x0}, {y0}, {x1 - x0}, {y1 - y0})\n"
     scene = f'''[gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://{texture_path.as_posix()}" id="1_texture"]{extra_resources}
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
-size = Vector2({cw}, {ch})
-{shader_material}
+{shape_resource}{shader_material}
 [node name="{pascal(name)}" type="StaticBody2D"]
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 {material_line}texture = ExtResource("1_texture")
 centered = false
-offset = Vector2({-(w // 2)}, {-h})
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, {-(ch // 2)})
-shape = SubResource("RectangleShape2D_base")
-{extra_nodes}'''
+offset = Vector2({ox}, {oy})
+{region_lines}{shape_node}{extra_nodes}'''
     (OUT_SCENES / f"{name}.tscn").write_text(scene, encoding="utf-8", newline="\n")
     print(f"Créé : {name} ({w} x {h})")
 
@@ -162,6 +211,14 @@ def main():
         write_scene(name, OUT_IMAGES / f"{name}.png", image.size, (cw, ch))
     for name, (path, collision) in {**FANTASY_PROPS, **OWN_PROPS}.items():
         write_scene(name, path, Image.open(path).size, collision)
+    for name, (path, region, collision) in CRAFTPIX_PROPS.items():
+        image = Image.open(path).convert("RGBA")
+        if region:
+            image = image.crop(region)
+        # Partie visible : l'objet est centré dessus et posé sur son bas.
+        x0, y0, x1, y1 = image.getbbox()
+        offset = (-((x0 + x1) // 2), -y1)
+        write_scene(name, path, image.size, collision, region, offset)
 
 
 if __name__ == "__main__":
