@@ -462,6 +462,8 @@ Dernière mise à jour : 13 octobre 2026.
 
 - Village de Deervalor (préparatifs de la fête, style Fan-tasy gardé : pas d'arbres magiques) : jardins fleuris devant les maisons, deux petits stands de marché au bord de la place (étagère de vivres, sacs, caisses), râteliers d'armes et grand tonneau à la forge, fougères au pied des haies ; un arbre déplacé pour ne pas cacher un stand.
 
+- Cour du château (les tables de la fête) : massifs de fleurs le long de l'allée centrale, coin fleuri autour de la fleuriste, stand de vivres derrière la boulangère, provisions près des tonneaux, deux arbres et des fougères dans les coins. La place centrale reste dégagée (scène de la pâtisserie).
+
 **Pour la suite (décoration)**
-- Cour, cuisine.
+- Cuisine (vérifier d'abord les retouches de l'équipe dans `castle_wing.tscn`).
 - Eau et cascades (sentier des ours, village de Windleaf) : il faudra apprendre au programme de cartes à poser les tuiles d'eau.
