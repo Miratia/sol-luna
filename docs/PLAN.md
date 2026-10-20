@@ -464,6 +464,11 @@ Dernière mise à jour : 13 octobre 2026.
 
 - Cour du château (les tables de la fête) : massifs de fleurs le long de l'allée centrale, coin fleuri autour de la fleuriste, stand de vivres derrière la boulangère, provisions près des tonneaux, deux arbres et des fougères dans les coins. La place centrale reste dégagée (scène de la pâtisserie).
 
-**Pour la suite (décoration)**
-- Cuisine (vérifier d'abord les retouches de l'équipe dans `castle_wing.tscn`).
+- Cuisine, rangée (demande de l'équipe : moins chargée) : à gauche le four, les deux placards et le grand tonneau ; au centre deux longues tables avec leurs tabourets (la cuisinière derrière celle de gauche) ; à droite trois étagères de vivres alignées contre le mur du fond. Les petits objets en vrac sont retirés ; une plante en pot et une plante verte dans chaque coin du bas.
+
+**Bilan de la décoration**
+- Assets non utilisés : icônes gothiques (pas du pixel art) ; dans les packs CraftPix : cactus, neige, palmiers, fougères arborescentes, coquillages, yourtes, tipis, ponts de lianes (il faudrait de l'eau ou un ravin), pièges, crânes, bannières rouges et bleues, piédestaux, saule et arbres « gazebo », arbres à boules bleues.
+- Écartés (lore) : squelettes de dragon, statues, idoles, Ents, grottes en forme de crâne ou de visage.
+- Problèmes : style plus détaillé et trait plus épais dans les packs forêt et rochers (gardés pour Windleaf) ; tous les caractères simples des plans en lettres sont maintenant pris (il faudra peut-être des noms d'objets sur plusieurs caractères) ; dans le village de Deervalor, un petit buisson et deux bancs gênent un peu le passage autour de la fontaine (déjà là avant).
+- Idées : eau et cascades (programme de cartes à compléter), ponts de lianes au-dessus de l'eau sur le sentier des ours, lumières douces sur les arbres lumineux de Windleaf le soir, hall et salle du trône laissés tels quels (risque de symboles).
 - Eau et cascades (sentier des ours, village de Windleaf) : il faudra apprendre au programme de cartes à poser les tuiles d'eau.

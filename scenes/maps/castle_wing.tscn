@@ -9,21 +9,17 @@
 [ext_resource type="SpriteFrames" path="res://scenes/characters/cook_frames.tres" id="frames_cook"]
 [ext_resource type="PackedScene" path="res://scenes/maps/valor_gate.tscn" id="7_valor_gate"]
 [ext_resource type="PackedScene" path="res://scenes/props/search_spot.tscn" id="8_search_spot"]
-[ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="prop_barrel"]
-[ext_resource type="PackedScene" path="res://scenes/props/basket.tscn" id="prop_basket"]
+[ext_resource type="PackedScene" path="res://scenes/props/big_barrel.tscn" id="prop_big_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/props/bookshelf_narrow.tscn" id="prop_bookshelf_narrow"]
 [ext_resource type="PackedScene" path="res://scenes/props/bookshelf_wide.tscn" id="prop_bookshelf_wide"]
 [ext_resource type="PackedScene" path="res://scenes/props/cabinet.tscn" id="prop_cabinet"]
-[ext_resource type="PackedScene" path="res://scenes/props/crate.tscn" id="prop_crate"]
-[ext_resource type="PackedScene" path="res://scenes/props/crate_large.tscn" id="prop_crate_large"]
 [ext_resource type="PackedScene" path="res://scenes/props/long_table.tscn" id="prop_long_table"]
 [ext_resource type="PackedScene" path="res://scenes/props/oven.tscn" id="prop_oven"]
 [ext_resource type="PackedScene" path="res://scenes/props/plant.tscn" id="prop_plant"]
 [ext_resource type="PackedScene" path="res://scenes/props/potted_plant.tscn" id="prop_potted_plant"]
-[ext_resource type="PackedScene" path="res://scenes/props/sack.tscn" id="prop_sack"]
 [ext_resource type="PackedScene" path="res://scenes/props/shelf_empty.tscn" id="prop_shelf_empty"]
-[ext_resource type="PackedScene" path="res://scenes/props/shelf_pots.tscn" id="prop_shelf_pots"]
 [ext_resource type="PackedScene" path="res://scenes/props/stool.tscn" id="prop_stool"]
+[ext_resource type="PackedScene" path="res://scenes/props/supply_shelf.tscn" id="prop_supply_shelf"]
 
 [node name="CastleWing" type="Node2D"]
 y_sort_enabled = true
@@ -48,19 +44,13 @@ color = Color(0.659, 0.627, 0.627, 1)
 position = Vector2(488, 172)
 
 [node name="Oven1" parent="." instance=ExtResource("prop_oven")]
-position = Vector2(56, 32)
-
-[node name="ShelfPots1" parent="." instance=ExtResource("prop_shelf_pots")]
-position = Vector2(104, 32)
-
-[node name="ShelfPots2" parent="." instance=ExtResource("prop_shelf_pots")]
-position = Vector2(120, 32)
+position = Vector2(40, 32)
 
 [node name="Cabinet1" parent="." instance=ExtResource("prop_cabinet")]
-position = Vector2(184, 32)
+position = Vector2(72, 32)
 
 [node name="Cabinet2" parent="." instance=ExtResource("prop_cabinet")]
-position = Vector2(200, 32)
+position = Vector2(88, 32)
 
 [node name="BookshelfWide1" parent="." instance=ExtResource("prop_bookshelf_wide")]
 position = Vector2(328, 32)
@@ -80,11 +70,23 @@ position = Vector2(456, 32)
 [node name="BookshelfWide4" parent="." instance=ExtResource("prop_bookshelf_wide")]
 position = Vector2(504, 32)
 
-[node name="Crate1" parent="." instance=ExtResource("prop_crate")]
-position = Vector2(232, 64)
+[node name="SupplyShelf1" parent="." instance=ExtResource("prop_supply_shelf")]
+position = Vector2(136, 48)
+
+[node name="SupplyShelf2" parent="." instance=ExtResource("prop_supply_shelf")]
+position = Vector2(184, 48)
+
+[node name="SupplyShelf3" parent="." instance=ExtResource("prop_supply_shelf")]
+position = Vector2(232, 48)
+
+[node name="BigBarrel1" parent="." instance=ExtResource("prop_big_barrel")]
+position = Vector2(24, 80)
 
 [node name="LongTable1" parent="." instance=ExtResource("prop_long_table")]
-position = Vector2(136, 80)
+position = Vector2(104, 80)
+
+[node name="LongTable2" parent="." instance=ExtResource("prop_long_table")]
+position = Vector2(168, 80)
 
 [node name="BookshelfWide5" parent="." instance=ExtResource("prop_bookshelf_wide")]
 position = Vector2(328, 80)
@@ -96,48 +98,51 @@ position = Vector2(376, 80)
 position = Vector2(488, 80)
 
 [node name="Stool1" parent="." instance=ExtResource("prop_stool")]
-position = Vector2(104, 96)
+position = Vector2(88, 96)
 
 [node name="Stool2" parent="." instance=ExtResource("prop_stool")]
-position = Vector2(168, 96)
-
-[node name="CrateLarge1" parent="." instance=ExtResource("prop_crate_large")]
-position = Vector2(232, 96)
-
-[node name="Barrel1" parent="." instance=ExtResource("prop_barrel")]
-position = Vector2(24, 112)
-
-[node name="LongTable2" parent="." instance=ExtResource("prop_long_table")]
-position = Vector2(472, 112)
-
-[node name="Barrel2" parent="." instance=ExtResource("prop_barrel")]
-position = Vector2(24, 128)
-
-[node name="Basket1" parent="." instance=ExtResource("prop_basket")]
-position = Vector2(216, 128)
-
-[node name="Sack1" parent="." instance=ExtResource("prop_sack")]
-position = Vector2(232, 128)
-
-[node name="PottedPlant1" parent="." instance=ExtResource("prop_potted_plant")]
-position = Vector2(296, 128)
+position = Vector2(120, 96)
 
 [node name="Stool3" parent="." instance=ExtResource("prop_stool")]
-position = Vector2(472, 128)
+position = Vector2(152, 96)
 
-[node name="PottedPlant2" parent="." instance=ExtResource("prop_potted_plant")]
-position = Vector2(520, 128)
+[node name="Stool4" parent="." instance=ExtResource("prop_stool")]
+position = Vector2(184, 96)
+
+[node name="LongTable3" parent="." instance=ExtResource("prop_long_table")]
+position = Vector2(472, 112)
+
+[node name="PottedPlant1" parent="." instance=ExtResource("prop_potted_plant")]
+position = Vector2(24, 128)
 
 [node name="Plant1" parent="." instance=ExtResource("prop_plant")]
-position = Vector2(72, 192)
+position = Vector2(40, 128)
 
 [node name="Plant2" parent="." instance=ExtResource("prop_plant")]
-position = Vector2(200, 192)
+position = Vector2(232, 128)
+
+[node name="PottedPlant2" parent="." instance=ExtResource("prop_potted_plant")]
+position = Vector2(248, 128)
+
+[node name="PottedPlant3" parent="." instance=ExtResource("prop_potted_plant")]
+position = Vector2(296, 128)
+
+[node name="Stool5" parent="." instance=ExtResource("prop_stool")]
+position = Vector2(472, 128)
+
+[node name="PottedPlant4" parent="." instance=ExtResource("prop_potted_plant")]
+position = Vector2(520, 128)
 
 [node name="Plant3" parent="." instance=ExtResource("prop_plant")]
-position = Vector2(328, 192)
+position = Vector2(72, 192)
 
 [node name="Plant4" parent="." instance=ExtResource("prop_plant")]
+position = Vector2(200, 192)
+
+[node name="Plant5" parent="." instance=ExtResource("prop_plant")]
+position = Vector2(328, 192)
+
+[node name="Plant6" parent="." instance=ExtResource("prop_plant")]
 position = Vector2(456, 192)
 
 [node name="SpawnPoints" type="Node2D" parent="."]
