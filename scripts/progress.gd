@@ -24,6 +24,8 @@ signal valor_changed(amount: int)
 signal notice(text: String)
 # Signal envoyé pour demander un message du tutoriel (voir tutorial_hint.gd et dialogues/tutorial.json).
 signal hint_requested(hint_id: String)
+# Envoyé quand un drapeau change (ex. pour montrer ou cacher un objet, voir quest_object.gd).
+signal flag_changed(flag_name: String)
 
 const QUESTS_FILE := "res://dialogues/quests.json"
 const ITEMS_FILE := "res://dialogues/items.json"
@@ -267,6 +269,16 @@ func has_visited(map_name: String) -> bool:
 
 func set_flag(flag_name: String, value: Variant = true) -> void:
 	flags[flag_name] = value
+	flag_changed.emit(flag_name)
+
+
+# Vrai si TOUS les drapeaux de la liste sont vrais. Liste : noms séparés par "+" (ex. "has_ladder+has_ribbon").
+# Liste vide : vrai.
+func flags_all(list: String) -> bool:
+	for flag_name in list.split("+", false):
+		if not get_flag(flag_name.strip_edges()):
+			return false
+	return true
 
 
 func get_flag(flag_name: String, default: Variant = false) -> Variant:

@@ -209,7 +209,7 @@ Dernière mise à jour : 13 octobre 2026.
 - Quêtes décrites dans `dialogues/quests.json` : objectif, `goal` (compteur), `auto_complete` (false = il faut revenir voir quelqu'un), `objective_done`, `next`. Objectifs en `[PLACEHOLDER]`.
 - Objectifs à l'écran : bouton parchemin en haut à gauche ; clic, Tab ou J pour ouvrir ; ouverture automatique 4 s quand une quête change.
 - Dialogues : versions (`variants`) avec conditions (`if` : quête, état, compteur, drapeau) et effets (`on_end` : start/advance/complete_quest, set_flag).
-- Quête 1 du chapitre 1 jouable dans la cour : villageois, boulangère, fleuriste, petit garçon (sprite provisoire du villageois). Textes de l'équipe recopiés ; répliques supplémentaires en `[PLACEHOLDER]`.
+- Quête 1 du chapitre 1 jouable dans la cour : villageois, boulangère, fleuriste, petit garçon (sprite provisoire du villageois). Textes de l'équipe recopiés ; répliques supplémentaires en `[PLACEHOLDER]`. (20 octobre : vraies actions, voir plus bas.)
 - Touches de test (mode debug) : 1 / 2 / 3 de la rangée du haut (& é " en AZERTY) pour commencer, avancer, terminer une quête. Pas F1-F3 : pris par l'éditeur et les portables.
 - Idée pour plus tard : un tutoriel qui présente les touches (déplacement, parler, objectifs).
 
@@ -472,3 +472,17 @@ Dernière mise à jour : 13 octobre 2026.
 - Problèmes : style plus détaillé et trait plus épais dans les packs forêt et rochers (gardés pour Windleaf) ; tous les caractères simples des plans en lettres sont maintenant pris (il faudra peut-être des noms d'objets sur plusieurs caractères) ; dans le village de Deervalor, un petit buisson et deux bancs gênent un peu le passage autour de la fontaine (déjà là avant).
 - Idées : eau et cascades (programme de cartes à compléter), ponts de lianes au-dessus de l'eau sur le sentier des ours, lumières douces sur les arbres lumineux de Windleaf le soir, hall et salle du trône laissés tels quels (risque de symboles).
 - Eau et cascades (sentier des ours, village de Windleaf) : il faudra apprendre au programme de cartes à poser les tuiles d'eau.
+
+### 20 octobre 2026 : quêtes des villageois avec de vraies actions (chapitre 1)
+**Décisions**
+- Les trois villageois de la cour donnent maintenant une vraie tâche (avant : parler suffisait). Répliques de l'équipe gardées ; répliques ajoutées écrites par Claude (avec accord), à relire dans `docs/dialogues_corrige_claude.docx`.
+  - Boulangère : le panier de pain est sur la grande table de la cuisine (aile du château) ; on le pose sur la table de la fête de la cour, les pains y restent.
+  - Fleuriste : l'échelle dans la réserve et les rubans dans l'atelier de couture (salles du hall), puis on accroche les guirlandes sur l'arche de la fête (nouvelle, dans la cour). Les guirlandes restent accrochées.
+  - Petit garçon : près du puits, des traces de pas mènent au château ; l'épée en bois est dans la salle d'entraînement des gardes (salle du hall), avec les épées d'entraînement. On la lui rapporte.
+- Les 6 salles du hall : en haut à gauche salle du conseil (cheminée, tables, bibliothèques), en haut à droite salle des cartes, au milieu à gauche pas touchée (salle de passage), au milieu à droite réserve de la fête, en bas à gauche atelier de couture, en bas à droite salle d'entraînement (râteliers, mannequins).
+- Nouveaux outils : `scenes/props/quest_object.tscn` (objet qui apparaît ou disparaît selon des drapeaux : `show_if`, `hide_if`), ligne `;object=` des plans de cartes ; un endroit à fouiller peut demander plusieurs drapeaux (`has_ladder+has_ribbon`). Signal `Progress.flag_changed`.
+- Images provisoires (`tools/make_festival_placeholders.py`) : arche, guirlandes, panier et pile de pains, échelle, rubans, rouleaux de tissu, mannequin, épée en bois, traces de pas. À remplacer par de vrais assets.
+- Point de départ « 1b. Quêtes des villageois » dans le menu de test.
+
+**Problème rencontré**
+- GDScript ne devine pas le type d'une expression qui mélange `and` et une valeur de drapeau (Variant) : écrire `var shown: bool = ...` au lieu de `var shown := ...`.

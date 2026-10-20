@@ -9,7 +9,21 @@
       "lines": [
         {
           "speaker": "Florist",
-          "text": "[PLACEHOLDER] Thank you so much, Your Highnesses!",
+          "text": "The arch looks wonderful! Thank you, Your Highnesses.",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "quest": "ch1_help_villagers",
+        "state": "active",
+        "flag": "florist_asked"
+      },
+      "lines": [
+        {
+          "speaker": "Florist",
+          "text": "The ladder is in the storeroom, the ribbons in the sewing room. Then the garlands go on the arch!",
           "crown": null
         }
       ]
@@ -29,11 +43,15 @@
           "speaker": "Luna",
           "text": "We'll take care of it.",
           "crown": null
+        },
+        {
+          "speaker": "Florist",
+          "text": "You'll need the ladder from the storeroom, and ribbons from the sewing room to tie them. Both are off the fresco hall.",
+          "crown": null
         }
       ],
       "on_end": {
-        "advance_quest": "ch1_help_villagers",
-        "set_flag": "ch1_helped_florist"
+        "set_flag": "florist_asked"
       }
     },
     {
@@ -45,5 +63,6 @@
         }
       ]
     }
-  ]
+  ],
+  "_note": "Quête des villageois (préparatifs de la fête). Répliques de l'équipe gardées telles quelles ; répliques ajoutées par Claude avec l'accord de l'équipe (20 octobre 2026), à relire : voir docs/dialogues_corrige_claude.docx. La fleuriste : l'échelle dans la réserve et les rubans dans l'atelier (salles du hall), puis on accroche les guirlandes sur l'arche de la cour."
 }

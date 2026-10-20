@@ -9,6 +9,8 @@
 [ext_resource type="SpriteFrames" path="res://scenes/characters/cook_frames.tres" id="frames_cook"]
 [ext_resource type="PackedScene" path="res://scenes/maps/valor_gate.tscn" id="7_valor_gate"]
 [ext_resource type="PackedScene" path="res://scenes/props/search_spot.tscn" id="8_search_spot"]
+[ext_resource type="PackedScene" path="res://scenes/props/quest_object.tscn" id="9_quest_object"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/bread_basket.png" id="obj_bread_basket"]
 [ext_resource type="PackedScene" path="res://scenes/props/big_barrel.tscn" id="prop_big_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/props/bookshelf_narrow.tscn" id="prop_bookshelf_narrow"]
 [ext_resource type="PackedScene" path="res://scenes/props/bookshelf_wide.tscn" id="prop_bookshelf_wide"]
@@ -166,6 +168,13 @@ position = Vector2(400, 136)
 quest_id = "ch1_archivist_books"
 size = Vector2(32, 16)
 
+[node name="BreadBasket1" parent="." instance=ExtResource("9_quest_object")]
+position = Vector2(168, 95)
+texture = ExtResource("obj_bread_basket")
+lift = 19
+show_if = "baker_asked"
+hide_if = "has_bread_basket"
+
 [node name="SearchSpots" type="Node2D" parent="."]
 
 [node name="Archives1" parent="SearchSpots" instance=ExtResource("8_search_spot")]
@@ -188,6 +197,13 @@ spot_id = "archives_3"
 dialogue_id = "ch1_archives_search"
 quest_id = "ch1_archivist_books"
 required_flag = "ch1_archives_intro_done"
+
+[node name="KitchenBread" parent="SearchSpots" instance=ExtResource("8_search_spot")]
+position = Vector2(168, 88)
+spot_id = "kitchen_bread"
+dialogue_id = "ch1_kitchen_bread"
+quest_id = "ch1_help_villagers"
+required_flag = "baker_asked"
 
 [node name="Cook" parent="." instance=ExtResource("5_npc")]
 position = Vector2(88, 60)

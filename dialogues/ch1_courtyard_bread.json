@@ -1,0 +1,21 @@
+{
+  "id": "ch1_courtyard_bread",
+  "_note": "Quête des villageois (préparatifs de la fête). Répliques de l'équipe gardées telles quelles ; répliques ajoutées par Claude avec l'accord de l'équipe (20 octobre 2026), à relire : voir docs/dialogues_corrige_claude.docx. On pose le panier sur la table de la fête (la boulangère est aidée).",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Luna",
+      "text": "There. The bread is on the festival table.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "One less thing for the baker to worry about.",
+      "crown": null
+    }
+  ],
+  "on_end": {
+    "advance_quest": "ch1_help_villagers",
+    "set_flag": "ch1_helped_baker"
+  }
+}

@@ -9,7 +9,35 @@
       "lines": [
         {
           "speaker": "Baker",
-          "text": "[PLACEHOLDER] Thank you so much, Your Highnesses!",
+          "text": "Thank you so much, Your Highnesses! The bread looks perfect on the table.",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "quest": "ch1_help_villagers",
+        "state": "active",
+        "flag": "has_bread_basket"
+      },
+      "lines": [
+        {
+          "speaker": "Baker",
+          "text": "The festival table is right behind me. Just set the basket down there.",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "quest": "ch1_help_villagers",
+        "state": "active",
+        "flag": "baker_asked"
+      },
+      "lines": [
+        {
+          "speaker": "Baker",
+          "text": "The basket is in the castle kitchen, on the big table.",
           "crown": null
         }
       ]
@@ -29,11 +57,15 @@
           "speaker": "Sol",
           "text": "Of course.",
           "crown": null
+        },
+        {
+          "speaker": "Baker",
+          "text": "It's waiting on the big table in the castle kitchen.",
+          "crown": null
         }
       ],
       "on_end": {
-        "advance_quest": "ch1_help_villagers",
-        "set_flag": "ch1_helped_baker"
+        "set_flag": "baker_asked"
       }
     },
     {
@@ -45,5 +77,6 @@
         }
       ]
     }
-  ]
+  ],
+  "_note": "Quête des villageois (préparatifs de la fête). Répliques de l'équipe gardées telles quelles ; répliques ajoutées par Claude avec l'accord de l'équipe (20 octobre 2026), à relire : voir docs/dialogues_corrige_claude.docx. La boulangère : on va chercher le panier dans la cuisine, puis on le pose sur la table de la fête dans la cour."
 }

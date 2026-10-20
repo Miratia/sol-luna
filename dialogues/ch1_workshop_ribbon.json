@@ -1,0 +1,15 @@
+{
+  "id": "ch1_workshop_ribbon",
+  "_note": "Quête des villageois (préparatifs de la fête). Répliques de l'équipe gardées telles quelles ; répliques ajoutées par Claude avec l'accord de l'équipe (20 octobre 2026), à relire : voir docs/dialogues_corrige_claude.docx. Les rubans, sur la table de l'atelier (salle du hall).",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Luna",
+      "text": "Ribbons! These will hold the garlands in place.",
+      "crown": null
+    }
+  ],
+  "on_end": {
+    "set_flag": "has_ribbon"
+  }
+}

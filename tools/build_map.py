@@ -38,6 +38,7 @@
 #   { râtelier d'armes   } autre râtelier   = étagère de vivres   @ pile de caisses et tonneaux   ~ sacs   0 grand tonneau
 #   ! entrée de grotte   ? gros rochers   < rocher moyen   > petit rocher   - champignons noirs   ^ champignons orange
 #   / arbre tordu   \ petit arbre tordu   | arbre blanc   _ arbre brûlé
+#   ` arche de la fête (provisoire, 5 cases de large, la lettre sur la case du milieu ; on passe sous l'arche)
 #   I portail du village (provisoire, 5 cases de large, la lettre sur la case du milieu ; on passe entre les poteaux)
 #   m carte du royaume accrochée au mur (la lettre sur la case de sol juste sous le mur ; on la regarde
 #     avec la touche d'action, voir scripts/wall_map.gd)
@@ -66,10 +67,14 @@
 #        hauteur (en cases), quête à terminer d'abord. Message : le "gate_notice" de la quête (quests.json).
 #   ;search=20,2,archives_1,ch1_archives_search,ch1_archivist_books,ch1_archives_intro_done
 #        endroit à fouiller (scenes/props/search_spot.tscn) : colonne, ligne, identifiant unique, dialogue joué,
-#        quête qui doit être en cours, drapeau qui doit être vrai (facultatif)
+#        quête qui doit être en cours, drapeau qui doit être vrai (facultatif ; plusieurs : séparés par "+")
 #   ;particles=leaves               particules d'ambiance sur toute la carte : leaves (feuilles qui tombent)
 #                                   ou motes (poussière qui flotte) ; voir scripts/ambient_particles.gd
-# Il peut y avoir plusieurs lignes ;spawn, ;door, ;npc, ;cutscene, ;valor_gate, ;quest_gate, ;search et ;particles.
+#   ;object=13,6,bread_basket,lift=10,hide_if=has_bread_basket
+#        objet de quête (scenes/props/quest_object.tscn) : colonne, ligne, image (assets/placeholders/<image>.png),
+#        puis des réglages facultatifs : lift=<pixels au-dessus du sol, ex. sur une table>, solid=<largeur>x<hauteur>
+#        (collision à la base), show_if=<drapeaux qui doivent être vrais, séparés par "+">, hide_if=<drapeau qui le cache>
+# Il peut y avoir plusieurs lignes ;spawn, ;door, ;npc, ;cutscene, ;valor_gate, ;quest_gate, ;search, ;object et ;particles.
 import base64
 import struct
 import sys
@@ -156,18 +161,19 @@ PROPS = {
     "{": "weapon_rack", "}": "weapon_rack_2", "=": "supply_shelf", "@": "supply_pile", "~": "sacks", "0": "big_barrel",
     "!": "cave_entrance", "?": "rock_big", "<": "rock_medium", ">": "rock_small", "-": "mushrooms_black",
     "^": "mushrooms_orange", "/": "curved_tree", "\\": "curved_tree_small", "|": "white_tree", "_": "burned_tree",
+    "`": "festival_arch",
 }
 
 
 def read_layout(path):
-    settings, rows = {"spawn": [], "door": [], "npc": [], "cutscene": [], "particles": [], "valor_gate": [], "quest_gate": [], "search": []}, []
+    settings, rows = {"spawn": [], "door": [], "npc": [], "cutscene": [], "particles": [], "valor_gate": [], "quest_gate": [], "search": [], "object": []}, []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         # L'éditeur de texte de Godot remplace 4 espaces par une tabulation : on les remet.
         line = line.expandtabs(4)
         if line.startswith(";"):
             key, _, value = line[1:].partition("=")
             key, value = key.strip(), value.strip()
-            if key in ("spawn", "door", "npc", "cutscene", "particles", "valor_gate", "quest_gate", "search"):
+            if key in ("spawn", "door", "npc", "cutscene", "particles", "valor_gate", "quest_gate", "search", "object"):
                 settings[key].append([v.strip() for v in value.split(",")])
             else:
                 settings[key] = value
@@ -293,6 +299,10 @@ def build(layout_path, out_path):
         lines.append('[ext_resource type="PackedScene" path="res://scenes/props/search_spot.tscn" id="8_search_spot"]')
     if settings["particles"]:
         lines.append('[ext_resource type="Script" path="res://scripts/ambient_particles.gd" id="6_ambient_particles"]')
+    if settings["object"]:
+        lines.append('[ext_resource type="PackedScene" path="res://scenes/props/quest_object.tscn" id="9_quest_object"]')
+        for image in sorted({values[2] for values in settings["object"]}):
+            lines.append(f'[ext_resource type="Texture2D" path="res://assets/placeholders/{image}.png" id="obj_{image}"]')
     used_scenes = sorted({scene for scene, _, _ in props})
     for scene in used_scenes:
         lines.append(f'[ext_resource type="PackedScene" path="res://scenes/props/{scene}.tscn" id="prop_{scene}"]')
@@ -370,6 +380,26 @@ def build(layout_path, out_path):
                 f'finish_first = "{gate_quest}"',
                 f"size = Vector2({gw * TILE}, {gh * TILE})",
             ]
+    # Objets de quête (qui apparaissent ou disparaissent selon des drapeaux), enfants directs de la carte (tri en profondeur).
+    object_counts = {}
+    for values in settings["object"]:
+        ox, oy, image = int(values[0]), int(values[1]), values[2]
+        options = dict(v.split("=", 1) for v in values[3:] if "=" in v)
+        object_counts[image] = object_counts.get(image, 0) + 1
+        lines += [
+            "",
+            f'[node name="{pascal(image)}{object_counts[image]}" parent="." instance=ExtResource("9_quest_object")]',
+            f"position = Vector2({ox * TILE + TILE // 2}, {oy * TILE + TILE - 1})",
+            f'texture = ExtResource("obj_{image}")',
+        ]
+        if "lift" in options:
+            lines.append(f"lift = {int(options['lift'])}")
+        if "solid" in options:
+            sw, sh = options["solid"].split("x")
+            lines.append(f"solid = Vector2({int(sw)}, {int(sh)})")
+        for key in ("show_if", "hide_if"):
+            if key in options:
+                lines.append(f'{key} = "{options[key]}"')
     # Endroits à fouiller, rangés dans SearchSpots.
     if settings["search"]:
         lines += ["", '[node name="SearchSpots" type="Node2D" parent="."]']

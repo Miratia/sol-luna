@@ -8,7 +8,12 @@
 [ext_resource type="Script" path="res://scripts/cutscenes/ch1_stolen_pastry.gd" id="cutscene_ch1_stolen_pastry"]
 [ext_resource type="SpriteFrames" path="res://scenes/characters/soldier_frames.tres" id="frames_soldier"]
 [ext_resource type="SpriteFrames" path="res://scenes/characters/villager_frames.tres" id="frames_villager"]
+[ext_resource type="PackedScene" path="res://scenes/props/search_spot.tscn" id="8_search_spot"]
 [ext_resource type="Script" path="res://scripts/ambient_particles.gd" id="6_ambient_particles"]
+[ext_resource type="PackedScene" path="res://scenes/props/quest_object.tscn" id="9_quest_object"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/bread_pile.png" id="obj_bread_pile"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/garlands.png" id="obj_garlands"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/tracks.png" id="obj_tracks"]
 [ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="prop_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/props/bench.tscn" id="prop_bench"]
 [ext_resource type="PackedScene" path="res://scenes/props/bush_blue_flowers.tscn" id="prop_bush_blue_flowers"]
@@ -17,13 +22,16 @@
 [ext_resource type="PackedScene" path="res://scenes/props/crate.tscn" id="prop_crate"]
 [ext_resource type="PackedScene" path="res://scenes/props/crate_large.tscn" id="prop_crate_large"]
 [ext_resource type="PackedScene" path="res://scenes/props/fern.tscn" id="prop_fern"]
+[ext_resource type="PackedScene" path="res://scenes/props/festival_arch.tscn" id="prop_festival_arch"]
 [ext_resource type="PackedScene" path="res://scenes/props/lamp_post.tscn" id="prop_lamp_post"]
+[ext_resource type="PackedScene" path="res://scenes/props/long_table.tscn" id="prop_long_table"]
 [ext_resource type="PackedScene" path="res://scenes/props/plant.tscn" id="prop_plant"]
 [ext_resource type="PackedScene" path="res://scenes/props/sacks.tscn" id="prop_sacks"]
 [ext_resource type="PackedScene" path="res://scenes/props/supply_pile.tscn" id="prop_supply_pile"]
 [ext_resource type="PackedScene" path="res://scenes/props/supply_shelf.tscn" id="prop_supply_shelf"]
 [ext_resource type="PackedScene" path="res://scenes/props/tree_round.tscn" id="prop_tree_round"]
 [ext_resource type="PackedScene" path="res://scenes/props/tree_tall.tscn" id="prop_tree_tall"]
+[ext_resource type="PackedScene" path="res://scenes/props/well.tscn" id="prop_well"]
 
 [node name="Courtyard" type="Node2D"]
 y_sort_enabled = true
@@ -83,6 +91,9 @@ position = Vector2(440, 96)
 [node name="BushBlueFlowers1" parent="." instance=ExtResource("prop_bush_blue_flowers")]
 position = Vector2(184, 112)
 
+[node name="FestivalArch1" parent="." instance=ExtResource("prop_festival_arch")]
+position = Vector2(248, 112)
+
 [node name="BushBlueFlowers2" parent="." instance=ExtResource("prop_bush_blue_flowers")]
 position = Vector2(296, 112)
 
@@ -109,6 +120,9 @@ position = Vector2(152, 160)
 
 [node name="Bench2" parent="." instance=ExtResource("prop_bench")]
 position = Vector2(328, 160)
+
+[node name="LongTable1" parent="." instance=ExtResource("prop_long_table")]
+position = Vector2(376, 160)
 
 [node name="TreeRound1" parent="." instance=ExtResource("prop_tree_round")]
 position = Vector2(56, 208)
@@ -146,6 +160,9 @@ position = Vector2(184, 272)
 [node name="BushPinkFlowers4" parent="." instance=ExtResource("prop_bush_pink_flowers")]
 position = Vector2(296, 272)
 
+[node name="Well1" parent="." instance=ExtResource("prop_well")]
+position = Vector2(408, 272)
+
 [node name="Plant5" parent="." instance=ExtResource("prop_plant")]
 position = Vector2(24, 288)
 
@@ -181,6 +198,46 @@ position = Vector2(240, 312)
 target_map = "res://scenes/maps/village.tscn"
 target_spawn = "FromCourtyard"
 size = Vector2(64, 16)
+
+[node name="Garlands1" parent="." instance=ExtResource("9_quest_object")]
+position = Vector2(248, 127)
+texture = ExtResource("obj_garlands")
+lift = 39
+show_if = "garlands_hung"
+
+[node name="BreadPile1" parent="." instance=ExtResource("9_quest_object")]
+position = Vector2(376, 175)
+texture = ExtResource("obj_bread_pile")
+lift = 19
+show_if = "ch1_helped_baker"
+
+[node name="Tracks1" parent="." instance=ExtResource("9_quest_object")]
+position = Vector2(376, 287)
+texture = ExtResource("obj_tracks")
+show_if = "boy_asked"
+
+[node name="SearchSpots" type="Node2D" parent="."]
+
+[node name="CourtyardArch" parent="SearchSpots" instance=ExtResource("8_search_spot")]
+position = Vector2(248, 136)
+spot_id = "courtyard_arch"
+dialogue_id = "ch1_courtyard_garlands"
+quest_id = "ch1_help_villagers"
+required_flag = "florist_asked+has_ladder+has_ribbon"
+
+[node name="CourtyardBreadTable" parent="SearchSpots" instance=ExtResource("8_search_spot")]
+position = Vector2(376, 168)
+spot_id = "courtyard_bread_table"
+dialogue_id = "ch1_courtyard_bread"
+quest_id = "ch1_help_villagers"
+required_flag = "has_bread_basket"
+
+[node name="CourtyardWell" parent="SearchSpots" instance=ExtResource("8_search_spot")]
+position = Vector2(376, 280)
+spot_id = "courtyard_well"
+dialogue_id = "ch1_courtyard_well"
+quest_id = "ch1_help_villagers"
+required_flag = "boy_asked"
 
 [node name="Villager" parent="." instance=ExtResource("5_npc")]
 position = Vector2(200, 172)

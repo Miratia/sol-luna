@@ -1,0 +1,20 @@
+{
+  "id": "ch1_storeroom_ladder",
+  "_note": "Quête des villageois (préparatifs de la fête). Répliques de l'équipe gardées telles quelles ; répliques ajoutées par Claude avec l'accord de l'équipe (20 octobre 2026), à relire : voir docs/dialogues_corrige_claude.docx. L'échelle, dans la réserve de la fête (salle du hall).",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Sol",
+      "text": "Here's the ladder.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "It's heavier than it looks. Let's go.",
+      "crown": null
+    }
+  ],
+  "on_end": {
+    "set_flag": "has_ladder"
+  }
+}

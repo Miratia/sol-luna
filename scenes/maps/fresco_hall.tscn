@@ -8,22 +8,37 @@
 [ext_resource type="Script" path="res://scripts/cutscenes/ch1_fresco.gd" id="cutscene_ch1_fresco"]
 [ext_resource type="Script" path="res://scripts/cutscenes/ch1_departure.gd" id="cutscene_ch1_departure"]
 [ext_resource type="PackedScene" path="res://scenes/maps/valor_gate.tscn" id="7_valor_gate"]
+[ext_resource type="PackedScene" path="res://scenes/props/search_spot.tscn" id="8_search_spot"]
 [ext_resource type="Script" path="res://scripts/ambient_particles.gd" id="6_ambient_particles"]
+[ext_resource type="PackedScene" path="res://scenes/props/quest_object.tscn" id="9_quest_object"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/fabric_rolls.png" id="obj_fabric_rolls"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ladder.png" id="obj_ladder"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ribbon.png" id="obj_ribbon"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/training_dummy.png" id="obj_training_dummy"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/wooden_sword.png" id="obj_wooden_sword"]
 [ext_resource type="PackedScene" path="res://scenes/props/banner.tscn" id="prop_banner"]
 [ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="prop_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/props/basket.tscn" id="prop_basket"]
-[ext_resource type="PackedScene" path="res://scenes/props/bench.tscn" id="prop_bench"]
 [ext_resource type="PackedScene" path="res://scenes/props/big_door.tscn" id="prop_big_door"]
+[ext_resource type="PackedScene" path="res://scenes/props/bookshelf_narrow.tscn" id="prop_bookshelf_narrow"]
+[ext_resource type="PackedScene" path="res://scenes/props/bookshelf_wide.tscn" id="prop_bookshelf_wide"]
+[ext_resource type="PackedScene" path="res://scenes/props/cabinet.tscn" id="prop_cabinet"]
 [ext_resource type="PackedScene" path="res://scenes/props/crate.tscn" id="prop_crate"]
 [ext_resource type="PackedScene" path="res://scenes/props/crate_large.tscn" id="prop_crate_large"]
 [ext_resource type="PackedScene" path="res://scenes/props/fireplace.tscn" id="prop_fireplace"]
 [ext_resource type="PackedScene" path="res://scenes/props/fresco.tscn" id="prop_fresco"]
 [ext_resource type="PackedScene" path="res://scenes/props/lamp_post.tscn" id="prop_lamp_post"]
+[ext_resource type="PackedScene" path="res://scenes/props/long_table.tscn" id="prop_long_table"]
 [ext_resource type="PackedScene" path="res://scenes/props/museum_rope.tscn" id="prop_museum_rope"]
 [ext_resource type="PackedScene" path="res://scenes/props/plant.tscn" id="prop_plant"]
+[ext_resource type="PackedScene" path="res://scenes/props/potted_plant.tscn" id="prop_potted_plant"]
 [ext_resource type="PackedScene" path="res://scenes/props/sack.tscn" id="prop_sack"]
+[ext_resource type="PackedScene" path="res://scenes/props/stool.tscn" id="prop_stool"]
+[ext_resource type="PackedScene" path="res://scenes/props/supply_pile.tscn" id="prop_supply_pile"]
 [ext_resource type="PackedScene" path="res://scenes/props/table.tscn" id="prop_table"]
 [ext_resource type="PackedScene" path="res://scenes/props/wall_map.tscn" id="prop_wall_map"]
+[ext_resource type="PackedScene" path="res://scenes/props/weapon_rack.tscn" id="prop_weapon_rack"]
+[ext_resource type="PackedScene" path="res://scenes/props/weapon_rack_2.tscn" id="prop_weapon_rack_2"]
 
 [node name="FrescoHall" type="Node2D"]
 y_sort_enabled = true
@@ -62,62 +77,80 @@ position = Vector2(376, 48)
 [node name="Plant2" parent="." instance=ExtResource("prop_plant")]
 position = Vector2(440, 48)
 
+[node name="BookshelfNarrow1" parent="." instance=ExtResource("prop_bookshelf_narrow")]
+position = Vector2(40, 64)
+
 [node name="Fireplace1" parent="." instance=ExtResource("prop_fireplace")]
 position = Vector2(88, 64)
 
-[node name="Barrel1" parent="." instance=ExtResource("prop_barrel")]
+[node name="BookshelfNarrow2" parent="." instance=ExtResource("prop_bookshelf_narrow")]
 position = Vector2(136, 64)
+
+[node name="BookshelfNarrow3" parent="." instance=ExtResource("prop_bookshelf_narrow")]
+position = Vector2(520, 64)
 
 [node name="WallMap1" parent="." instance=ExtResource("prop_wall_map")]
 position = Vector2(552, 64)
 
-[node name="CrateLarge1" parent="." instance=ExtResource("prop_crate_large")]
-position = Vector2(600, 80)
+[node name="BookshelfWide1" parent="." instance=ExtResource("prop_bookshelf_wide")]
+position = Vector2(600, 64)
 
-[node name="Bench1" parent="." instance=ExtResource("prop_bench")]
+[node name="LongTable1" parent="." instance=ExtResource("prop_long_table")]
+position = Vector2(56, 96)
+
+[node name="LongTable2" parent="." instance=ExtResource("prop_long_table")]
+position = Vector2(104, 96)
+
+[node name="Stool1" parent="." instance=ExtResource("prop_stool")]
 position = Vector2(40, 112)
 
-[node name="Table1" parent="." instance=ExtResource("prop_table")]
+[node name="Stool2" parent="." instance=ExtResource("prop_stool")]
 position = Vector2(72, 112)
 
-[node name="Bench2" parent="." instance=ExtResource("prop_bench")]
+[node name="Stool3" parent="." instance=ExtResource("prop_stool")]
+position = Vector2(88, 112)
+
+[node name="Stool4" parent="." instance=ExtResource("prop_stool")]
 position = Vector2(120, 112)
 
 [node name="Fresco1" parent="." instance=ExtResource("prop_fresco")]
 position = Vector2(312, 112)
 
-[node name="Bench3" parent="." instance=ExtResource("prop_bench")]
-position = Vector2(536, 112)
-
-[node name="Table2" parent="." instance=ExtResource("prop_table")]
+[node name="Table1" parent="." instance=ExtResource("prop_table")]
 position = Vector2(568, 112)
 
 [node name="MuseumRope1" parent="." instance=ExtResource("prop_museum_rope")]
 position = Vector2(312, 128)
 
-[node name="Barrel2" parent="." instance=ExtResource("prop_barrel")]
+[node name="PottedPlant1" parent="." instance=ExtResource("prop_potted_plant")]
 position = Vector2(24, 144)
 
-[node name="Barrel3" parent="." instance=ExtResource("prop_barrel")]
-position = Vector2(600, 144)
+[node name="PottedPlant2" parent="." instance=ExtResource("prop_potted_plant")]
+position = Vector2(504, 144)
 
-[node name="CrateLarge2" parent="." instance=ExtResource("prop_crate_large")]
+[node name="PottedPlant3" parent="." instance=ExtResource("prop_potted_plant")]
+position = Vector2(616, 144)
+
+[node name="CrateLarge1" parent="." instance=ExtResource("prop_crate_large")]
 position = Vector2(40, 192)
 
 [node name="Crate1" parent="." instance=ExtResource("prop_crate")]
 position = Vector2(72, 192)
 
-[node name="Barrel4" parent="." instance=ExtResource("prop_barrel")]
+[node name="Barrel1" parent="." instance=ExtResource("prop_barrel")]
 position = Vector2(104, 192)
 
-[node name="Barrel5" parent="." instance=ExtResource("prop_barrel")]
+[node name="Barrel2" parent="." instance=ExtResource("prop_barrel")]
 position = Vector2(520, 192)
 
-[node name="Barrel6" parent="." instance=ExtResource("prop_barrel")]
+[node name="Barrel3" parent="." instance=ExtResource("prop_barrel")]
 position = Vector2(536, 192)
 
-[node name="Crate2" parent="." instance=ExtResource("prop_crate")]
+[node name="CrateLarge2" parent="." instance=ExtResource("prop_crate_large")]
 position = Vector2(600, 192)
+
+[node name="Crate2" parent="." instance=ExtResource("prop_crate")]
+position = Vector2(616, 224)
 
 [node name="LampPost1" parent="." instance=ExtResource("prop_lamp_post")]
 position = Vector2(264, 240)
@@ -131,13 +164,16 @@ position = Vector2(40, 256)
 [node name="Basket1" parent="." instance=ExtResource("prop_basket")]
 position = Vector2(72, 256)
 
-[node name="Barrel7" parent="." instance=ExtResource("prop_barrel")]
+[node name="Barrel4" parent="." instance=ExtResource("prop_barrel")]
 position = Vector2(104, 256)
 
 [node name="Sack2" parent="." instance=ExtResource("prop_sack")]
 position = Vector2(520, 256)
 
 [node name="Basket2" parent="." instance=ExtResource("prop_basket")]
+position = Vector2(552, 256)
+
+[node name="SupplyPile1" parent="." instance=ExtResource("prop_supply_pile")]
 position = Vector2(600, 256)
 
 [node name="Plant3" parent="." instance=ExtResource("prop_plant")]
@@ -146,14 +182,17 @@ position = Vector2(24, 288)
 [node name="Plant4" parent="." instance=ExtResource("prop_plant")]
 position = Vector2(136, 288)
 
-[node name="Bench4" parent="." instance=ExtResource("prop_bench")]
-position = Vector2(40, 336)
+[node name="Cabinet1" parent="." instance=ExtResource("prop_cabinet")]
+position = Vector2(40, 304)
 
-[node name="Table3" parent="." instance=ExtResource("prop_table")]
+[node name="WeaponRack1" parent="." instance=ExtResource("prop_weapon_rack")]
+position = Vector2(520, 304)
+
+[node name="WeaponRack21" parent="." instance=ExtResource("prop_weapon_rack_2")]
+position = Vector2(584, 304)
+
+[node name="Table2" parent="." instance=ExtResource("prop_table")]
 position = Vector2(72, 336)
-
-[node name="Bench5" parent="." instance=ExtResource("prop_bench")]
-position = Vector2(120, 336)
 
 [node name="LampPost3" parent="." instance=ExtResource("prop_lamp_post")]
 position = Vector2(264, 336)
@@ -161,20 +200,20 @@ position = Vector2(264, 336)
 [node name="LampPost4" parent="." instance=ExtResource("prop_lamp_post")]
 position = Vector2(376, 336)
 
-[node name="Table4" parent="." instance=ExtResource("prop_table")]
-position = Vector2(536, 336)
+[node name="Basket3" parent="." instance=ExtResource("prop_basket")]
+position = Vector2(120, 352)
 
-[node name="Table5" parent="." instance=ExtResource("prop_table")]
-position = Vector2(584, 336)
-
-[node name="Bench6" parent="." instance=ExtResource("prop_bench")]
-position = Vector2(616, 336)
+[node name="PottedPlant4" parent="." instance=ExtResource("prop_potted_plant")]
+position = Vector2(24, 368)
 
 [node name="Plant5" parent="." instance=ExtResource("prop_plant")]
 position = Vector2(280, 368)
 
 [node name="Plant6" parent="." instance=ExtResource("prop_plant")]
 position = Vector2(360, 368)
+
+[node name="PottedPlant5" parent="." instance=ExtResource("prop_potted_plant")]
+position = Vector2(616, 368)
 
 [node name="SpawnPoints" type="Node2D" parent="."]
 
@@ -226,6 +265,65 @@ size = Vector2(64, 16)
 position = Vector2(24, 208)
 finish_first = "ch1_kingdom_map"
 size = Vector2(16, 32)
+
+[node name="Ladder1" parent="." instance=ExtResource("9_quest_object")]
+position = Vector2(568, 175)
+texture = ExtResource("obj_ladder")
+hide_if = "has_ladder"
+
+[node name="FabricRolls1" parent="." instance=ExtResource("9_quest_object")]
+position = Vector2(104, 287)
+texture = ExtResource("obj_fabric_rolls")
+solid = Vector2(24, 8)
+
+[node name="FabricRolls2" parent="." instance=ExtResource("9_quest_object")]
+position = Vector2(56, 367)
+texture = ExtResource("obj_fabric_rolls")
+solid = Vector2(24, 8)
+
+[node name="Ribbon1" parent="." instance=ExtResource("9_quest_object")]
+position = Vector2(72, 351)
+texture = ExtResource("obj_ribbon")
+lift = 33
+hide_if = "has_ribbon"
+
+[node name="TrainingDummy1" parent="." instance=ExtResource("9_quest_object")]
+position = Vector2(536, 351)
+texture = ExtResource("obj_training_dummy")
+solid = Vector2(10, 6)
+
+[node name="TrainingDummy2" parent="." instance=ExtResource("9_quest_object")]
+position = Vector2(584, 351)
+texture = ExtResource("obj_training_dummy")
+solid = Vector2(10, 6)
+
+[node name="WoodenSword1" parent="." instance=ExtResource("9_quest_object")]
+position = Vector2(600, 303)
+texture = ExtResource("obj_wooden_sword")
+hide_if = "has_wooden_sword"
+
+[node name="SearchSpots" type="Node2D" parent="."]
+
+[node name="StoreroomLadder" parent="SearchSpots" instance=ExtResource("8_search_spot")]
+position = Vector2(568, 184)
+spot_id = "storeroom_ladder"
+dialogue_id = "ch1_storeroom_ladder"
+quest_id = "ch1_help_villagers"
+required_flag = "florist_asked"
+
+[node name="WorkshopRibbon" parent="SearchSpots" instance=ExtResource("8_search_spot")]
+position = Vector2(72, 344)
+spot_id = "workshop_ribbon"
+dialogue_id = "ch1_workshop_ribbon"
+quest_id = "ch1_help_villagers"
+required_flag = "florist_asked"
+
+[node name="TrainingSword" parent="SearchSpots" instance=ExtResource("8_search_spot")]
+position = Vector2(600, 312)
+spot_id = "training_sword"
+dialogue_id = "ch1_training_sword"
+quest_id = "ch1_help_villagers"
+required_flag = "boy_clue"
 
 [node name="AmbientMotes" type="CPUParticles2D" parent="."]
 position = Vector2(320, 208)

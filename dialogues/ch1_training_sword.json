@@ -1,0 +1,20 @@
+{
+  "id": "ch1_training_sword",
+  "_note": "Quête des villageois (préparatifs de la fête). Répliques de l'équipe gardées telles quelles ; répliques ajoutées par Claude avec l'accord de l'équipe (20 octobre 2026), à relire : voir docs/dialogues_corrige_claude.docx. L'épée en bois, rangée avec les épées d'entraînement des gardes.",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Sol",
+      "text": "There it is, with the practice swords.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "Someone must have thought it was one of theirs.",
+      "crown": null
+    }
+  ],
+  "on_end": {
+    "set_flag": "has_wooden_sword"
+  }
+}

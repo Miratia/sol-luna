@@ -1,0 +1,25 @@
+{
+  "id": "ch1_courtyard_well",
+  "_note": "Quête des villageois (préparatifs de la fête). Répliques de l'équipe gardées telles quelles ; répliques ajoutées par Claude avec l'accord de l'équipe (20 octobre 2026), à relire : voir docs/dialogues_corrige_claude.docx. Près du puits de la cour : l'épée n'y est plus, mais des traces de pas mènent au château.",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Luna",
+      "text": "The sword isn't here.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Look, boot prints in the dust. They lead to the castle.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "A guard must have picked it up. Let's check the training room in the fresco hall.",
+      "crown": null
+    }
+  ],
+  "on_end": {
+    "set_flag": "boy_clue"
+  }
+}

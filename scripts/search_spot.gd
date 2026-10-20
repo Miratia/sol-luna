@@ -12,6 +12,7 @@ extends Area2D
 # Quête qui doit être en cours pour pouvoir fouiller.
 @export var quest_id: String = ""
 # Drapeau qui doit être vrai pour pouvoir fouiller (vide = aucun). Ex. : la scène d'arrivée est jouée.
+# Plusieurs drapeaux : séparés par "+" (ex. "has_ladder+has_ribbon"), ils doivent tous être vrais.
 @export var required_flag: String = ""
 
 # Le joueur, quand il est dans la zone (sinon null).
@@ -43,7 +44,7 @@ func can_search() -> bool:
 		return false
 	if quest_id != "" and Progress.get_state(quest_id) != Progress.ACTIVE:
 		return false
-	return required_flag == "" or Progress.get_flag(required_flag)
+	return Progress.flags_all(required_flag)
 
 
 func prompt_kind() -> String:

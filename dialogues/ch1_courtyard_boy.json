@@ -9,7 +9,44 @@
       "lines": [
         {
           "speaker": "Little boy",
-          "text": "[PLACEHOLDER] Thank you so much, Your Highnesses!",
+          "text": "I'll keep my sword with me from now on!",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "quest": "ch1_help_villagers",
+        "state": "active",
+        "flag": "has_wooden_sword"
+      },
+      "lines": [
+        {
+          "speaker": "Little boy",
+          "text": "You found it! Thank you!",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Be careful with it this time.",
+          "crown": null
+        }
+      ],
+      "on_end": {
+        "advance_quest": "ch1_help_villagers",
+        "set_flag": "ch1_helped_boy"
+      }
+    },
+    {
+      "if": {
+        "quest": "ch1_help_villagers",
+        "state": "active",
+        "flag": "boy_asked"
+      },
+      "lines": [
+        {
+          "speaker": "Little boy",
+          "text": "I'm sure I left it near the well...",
           "crown": null
         }
       ]
@@ -29,16 +66,10 @@
           "speaker": "Sol",
           "text": "Let's have a look.",
           "crown": null
-        },
-        {
-          "speaker": "Little boy",
-          "text": "You found it! Thank you!",
-          "crown": null
         }
       ],
       "on_end": {
-        "advance_quest": "ch1_help_villagers",
-        "set_flag": "ch1_helped_boy"
+        "set_flag": "boy_asked"
       }
     },
     {
@@ -50,5 +81,6 @@
         }
       ]
     }
-  ]
+  ],
+  "_note": "Quête des villageois (préparatifs de la fête). Répliques de l'équipe gardées telles quelles ; répliques ajoutées par Claude avec l'accord de l'équipe (20 octobre 2026), à relire : voir docs/dialogues_corrige_claude.docx. Le petit garçon : près du puits de la cour, des traces de pas mènent au château ; l'épée est dans la salle d'entraînement des gardes (salle du hall)."
 }

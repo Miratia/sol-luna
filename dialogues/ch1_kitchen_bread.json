@@ -1,0 +1,20 @@
+{
+  "id": "ch1_kitchen_bread",
+  "_note": "Quête des villageois (préparatifs de la fête). Répliques de l'équipe gardées telles quelles ; répliques ajoutées par Claude avec l'accord de l'équipe (20 octobre 2026), à relire : voir docs/dialogues_corrige_claude.docx. Le panier de pain, sur la table de la cuisine.",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Sol",
+      "text": "Here's the baker's basket.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "It smells wonderful. Let's take it to the festival tables.",
+      "crown": null
+    }
+  ],
+  "on_end": {
+    "set_flag": "has_bread_basket"
+  }
+}

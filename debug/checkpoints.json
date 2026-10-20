@@ -33,6 +33,27 @@
       "skip_tutorials": false
     },
     {
+      "name": "1b. Quêtes des villageois (cour, avant de parler aux villageois)",
+      "map": "courtyard",
+      "spawn": "FromHall",
+      "done": [
+        "ch1_kingdom_map"
+      ],
+      "active": [
+        "ch1_archivist_books",
+        "ch1_help_villagers"
+      ],
+      "flags": [
+        "ch1_fresco_scene_done"
+      ],
+      "valor": 0,
+      "items": [],
+      "visited": [
+        "fresco_hall",
+        "courtyard"
+      ]
+    },
+    {
       "name": "2. Archives : chercher les livres",
       "map": "castle_wing",
       "spawn": "FromHall",
