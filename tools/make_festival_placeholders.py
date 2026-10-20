@@ -12,6 +12,9 @@
 #   training_dummy.png  mannequin d'entraînement en paille (20 x 34)
 #   wooden_sword.png    épée en bois (6 x 18)
 #   tracks.png          traces de pas dans la poussière (24 x 16)
+#   pergola.png         pergola en bois couverte de roses grimpantes (56 x 80), dans la cour
+#   stone_curb.png      bordure en pierre des massifs de la cour : 16 morceaux de 8 x 8 px (4 x 4), un par
+#                       combinaison de voisins (haut = 1, droite = 2, bas = 4, gauche = 8 ; morceau n° = colonne + 4 x ligne)
 # Les objets qui apparaissent ou disparaissent selon un drapeau : scenes/props/quest_object.tscn
 # (ligne ;object= d'un plan de carte, voir tools/build_map.py).
 from pathlib import Path
@@ -146,15 +149,76 @@ def tracks():
     return img
 
 
+def pergola():
+    img, d = canvas(56, 80)
+    # Poteaux : ceux du fond (en partie sous le toit), puis ceux de devant.
+    for x in (2, 50):
+        post(d, x, 20, x + 4, 42)
+        post(d, x, 44, x + 4, 79)
+    # Toit à claire-voie : deux poutres sur la longueur et des lattes en travers, avec des trous
+    # (on voit la table dessous).
+    d.rectangle((0, 6, 55, 9), fill=WOOD, outline=OUTLINE)
+    d.rectangle((0, 46, 55, 49), fill=WOOD, outline=OUTLINE)
+    for x in range(4, 54, 12):
+        d.rectangle((x, 3, x + 2, 52), fill=WOOD_LIGHT, outline=OUTLINE)
+    # Rosiers grimpants : feuillage le long des poteaux de devant et sur les bords du toit.
+    for x in (0, 48):
+        for y in range(48, 78, 4):
+            d.ellipse((x + (y // 4) % 3, y, x + (y // 4) % 3 + 6, y + 5), fill=LEAF)
+    for x in range(0, 56, 5):
+        d.ellipse((x, 0 + (x // 5) % 2 * 2, x + 6, 6 + (x // 5) % 2 * 2), fill=LEAF)
+        d.ellipse((x, 50 + (x // 5) % 2, x + 6, 55 + (x // 5) % 2), fill=LEAF)
+    for x, y in ((4, 2), (17, 4), (31, 1), (45, 3), (9, 51), (26, 52), (40, 50), (2, 58), (51, 62), (3, 70), (50, 74)):
+        d.ellipse((x, y, x + 3, y + 3), fill=WHITE if (x + y) % 2 else PINK, outline=(170, 150, 150, 255))
+    return img
+
+
+STONE = (150, 148, 152, 255)
+STONE_LIGHT = (196, 192, 196, 255)
+STONE_DARK = (82, 78, 86, 255)
+
+
+def stone_curb():
+    img, d = canvas(32, 32)
+    for mask in range(16):
+        ox, oy = (mask % 4) * 8, (mask // 4) * 8
+        up, right, down, left = mask & 1, mask & 2, mask & 4, mask & 8
+        d.rectangle((ox, oy, ox + 7, oy + 7), fill=STONE)
+        # Reflet clair en haut de la pierre (sauf si une autre pierre continue au-dessus).
+        if not up:
+            d.line((ox, oy + 1, ox + 7, oy + 1), fill=STONE_LIGHT)
+        # Contour foncé sur les côtés libres.
+        if not up:
+            d.line((ox, oy, ox + 7, oy), fill=STONE_DARK)
+        if not down:
+            d.line((ox, oy + 7, ox + 7, oy + 7), fill=STONE_DARK)
+        if not left:
+            d.line((ox, oy, ox, oy + 7), fill=STONE_DARK)
+        if not right:
+            d.line((ox + 7, oy, ox + 7, oy + 7), fill=STONE_DARK)
+        # Joints entre les blocs : un trait à gauche (bordure horizontale) ou en haut (bordure verticale).
+        if left and right:
+            d.line((ox, oy + 2, ox, oy + 6), fill=STONE_DARK)
+        elif up and down:
+            d.line((ox + 2, oy, ox + 6, oy), fill=STONE_DARK)
+        # Coins arrondis : on retire le pixel du coin quand les deux côtés sont libres.
+        for free_a, free_b, (cx, cy) in ((not up, not left, (0, 0)), (not up, not right, (7, 0)),
+                                         (not down, not left, (0, 7)), (not down, not right, (7, 7))):
+            if free_a and free_b:
+                d.point((ox + cx, oy + cy), fill=(0, 0, 0, 0))
+    return img
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, maker in (("festival_arch", festival_arch), ("garlands", garlands), ("bread_basket", bread_basket),
                         ("bread_pile", bread_pile), ("ladder", ladder), ("ribbon", ribbon),
                         ("fabric_rolls", fabric_rolls), ("training_dummy", training_dummy),
-                        ("wooden_sword", wooden_sword), ("tracks", tracks)):
+                        ("wooden_sword", wooden_sword), ("tracks", tracks), ("pergola", pergola),
+                        ("stone_curb", stone_curb)):
         maker().save(OUT / f"{name}.png")
     print("Créé : festival_arch, garlands, bread_basket, bread_pile, ladder, ribbon, fabric_rolls, "
-          "training_dummy, wooden_sword, tracks (assets/placeholders/)")
+          "training_dummy, wooden_sword, tracks, pergola, stone_curb (assets/placeholders/)")
 
 
 if __name__ == "__main__":

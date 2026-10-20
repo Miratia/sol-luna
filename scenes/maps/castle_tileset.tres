@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://b16533saew53r" path="res://assets/tiles/Art/Props/Animation/Flowers_Red.png" id="6_flowers_red"]
 [ext_resource type="Texture2D" uid="uid://hjct5xtusgfq" path="res://assets/tiles/Art/Props/Animation/Flowers_White.png" id="7_flowers_white"]
 [ext_resource type="Texture2D" uid="uid://83mecuo0l1vs" path="res://assets/placeholders/carpet.png" id="8_carpet"]
+[ext_resource type="Texture2D" path="res://assets/craftpix/craftpix-net-654184-main-characters-home-free-top-down-pixel-art-asset/Tiled_files/exterior.png" id="9_home"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_floor"]
 texture = ExtResource("1_road")
@@ -287,6 +288,17 @@ texture = ExtResource("8_carpet")
 2:3/0 = 0
 3:3/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_home"]
+texture = ExtResource("9_home")
+4:10/0 = 0
+5:10/0 = 0
+6:10/0 = 0
+7:10/0 = 0
+9:12/0 = 0
+10:12/0 = 0
+11:12/0 = 0
+2:11/0 = 0
+
 [resource]
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_floor")
@@ -297,3 +309,4 @@ sources/4 = SubResource("TileSetAtlasSource_castle_walls")
 sources/5 = SubResource("TileSetAtlasSource_flowers_red")
 sources/6 = SubResource("TileSetAtlasSource_flowers_white")
 sources/7 = SubResource("TileSetAtlasSource_carpet")
+sources/8 = SubResource("TileSetAtlasSource_home")

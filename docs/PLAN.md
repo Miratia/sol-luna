@@ -486,3 +486,17 @@ Dernière mise à jour : 13 octobre 2026.
 
 **Problème rencontré**
 - GDScript ne devine pas le type d'une expression qui mélange `and` et une valeur de drapeau (Variant) : écrire `var shown: bool = ...` au lieu de `var shown := ...`.
+
+### 20 octobre 2026 : la cour devient un jardin à la française
+**Décisions**
+- Nouvelle architecture de la cour d'après le plan de jardin envoyé par l'équipe : grand dallage de pavés (les pavés jaunes de la cuisine, pack Ninja Adventure) entouré d'une haie, quatre massifs en quart de cercle remplis de buis et de fleurs, avec une bordure en pierre (demande de l'équipe : le buis reste à l'intérieur de la bordure, sans déborder), massif rond au centre avec une grande topiaire, arche devant l'entrée du hall, arche de la fête devant la sortie vers le village, pergola avec la table de la fête à gauche (boulangère), coin salon à droite (bancs et table), bandes de pelouse fleurie le long des murs, topiaires en pot aux coins. Le puits reste dans le coin en bas à droite (quête du petit garçon).
+- La carte passe de 30 x 20 à 35 x 28 cases (allées plus larges). Les PNJ, les objets et endroits à fouiller des quêtes et la scène de la pâtisserie volée sont replacés.
+- Nouveau pack CraftPix « Main Characters Home » (pixel art, cases de 16 px) dans `assets/craftpix/`, hors de Git : haies, pavés, topiaires, pommier, petites fleurs. Le pack « Tropical Medieval City » n'est pas utilisé : dessin lisse en grand format, pas du pixel art (et une statue-visage : lore).
+- Programme de cartes : ligne `;garden` suivie d'une 2e grille (haies `h`, massifs de buis et de fleurs bordés de pierre `r`, topiaires `o` `O`, pommier `a`, pergola `P`, fleurs `1` à `4`) ; `;floor=cobble` pour des pavés ronds clairs (pack « Home », essayés puis remplacés par les pavés jaunes dans la cour). Les haies sont dessinées en tuiles de 8 px (`scenes/maps/garden_tileset.tres`) : chaque case de haie est pleine et déborde de 8 px de feuillage sur ses voisines, ce qui donne des bords arrondis et touffus.
+- Bordure en pierre : aucun pack n'en a ; image provisoire `assets/placeholders/stone_curb.png` (16 morceaux de 8 px, un par combinaison de voisins), posée tout autour des cases `r`.
+- Pergola : image provisoire (`tools/make_festival_placeholders.py`), scène faite à la main (`scenes/props/pergola.tscn`, 4 poteaux, on passe dessous).
+
+**Problèmes rencontrés**
+- Les haies du pack sont faites pour des taches de 3 x 3 cases : une haie d'une case de large, découpée en quarts, ne montrait que les bords (trop fine). Solution : la case entière en feuillage plein, et les bords posés autour.
+- Avec 1 case d'écart, la haie du cadre et celle des massifs se collaient : il faut au moins 2 cases de dallage entre deux haies.
+

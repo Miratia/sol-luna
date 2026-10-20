@@ -74,6 +74,15 @@
 #        objet de quête (scenes/props/quest_object.tscn) : colonne, ligne, image (assets/placeholders/<image>.png),
 #        puis des réglages facultatifs : lift=<pixels au-dessus du sol, ex. sur une table>, solid=<largeur>x<hauteur>
 #        (collision à la base), show_if=<drapeaux qui doivent être vrais, séparés par "+">, hide_if=<drapeau qui le cache>
+#   ;floor=cobble                   "." en pavés clairs (pack CraftPix « Main Characters Home »)
+#   ;garden                         tout ce qui suit est une 2e grille, « jardin », de la même taille que le plan,
+#                                   posée par-dessus (voir GARDEN_PROPS plus bas) :
+#        h  haie taillée (bloque le joueur ; les haies voisines se raccordent, avec des bords feuillus)
+#        r  massif : rempli de buis et de fleurs (rouges, quelques roses), entouré d'une bordure en pierre ;
+#           le buis reste à l'intérieur de la bordure (bloque le joueur)
+#        o  petite topiaire (buis rond)   O  grande topiaire   a  pommier   P  pergola (provisoire, 3 cases de large)
+#        1  fleurs roses   2  fleurs jaunes   3  fleurs orange   4  fleurs rouges (on marche dessus)
+#        .  rien (on garde ce qu'il y a dans le plan)
 # Il peut y avoir plusieurs lignes ;spawn, ;door, ;npc, ;cutscene, ;valor_gate, ;quest_gate, ;search, ;object et ;particles.
 import base64
 import struct
@@ -91,6 +100,7 @@ SOURCE_WALLS = 4         # assets/placeholders/castle_walls.png (16 versions de 
 SOURCE_FLOWERS_RED = 5   # Flowers_Red.png du pack (tuiles animées, 8 images)
 SOURCE_FLOWERS_WHITE = 6 # Flowers_White.png du pack
 SOURCE_CARPET = 7        # assets/placeholders/carpet.png (16 versions du tapis à motifs, voir make_placeholders.py)
+SOURCE_HOME = 8          # exterior.png du pack CraftPix « Main Characters Home » (pavés clairs)
 
 # Les tuiles "pleines" du pack, utilisées en alternance pour un sol moins répétitif.
 FLOOR_VARIANTS = [(0, 8), (1, 8), (2, 8), (0, 9), (1, 9), (2, 9)]
@@ -106,6 +116,27 @@ FLOOR_PATTERNS = {
     "bricks_dark": (11, 12, 3, 4),     # briques sombres
     "medallion_green": (15, 6, 4, 4),  # médaillons verts (archives)
 }
+# Sols faits de tuiles pleines d'un pack, choisies en alternance (même usage que ;floor=).
+FLOOR_VARIANT_SETS = {
+    "cobble": (SOURCE_HOME, [(4, 10), (5, 10), (6, 10), (7, 10), (9, 12), (10, 12), (11, 12), (2, 11)]),
+}
+
+# Grille « jardin » (ligne ;garden) : objets posés par-dessus le plan.
+GARDEN_PROPS = {
+    "o": "topiary", "O": "topiary_big", "a": "apple_tree", "P": "pergola",
+    "1": "flowers_pink", "2": "flowers_yellow", "3": "flowers_orange", "4": "flowers_red",
+}
+# Haies : dessinées avec des tuiles de 8 px (scenes/maps/garden_tileset.tres, image du pack « Home »).
+# Chaque case de haie est pleine de feuillage, et déborde de 8 px sur les cases voisines (bords feuillus) :
+# on calcule donc les haies sur une grille de quarts de case (8 px). Positions dans l'image, en quarts :
+HEDGE_BODY = (3, 29)               # feuillage plein : 4 x 4 quarts à partir de là
+HEDGE_TOP, HEDGE_BOTTOM = 28, 33   # rangées des bords du haut et du bas
+HEDGE_LEFT, HEDGE_RIGHT = 2, 7     # colonnes des bords de gauche et de droite
+HEDGE_HOLE = (10, 30)              # coins intérieurs : le quart en bas à droite du « trou » de la planche
+# Bordure en pierre des massifs (assets/placeholders/stone_curb.png, source 1 de garden_tileset.tres) :
+# un morceau de 8 px par combinaison de voisins (haut = 1, droite = 2, bas = 4, gauche = 8).
+SOURCE_CURB = 1
+
 # Lettres qui comptent comme "mur" pour raccorder les murs entre eux.
 WALL_LETTERS = "#F"
 
@@ -167,9 +198,17 @@ PROPS = {
 
 def read_layout(path):
     settings, rows = {"spawn": [], "door": [], "npc": [], "cutscene": [], "particles": [], "valor_gate": [], "quest_gate": [], "search": [], "object": []}, []
+    garden = None  # grille jardin (après la ligne ;garden)
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         # L'éditeur de texte de Godot remplace 4 espaces par une tabulation : on les remet.
         line = line.expandtabs(4)
+        if line.strip() == ";garden":
+            garden = []
+            continue
+        if garden is not None:
+            if line.strip():
+                garden.append(line)
+            continue
         if line.startswith(";"):
             key, _, value = line[1:].partition("=")
             key, value = key.strip(), value.strip()
@@ -181,6 +220,7 @@ def read_layout(path):
             rows.append(line)
     while rows and not rows[-1].strip():
         rows.pop()
+    settings["garden"] = garden or []
     return settings, rows
 
 
@@ -200,6 +240,63 @@ def encode_cells(cells):
     for x, y, source, (ax, ay) in cells:
         data += struct.pack("<hhHHHH", x, y, source, ax, ay, 0)
     return base64.b64encode(bytes(data)).decode("ascii")
+
+
+def hedge_tiles(hedge_cells, grow=True):
+    # Haies : chaque case de haie = 2 x 2 quarts de feuillage, plus un quart de bordure tout autour.
+    # grow=False : pas de bordure en plus, le feuillage reste dans ses cases (buis des massifs, dans la bordure en pierre).
+    # Pour chaque quart, on choisit le morceau de la planche selon ses voisins (bord, coin, coin intérieur).
+    body = {(2 * x + a, 2 * y + b) for x, y in hedge_cells for a in (0, 1) for b in (0, 1)}
+    shape = {(qx + a, qy + b) for qx, qy in body for a in (-1, 0, 1) for b in (-1, 0, 1)} if grow else body
+    tiles = []
+    for qx, qy in sorted(shape):
+        if qx < 0 or qy < 0:
+            continue
+
+        def has(dx, dy):
+            return (qx + dx, qy + dy) in shape
+        up, down, left, right = has(0, -1), has(0, 1), has(-1, 0), has(1, 0)
+        # Feuillage plein : on varie avec la position, pour ne pas voir de répétition.
+        fx, fy = HEDGE_BODY[0] + qx % 4, HEDGE_BODY[1] + qy % 4
+        if not up and not left:
+            atlas = (HEDGE_LEFT, HEDGE_TOP)
+        elif not up and not right:
+            atlas = (HEDGE_RIGHT, HEDGE_TOP)
+        elif not down and not left:
+            atlas = (HEDGE_LEFT, HEDGE_BOTTOM)
+        elif not down and not right:
+            atlas = (HEDGE_RIGHT, HEDGE_BOTTOM)
+        elif not up:
+            atlas = (fx, HEDGE_TOP)
+        elif not down:
+            atlas = (fx, HEDGE_BOTTOM)
+        elif not left:
+            atlas = (HEDGE_LEFT, fy)
+        elif not right:
+            atlas = (HEDGE_RIGHT, fy)
+        elif not has(-1, -1):
+            atlas = HEDGE_HOLE
+        elif not has(1, -1):
+            atlas = (HEDGE_HOLE[0] - 1, HEDGE_HOLE[1])
+        elif not has(-1, 1):
+            atlas = (HEDGE_HOLE[0], HEDGE_HOLE[1] - 1)
+        elif not has(1, 1):
+            atlas = (HEDGE_HOLE[0] - 1, HEDGE_HOLE[1] - 1)
+        else:
+            atlas = (fx, fy)
+        tiles.append((qx, qy, 0, atlas))
+    return tiles
+
+
+def curb_tiles(bed_cells):
+    # Bordure en pierre : une rangée de quarts (8 px) tout autour des massifs, sur le dallage.
+    inside = {(2 * x + a, 2 * y + b) for x, y in bed_cells for a in (0, 1) for b in (0, 1)}
+    ring = {(qx + a, qy + b) for qx, qy in inside for a in (-1, 0, 1) for b in (-1, 0, 1)} - inside
+    tiles = []
+    for qx, qy in sorted(ring):
+        mask = ((qx, qy - 1) in ring) * 1 + ((qx + 1, qy) in ring) * 2 + ((qx, qy + 1) in ring) * 4 + ((qx - 1, qy) in ring) * 8
+        tiles.append((qx, qy, SOURCE_CURB, (mask % 4, mask // 4)))
+    return tiles
 
 
 def build(layout_path, out_path):
@@ -258,6 +355,8 @@ def build(layout_path, out_path):
                 # Tapis : on choisit la version dont la bordure dorée suit les bords libres du tapis.
                 mask = is_carpet(x, y - 1) * 1 + is_carpet(x + 1, y) * 2 + is_carpet(x, y + 1) * 4 + is_carpet(x - 1, y) * 8
                 source, atlas = SOURCE_CARPET, (mask % 4, mask // 4)
+            elif char in floors and floors[char] in FLOOR_VARIANT_SETS:
+                source, atlas = FLOOR_VARIANT_SETS[floors[char]]
             elif char in floors and floors[char] in FLOOR_PATTERNS:
                 px, py, pw, ph = FLOOR_PATTERNS[floors[char]]
                 source, atlas = SOURCE_INTERIOR, (px + x % pw, py + y % ph)
@@ -271,6 +370,27 @@ def build(layout_path, out_path):
             if isinstance(atlas, list):
                 atlas = atlas[(x * 7 + y * 13) % len(atlas)]
             cells[layer].append((x, y, source, atlas))
+
+    # Grille jardin : objets (comme ceux du plan) et haies.
+    hedge_cells, bed_cells = set(), set()
+    for y, row in enumerate(settings["garden"]):
+        for x, char in enumerate(row):
+            if char in GARDEN_PROPS:
+                props.append((GARDEN_PROPS[char], x, y))
+            elif char == "r":
+                bed_cells.add((x, y))
+                # Terre sous le buis, des fleurs sur chaque case (roses de temps en temps), et une barrière invisible.
+                _, soil_source, soil_atlas = LEGEND[","]
+                cells["Floor"].append((x, y, soil_source, soil_atlas[(x * 7 + y * 13) % len(soil_atlas)]))
+                props.append(("flowers_pink" if (x * 5 + y * 3) % 4 == 0 else "flowers_red", x, y))
+                cells["Walls"].append((x, y, SOURCE_PLACEHOLDERS, (6, 0)))
+            elif char == "h":
+                hedge_cells.add((x, y))
+                # Collision : une barrière invisible sur la case.
+                cells["Walls"].append((x, y, SOURCE_PLACEHOLDERS, (6, 0)))
+            elif char not in ". ":
+                sys.exit(f"Lettre inconnue dans la grille jardin {char!r} ligne {y + 1}, colonne {x + 1}")
+    hedge_quarters = hedge_tiles(hedge_cells) + hedge_tiles(bed_cells, grow=False) + curb_tiles(bed_cells)
 
     start_x, start_y = (int(v) for v in settings.get("start", "1,1").split(","))
     # Le point d'origine du joueur est à ses pieds : on le place en bas du centre de la case.
@@ -293,6 +413,8 @@ def build(layout_path, out_path):
         lines.append(f'[ext_resource type="Script" path="res://scripts/cutscenes/{cutscene_name}.gd" id="cutscene_{cutscene_name}"]')
     for frames in sorted({n[3] for n in settings["npc"]}):
         lines.append(f'[ext_resource type="SpriteFrames" path="res://scenes/characters/{frames}_frames.tres" id="frames_{frames}"]')
+    if hedge_quarters:
+        lines.append('[ext_resource type="TileSet" path="res://scenes/maps/garden_tileset.tres" id="10_garden_tileset"]')
     if settings["valor_gate"] or settings["quest_gate"]:
         lines.append('[ext_resource type="PackedScene" path="res://scenes/maps/valor_gate.tscn" id="7_valor_gate"]')
     if settings["search"]:
@@ -319,6 +441,14 @@ def build(layout_path, out_path):
             f'tile_map_data = PackedByteArray("{encode_cells(cells[layer])}")',
             'tile_set = ExtResource("1_tileset")',
         ]
+        if layer == "Decor" and hedge_quarters:
+            # Les haies et les bordures en pierre des massifs, au-dessus des fleurs (tuiles de 8 px).
+            lines += [
+                "",
+                '[node name="Hedges" type="TileMapLayer" parent="."]',
+                f'tile_map_data = PackedByteArray("{encode_cells(hedge_quarters)}")',
+                'tile_set = ExtResource("10_garden_tileset")',
+            ]
     if "ambient" in settings:
         # Ambiance : teinte toute la carte (sauf l'interface, qui est sur un autre calque).
         r, g, b = (int(settings["ambient"].lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4))

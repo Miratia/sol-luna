@@ -64,6 +64,7 @@ BUSHES = CRAFTPIX / "craftpix-net-141354-free-top-down-bushes-pixel-art/PNG/Asse
 FOREST = CRAFTPIX / "craftpix-net-505052-free-forest-objects-top-down-pixel-art/PNG/Assets"
 DUNGEON = CRAFTPIX / "craftpix-net-218281-free-pixel-art-dungeon-objects-asset-pack/PNG"
 ROCKY = CRAFTPIX / "craftpix-net-639143-free-rocky-area-objects-pixel-art/PNG/Objects_separately"
+HOME = CRAFTPIX / "craftpix-net-654184-main-characters-home-free-top-down-pixel-art-asset/Tiled_files/exterior.png"
 CRAFTPIX_PROPS = {
     # Windleaf : arbres de la forêt elfique
     "mega_tree": (FOREST / "Mega_tree1.png", None, (60, 18)),
@@ -95,6 +96,14 @@ CRAFTPIX_PROPS = {
     "curved_tree_small": (FOREST / "Curved_tree3.png", None, (14, 8)),
     "white_tree": (FOREST / "White_tree1.png", None, (14, 8)),
     "burned_tree": (BUSHES / "Burned_tree1.png", None, (12, 6)),
+    # Cour du château, jardin à la française (pack « Main Characters Home »)
+    "topiary": (HOME, (32, 448, 48, 464), (12, 6)),
+    "topiary_big": (HOME, (193, 352, 224, 383), (24, 10)),
+    "apple_tree": (HOME, (17, 372, 78, 445), (14, 8)),
+    "flowers_pink": (HOME, (50, 866, 62, 888), None),
+    "flowers_yellow": (HOME, (98, 866, 109, 878), None),
+    "flowers_orange": (HOME, (130, 867, 143, 878), None),
+    "flowers_red": (HOME, (164, 867, 173, 876), None),
 }
 
 # Objets dessinés par nos soins (tools/make_placeholders.py).
@@ -157,6 +166,7 @@ SHADERS = {
     "light_balls_tree": ("wind_sway", {"target": 0, "strength": 0.1, "speed": 0.9, "wave_size": 0.25}),
     "luminous_tree": ("wind_sway", {"target": 0, "strength": 0.1, "speed": 1.0, "wave_size": 0.25}),
     "willow": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 0.8, "wave_size": 0.3}),
+    "apple_tree": ("wind_sway", {"target": 0, "strength": 0.1, "speed": 1.0, "wave_size": 0.25}),
     "fern": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 1.6, "wave_size": 0.35}),
     "bush_blue_flowers": ("wind_sway", {"target": 0, "strength": 0.1, "speed": 1.6, "wave_size": 0.35}),
     "bush_pink_flowers": ("wind_sway", {"target": 0, "strength": 0.1, "speed": 1.7, "wave_size": 0.35}),

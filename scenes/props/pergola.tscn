@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/placeholders/pergola.png" id="1_texture"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_post"]
+size = Vector2(6, 6)
+
+[node name="Pergola" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_texture")
+centered = false
+offset = Vector2(-28, -80)
+
+[node name="FrontLeftPost" type="CollisionShape2D" parent="."]
+position = Vector2(-24, -3)
+shape = SubResource("RectangleShape2D_post")
+
+[node name="FrontRightPost" type="CollisionShape2D" parent="."]
+position = Vector2(24, -3)
+shape = SubResource("RectangleShape2D_post")
+
+[node name="BackLeftPost" type="CollisionShape2D" parent="."]
+position = Vector2(-24, -40)
+shape = SubResource("RectangleShape2D_post")
+
+[node name="BackRightPost" type="CollisionShape2D" parent="."]
+position = Vector2(24, -40)
+shape = SubResource("RectangleShape2D_post")
