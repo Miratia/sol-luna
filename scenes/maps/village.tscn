@@ -9,11 +9,16 @@
 [ext_resource type="Script" path="res://scripts/ambient_particles.gd" id="6_ambient_particles"]
 [ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="prop_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/props/bench.tscn" id="prop_bench"]
+[ext_resource type="PackedScene" path="res://scenes/props/big_barrel.tscn" id="prop_big_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/props/bush.tscn" id="prop_bush"]
+[ext_resource type="PackedScene" path="res://scenes/props/bush_blue_flowers.tscn" id="prop_bush_blue_flowers"]
+[ext_resource type="PackedScene" path="res://scenes/props/bush_pink_flowers.tscn" id="prop_bush_pink_flowers"]
+[ext_resource type="PackedScene" path="res://scenes/props/bush_red_flowers.tscn" id="prop_bush_red_flowers"]
 [ext_resource type="PackedScene" path="res://scenes/props/bush_small.tscn" id="prop_bush_small"]
 [ext_resource type="PackedScene" path="res://scenes/props/city_gate.tscn" id="prop_city_gate"]
 [ext_resource type="PackedScene" path="res://scenes/props/crate.tscn" id="prop_crate"]
 [ext_resource type="PackedScene" path="res://scenes/props/crate_large.tscn" id="prop_crate_large"]
+[ext_resource type="PackedScene" path="res://scenes/props/fern.tscn" id="prop_fern"]
 [ext_resource type="PackedScene" path="res://scenes/props/fireplace.tscn" id="prop_fireplace"]
 [ext_resource type="PackedScene" path="res://scenes/props/fountain.tscn" id="prop_fountain"]
 [ext_resource type="PackedScene" path="res://scenes/props/house_big.tscn" id="prop_house_big"]
@@ -22,9 +27,14 @@
 [ext_resource type="PackedScene" path="res://scenes/props/house_wide.tscn" id="prop_house_wide"]
 [ext_resource type="PackedScene" path="res://scenes/props/kiln.tscn" id="prop_kiln"]
 [ext_resource type="PackedScene" path="res://scenes/props/lamp_post.tscn" id="prop_lamp_post"]
+[ext_resource type="PackedScene" path="res://scenes/props/sacks.tscn" id="prop_sacks"]
 [ext_resource type="PackedScene" path="res://scenes/props/sign.tscn" id="prop_sign"]
+[ext_resource type="PackedScene" path="res://scenes/props/supply_pile.tscn" id="prop_supply_pile"]
+[ext_resource type="PackedScene" path="res://scenes/props/supply_shelf.tscn" id="prop_supply_shelf"]
 [ext_resource type="PackedScene" path="res://scenes/props/tree_round.tscn" id="prop_tree_round"]
 [ext_resource type="PackedScene" path="res://scenes/props/tree_tall.tscn" id="prop_tree_tall"]
+[ext_resource type="PackedScene" path="res://scenes/props/weapon_rack.tscn" id="prop_weapon_rack"]
+[ext_resource type="PackedScene" path="res://scenes/props/weapon_rack_2.tscn" id="prop_weapon_rack_2"]
 [ext_resource type="PackedScene" path="res://scenes/props/workbench.tscn" id="prop_workbench"]
 
 [node name="Village" type="Node2D"]
@@ -154,6 +164,9 @@ position = Vector2(760, 80)
 [node name="Bush31" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(8, 96)
 
+[node name="Fern1" parent="." instance=ExtResource("prop_fern")]
+position = Vector2(40, 96)
+
 [node name="Bush32" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(760, 96)
 
@@ -184,6 +197,9 @@ position = Vector2(328, 144)
 [node name="BushSmall2" parent="." instance=ExtResource("prop_bush_small")]
 position = Vector2(440, 144)
 
+[node name="Fern2" parent="." instance=ExtResource("prop_fern")]
+position = Vector2(728, 144)
+
 [node name="Bush38" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(760, 144)
 
@@ -195,6 +211,15 @@ position = Vector2(760, 160)
 
 [node name="Bush41" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(8, 176)
+
+[node name="Fern3" parent="." instance=ExtResource("prop_fern")]
+position = Vector2(56, 176)
+
+[node name="BushRedFlowers1" parent="." instance=ExtResource("prop_bush_red_flowers")]
+position = Vector2(216, 176)
+
+[node name="BushBlueFlowers1" parent="." instance=ExtResource("prop_bush_blue_flowers")]
+position = Vector2(568, 176)
 
 [node name="Bush42" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(760, 176)
@@ -229,6 +254,24 @@ position = Vector2(8, 224)
 [node name="TreeRound5" parent="." instance=ExtResource("prop_tree_round")]
 position = Vector2(40, 224)
 
+[node name="BushRedFlowers2" parent="." instance=ExtResource("prop_bush_red_flowers")]
+position = Vector2(88, 224)
+
+[node name="BushPinkFlowers1" parent="." instance=ExtResource("prop_bush_pink_flowers")]
+position = Vector2(120, 224)
+
+[node name="BushBlueFlowers2" parent="." instance=ExtResource("prop_bush_blue_flowers")]
+position = Vector2(200, 224)
+
+[node name="BushPinkFlowers2" parent="." instance=ExtResource("prop_bush_pink_flowers")]
+position = Vector2(568, 224)
+
+[node name="BushRedFlowers3" parent="." instance=ExtResource("prop_bush_red_flowers")]
+position = Vector2(680, 224)
+
+[node name="BushBlueFlowers3" parent="." instance=ExtResource("prop_bush_blue_flowers")]
+position = Vector2(712, 224)
+
 [node name="TreeRound6" parent="." instance=ExtResource("prop_tree_round")]
 position = Vector2(728, 224)
 
@@ -259,11 +302,26 @@ position = Vector2(760, 272)
 [node name="Bush55" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(8, 288)
 
+[node name="Sacks1" parent="." instance=ExtResource("prop_sacks")]
+position = Vector2(168, 288)
+
+[node name="SupplyShelf1" parent="." instance=ExtResource("prop_supply_shelf")]
+position = Vector2(200, 288)
+
 [node name="Bench1" parent="." instance=ExtResource("prop_bench")]
 position = Vector2(312, 288)
 
 [node name="Bench2" parent="." instance=ExtResource("prop_bench")]
 position = Vector2(472, 288)
+
+[node name="SupplyShelf2" parent="." instance=ExtResource("prop_supply_shelf")]
+position = Vector2(568, 288)
+
+[node name="Sacks2" parent="." instance=ExtResource("prop_sacks")]
+position = Vector2(600, 288)
+
+[node name="Fern4" parent="." instance=ExtResource("prop_fern")]
+position = Vector2(728, 288)
 
 [node name="Bush56" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(760, 288)
@@ -273,6 +331,9 @@ position = Vector2(8, 304)
 
 [node name="BushSmall3" parent="." instance=ExtResource("prop_bush_small")]
 position = Vector2(88, 304)
+
+[node name="SupplyPile1" parent="." instance=ExtResource("prop_supply_pile")]
+position = Vector2(232, 304)
 
 [node name="BushSmall4" parent="." instance=ExtResource("prop_bush_small")]
 position = Vector2(680, 304)
@@ -295,14 +356,17 @@ position = Vector2(760, 320)
 [node name="Bush61" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(8, 336)
 
+[node name="Fern5" parent="." instance=ExtResource("prop_fern")]
+position = Vector2(40, 336)
+
 [node name="Bush62" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(760, 336)
 
 [node name="Bush63" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(8, 352)
 
-[node name="TreeTall3" parent="." instance=ExtResource("prop_tree_tall")]
-position = Vector2(200, 352)
+[node name="WeaponRack1" parent="." instance=ExtResource("prop_weapon_rack")]
+position = Vector2(568, 352)
 
 [node name="Barrel1" parent="." instance=ExtResource("prop_barrel")]
 position = Vector2(712, 352)
@@ -312,6 +376,9 @@ position = Vector2(760, 352)
 
 [node name="Bush65" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(8, 368)
+
+[node name="TreeTall3" parent="." instance=ExtResource("prop_tree_tall")]
+position = Vector2(120, 368)
 
 [node name="Workbench1" parent="." instance=ExtResource("prop_workbench")]
 position = Vector2(600, 368)
@@ -343,6 +410,9 @@ position = Vector2(8, 400)
 [node name="TreeRound8" parent="." instance=ExtResource("prop_tree_round")]
 position = Vector2(456, 400)
 
+[node name="WeaponRack21" parent="." instance=ExtResource("prop_weapon_rack_2")]
+position = Vector2(696, 400)
+
 [node name="Bush70" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(760, 400)
 
@@ -358,8 +428,23 @@ position = Vector2(760, 416)
 [node name="Bush73" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(8, 432)
 
+[node name="BushPinkFlowers3" parent="." instance=ExtResource("prop_bush_pink_flowers")]
+position = Vector2(88, 432)
+
+[node name="BushBlueFlowers4" parent="." instance=ExtResource("prop_bush_blue_flowers")]
+position = Vector2(184, 432)
+
+[node name="BushRedFlowers4" parent="." instance=ExtResource("prop_bush_red_flowers")]
+position = Vector2(232, 432)
+
+[node name="BushPinkFlowers4" parent="." instance=ExtResource("prop_bush_pink_flowers")]
+position = Vector2(312, 432)
+
 [node name="Crate1" parent="." instance=ExtResource("prop_crate")]
 position = Vector2(552, 432)
+
+[node name="BigBarrel1" parent="." instance=ExtResource("prop_big_barrel")]
+position = Vector2(584, 432)
 
 [node name="CrateLarge1" parent="." instance=ExtResource("prop_crate_large")]
 position = Vector2(696, 432)

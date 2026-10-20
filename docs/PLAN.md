@@ -460,6 +460,8 @@ Dernière mise à jour : 13 octobre 2026.
 
 - Chemin des bois des ours (`scenes/maps/windleaf_bear_path.tscn`, plan `tools/layouts/windleaf_bear_path.txt`, 36 x 30 cases), relié à la sortie sud-est du village (W7) : sentier en lacets jusqu'à la clairière de la grotte de l'ours (W6, en haut à droite) ; forêt sombre (ambiance plus foncée) : arbres tordus, arbres blancs dénudés, arbres brûlés, gros rochers, champignons noirs et orange, fougères. Les grands éléments sont tenus à l'écart du sentier pour qu'il reste lisible. Écartées : les grottes en forme de crâne ou de visage (lore). Pas encore d'eau ni de cascade (le programme de cartes ne sait pas les dessiner). Point de départ 10 du menu de test.
 
+- Village de Deervalor (préparatifs de la fête, style Fan-tasy gardé : pas d'arbres magiques) : jardins fleuris devant les maisons, deux petits stands de marché au bord de la place (étagère de vivres, sacs, caisses), râteliers d'armes et grand tonneau à la forge, fougères au pied des haies ; un arbre déplacé pour ne pas cacher un stand.
+
 **Pour la suite (décoration)**
-- Village de Deervalor, cour, cuisine.
+- Cour, cuisine.
 - Eau et cascades (sentier des ours, village de Windleaf) : il faudra apprendre au programme de cartes à poser les tuiles d'eau.
