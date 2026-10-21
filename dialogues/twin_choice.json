@@ -1,9 +1,9 @@
 {
   "id": "twin_choice",
-  "question": "[PLACEHOLDER] Twin choice question, to be written by the team.",
+  "question": "Choose which twin to embody",
   "hint": "◀ ▶  choose        Space  confirm",
   "twins": {
-    "sol": { "name": "Sol" },
-    "luna": { "name": "Luna" }
+	"sol": { "name": "Sol" },
+	"luna": { "name": "Luna" }
   }
 }
