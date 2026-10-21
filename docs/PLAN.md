@@ -511,3 +511,8 @@ Dernière mise à jour : 13 octobre 2026.
 - Le jumeau sélectionné est plus grand, flotte doucement sur un halo de lumière, avec des braises (Sol) ou des étoiles (Luna) ; l'autre côté s'assombrit. Petit « pop » quand on change, éclair de lumière et petit saut quand on confirme.
 - Question en IM Fell English, noms en Cinzel (doré pour Sol, argenté pour Luna), aide des touches en bas (`hint` dans `dialogues/twin_choice.json`).
 - Cour (demande de l'équipe) : la pergola est retirée (le passage vers la table de la fête était presque invisible), la table reste seule dans l'alcôve de gauche ; le coin salon de droite (bancs et table) est remplacé par une grande topiaire. La pergola reste disponible (lettre `P` de la grille jardin).
+
+### 21 octobre 2026 : villageois qui se promènent (Deervalor)
+- Les PNJ peuvent se promener tout seuls (`scripts/npc.gd`, réglage `wander_radius`) : pause, coup d'œil autour, marche vers un point au hasard dans un rayon autour de leur place ; ils butent contre les obstacles et s'arrêtent pendant les dialogues, les scènes scriptées, ou quand le joueur vient leur parler.
+- Plan de carte : `wander=4` à la fin d'une ligne `;npc=`. Des teintes différentes par villageois ont été essayées puis retirées (rendu bizarre).
+- Village de Deervalor : 8 villageois de décor (on ne leur parle pas) qui se promènent autour de la fontaine, devant le marché, dans les rues et près de la forge. Un seul sprite de villageois pour l'instant : d'autres sprites (femme, enfant, vieillard) rendraient le village plus vivant.

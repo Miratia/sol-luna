@@ -1,5 +1,6 @@
 # PNJ (personnage non joueur) réutilisable : on le place sur une carte et on règle,
 # dans l'Inspecteur, son apparence, sa direction, son dialogue et sa façon de parler.
+# Avec un rayon de promenade (wander_radius), il se promène tout seul autour de sa place.
 extends StaticBody2D
 
 const SPEECH_BUBBLE_SCENE := preload("res://scenes/ui/speech_bubble.tscn")
@@ -22,6 +23,14 @@ const OUTLINE_SHADER := preload("res://scenes/characters/outline.gdshader")
 @export var head_height: int = 36
 # Faux = le PNJ ne réagit pas au joueur (par exemple un PNJ qui traverse une scène scriptée).
 @export var interactive: bool = true
+# Promenade : rayon en cases autour de sa place de départ (0 = il ne bouge pas tout seul).
+# Il fait une pause, regarde parfois autour de lui, puis marche vers un point au hasard dans ce rayon.
+@export var wander_radius: int = 0
+
+# Promenade : vitesse de marche (pixels par seconde) et durée des pauses (secondes, au hasard entre les deux).
+const WANDER_SPEED := 22.0
+const WANDER_PAUSE_MIN := 1.5
+const WANDER_PAUSE_MAX := 4.5
 
 # Le joueur, quand il est assez près pour parler (sinon : null, c'est-à-dire "personne").
 var player_nearby: Node2D = null
@@ -29,6 +38,13 @@ var player_nearby: Node2D = null
 var bubble: Node2D = null
 # Direction regardée au départ : le PNJ y revient à la fin d'un dialogue.
 var start_facing: String = "down"
+# Promenade : place de départ, point visé, vrai pendant qu'il marche, temps de pause restant,
+# et temps passé sans avancer (s'il est coincé, il abandonne ce point).
+var home := Vector2.ZERO
+var wander_target := Vector2.ZERO
+var is_strolling: bool = false
+var pause_left: float = 0.0
+var stuck_time: float = 0.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var talk_zone: Area2D = $TalkZone
@@ -40,6 +56,9 @@ func _ready() -> void:
 		sprite.sprite_frames = sprite_frames
 	sprite.play("idle_" + facing)
 	start_facing = facing
+	home = position
+	# Chacun commence sa première pause à un moment différent : ils ne partent pas tous ensemble.
+	pause_left = randf_range(0.0, WANDER_PAUSE_MAX)
 	# Le nom s'affiche juste au-dessus de la tête (les textes viennent de dialogues/characters.json).
 	name_label.text = Dialogue.get_character_name(character_id)
 	name_label.visible = name_label.text != ""
@@ -75,6 +94,54 @@ func _on_body_exited(body: Node2D) -> void:
 	if body == player_nearby:
 		player_nearby = null
 		_set_talk_hint(false)
+
+
+# Promenade, à chaque image du moteur physique (pour buter contre les obstacles).
+func _physics_process(delta: float) -> void:
+	if wander_radius <= 0:
+		return
+	# Il s'arrête pendant un dialogue, une scène scriptée, une bulle, ou quand le joueur vient lui parler.
+	if Dialogue.is_active or Cutscene.is_playing or bubble != null or (interactive and player_nearby != null):
+		if is_strolling:
+			_end_stroll()
+		return
+	if not is_strolling:
+		pause_left -= delta
+		if pause_left > 0.0:
+			return
+		if randf() < 0.3:
+			# Une fois sur trois environ, il regarde simplement ailleurs.
+			face(["down", "up", "left", "right"][randi() % 4])
+			pause_left = randf_range(WANDER_PAUSE_MIN, WANDER_PAUSE_MAX)
+			return
+		# Un point au hasard dans le rayon, autour de sa place de départ.
+		var angle := randf() * TAU
+		var distance := randf_range(0.3, 1.0) * wander_radius * 16.0
+		wander_target = home + Vector2(cos(angle), sin(angle)) * distance
+		is_strolling = true
+		stuck_time = 0.0
+		return
+	var to_target := wander_target - position
+	if to_target.length() < 2.0:
+		_end_stroll()
+		return
+	var motion := to_target.normalized() * WANDER_SPEED * delta
+	_play_walk(motion)
+	var before := position
+	# move_and_collide avance jusqu'au premier obstacle (maison, haie, joueur...).
+	if move_and_collide(motion) != null or position.distance_to(before) < motion.length() * 0.3:
+		stuck_time += delta
+		if stuck_time > 0.4:
+			_end_stroll()
+	else:
+		stuck_time = 0.0
+
+
+# Fin d'une marche : il s'arrête et fait une pause.
+func _end_stroll() -> void:
+	is_strolling = false
+	stop_walking()
+	pause_left = randf_range(WANDER_PAUSE_MIN, WANDER_PAUSE_MAX)
 
 
 # Quand le joueur est tout près et appuie sur la touche d'action, on lui parle.
@@ -161,6 +228,11 @@ func face_toward(target: Vector2) -> void:
 # Marche scriptée (voir cutscene.gd) : un petit pas, avec l'animation de marche.
 func walk_step(motion: Vector2) -> void:
 	position += motion
+	_play_walk(motion)
+
+
+# Tourne le PNJ dans le sens de la marche et joue l'animation de marche.
+func _play_walk(motion: Vector2) -> void:
 	if abs(motion.x) >= abs(motion.y):
 		facing = "left" if motion.x < 0 else "right"
 	else:

@@ -56,6 +56,7 @@
 #        PNJ : nom du nœud (en minuscules, c'est aussi son identifiant dans dialogues/characters.json), colonne, ligne, animations (scenes/characters/<nom>_frames.tres),
 #        dialogue (dialogues/<id>.json), mode (conversation ou bubble), direction, hauteur en pixels.
 #        Dialogue "-" : personnage de décor (ex. un garde à son poste), on ne peut pas lui parler.
+#        Réglage facultatif à la fin : wander=4 (il se promène dans un rayon de 4 cases autour de sa place).
 #   ;cutscene=ch1_fresco             scène scriptée (scripts/cutscenes/<nom>.gd), lancée si besoin à l'arrivée
 #   ;ambient=#a89c90                 ambiance : couleur qui teinte toute la carte (nœud CanvasModulate).
 #                                   Plus elle est sombre, plus les lumières (lampadaires...) ressortent.
@@ -546,7 +547,9 @@ def build(layout_path, out_path):
                 f'required_flag = "{required_flag}"',
             ]
     # PNJ : des instances de scenes/characters/npc.tscn, enfants directs de la carte (tri en profondeur).
-    for npc_name, nx, ny, frames, dialogue_id, mode, facing, height in settings["npc"]:
+    for values in settings["npc"]:
+        npc_name, nx, ny, frames, dialogue_id, mode, facing, height = values[:8]
+        npc_options = dict(v.split("=", 1) for v in values[8:] if "=" in v)
         nx, ny = int(nx), int(ny)
         lines += [
             "",
@@ -561,6 +564,8 @@ def build(layout_path, out_path):
         ]
         if dialogue_id == "-":
             lines.append("interactive = false")
+        if "wander" in npc_options:
+            lines.append(f"wander_radius = {int(npc_options['wander'])}")
     # Particules d'ambiance : un émetteur qui couvre toute la carte.
     map_w, map_h = max(len(r) for r in rows) * TILE, len(rows) * TILE
     for (preset,) in settings["particles"]:
