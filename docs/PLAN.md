@@ -510,3 +510,4 @@ Dernière mise à jour : 13 octobre 2026.
 - Écran coupé en deux : à gauche Sol devant un grand soleil (lever de soleil doré), à droite Luna devant un croissant de lune (nuit étoilée). Soleil, lune et halo : images provisoires (`tools/make_twin_choice_placeholders.py`).
 - Le jumeau sélectionné est plus grand, flotte doucement sur un halo de lumière, avec des braises (Sol) ou des étoiles (Luna) ; l'autre côté s'assombrit. Petit « pop » quand on change, éclair de lumière et petit saut quand on confirme.
 - Question en IM Fell English, noms en Cinzel (doré pour Sol, argenté pour Luna), aide des touches en bas (`hint` dans `dialogues/twin_choice.json`).
+- Cour (demande de l'équipe) : la pergola est retirée (le passage vers la table de la fête était presque invisible), la table reste seule dans l'alcôve de gauche ; le coin salon de droite (bancs et table) est remplacé par une grande topiaire. La pergola reste disponible (lettre `P` de la grille jardin).

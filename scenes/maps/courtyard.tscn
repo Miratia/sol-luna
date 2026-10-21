@@ -15,15 +15,12 @@
 [ext_resource type="Texture2D" path="res://assets/placeholders/bread_pile.png" id="obj_bread_pile"]
 [ext_resource type="Texture2D" path="res://assets/placeholders/garlands.png" id="obj_garlands"]
 [ext_resource type="Texture2D" path="res://assets/placeholders/tracks.png" id="obj_tracks"]
-[ext_resource type="PackedScene" path="res://scenes/props/bench.tscn" id="prop_bench"]
 [ext_resource type="PackedScene" path="res://scenes/props/festival_arch.tscn" id="prop_festival_arch"]
 [ext_resource type="PackedScene" path="res://scenes/props/flowers_pink.tscn" id="prop_flowers_pink"]
 [ext_resource type="PackedScene" path="res://scenes/props/flowers_red.tscn" id="prop_flowers_red"]
 [ext_resource type="PackedScene" path="res://scenes/props/flowers_yellow.tscn" id="prop_flowers_yellow"]
 [ext_resource type="PackedScene" path="res://scenes/props/long_table.tscn" id="prop_long_table"]
-[ext_resource type="PackedScene" path="res://scenes/props/pergola.tscn" id="prop_pergola"]
 [ext_resource type="PackedScene" path="res://scenes/props/potted_plant.tscn" id="prop_potted_plant"]
-[ext_resource type="PackedScene" path="res://scenes/props/table.tscn" id="prop_table"]
 [ext_resource type="PackedScene" path="res://scenes/props/topiary.tscn" id="prop_topiary"]
 [ext_resource type="PackedScene" path="res://scenes/props/topiary_big.tscn" id="prop_topiary_big"]
 [ext_resource type="PackedScene" path="res://scenes/props/well.tscn" id="prop_well"]
@@ -63,17 +60,8 @@ position = Vector2(88, 96)
 [node name="PottedPlant2" parent="." instance=ExtResource("prop_potted_plant")]
 position = Vector2(472, 96)
 
-[node name="Bench1" parent="." instance=ExtResource("prop_bench")]
-position = Vector2(520, 208)
-
 [node name="LongTable1" parent="." instance=ExtResource("prop_long_table")]
 position = Vector2(40, 240)
-
-[node name="Table1" parent="." instance=ExtResource("prop_table")]
-position = Vector2(520, 240)
-
-[node name="Bench2" parent="." instance=ExtResource("prop_bench")]
-position = Vector2(520, 272)
 
 [node name="PottedPlant3" parent="." instance=ExtResource("prop_potted_plant")]
 position = Vector2(88, 384)
@@ -465,8 +453,8 @@ position = Vector2(424, 192)
 [node name="TopiaryBig1" parent="." instance=ExtResource("prop_topiary_big")]
 position = Vector2(280, 240)
 
-[node name="Pergola1" parent="." instance=ExtResource("prop_pergola")]
-position = Vector2(40, 272)
+[node name="TopiaryBig2" parent="." instance=ExtResource("prop_topiary_big")]
+position = Vector2(520, 240)
 
 [node name="FlowersRed71" parent="." instance=ExtResource("prop_flowers_red")]
 position = Vector2(136, 288)
