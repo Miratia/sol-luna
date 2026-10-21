@@ -516,3 +516,8 @@ Dernière mise à jour : 13 octobre 2026.
 - Les PNJ peuvent se promener tout seuls (`scripts/npc.gd`, réglage `wander_radius`) : pause, coup d'œil autour, marche vers un point au hasard dans un rayon autour de leur place ; ils butent contre les obstacles et s'arrêtent pendant les dialogues, les scènes scriptées, ou quand le joueur vient leur parler.
 - Plan de carte : `wander=4` à la fin d'une ligne `;npc=`. Des teintes différentes par villageois ont été essayées puis retirées (rendu bizarre).
 - Village de Deervalor : 8 villageois de décor (on ne leur parle pas) qui se promènent autour de la fontaine, devant le marché, dans les rues et près de la forge. Un seul sprite de villageois pour l'instant : d'autres sprites (femme, enfant, vieillard) rendraient le village plus vivant.
+
+### 21 octobre 2026 : corrections (retours de l'équipe)
+- Scène de la pâtisserie volée : les jumeaux ne marchent plus en diagonale (l'image tremblait), seulement à l'horizontale et à la verticale ; le compagnon suit derrière le joueur.
+- Objets posés sur un meuble (panier de la cuisine, pains sur la table de la fête, rubans de l'atelier) : placés sur la case du meuble, juste devant lui dans l'ordre d'affichage. Le joueur ne passe plus derrière le panier quand il est devant la table.
+- Mot affiché à côté d'un endroit à fouiller : réglable (`prompt=` dans une ligne `;search=`) : « Take » pour prendre (panier, échelle, rubans, épée), « Place » pour poser le pain, « Hang » pour accrocher les guirlandes ; « Search » reste pour fouiller (puits, archives). Textes dans `quests.json` (partie « ui »).

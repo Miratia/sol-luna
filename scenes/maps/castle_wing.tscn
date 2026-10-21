@@ -169,9 +169,9 @@ quest_id = "ch1_archivist_books"
 size = Vector2(32, 16)
 
 [node name="BreadBasket1" parent="." instance=ExtResource("9_quest_object")]
-position = Vector2(168, 95)
+position = Vector2(168, 81)
 texture = ExtResource("obj_bread_basket")
-lift = 19
+lift = 5
 show_if = "baker_asked"
 hide_if = "has_bread_basket"
 
@@ -204,6 +204,7 @@ spot_id = "kitchen_bread"
 dialogue_id = "ch1_kitchen_bread"
 quest_id = "ch1_help_villagers"
 required_flag = "baker_asked"
+prompt = "take"
 
 [node name="Cook" parent="." instance=ExtResource("5_npc")]
 position = Vector2(88, 60)

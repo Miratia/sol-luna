@@ -15,10 +15,10 @@
 ;npc=Guard_right,19,2,soldier,-,conversation,down,42
 ;door=16,27,3,1,village,FromCourtyard
 ;spawn=FromVillage,17,26,up
-;object=17,25,garlands,lift=39,show_if=garlands_hung
-;search=17,23,courtyard_arch,ch1_courtyard_garlands,ch1_help_villagers,florist_asked+has_ladder+has_ribbon
-;object=2,15,bread_pile,lift=19,show_if=ch1_helped_baker
-;search=2,15,courtyard_bread_table,ch1_courtyard_bread,ch1_help_villagers,has_bread_basket
+;object=17,25,garlands,lift=41,show_if=garlands_hung
+;search=17,23,courtyard_arch,ch1_courtyard_garlands,ch1_help_villagers,florist_asked+has_ladder+has_ribbon,prompt=hang
+;object=2,14,bread_pile,lift=5,show_if=ch1_helped_baker
+;search=2,15,courtyard_bread_table,ch1_courtyard_bread,ch1_help_villagers,has_bread_basket,prompt=place
 ;object=30,26,tracks,show_if=boy_asked
 ;search=30,26,courtyard_well,ch1_courtyard_well,ch1_help_villagers,boy_asked
 ################SSS################

@@ -11,8 +11,8 @@
 ;search=20,2,archives_1,ch1_archives_search,ch1_archivist_books,ch1_archives_intro_done
 ;search=31,2,archives_2,ch1_archives_search,ch1_archivist_books,ch1_archives_intro_done
 ;search=23,5,archives_3,ch1_archives_search,ch1_archivist_books,ch1_archives_intro_done
-;object=10,5,bread_basket,lift=19,show_if=baker_asked,hide_if=has_bread_basket
-;search=10,5,kitchen_bread,ch1_kitchen_bread,ch1_help_villagers,baker_asked
+;object=10,4,bread_basket,lift=5,show_if=baker_asked,hide_if=has_bread_basket
+;search=10,5,kitchen_bread,ch1_kitchen_bread,ch1_help_villagers,baker_asked,prompt=take
 ##################################
 #,O,KK,,,,,,,,,,##::B::B:nn:B::B:#
 #,,,,,,,=,,=,,=,##:::::::::::::::#

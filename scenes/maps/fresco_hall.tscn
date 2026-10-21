@@ -267,38 +267,38 @@ finish_first = "ch1_kingdom_map"
 size = Vector2(16, 32)
 
 [node name="Ladder1" parent="." instance=ExtResource("9_quest_object")]
-position = Vector2(568, 175)
+position = Vector2(568, 177)
 texture = ExtResource("obj_ladder")
 hide_if = "has_ladder"
 
 [node name="FabricRolls1" parent="." instance=ExtResource("9_quest_object")]
-position = Vector2(104, 287)
+position = Vector2(104, 289)
 texture = ExtResource("obj_fabric_rolls")
 solid = Vector2(24, 8)
 
 [node name="FabricRolls2" parent="." instance=ExtResource("9_quest_object")]
-position = Vector2(56, 367)
+position = Vector2(56, 369)
 texture = ExtResource("obj_fabric_rolls")
 solid = Vector2(24, 8)
 
 [node name="Ribbon1" parent="." instance=ExtResource("9_quest_object")]
-position = Vector2(72, 351)
+position = Vector2(72, 337)
 texture = ExtResource("obj_ribbon")
-lift = 33
+lift = 19
 hide_if = "has_ribbon"
 
 [node name="TrainingDummy1" parent="." instance=ExtResource("9_quest_object")]
-position = Vector2(536, 351)
+position = Vector2(536, 353)
 texture = ExtResource("obj_training_dummy")
 solid = Vector2(10, 6)
 
 [node name="TrainingDummy2" parent="." instance=ExtResource("9_quest_object")]
-position = Vector2(584, 351)
+position = Vector2(584, 353)
 texture = ExtResource("obj_training_dummy")
 solid = Vector2(10, 6)
 
 [node name="WoodenSword1" parent="." instance=ExtResource("9_quest_object")]
-position = Vector2(600, 303)
+position = Vector2(600, 305)
 texture = ExtResource("obj_wooden_sword")
 hide_if = "has_wooden_sword"
 
@@ -310,6 +310,7 @@ spot_id = "storeroom_ladder"
 dialogue_id = "ch1_storeroom_ladder"
 quest_id = "ch1_help_villagers"
 required_flag = "florist_asked"
+prompt = "take"
 
 [node name="WorkshopRibbon" parent="SearchSpots" instance=ExtResource("8_search_spot")]
 position = Vector2(72, 344)
@@ -317,6 +318,7 @@ spot_id = "workshop_ribbon"
 dialogue_id = "ch1_workshop_ribbon"
 quest_id = "ch1_help_villagers"
 required_flag = "florist_asked"
+prompt = "take"
 
 [node name="TrainingSword" parent="SearchSpots" instance=ExtResource("8_search_spot")]
 position = Vector2(600, 312)
@@ -324,6 +326,7 @@ spot_id = "training_sword"
 dialogue_id = "ch1_training_sword"
 quest_id = "ch1_help_villagers"
 required_flag = "boy_clue"
+prompt = "take"
 
 [node name="AmbientMotes" type="CPUParticles2D" parent="."]
 position = Vector2(320, 208)

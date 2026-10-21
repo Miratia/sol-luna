@@ -32,6 +32,9 @@
 	"event_item_found": "Item found",
 	"prompt_talk": "Talk",
 	"prompt_search": "Search",
+	"prompt_take": "Take",
+	"prompt_place": "Place",
+	"prompt_hang": "Hang",
 	"prompt_look": "Look",
 	"prompt_crown": "Present the crown"
   },

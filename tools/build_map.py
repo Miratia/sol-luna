@@ -68,11 +68,14 @@
 #        hauteur (en cases), quête à terminer d'abord. Message : le "gate_notice" de la quête (quests.json).
 #   ;search=20,2,archives_1,ch1_archives_search,ch1_archivist_books,ch1_archives_intro_done
 #        endroit à fouiller (scenes/props/search_spot.tscn) : colonne, ligne, identifiant unique, dialogue joué,
-#        quête qui doit être en cours, drapeau qui doit être vrai (facultatif ; plusieurs : séparés par "+")
+#        quête qui doit être en cours, drapeau qui doit être vrai (facultatif ; plusieurs : séparés par "+"),
+#        puis prompt=take (facultatif) : mot affiché à côté (search par défaut, take, place, hang ; voir quests.json)
 #   ;particles=leaves               particules d'ambiance sur toute la carte : leaves (feuilles qui tombent)
 #                                   ou motes (poussière qui flotte) ; voir scripts/ambient_particles.gd
 #   ;object=13,6,bread_basket,lift=10,hide_if=has_bread_basket
 #        objet de quête (scenes/props/quest_object.tscn) : colonne, ligne, image (assets/placeholders/<image>.png),
+#        (pour un objet posé sur un meuble : la case du meuble, et lift = hauteur du dessus du meuble ; l'objet
+#        est rangé juste devant le meuble, le joueur passe donc bien devant ou derrière les deux ensemble),
 #        puis des réglages facultatifs : lift=<pixels au-dessus du sol, ex. sur une table>, solid=<largeur>x<hauteur>
 #        (collision à la base), show_if=<drapeaux qui doivent être vrais, séparés par "+">, hide_if=<drapeau qui le cache>
 #   ;floor=cobble                   "." en pavés clairs (pack CraftPix « Main Characters Home »)
@@ -520,7 +523,7 @@ def build(layout_path, out_path):
         lines += [
             "",
             f'[node name="{pascal(image)}{object_counts[image]}" parent="." instance=ExtResource("9_quest_object")]',
-            f"position = Vector2({ox * TILE + TILE // 2}, {oy * TILE + TILE - 1})",
+            f"position = Vector2({ox * TILE + TILE // 2}, {oy * TILE + TILE + 1})",
             f'texture = ExtResource("obj_{image}")',
         ]
         if "lift" in options:
@@ -536,7 +539,9 @@ def build(layout_path, out_path):
         lines += ["", '[node name="SearchSpots" type="Node2D" parent="."]']
         for values in settings["search"]:
             sx, sy, spot_id, dialogue_id, quest_id = values[:5]
-            required_flag = values[5] if len(values) > 5 else ""
+            extra = [v for v in values[5:] if "=" not in v]
+            spot_options = dict(v.split("=", 1) for v in values[5:] if "=" in v)
+            required_flag = extra[0] if extra else ""
             lines += [
                 "",
                 f'[node name="{pascal(spot_id)}" parent="SearchSpots" instance=ExtResource("8_search_spot")]',
@@ -546,6 +551,8 @@ def build(layout_path, out_path):
                 f'quest_id = "{quest_id}"',
                 f'required_flag = "{required_flag}"',
             ]
+            if "prompt" in spot_options:
+                lines.append(f'prompt = "{spot_options["prompt"]}"')
     # PNJ : des instances de scenes/characters/npc.tscn, enfants directs de la carte (tri en profondeur).
     for values in settings["npc"]:
         npc_name, nx, ny, frames, dialogue_id, mode, facing, height = values[:8]

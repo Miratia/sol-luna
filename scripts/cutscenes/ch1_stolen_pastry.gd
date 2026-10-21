@@ -12,10 +12,10 @@ const DONE_FLAG := "ch1_stolen_pastry_scene_done"
 
 # Positions dans la cour (en pixels). La boulangère est sur la case (8, 15), le villageois sur (10, 15),
 # dans l'allée de gauche (le massif rond du centre bloque le passage tout droit).
-const PATH_MIDDLE := Vector2(248, 188)        # dans l'allée centrale, juste avant le massif rond
-const PATH_TURN := Vector2(216, 204)          # on contourne le massif par la gauche
-const PLAYER_SPOT := Vector2(152, 220)        # devant la boulangère et le villageois
-const COMPANION_SPOT := Vector2(128, 220)
+# Les trajets ne vont qu'à l'horizontale ou à la verticale : en diagonale, la caméra tremblait.
+const PLAYER_PATH := [Vector2(280, 172), Vector2(232, 172), Vector2(232, 220), Vector2(152, 220)]
+# Le compagnon suit le même chemin, derrière le joueur, et s'arrête juste avant lui (sans le traverser).
+const COMPANION_PATH := [Vector2(280, 172), Vector2(232, 172), Vector2(232, 220), Vector2(176, 220)]
 
 
 # La carte demande si la scène doit être jouée (voir map.gd).
@@ -35,8 +35,8 @@ func play(map: Node2D) -> void:
 	# Les jumeaux avancent jusqu'à la place, côte à côte.
 	companion.stop_following()
 	await Cutscene.walk_together([
-		[player, [PATH_MIDDLE, PATH_TURN, PLAYER_SPOT]],
-		[companion, [PATH_MIDDLE + Vector2(0, -12), PATH_TURN + Vector2(0, -12), COMPANION_SPOT]],
+		[player, PLAYER_PATH],
+		[companion, COMPANION_PATH],
 	])
 	player.face("down")
 	companion.face("down")

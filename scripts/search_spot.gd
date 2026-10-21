@@ -14,6 +14,9 @@ extends Area2D
 # Drapeau qui doit être vrai pour pouvoir fouiller (vide = aucun). Ex. : la scène d'arrivée est jouée.
 # Plusieurs drapeaux : séparés par "+" (ex. "has_ladder+has_ribbon"), ils doivent tous être vrais.
 @export var required_flag: String = ""
+# Mot affiché à côté de l'endroit (texte "prompt_<mot>" dans quests.json, partie "ui") :
+# "search" (fouiller), "take" (prendre), "place" (poser), "hang" (accrocher)...
+@export var prompt: String = "search"
 
 # Le joueur, quand il est dans la zone (sinon null).
 var player_nearby: Node2D = null
@@ -48,7 +51,7 @@ func can_search() -> bool:
 
 
 func prompt_kind() -> String:
-	return "search" if player_nearby != null and can_search() else ""
+	return prompt if player_nearby != null and can_search() else ""
 
 
 func prompt_anchor() -> Vector2:

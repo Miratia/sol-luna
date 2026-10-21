@@ -838,19 +838,19 @@ target_spawn = "FromCourtyard"
 size = Vector2(48, 16)
 
 [node name="Garlands1" parent="." instance=ExtResource("9_quest_object")]
-position = Vector2(280, 415)
+position = Vector2(280, 417)
 texture = ExtResource("obj_garlands")
-lift = 39
+lift = 41
 show_if = "garlands_hung"
 
 [node name="BreadPile1" parent="." instance=ExtResource("9_quest_object")]
-position = Vector2(40, 255)
+position = Vector2(40, 241)
 texture = ExtResource("obj_bread_pile")
-lift = 19
+lift = 5
 show_if = "ch1_helped_baker"
 
 [node name="Tracks1" parent="." instance=ExtResource("9_quest_object")]
-position = Vector2(488, 431)
+position = Vector2(488, 433)
 texture = ExtResource("obj_tracks")
 show_if = "boy_asked"
 
@@ -862,6 +862,7 @@ spot_id = "courtyard_arch"
 dialogue_id = "ch1_courtyard_garlands"
 quest_id = "ch1_help_villagers"
 required_flag = "florist_asked+has_ladder+has_ribbon"
+prompt = "hang"
 
 [node name="CourtyardBreadTable" parent="SearchSpots" instance=ExtResource("8_search_spot")]
 position = Vector2(40, 248)
@@ -869,6 +870,7 @@ spot_id = "courtyard_bread_table"
 dialogue_id = "ch1_courtyard_bread"
 quest_id = "ch1_help_villagers"
 required_flag = "has_bread_basket"
+prompt = "place"
 
 [node name="CourtyardWell" parent="SearchSpots" instance=ExtResource("8_search_spot")]
 position = Vector2(488, 424)
