@@ -505,3 +505,8 @@ Dernière mise à jour : 13 octobre 2026.
 - Police IM Fell English (style livre ancien, licence libre OFL, `assets/ui/fonts/im_fell_english/`), taille 12, pour les textes de la cinématique seulement ; les dialogues gardent Montserrat.
 - Textes en bas de l'écran, centrés, sans le bandeau noir ni contour, avec une ombre légère, affichés d'un coup (plus d'écriture lettre par lettre). Espace / Entrée passe au texte suivant.
 - La musique (2 min 05) est calée sur la durée totale de la cinématique : chaque texte reste affiché le temps qu'il mettait à s'écrire en plus de son temps de lecture, pour garder la même durée.
+
+### 21 octobre 2026 : nouvel écran de choix du jumeau
+- Écran coupé en deux : à gauche Sol devant un grand soleil (lever de soleil doré), à droite Luna devant un croissant de lune (nuit étoilée). Soleil, lune et halo : images provisoires (`tools/make_twin_choice_placeholders.py`).
+- Le jumeau sélectionné est plus grand, flotte doucement sur un halo de lumière, avec des braises (Sol) ou des étoiles (Luna) ; l'autre côté s'assombrit. Petit « pop » quand on change, éclair de lumière et petit saut quand on confirme.
+- Question en IM Fell English, noms en Cinzel (doré pour Sol, argenté pour Luna), aide des touches en bas (`hint` dans `dialogues/twin_choice.json`).
