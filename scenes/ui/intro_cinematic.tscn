@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/intro_cinematic.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/ui/dialog/next_arrow.png" id="2_arrow"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/im_fell_english/IMFellEnglish-Regular.ttf" id="3_story_font"]
 
 [node name="IntroCinematic" type="Control"]
 layout_mode = 3
@@ -42,13 +43,14 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -160.0
-offset_top = -40.0
-offset_right = 160.0
+offset_left = -150.0
+offset_top = -42.0
+offset_right = 150.0
+offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
-color = Color(0, 0, 0, 0.75)
+color = Color(0, 0, 0, 0)
 
 [node name="Text" type="Label" parent="TextBox"]
 layout_mode = 1
@@ -61,6 +63,13 @@ offset_right = -8.0
 offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.9, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("3_story_font")
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
 autowrap_mode = 3
 vertical_alignment = 1
 

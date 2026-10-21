@@ -500,3 +500,8 @@ Dernière mise à jour : 13 octobre 2026.
 - Les haies du pack sont faites pour des taches de 3 x 3 cases : une haie d'une case de large, découpée en quarts, ne montrait que les bords (trop fine). Solution : la case entière en feuillage plein, et les bords posés autour.
 - Avec 1 case d'écart, la haie du cadre et celle des massifs se collaient : il faut au moins 2 cases de dallage entre deux haies.
 
+
+### 21 octobre 2026 : textes de la cinématique d'ouverture
+- Police IM Fell English (style livre ancien, licence libre OFL, `assets/ui/fonts/im_fell_english/`), taille 12, pour les textes de la cinématique seulement ; les dialogues gardent Montserrat.
+- Textes en bas de l'écran, centrés, sans le bandeau noir ni contour, avec une ombre légère, affichés d'un coup (plus d'écriture lettre par lettre). Espace / Entrée passe au texte suivant.
+- La musique (2 min 05) est calée sur la durée totale de la cinématique : chaque texte reste affiché le temps qu'il mettait à s'écrire en plus de son temps de lecture, pour garder la même durée.

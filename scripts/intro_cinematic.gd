@@ -3,12 +3,12 @@
 #   - des calques ("layers") : une image (ou une couleur unie) qui glisse doucement de "from" à "to"
 #     pendant le tableau. Les calques lointains bougent peu, les proches bougent plus : c'est la
 #     parallaxe, qui donne une impression de profondeur ;
-#   - des textes ("captions") affichés l'un après l'autre en bas de l'écran, lettre par lettre ;
+#   - des textes ("captions") affichés l'un après l'autre en bas de l'écran (en entier, d'un coup) ;
 #   - une transition d'entrée : "crossfade" (fondu enchaîné) ou "black" (passage par le noir) ;
 #   - des particules ("particles") : "petals" (pétales de lys), "embers" (braises),
 #     "dust" (poussière dorée), "rain" (pluie). On peut en mettre plusieurs : ["dust", "petals"].
 # À la fin : le titre du jeu (carton "game_title" de dialogues/titles.json), puis l'écran de choix.
-# Espace / Entrée : afficher tout le texte, puis passer à la suite.  Échap : passer la cinématique.
+# Espace / Entrée : passer au texte suivant.  Échap : passer la cinématique.
 # Sans appui, la suite arrive toute seule, après un temps qui dépend de la longueur du texte
 # ("reading_letters_per_second" et "auto_advance_seconds" dans intro.json).
 extends Control
@@ -16,8 +16,10 @@ extends Control
 const INTRO_FILE := "res://dialogues/intro.json"
 # Scène lancée à la fin de la cinématique.
 const NEXT_SCENE := "res://scenes/ui/twin_choice.tscn"
-# Vitesse d'écriture des textes, en lettres par seconde.
-const LETTERS_PER_SECOND := 30.0
+# Les textes s'écrivaient lettre par lettre, à 30 lettres par seconde, et la musique est calée sur cette
+# durée totale. Ils s'affichent maintenant d'un coup : on garde ce temps en plus, pour que la cinématique
+# dure toujours aussi longtemps (sinon elle finit environ 30 secondes avant la musique).
+const KEPT_WRITING_LETTERS_PER_SECOND := 30.0
 # Durée du fondu enchaîné entre deux tableaux, en secondes.
 const CROSSFADE_SECONDS := 1.0
 # Durée minimale d'un tableau (pour le glissement des calques), en secondes.
@@ -49,8 +51,6 @@ var music_volume_db: float = 0.0
 var tableau_index: int = -1
 var caption_index: int = 0
 var captions: Array = []
-# Nombre de lettres affichées (avec une virgule pour avancer en douceur).
-var shown_letters: float = 0.0
 # Temps passé depuis que le texte en cours est complet.
 var hold_time: float = 0.0
 # Vrai pendant un passage par le noir : on ignore les touches.
@@ -109,12 +109,7 @@ func _load() -> void:
 func _process(delta: float) -> void:
 	if is_busy or tableau_index < 0:
 		return
-	if not _is_caption_complete():
-		shown_letters += LETTERS_PER_SECOND * delta
-		text_label.visible_characters = int(shown_letters)
-		next_arrow.visible = false
-		return
-	# Texte complet : la petite flèche clignote ("Espace pour continuer"), visible une demi-seconde sur deux.
+	# La petite flèche clignote ("Espace pour continuer"), visible une demi-seconde sur deux.
 	next_arrow.visible = fmod(Time.get_ticks_msec() / 500.0, 2.0) < 1.0
 	# On attend un peu, puis on continue tout seul.
 	hold_time += delta
@@ -122,12 +117,14 @@ func _process(delta: float) -> void:
 		_next()
 
 
-# Temps d'affichage d'un texte complet avant de passer à la suite (voir reading_letters_per_second).
+# Temps d'affichage d'un texte avant de passer à la suite (voir reading_letters_per_second
+# et KEPT_WRITING_LETTERS_PER_SECOND).
 # Un tableau peut allonger ou raccourcir ce temps avec "hold_adjust_seconds" (ex. -1.0 = une seconde de moins).
 func _hold_seconds(text: String) -> float:
 	var seconds := auto_advance_seconds
 	if reading_letters_per_second > 0.0:
 		seconds = max(auto_advance_seconds, text.length() / reading_letters_per_second)
+	seconds += text.length() / KEPT_WRITING_LETTERS_PER_SECOND
 	if tableau_index >= 0:
 		seconds += float(tableaux[tableau_index].get("hold_adjust_seconds", 0.0))
 	return max(seconds, 1.0)
@@ -138,11 +135,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
-		if not _is_caption_complete():
-			text_label.visible_characters = -1   # -1 = tout le texte
-			shown_letters = text_label.text.length()
-		else:
-			_next()
+		_next()
 	elif event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		finish()
@@ -325,21 +318,15 @@ func _show_caption(index: int) -> void:
 	caption_index = index
 	text_label.text = captions[index]
 	text_box.visible = captions[index] != ""
-	shown_letters = 0.0
-	text_label.visible_characters = 0
 	hold_time = 0.0
 
 
-# Durée estimée d'un tableau : le temps d'écrire et de lire chaque texte.
+# Durée estimée d'un tableau : le temps de lire chaque texte.
 func _estimate_seconds(texts: Array) -> float:
 	var total := 0.0
 	for text in texts:
-		total += String(text).length() / LETTERS_PER_SECOND + max(_hold_seconds(String(text)), 1.5)
+		total += max(_hold_seconds(String(text)), 1.5)
 	return max(total, MIN_TABLEAU_SECONDS)
-
-
-func _is_caption_complete() -> bool:
-	return text_label.visible_characters == -1 or text_label.visible_characters >= text_label.text.length()
 
 
 func _to_vector(values: Array) -> Vector2:
