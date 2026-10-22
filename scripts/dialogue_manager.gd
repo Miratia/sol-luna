@@ -79,6 +79,11 @@ func pick_variant(data: Dictionary) -> Dictionary:
 #   "quest": "<id>" avec "state": "not_started" / "active" / "done"
 #                    et/ou "count_at_least": <nombre>
 #   "flag": "<nom>"  avec "value": <valeur> (true par défaut)
+# Vrai si toutes les conditions sont remplies (aussi utilisé par les flèches de guidage, quest_guide.gd).
+func conditions_met(conditions: Dictionary) -> bool:
+	return _conditions_met(conditions)
+
+
 func _conditions_met(conditions: Dictionary) -> bool:
 	if conditions.has("quest"):
 		var quest_id: String = conditions["quest"]

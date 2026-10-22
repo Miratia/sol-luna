@@ -56,6 +56,20 @@
 	  "location": "Deervalor Castle - Courtyard",
 	  "description": "Quest description.",
 	  "objective": "Help the villagers prepare the festival",
+	  "guide": [
+		{"if": {"quest": "ch1_help_villagers", "count_at_least": 3}, "map": "courtyard", "target": "Villager", "height": 50},
+		{"if": [{"flag": "baker_asked", "value": false}, {"flag": "ch1_helped_baker", "value": false}], "map": "courtyard", "target": "Baker", "height": 50},
+		{"if": [{"flag": "has_bread_basket", "value": false}, {"flag": "ch1_helped_baker", "value": false}], "map": "castle_wing", "target": "SearchSpots/KitchenBread", "height": 22},
+		{"if": [{"flag": "ch1_helped_baker", "value": false}], "map": "courtyard", "target": "SearchSpots/CourtyardBreadTable", "height": 22},
+		{"if": [{"flag": "florist_asked", "value": false}, {"flag": "ch1_helped_florist", "value": false}], "map": "courtyard", "target": "Florist", "height": 50},
+		{"if": [{"flag": "has_ladder", "value": false}, {"flag": "ch1_helped_florist", "value": false}], "map": "fresco_hall", "target": "SearchSpots/StoreroomLadder", "height": 22},
+		{"if": [{"flag": "has_ribbon", "value": false}, {"flag": "ch1_helped_florist", "value": false}], "map": "fresco_hall", "target": "SearchSpots/WorkshopRibbon", "height": 22},
+		{"if": [{"flag": "ch1_helped_florist", "value": false}], "map": "courtyard", "target": "SearchSpots/CourtyardArch", "height": 40},
+		{"if": [{"flag": "boy_asked", "value": false}, {"flag": "ch1_helped_boy", "value": false}], "map": "courtyard", "target": "Little_boy", "height": 50},
+		{"if": [{"flag": "boy_clue", "value": false}, {"flag": "ch1_helped_boy", "value": false}], "map": "courtyard", "target": "SearchSpots/CourtyardWell", "height": 22},
+		{"if": [{"flag": "has_wooden_sword", "value": false}, {"flag": "ch1_helped_boy", "value": false}], "map": "fresco_hall", "target": "SearchSpots/TrainingSword", "height": 22},
+		{"if": [{"flag": "ch1_helped_boy", "value": false}], "map": "courtyard", "target": "Little_boy", "height": 50}
+	  ],
 	  "goal": 3,
 	  "auto_complete": false,
 	  "objective_done": "Go back to the villager",
@@ -78,6 +92,12 @@
 	  "location": "Deervalor Castle - Archives",
 	  "description": "Quest description.",
 	  "objective": "Search the older shelves in the archives",
+	  "guide": [
+		{"if": {"quest": "ch1_archivist_books", "count_at_least": 3}, "map": "castle_wing", "target": "Archivist", "height": 50},
+		{"if": [{"flag": "searched_archives_1", "value": false}], "map": "castle_wing", "target": "SearchSpots/Archives1", "height": 22},
+		{"if": [{"flag": "searched_archives_2", "value": false}], "map": "castle_wing", "target": "SearchSpots/Archives2", "height": 22},
+		{"if": [{"flag": "searched_archives_3", "value": false}], "map": "castle_wing", "target": "SearchSpots/Archives3", "height": 22}
+	  ],
 	  "goal": 3,
 	  "auto_complete": false,
 	  "objective_done": "Bring the books back to the archivist",
@@ -91,6 +111,7 @@
 	  "location": "Deervalor Castle - Throne room",
 	  "description": "Quest description.",
 	  "objective": "Answer the king's summons in the throne room",
+	  "guide": {"map": "throne_room", "target": "Throne1", "height": 40},
 	  "required_valor": 30,
 	  "valor": 20,
 	  "next": "ch1_forge"
@@ -101,6 +122,7 @@
 	  "location": "Deervalor - Forge",
 	  "description": "Quest description.",
 	  "objective": "Collect your swords at the forge",
+	  "guide": {"map": "village", "target": "Blacksmith", "height": 50},
 	  "valor": 10,
 	  "next": "ch1_cook_request"
 	},
@@ -110,6 +132,7 @@
 	  "location": "Deervalor Castle - Kitchen",
 	  "description": "[PLACEHOLDER] Quest description.",
 	  "objective": "[PLACEHOLDER] Go and see the cook in the kitchen",
+	  "guide": {"map": "castle_wing", "target": "Cook", "height": 50},
 	  "valor": 15,
 	  "next": "ch5_cyrthantus"
 	},
@@ -138,6 +161,7 @@
 	  "location": "Windleaf",
 	  "description": "Quest description.",
 	  "objective": "Beat the Windleaf champion at archery",
+	  "guide": {"map": "windleaf_archery", "target": "Champion", "height": 50},
 	  "next": ""
 	}
   }

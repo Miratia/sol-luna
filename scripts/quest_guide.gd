@@ -1,8 +1,12 @@
 # Flèches de guidage, en style moderne : elles montrent au joueur où aller pour une quête en cours
 # qui a un champ "guide" dans quests.json ({"map": ..., "target": ..., "height": ...}).
+# Le guide peut aussi être une liste d'étapes : la première dont les conditions "if" sont remplies est
+# utilisée (mêmes conditions que les dialogues ; plusieurs conditions : une liste, toutes doivent être vraies).
+# La cible peut être un nœud rangé dans un autre (ex. "SearchSpots/KitchenBread").
 #   - Cible visible à l'écran : une flèche dorée flotte au-dessus d'elle en rebondissant doucement.
 #   - Cible hors de l'écran : la flèche se colle au bord de l'écran et pointe dans sa direction.
-#   - Cible sur une autre carte : la flèche montre la porte qui mène directement à cette carte (s'il y en a une).
+#   - Cible sur une autre carte : la flèche montre la porte du chemin le plus court vers cette carte
+#     (en passant par d'autres cartes s'il le faut).
 # Les flèches se cachent pendant les dialogues, les scènes scriptées et quand le jeu est en pause
 # (panneau des quêtes, carte ouverte...). Ce nœud est ajouté au-dessus du jeu par progress.gd.
 extends Control
@@ -24,6 +28,8 @@ var arrow_position := Vector2.ZERO
 var arrow_direction := Vector2.DOWN
 # Vrai quand la flèche est au bord de l'écran (cible hors de l'écran).
 var on_edge: bool = false
+# Portes de chaque carte : nom de la carte -> cartes où mènent ses portes (lu une fois dans les fichiers .tscn).
+var map_links := {}
 
 
 func _ready() -> void:
@@ -49,18 +55,70 @@ func _find_target() -> Node2D:
 		return null
 	var map_name := scene.scene_file_path.get_file().get_basename()
 	for quest_id in Progress.get_active_quests():
-		var guide: Dictionary = Progress.quest_definitions[quest_id].get("guide", {})
+		var guide := _current_step(Progress.quest_definitions[quest_id].get("guide", {}))
 		if guide.get("map", "") == map_name:
 			var target := scene.get_node_or_null(String(guide.get("target", ""))) as Node2D
 			if target != null:
 				target.set_meta("guide_height", float(guide.get("height", 0)))
 				return target
 		elif guide.has("map"):
-			var door := _door_to(scene, String(guide["map"]))
+			var next_map := _next_map_toward(map_name, String(guide["map"]))
+			var door := _door_to(scene, next_map) if next_map != "" else null
 			if door != null:
 				door.set_meta("guide_height", 0.0)
 				return door
 	return null
+
+
+# Le guide d'une quête : tel quel, ou, pour une liste d'étapes, la première dont les conditions sont remplies.
+func _current_step(guide) -> Dictionary:
+	if guide is Dictionary:
+		return guide
+	for step in guide:
+		var conditions = step.get("if", {})
+		var all_met := true
+		for condition in (conditions if conditions is Array else [conditions]):
+			if not Dialogue.conditions_met(condition):
+				all_met = false
+				break
+		if all_met:
+			return step
+	return {}
+
+
+# La carte voisine par laquelle passer pour aller de "from_map" à "to_map" (chemin le plus court
+# en nombre de portes), ou "" s'il n'y a pas de chemin.
+func _next_map_toward(from_map: String, to_map: String) -> String:
+	# Recherche « en largeur » : on explore les cartes voisines, puis leurs voisines, etc.,
+	# en retenant pour chaque carte la première carte voisine de départ qui y mène.
+	var first_step := {}
+	var queue: Array = []
+	for neighbor in _links_of(from_map):
+		if not first_step.has(neighbor):
+			first_step[neighbor] = neighbor
+			queue.append(neighbor)
+	while not queue.is_empty():
+		var current: String = queue.pop_front()
+		if current == to_map:
+			return first_step[current]
+		for neighbor in _links_of(current):
+			if neighbor != from_map and not first_step.has(neighbor):
+				first_step[neighbor] = first_step[current]
+				queue.append(neighbor)
+	return ""
+
+
+# Les cartes où mènent les portes d'une carte (lues dans son fichier .tscn : lignes target_map).
+func _links_of(map_name: String) -> Array:
+	if not map_links.has(map_name):
+		var links: Array = []
+		var file := FileAccess.open("res://scenes/maps/%s.tscn" % map_name, FileAccess.READ)
+		if file != null:
+			for line in file.get_as_text().split("\n"):
+				if line.begins_with("target_map = "):
+					links.append(line.get_slice("\"", 1).get_file().get_basename())
+		map_links[map_name] = links
+	return map_links[map_name]
 
 
 # La porte de la carte "scene" qui mène à la carte "map_name" (rangées dans le nœud Doors), sinon null.
