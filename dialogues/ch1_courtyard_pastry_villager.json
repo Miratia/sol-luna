@@ -11,7 +11,7 @@
       "lines": [
         {
           "speaker": "Villager",
-          "text": "[PLACEHOLDER] I put the pastry back, I promise.",
+          "text": "I put the pastry back, I promise. I won't touch the festival treats again.",
           "crown": null
         }
       ]
@@ -46,7 +46,7 @@
       "lines": [
         {
           "speaker": "Villager",
-          "text": "[PLACEHOLDER] Busy day, isn't it?",
+          "text": "Busy day, isn't it? Everyone in Deervalor is getting ready for the festival.",
           "crown": null
         }
       ]

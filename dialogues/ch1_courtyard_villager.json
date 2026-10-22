@@ -10,7 +10,7 @@
       "lines": [
         {
           "speaker": "Villager",
-          "text": "[PLACEHOLDER] Thank you again for your help, Your Highnesses!",
+          "text": "Thank you again, Your Highnesses! Everything will be ready in time for the festival.",
           "crown": null
         }
       ]
@@ -75,7 +75,7 @@
       "lines": [
         {
           "speaker": "Villager",
-          "text": "[PLACEHOLDER] Some of the villagers still need a hand. Look around the courtyard!",
+          "text": "The baker, the florist and the little boy still need a hand. They're all here in the courtyard!",
           "crown": null
         }
       ]

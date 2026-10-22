@@ -1,6 +1,6 @@
 {
   "id": "ch6_windleaf_villager",
-  "_note": "Le villageois du terrain d'archerie, quand on lui reparle après la scène 1 (texte provisoire).",
+  "_note": "Le villageois du terrain d'archerie, quand on lui reparle après la scène 1. Répliques écrites par Claude à la demande de l'équipe (22 octobre 2026), à relire : voir docs/dialogues_corrige_claude.docx.",
   "mode": "conversation",
   "variants": [
     {
@@ -11,7 +11,7 @@
       "lines": [
         {
           "speaker": "Villager",
-          "text": "[PLACEHOLDER] What a tournament!",
+          "text": "What a tournament! Windleaf will be talking about it for a long time.",
           "crown": null
         }
       ]
@@ -24,7 +24,7 @@
       "lines": [
         {
           "speaker": "Villager",
-          "text": "[PLACEHOLDER] The champion is waiting by the targets.",
+          "text": "The champion is waiting for you by the targets.",
           "crown": null
         }
       ]
@@ -33,7 +33,7 @@
       "lines": [
         {
           "speaker": "Villager",
-          "text": "[PLACEHOLDER] Welcome to Windleaf.",
+          "text": "Welcome to Windleaf, travellers.",
           "crown": null
         }
       ]
