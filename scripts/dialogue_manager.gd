@@ -39,7 +39,14 @@ func get_character_name(character_id: String) -> String:
 
 # Renvoie le portrait (une image) du personnage dont le nom affiché est "speaker" (ex. "Archivist"),
 # ou null s'il n'a pas de portrait dans characters.json.
-func get_portrait(speaker: String) -> Texture2D:
+# Deux personnages peuvent avoir le même nom (ex. "Villager" à Deervalor et à Windleaf) : un dialogue
+# précise alors lequel avec "portraits" : {"Villager": "windleaf_villager"} (nom affiché -> identifiant).
+func get_portrait(speaker: String, dialogue_id: String = "") -> Texture2D:
+	if dialogue_id != "":
+		var chosen_id: String = load_dialogue(dialogue_id).get("portraits", {}).get(speaker, "")
+		var portrait_path: String = characters.get(chosen_id, {}).get("portrait", "")
+		if portrait_path != "":
+			return load(portrait_path)
 	for character_id in characters:
 		var character: Dictionary = characters[character_id]
 		if character.get("name", "") == speaker and character.get("portrait", "") != "":

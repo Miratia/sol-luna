@@ -52,7 +52,7 @@ func _show_line(index: int) -> void:
 	var speaker: String = lines[index].get("speaker", "")
 	name_label.text = speaker
 	name_row.visible = speaker != ""
-	_show_portrait(Dialogue.get_portrait(speaker))
+	_show_portrait(Dialogue.get_portrait(speaker, dialogue_id))
 	text_label.text = lines[index].get("text", "")
 	# visible_characters = nombre de lettres visibles : on commence à 0 et on augmente petit à petit.
 	shown_letters = 0.0

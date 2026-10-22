@@ -1,6 +1,7 @@
 {
   "id": "ch6_tournament_intro",
   "_note": "Chapitre 6, scène 1 (texte de l'équipe, docs/dialogues_corrige_claude.docx) : en arrivant sur le terrain d'archerie de Windleaf. Joué par scripts/cutscenes/ch6_tournament_intro.gd ; à la fin, la quête du tournoi commence.",
+  "portraits": {"Villager": "windleaf_villager"},
   "mode": "conversation",
   "lines": [
     {
