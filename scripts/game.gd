@@ -107,6 +107,9 @@ func change_map(map_path: String, spawn_name: String) -> void:
 # Fait passer l'opacité du rectangle noir à la valeur demandée (0 = transparent, 1 = noir).
 # Utilisable ailleurs, par exemple dans la cinématique : await Game.fade_to(1.0)
 func fade_to(alpha: float) -> void:
+	# Toujours en noir : la cinématique commence par un fondu blanc, et si on la passe (Échap)
+	# avant la fin de ce fondu, le rectangle serait resté blanc pour tous les changements de carte.
+	fade_rect.color = Color(0, 0, 0, fade_rect.color.a)
 	var tween := create_tween()
 	tween.tween_property(fade_rect, "color:a", alpha, FADE_DURATION)
 	await tween.finished
