@@ -43,7 +43,9 @@ func _physics_process(_delta: float) -> void:
 	var target := _point_behind_player()
 	var motion := target - position
 	if motion.length() < 0.01:
-		# Le joueur ne bouge pas : le compagnon attend, tourné dans sa dernière direction.
+		# Le joueur ne bouge pas : le compagnon attend, et se tourne comme lui (les jumeaux tournent
+		# ensemble, par exemple vers un PNJ à qui le joueur parle, ou quand le joueur se tourne sur place).
+		facing = player.facing
 		sprite.play("idle_" + facing)
 		return
 	position = target
