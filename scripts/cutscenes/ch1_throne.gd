@@ -10,14 +10,15 @@ extends Node
 const DONE_FLAG := "ch1_throne_scene_done"
 
 # Positions dans la salle du trône (en pixels). Le roi se tient devant le trône (case 14, 4).
-const SAGE_1_POSITION := Vector2(205, 116)      # devant le roi, à gauche
-const SAGE_2_POSITION := Vector2(259, 116)      # devant le roi, à droite
-const CAPTAIN_POSITION := Vector2(232, 138)     # le chef du Raid, derrière les sages
-const CAMERA_DURING_OMEN := Vector2(232, 104)   # le joueur, invisible, sert de caméra
+# Les premiers lampadaires sont plus bas et plus écartés : de la place pour tout le monde devant le roi.
+const SAGE_1_POSITION := Vector2(196, 128)      # devant le roi, à gauche
+const SAGE_2_POSITION := Vector2(268, 128)      # devant le roi, à droite
+const CAPTAIN_POSITION := Vector2(232, 150)     # le chef du Raid, derrière les sages
+const CAMERA_DURING_OMEN := Vector2(232, 124)   # le joueur, invisible, sert de caméra
 const PLAYER_START := Vector2(224, 284)         # les jumeaux entrent par le bas de la salle
 const COMPANION_START := Vector2(240, 284)
-const PLAYER_AT_KING := Vector2(224, 124)       # côte à côte devant le roi
-const COMPANION_AT_KING := Vector2(240, 124)
+const PLAYER_AT_KING := Vector2(222, 132)       # côte à côte devant le roi
+const COMPANION_AT_KING := Vector2(242, 132)
 
 
 # La carte demande si la scène doit être jouée (voir map.gd).

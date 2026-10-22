@@ -52,16 +52,16 @@ position = Vector2(264, 48)
 position = Vector2(312, 48)
 
 [node name="LampPost1" parent="." instance=ExtResource("prop_lamp_post")]
-position = Vector2(168, 128)
+position = Vector2(152, 160)
 
 [node name="LampPost2" parent="." instance=ExtResource("prop_lamp_post")]
-position = Vector2(296, 128)
+position = Vector2(312, 160)
 
 [node name="LampPost3" parent="." instance=ExtResource("prop_lamp_post")]
-position = Vector2(168, 192)
+position = Vector2(152, 224)
 
 [node name="LampPost4" parent="." instance=ExtResource("prop_lamp_post")]
-position = Vector2(296, 192)
+position = Vector2(312, 224)
 
 [node name="SpawnPoints" type="Node2D" parent="."]
 
