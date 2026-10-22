@@ -3,19 +3,19 @@
   "texts": {
     "title": "The Royal Leap",
     "you_are_here": "You are here",
-    "locked_region": "[PLACEHOLDER] Locked",
-    "undiscovered": "[PLACEHOLDER] Not discovered yet",
+    "locked_region": "Locked",
+    "undiscovered": "Not discovered yet",
     "unknown_name": "???",
     "valor_needed": "Valor needed",
     "your_valor": "Your Valor",
-    "not_enough": "[PLACEHOLDER] You need {0} Valor to leap here.",
-    "confirm": "[PLACEHOLDER] Leap to {0}?",
+    "not_enough": "You need {0} Valor to leap here.",
+    "confirm": "Leap to {0}?",
     "yes": "Yes",
     "no": "No",
     "keys_select": "Select",
     "keys_leap": "Leap",
     "keys_close": "Close",
-    "unavailable": "[PLACEHOLDER] You cannot use the Royal Leap right now."
+    "unavailable": "The Royal Leap cannot be used right now."
   },
   "blocked_during_quests": [
     "ch1_kingdom_map"
@@ -197,23 +197,23 @@
   "tutorial_steps": [
     {
       "target": "icon",
-      "title": "[PLACEHOLDER] The Royal Leap",
-      "text": "[PLACEHOLDER] This compass opens the Royal Leap. You can also press {letter:royal_leap}."
+      "title": "The Royal Leap",
+      "text": "This compass opens the Royal Leap, to travel across the kingdom in an instant. You can also press {letter:royal_leap}."
     },
     {
       "target": "map",
-      "title": "[PLACEHOLDER] The world map",
-      "text": "[PLACEHOLDER] Choose a place you have already visited to travel there at once."
+      "title": "The world map",
+      "text": "The places you have already visited are marked on the map. Choose one to travel there at once."
     },
     {
       "target": "info",
-      "title": "[PLACEHOLDER] Valor",
-      "text": "[PLACEHOLDER] Each place needs some Valor. Your Valor is not spent."
+      "title": "Valor",
+      "text": "Some places need enough Valor before you can leap there. Leaping never spends your Valor."
     },
     {
       "target": "footer",
-      "title": "[PLACEHOLDER] Controls",
-      "text": "[PLACEHOLDER] Choose a place, press {letter:interact} to leap, {letter:royal_leap} to close."
+      "title": "Controls",
+      "text": "Choose a place, press {letter:interact} to leap, and {letter:royal_leap} to close the map."
     }
   ]
 }
