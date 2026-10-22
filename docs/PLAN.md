@@ -524,3 +524,4 @@ Dernière mise à jour : 13 octobre 2026.
 
 ### 22 octobre 2026 : retours des collègues
 - Terrain d'archerie de Windleaf : les deux petits buissons posés sur le chemin du bas sont retirés ; les deux spectateurs du bas, cachés sous les grands arbres, sont avancés vers le centre.
+- Table de la fête (cour) : on pose le pain depuis tous les côtés libres de la table (zone plus grande : `zone=4x4` dans une ligne `;search=`).

@@ -70,6 +70,7 @@
 #        endroit à fouiller (scenes/props/search_spot.tscn) : colonne, ligne, identifiant unique, dialogue joué,
 #        quête qui doit être en cours, drapeau qui doit être vrai (facultatif ; plusieurs : séparés par "+"),
 #        puis prompt=take (facultatif) : mot affiché à côté (search par défaut, take, place, hang ; voir quests.json)
+#        et zone=4x3 (facultatif) : zone plus grande, en cases, centrée sur la case (ex. tout autour d'une table)
 #   ;particles=leaves               particules d'ambiance sur toute la carte : leaves (feuilles qui tombent)
 #                                   ou motes (poussière qui flotte) ; voir scripts/ambient_particles.gd
 #   ;object=13,6,bread_basket,lift=10,hide_if=has_bread_basket
@@ -553,6 +554,9 @@ def build(layout_path, out_path):
             ]
             if "prompt" in spot_options:
                 lines.append(f'prompt = "{spot_options["prompt"]}"')
+            if "zone" in spot_options:
+                zw, zh = (int(v) for v in spot_options["zone"].split("x"))
+                lines.append(f"zone_size = Vector2({zw * TILE}, {zh * TILE})")
     # PNJ : des instances de scenes/characters/npc.tscn, enfants directs de la carte (tri en profondeur).
     for values in settings["npc"]:
         npc_name, nx, ny, frames, dialogue_id, mode, facing, height = values[:8]

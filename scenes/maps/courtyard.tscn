@@ -865,12 +865,13 @@ required_flag = "florist_asked+has_ladder+has_ribbon"
 prompt = "hang"
 
 [node name="CourtyardBreadTable" parent="SearchSpots" instance=ExtResource("8_search_spot")]
-position = Vector2(40, 248)
+position = Vector2(40, 232)
 spot_id = "courtyard_bread_table"
 dialogue_id = "ch1_courtyard_bread"
 quest_id = "ch1_help_villagers"
 required_flag = "has_bread_basket"
 prompt = "place"
+zone_size = Vector2(64, 64)
 
 [node name="CourtyardWell" parent="SearchSpots" instance=ExtResource("8_search_spot")]
 position = Vector2(488, 424)

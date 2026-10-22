@@ -17,6 +17,9 @@ extends Area2D
 # Mot affiché à côté de l'endroit (texte "prompt_<mot>" dans quests.json, partie "ui") :
 # "search" (fouiller), "take" (prendre), "place" (poser), "hang" (accrocher)...
 @export var prompt: String = "search"
+# Taille de la zone (en pixels) où le joueur doit se tenir. (0, 0) = la taille de la scène (une case).
+# Plus grande, par exemple autour d'une table : on peut alors y aller par plusieurs côtés.
+@export var zone_size := Vector2.ZERO
 
 # Le joueur, quand il est dans la zone (sinon null).
 var player_nearby: Node2D = null
@@ -25,6 +28,10 @@ var player_nearby: Node2D = null
 
 
 func _ready() -> void:
+	if zone_size != Vector2.ZERO:
+		var zone := RectangleShape2D.new()
+		zone.size = zone_size
+		$CollisionShape2D.shape = zone
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	# Quand on peut fouiller, le mot « › Search » s'affiche à côté (voir scripts/interact_prompt.gd).
