@@ -4,6 +4,7 @@
 #   - dessous, la boussole du Royal Leap (scenes/ui/royal_leap.tscn), comme la touche M. Elle est là dès le
 #     début, mais terne et sans effet tant que le tutoriel du départ ne l'a pas débloquée (drapeau
 #     "royal_leap_unlocked") ;
+#   - encore dessous, le bouton d'aide « ? » (scenes/ui/help_panel.tscn), comme la touche H ;
 #   - le suivi de quête, façon Genshin Impact : quand une quête commence, avance ou se termine,
 #     une bande sombre glisse depuis la gauche avec l'écusson de la quête, son titre en doré et
 #     l'objectif en cours, puis repart après quelques secondes. Plusieurs changements à la suite
@@ -33,6 +34,8 @@ var showing: bool = false
 @onready var journal: Control = $Journal
 @onready var leap_frame: PanelContainer = $LeapFrame
 @onready var leap_button: TextureButton = $LeapFrame/LeapButton
+@onready var help_frame: PanelContainer = $HelpFrame
+@onready var help_button: TextureButton = $HelpFrame/HelpButton
 
 
 func _ready() -> void:
@@ -45,6 +48,7 @@ func _ready() -> void:
 	button.pressed.connect(_toggle)
 	leap_button.pressed.connect(func(): get_tree().call_group("royal_leap", "request_open"))
 	leap_frame.add_to_group("royal_leap_icon")
+	help_button.pressed.connect(func(): get_tree().call_group("help_panel", "toggle"))
 	# Le bouton et la touche doivent marcher même quand le jeu est en pause (panneau ouvert).
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	tracker.visible = false
@@ -57,6 +61,7 @@ func _process(_delta: float) -> void:
 	var on_map := scene != null and scene.is_in_group("map")
 	button_frame.visible = on_map
 	leap_frame.visible = on_map
+	help_frame.visible = on_map
 	# Boussole terne (et sans effet) tant que le Royal Leap n'est pas débloqué.
 	var unlocked: bool = Progress.get_flag("royal_leap_unlocked")
 	leap_frame.modulate = Color.WHITE if unlocked else Color(0.55, 0.55, 0.58, 0.85)

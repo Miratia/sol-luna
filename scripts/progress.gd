@@ -36,6 +36,7 @@ const EVENT_BANNER_SCENE := preload("res://scenes/ui/event_banner.tscn")
 const QUEST_GUIDE_SCRIPT := preload("res://scripts/quest_guide.gd")
 const INTERACT_PROMPT_SCRIPT := preload("res://scripts/interact_prompt.gd")
 const ROYAL_LEAP_SCENE := preload("res://scenes/ui/royal_leap.tscn")
+const HELP_PANEL_SCENE := preload("res://scenes/ui/help_panel.tscn")
 const DEBUG_MENU_SCRIPT := preload("res://scripts/debug_menu.gd")
 
 # Les trois états possibles d'une quête.
@@ -92,6 +93,8 @@ func _ready() -> void:
 	layer.add_child(INTERACT_PROMPT_SCRIPT.new())
 	# La carte du monde et le voyage rapide (touche M).
 	layer.add_child(ROYAL_LEAP_SCENE.instantiate())
+	# Le panneau d'aide : revoir les instructions du tutoriel (bouton « ? » ou touche H).
+	layer.add_child(HELP_PANEL_SCENE.instantiate())
 	# Menu de test « Aller à… » (F9), seulement quand on lance le jeu depuis Godot.
 	if OS.is_debug_build():
 		layer.add_child(DEBUG_MENU_SCRIPT.new())

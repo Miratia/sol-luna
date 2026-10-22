@@ -51,6 +51,7 @@ func _ready() -> void:
 	visible = false
 	heading.text = Progress.ui_texts.get("journal_heading", "")
 	Progress.quests_changed.connect(func(): if is_open: _refresh())
+	add_to_group("quest_journal")
 
 
 func toggle() -> void:

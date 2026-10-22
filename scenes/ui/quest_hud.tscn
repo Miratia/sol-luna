@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/quest_journal.tscn" id="4_journal"]
 [ext_resource type="FontFile" path="res://assets/ui/fonts/montserrat/Montserrat-SemiBold.ttf" id="5_semibold"]
 [ext_resource type="Texture2D" path="res://assets/ui/royal_leap_icon.png" id="6_leap_icon"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/help_icon.png" id="7_help_icon"]
 
 [sub_resource type="Gradient" id="Gradient_tracker"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -67,6 +68,22 @@ layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("6_leap_icon")
+
+[node name="HelpFrame" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 56.0
+offset_right = 26.0
+offset_bottom = 80.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_button")
+
+[node name="HelpButton" type="TextureButton" parent="HelpFrame"]
+texture_filter = 1
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_help_icon")
 
 [node name="Tracker" type="Control" parent="."]
 layout_mode = 0
