@@ -13,18 +13,18 @@ const DONE_FLAG := "ch1_departure_scene_done"
 const QUEST_ID := "ch1_departure"
 
 # Positions dans le hall (en pixels). Le tapis central est entre x = 288 et x = 352 (milieu : 320).
-const KING_POSITION := Vector2(320, 150)        # devant la fresque, au bout du tapis
-const CAPTAIN_POSITION := Vector2(360, 156)     # à droite du roi
-const SOLDIER_1_POSITION := Vector2(276, 172)   # de part et d'autre du tapis
-const SOLDIER_2_POSITION := Vector2(364, 180)
-const SOLDIER_3_POSITION := Vector2(272, 150)
-const PLAYER_SPOT := Vector2(308, 214)          # les jumeaux, face au roi
-const COMPANION_SPOT := Vector2(332, 214)
+const KING_POSITION := Vector2(320, 246)        # devant la fresque, au bout du tapis
+const CAPTAIN_POSITION := Vector2(360, 252)     # à droite du roi
+const SOLDIER_1_POSITION := Vector2(276, 268)   # de part et d'autre du tapis
+const SOLDIER_2_POSITION := Vector2(364, 276)
+const SOLDIER_3_POSITION := Vector2(272, 246)
+const PLAYER_SPOT := Vector2(308, 310)          # les jumeaux, face au roi
+const COMPANION_SPOT := Vector2(332, 310)
 # Formation du départ : deux hommes devant les jumeaux, deux derrière (sur le tapis).
-const FRONT_LEFT := Vector2(308, 244)
-const FRONT_RIGHT := Vector2(332, 244)
-const BACK_LEFT := Vector2(308, 188)
-const BACK_RIGHT := Vector2(332, 188)
+const FRONT_LEFT := Vector2(308, 340)
+const FRONT_RIGHT := Vector2(332, 340)
+const BACK_LEFT := Vector2(308, 284)
+const BACK_RIGHT := Vector2(332, 284)
 # Distance parcourue ensemble vers la porte du bas (on s'arrête avant : elle changerait de carte).
 const MARCH := Vector2(0, 118)
 # Carte où l'on arrive après le départ.
@@ -67,8 +67,8 @@ func play(map: Node2D) -> void:
 	# tapis), les deux autres soldats se placent derrière eux.
 	await Cutscene.wait(0.3)
 	await Cutscene.walk_together([
-		[captain, [Vector2(356, 228), FRONT_RIGHT]],
-		[soldier_1, [Vector2(284, 228), FRONT_LEFT]],
+		[captain, [Vector2(356, 324), FRONT_RIGHT]],
+		[soldier_1, [Vector2(284, 324), FRONT_LEFT]],
 		[soldier_2, [BACK_RIGHT]],
 		[soldier_3, [BACK_LEFT]],
 	])

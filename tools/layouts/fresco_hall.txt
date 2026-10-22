@@ -1,33 +1,39 @@
-;start=19,21
+;start=19,27
 ;cutscene=ch1_fresco
 ;cutscene=ch1_departure
 ;floor=tiles
 ;particles=motes
 ;ambient=#aaa09a
-;spawn=FromCourtyard,19,21,up
-;door=18,24,4,1,courtyard,FromHall
-;door=0,12,1,2,castle_wing,FromHall
-;spawn=FromWing,2,12,right
+;spawn=FromCourtyard,19,27,up
+;door=18,30,4,1,courtyard,FromHall
+;door=0,18,1,2,castle_wing,FromHall
+;spawn=FromWing,2,18,right
 ;door=18,2,4,1,throne_room,FromHall
 ;spawn=FromThroneRoom,19,4,down
 ;valor_gate=17,2,6,2,ch1_kings_summons
-;quest_gate=18,23,4,1,ch1_kingdom_map
-;quest_gate=1,12,1,2,ch1_kingdom_map
-;object=35,10,ladder,hide_if=has_ladder
-;search=35,11,storeroom_ladder,ch1_storeroom_ladder,ch1_help_villagers,florist_asked,prompt=take
-;object=6,17,fabric_rolls,solid=24x8
-;object=3,22,fabric_rolls,solid=24x8
-;object=4,20,ribbon,lift=19,hide_if=has_ribbon
-;search=4,21,workshop_ribbon,ch1_workshop_ribbon,ch1_help_villagers,florist_asked,prompt=take
-;object=33,21,training_dummy,solid=10x6
-;object=36,21,training_dummy,solid=10x6
-;object=37,18,wooden_sword,hide_if=has_wooden_sword
-;search=37,19,training_sword,ch1_training_sword,ch1_help_villagers,boy_clue,prompt=take
-         ######################
-         ######################
-##########..p...N..D...N...p..##########
-#.n..X..n#........RRRR........#.n.m..B.#
-#........#.....FFFFFFFFFF.....#........#
+;quest_gate=18,29,4,1,ch1_kingdom_map
+;quest_gate=1,18,1,2,ch1_kingdom_map
+;object=35,16,ladder,hide_if=has_ladder
+;search=35,17,storeroom_ladder,ch1_storeroom_ladder,ch1_help_villagers,florist_asked,prompt=take
+;object=6,23,fabric_rolls,solid=24x8
+;object=3,28,fabric_rolls,solid=24x8
+;object=4,26,ribbon,lift=19,hide_if=has_ribbon
+;search=4,27,workshop_ribbon,ch1_workshop_ribbon,ch1_help_villagers,florist_asked,prompt=take
+;object=33,27,training_dummy,solid=10x6
+;object=36,27,training_dummy,solid=10x6
+;object=37,24,wooden_sword,hide_if=has_wooden_sword
+;search=37,25,training_sword,ch1_training_sword,ch1_help_villagers,boy_clue,prompt=take
+   ##################################
+   ##################################
+   #.p...N....N....D.....N....N...p.#
+   #..............RRRR..............#
+   #..............RRRR..............#
+   #..............RRRR..............#
+   #...b.......L..RRRR..L.......b...#
+   #f.............RRRR.............f#
+##########........RRRR........##########
+#.n..X..n##SSS############SSS##.n.m..B.#
+#........##SSS#FFFFFFFFFF#SSS##........#
 #..W..W..##SSS#FFFFFFFFFF#SSS##........#
 #.s.ss.s.##SSS#FFFFHFFFFF#SSS##....T...#
 #..........SSS.RRRRJRRRRR.SSS..........#

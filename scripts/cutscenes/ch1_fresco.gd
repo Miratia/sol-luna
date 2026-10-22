@@ -8,13 +8,13 @@ extends Node
 const DONE_FLAG := "ch1_fresco_scene_done"
 
 # Positions dans le hall (en pixels). Le tapis central est entre x = 288 et x = 352 (milieu : 320).
-const PLAYER_START := Vector2(308, 348)          # à l'entrée, à gauche sur le tapis
-const COMPANION_START := Vector2(332, 348)       # à côté, à droite
-const PLAYER_AT_FRESCO := Vector2(308, 140)      # côte à côte sous la fresque
-const COMPANION_AT_FRESCO := Vector2(332, 140)
-const ARCHIVIST_START := Vector2(8, 204)         # dans la salle de gauche, à l'entrée de l'aile
-const ARCHIVIST_PATH := [Vector2(250, 204), Vector2(250, 140), Vector2(284, 140)]  # jusqu'aux jumeaux
-const ARCHIVIST_WAY_BACK := [Vector2(250, 140), Vector2(250, 204), Vector2(8, 204)]
+const PLAYER_START := Vector2(308, 444)          # à l'entrée, à gauche sur le tapis
+const COMPANION_START := Vector2(332, 444)       # à côté, à droite
+const PLAYER_AT_FRESCO := Vector2(308, 236)      # côte à côte sous la fresque
+const COMPANION_AT_FRESCO := Vector2(332, 236)
+const ARCHIVIST_START := Vector2(8, 300)         # dans la salle de gauche, à l'entrée de l'aile
+const ARCHIVIST_PATH := [Vector2(250, 300), Vector2(250, 236), Vector2(284, 236)]  # jusqu'aux jumeaux
+const ARCHIVIST_WAY_BACK := [Vector2(250, 236), Vector2(250, 300), Vector2(8, 300)]
 
 
 # La carte demande si la scène doit être jouée (voir map.gd).
