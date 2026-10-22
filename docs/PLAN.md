@@ -521,3 +521,6 @@ Dernière mise à jour : 13 octobre 2026.
 - Scène de la pâtisserie volée : les jumeaux ne marchent plus en diagonale (l'image tremblait), seulement à l'horizontale et à la verticale ; le compagnon suit derrière le joueur.
 - Objets posés sur un meuble (panier de la cuisine, pains sur la table de la fête, rubans de l'atelier) : placés sur la case du meuble, juste devant lui dans l'ordre d'affichage. Le joueur ne passe plus derrière le panier quand il est devant la table.
 - Mot affiché à côté d'un endroit à fouiller : réglable (`prompt=` dans une ligne `;search=`) : « Take » pour prendre (panier, échelle, rubans, épée), « Place » pour poser le pain, « Hang » pour accrocher les guirlandes ; « Search » reste pour fouiller (puits, archives). Textes dans `quests.json` (partie « ui »).
+
+### 22 octobre 2026 : retours des collègues
+- Terrain d'archerie de Windleaf : les deux petits buissons posés sur le chemin du bas sont retirés ; les deux spectateurs du bas, cachés sous les grands arbres, sont avancés vers le centre.

@@ -8,8 +8,8 @@
 ;npc=Windleaf_villager,6,10,windleaf_villager,ch6_windleaf_villager,conversation,down,42
 ;npc=Champion,16,8,champion,ch6_champion,conversation,down,42
 ;npc=Spectator_1,24,12,windleaf_villager,-,conversation,left,42
-;npc=Spectator_2,12,17,windleaf_villager,-,conversation,up,42
-;npc=Spectator_3,20,17,windleaf_villager,-,conversation,up,42
+;npc=Spectator_2,14,17,windleaf_villager,-,conversation,up,42
+;npc=Spectator_3,18,17,windleaf_villager,-,conversation,up,42
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 xggggggggggggggggggggggggggggggx
 xggggggggggggggggggggggggggggggx
@@ -28,7 +28,7 @@ xg[gg)g...g{ggggggggg}g...jgg'gx
 xgggjgg..bgggggggggggggb..gggggx
 xghggg0...ggggggggggggg...~gglgx
 xgggg8g...................g8gggx
-xg"gggg7.....j.....j.....7gggggx
+xg"gggg7.................7gggggx
 xggg+gggg'gr"gygg+gg"rg'gggg"ggx
 xglggghggglggghggglggghggglggghx
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx

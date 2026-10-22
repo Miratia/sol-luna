@@ -224,12 +224,6 @@ position = Vector2(40, 304)
 [node name="FlagGreen3" parent="." instance=ExtResource("prop_flag_green")]
 position = Vector2(120, 304)
 
-[node name="BushSmall3" parent="." instance=ExtResource("prop_bush_small")]
-position = Vector2(216, 304)
-
-[node name="BushSmall4" parent="." instance=ExtResource("prop_bush_small")]
-position = Vector2(312, 304)
-
 [node name="FlagGreen4" parent="." instance=ExtResource("prop_flag_green")]
 position = Vector2(408, 304)
 
@@ -327,7 +321,7 @@ head_height = 42
 interactive = false
 
 [node name="Spectator_2" parent="." instance=ExtResource("5_npc")]
-position = Vector2(200, 284)
+position = Vector2(232, 284)
 character_id = "spectator_2"
 sprite_frames = ExtResource("frames_windleaf_villager")
 facing = "up"
@@ -337,7 +331,7 @@ head_height = 42
 interactive = false
 
 [node name="Spectator_3" parent="." instance=ExtResource("5_npc")]
-position = Vector2(328, 284)
+position = Vector2(296, 284)
 character_id = "spectator_3"
 sprite_frames = ExtResource("frames_windleaf_villager")
 facing = "up"
