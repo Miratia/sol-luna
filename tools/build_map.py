@@ -80,13 +80,16 @@
 #        puis des réglages facultatifs : lift=<pixels au-dessus du sol, ex. sur une table>, solid=<largeur>x<hauteur>
 #        (collision à la base), show_if=<drapeaux qui doivent être vrais, séparés par "+">, hide_if=<drapeau qui le cache>
 #   ;floor=cobble                   "." en pavés clairs (pack CraftPix « Main Characters Home »)
-#   ;garden                         tout ce qui suit est une 2e grille, « jardin », de la même taille que le plan,
-#                                   posée par-dessus (voir GARDEN_PROPS plus bas) :
+#   ;garden                         tout ce qui suit est une 2e grille (« jardin », mais aussi du décor
+#                                   d'intérieur), de la même taille que le plan, posée par-dessus (voir GARDEN_PROPS) :
 #        h  haie taillée (bloque le joueur ; les haies voisines se raccordent, avec des bords feuillus)
 #        r  massif : rempli de buis et de fleurs (rouges, quelques roses), entouré d'une bordure en pierre ;
 #           le buis reste à l'intérieur de la bordure (bloque le joueur)
 #        o  petite topiaire (buis rond)   O  grande topiaire   a  pommier   P  pergola (provisoire, 3 cases de large)
 #        1  fleurs roses   2  fleurs jaunes   3  fleurs orange   4  fleurs rouges (on marche dessus)
+#        Cuisine (pack « Pixel Crawler ») : C grande cheminée à hotte (4 cases de large)   F four à pain (3 cases)
+#        S fourneau double   R grande cuisinière (3 cases)   E plan de travail avec évier (6 cases)
+#        V vaisselier (4 cases)   T table de travail (4 cases)   b petit tonneau
 #        .  rien (on garde ce qu'il y a dans le plan)
 # Il peut y avoir plusieurs lignes ;spawn, ;door, ;npc, ;cutscene, ;valor_gate, ;quest_gate, ;search, ;object et ;particles.
 import base64
@@ -130,6 +133,8 @@ FLOOR_VARIANT_SETS = {
 GARDEN_PROPS = {
     "o": "topiary", "O": "topiary_big", "a": "apple_tree", "P": "pergola",
     "1": "flowers_pink", "2": "flowers_yellow", "3": "flowers_orange", "4": "flowers_red",
+    "C": "kitchen_hood", "F": "brick_oven", "S": "stove_double", "R": "kitchen_range", "E": "kitchen_counter",
+    "V": "plate_cabinet", "T": "work_table", "b": "barrel_small",
 }
 # Haies : dessinées avec des tuiles de 8 px (scenes/maps/garden_tileset.tres, image du pack « Home »).
 # Chaque case de haie est pleine de feuillage, et déborde de 8 px sur les cases voisines (bords feuillus) :

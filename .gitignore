@@ -10,6 +10,10 @@ assets/tiles/
 # zone rocheuse, objets de donjon, maison du héros (haies et pavés de la cour). Chacun les télécharge de son côté (voir README).
 assets/craftpix/
 
+# Pack « Pixel Crawler » (Anokolisa) : usage permis, revente des images interdite. Chacun le télécharge
+# de son côté (voir README).
+assets/pixel_crawler/
+
 # Ninja Adventure (CC0, 89 Mo) : pack complet gardé hors de Git.
 # On copie dans le projet uniquement les fichiers utilisés (voir README).
 assets/ninja_adventure/

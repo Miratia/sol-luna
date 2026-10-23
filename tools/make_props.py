@@ -65,6 +65,8 @@ FOREST = CRAFTPIX / "craftpix-net-505052-free-forest-objects-top-down-pixel-art/
 DUNGEON = CRAFTPIX / "craftpix-net-218281-free-pixel-art-dungeon-objects-asset-pack/PNG"
 ROCKY = CRAFTPIX / "craftpix-net-639143-free-rocky-area-objects-pixel-art/PNG/Objects_separately"
 HOME = CRAFTPIX / "craftpix-net-654184-main-characters-home-free-top-down-pixel-art-asset/Tiled_files/exterior.png"
+# Pack « Pixel Crawler » (Anokolisa) : même usage, rangé tel quel dans assets/pixel_crawler/ (hors de Git).
+PIXEL_CRAWLER_INTERIOR = Path("assets/pixel_crawler/Environment/Structures/Buildings/Interior/Interior_Props_01.png")
 CRAFTPIX_PROPS = {
     # Windleaf : arbres de la forêt elfique
     "mega_tree": (FOREST / "Mega_tree1.png", None, (60, 18)),
@@ -104,6 +106,15 @@ CRAFTPIX_PROPS = {
     "flowers_yellow": (HOME, (98, 866, 109, 878), None),
     "flowers_orange": (HOME, (130, 867, 143, 878), None),
     "flowers_red": (HOME, (164, 867, 173, 876), None),
+    # Cuisine du château (pack « Pixel Crawler »)
+    "kitchen_hood": (PIXEL_CRAWLER_INTERIOR, (320, 48, 384, 144), (60, 12)),
+    "brick_oven": (PIXEL_CRAWLER_INTERIOR, (384, 48, 432, 144), (44, 12)),
+    "stove_double": (PIXEL_CRAWLER_INTERIOR, (144, 0, 176, 48), (30, 10)),
+    "kitchen_range": (PIXEL_CRAWLER_INTERIOR, (176, 0, 224, 64), (46, 12)),
+    "kitchen_counter": (PIXEL_CRAWLER_INTERIOR, (112, 222, 210, 256), (94, 12)),
+    "plate_cabinet": (PIXEL_CRAWLER_INTERIOR, (176, 147, 237, 176), (58, 10)),
+    "work_table": (PIXEL_CRAWLER_INTERIOR, (0, 0, 62, 26), (58, 10)),
+    "barrel_small": (PIXEL_CRAWLER_INTERIOR, (224, 121, 240, 146), (14, 8)),
 }
 
 # Objets dessinés par nos soins (tools/make_placeholders.py).
