@@ -90,6 +90,8 @@
 #        Cuisine (pack « Pixel Crawler ») : C grande cheminée à hotte (4 cases de large)   F four à pain (3 cases)
 #        S fourneau double   R grande cuisinière (3 cases)   E plan de travail avec évier (6 cases)
 #        V vaisselier (4 cases)   T table de travail (4 cases)   b petit tonneau
+#        Forge (pack « Pixel Crawler ») : k four de forge animé, avec son soufflet à droite (5 cases)
+#        A enclume, établi et baquet (4 cases)   w établi garni d'outils (4 cases)
 #        .  rien (on garde ce qu'il y a dans le plan)
 # Il peut y avoir plusieurs lignes ;spawn, ;door, ;npc, ;cutscene, ;valor_gate, ;quest_gate, ;search, ;object et ;particles.
 import base64
@@ -135,6 +137,7 @@ GARDEN_PROPS = {
     "1": "flowers_pink", "2": "flowers_yellow", "3": "flowers_orange", "4": "flowers_red",
     "C": "kitchen_hood", "F": "brick_oven", "S": "stove_double", "R": "kitchen_range", "E": "kitchen_counter",
     "V": "plate_cabinet", "T": "work_table", "b": "barrel_small",
+    "k": "forge_furnace", "A": "anvil_station", "w": "forge_workbench",
 }
 # Haies : dessinées avec des tuiles de 8 px (scenes/maps/garden_tileset.tres, image du pack « Home »).
 # Chaque case de haie est pleine de feuillage, et déborde de 8 px sur les cases voisines (bords feuillus) :

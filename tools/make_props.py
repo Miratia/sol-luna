@@ -67,6 +67,7 @@ ROCKY = CRAFTPIX / "craftpix-net-639143-free-rocky-area-objects-pixel-art/PNG/Ob
 HOME = CRAFTPIX / "craftpix-net-654184-main-characters-home-free-top-down-pixel-art-asset/Tiled_files/exterior.png"
 # Pack « Pixel Crawler » (Anokolisa) : même usage, rangé tel quel dans assets/pixel_crawler/ (hors de Git).
 PIXEL_CRAWLER_INTERIOR = Path("assets/pixel_crawler/Environment/Structures/Buildings/Interior/Interior_Props_01.png")
+PIXEL_CRAWLER_STATIONS = Path("assets/pixel_crawler/Environment/Structures/Stations")
 CRAFTPIX_PROPS = {
     # Windleaf : arbres de la forêt elfique
     "mega_tree": (FOREST / "Mega_tree1.png", None, (60, 18)),
@@ -115,6 +116,10 @@ CRAFTPIX_PROPS = {
     "plate_cabinet": (PIXEL_CRAWLER_INTERIOR, (176, 147, 237, 176), (58, 10)),
     "work_table": (PIXEL_CRAWLER_INTERIOR, (0, 0, 62, 26), (58, 10)),
     "barrel_small": (PIXEL_CRAWLER_INTERIOR, (224, 121, 240, 146), (14, 8)),
+    # Forge du village de Deervalor (pack « Pixel Crawler ») ; le four animé est une scène faite à la main
+    # (scenes/props/forge_furnace.tscn).
+    "anvil_station": (PIXEL_CRAWLER_STATIONS / "Anvil/Anvil.png", (1, 37, 63, 78), (56, 10)),
+    "forge_workbench": (PIXEL_CRAWLER_STATIONS / "Workbench/Workbench.png", (112, 62, 176, 112), (60, 10)),
 }
 
 # Objets dessinés par nos soins (tools/make_placeholders.py).

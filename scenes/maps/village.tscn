@@ -8,6 +8,7 @@
 [ext_resource type="SpriteFrames" path="res://scenes/characters/blacksmith_frames.tres" id="frames_blacksmith"]
 [ext_resource type="SpriteFrames" path="res://scenes/characters/villager_frames.tres" id="frames_villager"]
 [ext_resource type="Script" path="res://scripts/ambient_particles.gd" id="6_ambient_particles"]
+[ext_resource type="PackedScene" path="res://scenes/props/anvil_station.tscn" id="prop_anvil_station"]
 [ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="prop_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/props/bench.tscn" id="prop_bench"]
 [ext_resource type="PackedScene" path="res://scenes/props/big_barrel.tscn" id="prop_big_barrel"]
@@ -20,13 +21,13 @@
 [ext_resource type="PackedScene" path="res://scenes/props/crate.tscn" id="prop_crate"]
 [ext_resource type="PackedScene" path="res://scenes/props/crate_large.tscn" id="prop_crate_large"]
 [ext_resource type="PackedScene" path="res://scenes/props/fern.tscn" id="prop_fern"]
-[ext_resource type="PackedScene" path="res://scenes/props/fireplace.tscn" id="prop_fireplace"]
+[ext_resource type="PackedScene" path="res://scenes/props/forge_furnace.tscn" id="prop_forge_furnace"]
+[ext_resource type="PackedScene" path="res://scenes/props/forge_workbench.tscn" id="prop_forge_workbench"]
 [ext_resource type="PackedScene" path="res://scenes/props/fountain.tscn" id="prop_fountain"]
 [ext_resource type="PackedScene" path="res://scenes/props/house_big.tscn" id="prop_house_big"]
 [ext_resource type="PackedScene" path="res://scenes/props/house_purple.tscn" id="prop_house_purple"]
 [ext_resource type="PackedScene" path="res://scenes/props/house_small.tscn" id="prop_house_small"]
 [ext_resource type="PackedScene" path="res://scenes/props/house_wide.tscn" id="prop_house_wide"]
-[ext_resource type="PackedScene" path="res://scenes/props/kiln.tscn" id="prop_kiln"]
 [ext_resource type="PackedScene" path="res://scenes/props/lamp_post.tscn" id="prop_lamp_post"]
 [ext_resource type="PackedScene" path="res://scenes/props/sacks.tscn" id="prop_sacks"]
 [ext_resource type="PackedScene" path="res://scenes/props/sign.tscn" id="prop_sign"]
@@ -36,7 +37,6 @@
 [ext_resource type="PackedScene" path="res://scenes/props/tree_tall.tscn" id="prop_tree_tall"]
 [ext_resource type="PackedScene" path="res://scenes/props/weapon_rack.tscn" id="prop_weapon_rack"]
 [ext_resource type="PackedScene" path="res://scenes/props/weapon_rack_2.tscn" id="prop_weapon_rack_2"]
-[ext_resource type="PackedScene" path="res://scenes/props/workbench.tscn" id="prop_workbench"]
 
 [node name="Village" type="Node2D"]
 y_sort_enabled = true
@@ -366,12 +366,6 @@ position = Vector2(760, 336)
 [node name="Bush63" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(8, 352)
 
-[node name="WeaponRack1" parent="." instance=ExtResource("prop_weapon_rack")]
-position = Vector2(568, 352)
-
-[node name="Barrel1" parent="." instance=ExtResource("prop_barrel")]
-position = Vector2(712, 352)
-
 [node name="Bush64" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(760, 352)
 
@@ -380,15 +374,6 @@ position = Vector2(8, 368)
 
 [node name="TreeTall3" parent="." instance=ExtResource("prop_tree_tall")]
 position = Vector2(120, 368)
-
-[node name="Workbench1" parent="." instance=ExtResource("prop_workbench")]
-position = Vector2(600, 368)
-
-[node name="Kiln1" parent="." instance=ExtResource("prop_kiln")]
-position = Vector2(664, 368)
-
-[node name="Barrel2" parent="." instance=ExtResource("prop_barrel")]
-position = Vector2(712, 368)
 
 [node name="Bush66" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(760, 368)
@@ -411,6 +396,9 @@ position = Vector2(8, 400)
 [node name="TreeRound8" parent="." instance=ExtResource("prop_tree_round")]
 position = Vector2(456, 400)
 
+[node name="WeaponRack1" parent="." instance=ExtResource("prop_weapon_rack")]
+position = Vector2(552, 400)
+
 [node name="WeaponRack21" parent="." instance=ExtResource("prop_weapon_rack_2")]
 position = Vector2(696, 400)
 
@@ -420,8 +408,8 @@ position = Vector2(760, 400)
 [node name="Bush71" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(8, 416)
 
-[node name="Fireplace1" parent="." instance=ExtResource("prop_fireplace")]
-position = Vector2(632, 416)
+[node name="Barrel1" parent="." instance=ExtResource("prop_barrel")]
+position = Vector2(728, 416)
 
 [node name="Bush72" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(760, 416)
@@ -449,6 +437,9 @@ position = Vector2(584, 432)
 
 [node name="CrateLarge1" parent="." instance=ExtResource("prop_crate_large")]
 position = Vector2(696, 432)
+
+[node name="Barrel2" parent="." instance=ExtResource("prop_barrel")]
+position = Vector2(728, 432)
 
 [node name="Bush74" parent="." instance=ExtResource("prop_bush")]
 position = Vector2(760, 432)
@@ -491,6 +482,15 @@ position = Vector2(760, 496)
 
 [node name="CityGate1" parent="." instance=ExtResource("prop_city_gate")]
 position = Vector2(392, 544)
+
+[node name="ForgeWorkbench1" parent="." instance=ExtResource("prop_forge_workbench")]
+position = Vector2(584, 368)
+
+[node name="ForgeFurnace1" parent="." instance=ExtResource("prop_forge_furnace")]
+position = Vector2(680, 368)
+
+[node name="AnvilStation1" parent="." instance=ExtResource("prop_anvil_station")]
+position = Vector2(616, 416)
 
 [node name="SpawnPoints" type="Node2D" parent="."]
 
