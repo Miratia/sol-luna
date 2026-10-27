@@ -8,7 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://b16533saew53r" path="res://assets/tiles/Art/Props/Animation/Flowers_Red.png" id="6_flowers_red"]
 [ext_resource type="Texture2D" uid="uid://hjct5xtusgfq" path="res://assets/tiles/Art/Props/Animation/Flowers_White.png" id="7_flowers_white"]
 [ext_resource type="Texture2D" uid="uid://83mecuo0l1vs" path="res://assets/placeholders/carpet.png" id="8_carpet"]
-[ext_resource type="Texture2D" path="res://assets/craftpix/craftpix-net-654184-main-characters-home-free-top-down-pixel-art-asset/Tiled_files/exterior.png" id="9_home"]
+[ext_resource type="Texture2D" uid="uid://cugti7cocmtyn" path="res://assets/craftpix/craftpix-net-654184-main-characters-home-free-top-down-pixel-art-asset/Tiled_files/exterior.png" id="9_home"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/palisade.png" id="10_palisade"]
+[ext_resource type="Texture2D" path="res://assets/pixel_crawler/Environment/Tilesets/Water_tiles.png" id="11_water"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_floor"]
 texture = ExtResource("1_road")
@@ -299,6 +301,52 @@ texture = ExtResource("9_home")
 11:12/0 = 0
 2:11/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_palisade"]
+texture = ExtResource("10_palisade")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_water"]
+texture = ExtResource("11_water")
+5:2/animation_separation = Vector2i(5, 0)
+5:2/animation_speed = 3.0
+5:2/animation_frames_count = 4
+5:2/animation_frame_0/duration = 1.0
+5:2/animation_frame_1/duration = 1.0
+5:2/animation_frame_2/duration = 1.0
+5:2/animation_frame_3/duration = 1.0
+5:2/0 = 0
+
 [resource]
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_floor")
@@ -310,3 +358,5 @@ sources/5 = SubResource("TileSetAtlasSource_flowers_red")
 sources/6 = SubResource("TileSetAtlasSource_flowers_white")
 sources/7 = SubResource("TileSetAtlasSource_carpet")
 sources/8 = SubResource("TileSetAtlasSource_home")
+sources/10 = SubResource("TileSetAtlasSource_palisade")
+sources/11 = SubResource("TileSetAtlasSource_water")

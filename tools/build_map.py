@@ -92,6 +92,11 @@
 #        V vaisselier (4 cases)   T table de travail (4 cases)   b petit tonneau
 #        Forge (pack « Pixel Crawler ») : k four de forge animé, avec son soufflet à droite (5 cases)
 #        A enclume, établi et baquet (4 cases)   w établi garni d'outils (4 cases)
+#        Village de Windleaf : # palissade (les pieux voisins se raccordent ; bloque le joueur)
+#        ~ eau (ruisseau ; bloque le joueur ; berges posées tout autour)   = eau sous un pont (on y marche)
+#        Y pont de bois (4 cases de large, la lettre sur la 2e case, juste au-dessus de l'eau)
+#        q feu de camp animé   M étal du marché (auvent bleu)   N étal (auvent rouge)
+#        v légumes du potager (carottes, betteraves, choux... selon la case)
 #        .  rien (on garde ce qu'il y a dans le plan)
 # Il peut y avoir plusieurs lignes ;spawn, ;door, ;npc, ;cutscene, ;valor_gate, ;quest_gate, ;search, ;object et ;particles.
 import base64
@@ -138,6 +143,7 @@ GARDEN_PROPS = {
     "C": "kitchen_hood", "F": "brick_oven", "S": "stove_double", "R": "kitchen_range", "E": "kitchen_counter",
     "V": "plate_cabinet", "T": "work_table", "b": "barrel_small",
     "k": "forge_furnace", "A": "anvil_station", "w": "forge_workbench",
+    "Y": "wooden_bridge", "q": "campfire", "M": "market_stall_blue", "N": "market_stall_red",
 }
 # Haies : dessinées avec des tuiles de 8 px (scenes/maps/garden_tileset.tres, image du pack « Home »).
 # Chaque case de haie est pleine de feuillage, et déborde de 8 px sur les cases voisines (bords feuillus) :
@@ -149,6 +155,14 @@ HEDGE_HOLE = (10, 30)              # coins intérieurs : le quart en bas à droi
 # Bordure en pierre des massifs (assets/placeholders/stone_curb.png, source 1 de garden_tileset.tres) :
 # un morceau de 8 px par combinaison de voisins (haut = 1, droite = 2, bas = 4, gauche = 8).
 SOURCE_CURB = 1
+# Berges du ruisseau (assets/placeholders/water_bank.png, source 2 de garden_tileset.tres), même rangement.
+SOURCE_BANK = 2
+# Palissade (assets/placeholders/palisade.png) et eau animée (pack « Pixel Crawler ») : sources 10 et 11
+# de castle_tileset.tres.
+SOURCE_PALISADE = 10
+SOURCE_WATER = 11
+WATER_TILE = (5, 2)
+CROPS = ["crop_carrot", "crop_beet", "crop_cabbage", "crop_lettuce", "crop_cauliflower"]
 
 # Lettres qui comptent comme "mur" pour raccorder les murs entre eux.
 WALL_LETTERS = "#F"
@@ -301,14 +315,16 @@ def hedge_tiles(hedge_cells, grow=True):
     return tiles
 
 
-def curb_tiles(bed_cells):
+def curb_tiles(bed_cells, source=None):
     # Bordure en pierre : une rangée de quarts (8 px) tout autour des massifs, sur le dallage.
+    # (Même chose pour les berges du ruisseau, avec source=SOURCE_BANK.)
     inside = {(2 * x + a, 2 * y + b) for x, y in bed_cells for a in (0, 1) for b in (0, 1)}
     ring = {(qx + a, qy + b) for qx, qy in inside for a in (-1, 0, 1) for b in (-1, 0, 1)} - inside
     tiles = []
     for qx, qy in sorted(ring):
         mask = ((qx, qy - 1) in ring) * 1 + ((qx + 1, qy) in ring) * 2 + ((qx, qy + 1) in ring) * 4 + ((qx - 1, qy) in ring) * 8
-        tiles.append((qx, qy, SOURCE_CURB, (mask % 4, mask // 4)))
+        if qx >= 0 and qy >= 0:
+            tiles.append((qx, qy, SOURCE_CURB if source is None else source, (mask % 4, mask // 4)))
     return tiles
 
 
@@ -385,10 +401,19 @@ def build(layout_path, out_path):
             cells[layer].append((x, y, source, atlas))
 
     # Grille jardin : objets (comme ceux du plan) et haies.
-    hedge_cells, bed_cells = set(), set()
+    hedge_cells, bed_cells, water_cells, palisade_cells = set(), set(), set(), set()
     for y, row in enumerate(settings["garden"]):
         for x, char in enumerate(row):
-            if char in GARDEN_PROPS:
+            if char == "#":
+                palisade_cells.add((x, y))
+            elif char in "~=":
+                water_cells.add((x, y))
+                cells["Floor"].append((x, y, SOURCE_WATER, WATER_TILE))
+                if char == "~":
+                    cells["Walls"].append((x, y, SOURCE_PLACEHOLDERS, (6, 0)))
+            elif char == "v":
+                props.append((CROPS[(x * 3 + y * 2) % len(CROPS)], x, y))
+            elif char in GARDEN_PROPS:
                 props.append((GARDEN_PROPS[char], x, y))
             elif char == "r":
                 bed_cells.add((x, y))
@@ -403,7 +428,13 @@ def build(layout_path, out_path):
                 cells["Walls"].append((x, y, SOURCE_PLACEHOLDERS, (6, 0)))
             elif char not in ". ":
                 sys.exit(f"Lettre inconnue dans la grille jardin {char!r} ligne {y + 1}, colonne {x + 1}")
-    hedge_quarters = hedge_tiles(hedge_cells) + hedge_tiles(bed_cells, grow=False) + curb_tiles(bed_cells)
+    hedge_quarters = hedge_tiles(hedge_cells) + hedge_tiles(bed_cells, grow=False) + curb_tiles(bed_cells) \
+        + curb_tiles(water_cells, SOURCE_BANK)
+    # Palissade : chaque pieu se raccorde à ses voisins (haut = 1, droite = 2, bas = 4, gauche = 8).
+    for x, y in palisade_cells:
+        mask = ((x, y - 1) in palisade_cells) * 1 + ((x + 1, y) in palisade_cells) * 2 \
+            + ((x, y + 1) in palisade_cells) * 4 + ((x - 1, y) in palisade_cells) * 8
+        cells["Walls"].append((x, y, SOURCE_PALISADE, (mask % 4, mask // 4)))
 
     start_x, start_y = (int(v) for v in settings.get("start", "1,1").split(","))
     # Le point d'origine du joueur est à ses pieds : on le place en bas du centre de la case.

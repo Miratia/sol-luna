@@ -68,6 +68,7 @@ HOME = CRAFTPIX / "craftpix-net-654184-main-characters-home-free-top-down-pixel-
 # Pack « Pixel Crawler » (Anokolisa) : même usage, rangé tel quel dans assets/pixel_crawler/ (hors de Git).
 PIXEL_CRAWLER_INTERIOR = Path("assets/pixel_crawler/Environment/Structures/Buildings/Interior/Interior_Props_01.png")
 PIXEL_CRAWLER_STATIONS = Path("assets/pixel_crawler/Environment/Structures/Stations")
+PIXEL_CRAWLER_FARM = Path("assets/pixel_crawler/Environment/Props/Static/Farm.png")
 CRAFTPIX_PROPS = {
     # Windleaf : arbres de la forêt elfique
     "mega_tree": (FOREST / "Mega_tree1.png", None, (60, 18)),
@@ -120,6 +121,12 @@ CRAFTPIX_PROPS = {
     # (scenes/props/forge_furnace.tscn).
     "anvil_station": (PIXEL_CRAWLER_STATIONS / "Anvil/Anvil.png", (1, 37, 63, 78), (56, 10)),
     "forge_workbench": (PIXEL_CRAWLER_STATIONS / "Workbench/Workbench.png", (112, 62, 176, 112), (60, 10)),
+    # Potagers du village de Windleaf (on marche entre les rangs, pas dessus : petite collision)
+    "crop_carrot": (PIXEL_CRAWLER_FARM, (80, 16, 96, 32), (10, 4)),
+    "crop_beet": (PIXEL_CRAWLER_FARM, (80, 48, 96, 64), (10, 4)),
+    "crop_cabbage": (PIXEL_CRAWLER_FARM, (80, 80, 96, 96), (10, 4)),
+    "crop_lettuce": (PIXEL_CRAWLER_FARM, (80, 112, 96, 128), (10, 4)),
+    "crop_cauliflower": (PIXEL_CRAWLER_FARM, (80, 144, 96, 160), (10, 4)),
 }
 
 # Objets dessinés par nos soins (tools/make_placeholders.py).
@@ -130,6 +137,9 @@ OWN_PROPS = {
     "archery_target": (Path("assets/placeholders/archery_target.png"), (18, 6)),
     "canopy": (Path("assets/placeholders/canopy.png"), (52, 8)),
     "banner_green": (Path("assets/placeholders/banner_green.png"), (6, 4)),
+    # Village de Windleaf (tools/make_windleaf_village_placeholders.py)
+    "market_stall_blue": (Path("assets/placeholders/market_stall_blue.png"), (44, 10)),
+    "market_stall_red": (Path("assets/placeholders/market_stall_red.png"), (44, 10)),
 }
 
 

@@ -1,6 +1,6 @@
 # Acte II, chapitre 6 : l'arrivée à Windleaf (dans le village).
 # Juste après la scène du départ : carton « Act II - Scene I », puis les jumeaux entrent par le portail
-# du village avec le Raid. Les jumeaux montent jusqu'à la place ; le Raid s'installe au camp (à gauche),
+# du village avec le Raid. Les jumeaux montent jusqu'à la place ; le Raid s'installe au camp (en bas à gauche),
 # où ses soldats restent ensuite (personnages de décor de la carte : Raid_captain, Raid_soldier_1...).
 # Jouée une seule fois.
 extends Node
@@ -10,14 +10,15 @@ const DONE_FLAG := "ch6_arrival_scene_done"
 # Les soldats du Raid posés au camp sur la carte (cachés pendant la scène, le temps que le Raid y arrive).
 const CAMP_NPCS := ["Raid_captain", "Raid_soldier_1", "Raid_soldier_2", "Raid_soldier_3"]
 
-# Positions dans le village (en pixels). Le portail est en bas, au milieu (case 20, 27).
-const PLAYER_START := Vector2(304, 424)        # dans le portail
-const COMPANION_START := Vector2(328, 424)
-const PLAYER_AT_SQUARE := Vector2(304, 250)    # sur la place, au centre du village
-const COMPANION_AT_SQUARE := Vector2(328, 250)
-# Le Raid entre derrière les jumeaux, puis tourne à gauche vers le camp.
-const RAID_START := [Vector2(298, 448), Vector2(322, 448), Vector2(298, 468), Vector2(322, 468)]
-const TURN_Y := 334.0
+# Positions dans le village (en pixels). On arrive par le bas : le pont sur le ruisseau, puis l'ouverture
+# de la palissade (route de 4 cases, colonnes 23 à 26). Le camp du Raid est en bas, à gauche de la route.
+const PLAYER_START := Vector2(384, 588)        # au bout du pont
+const COMPANION_START := Vector2(408, 588)
+const PLAYER_AT_SQUARE := Vector2(384, 348)    # sur la place, devant le puits
+const COMPANION_AT_SQUARE := Vector2(408, 348)
+# Le Raid entre derrière les jumeaux, puis tourne à gauche vers le camp (entre le feu et la palissade).
+const RAID_START := [Vector2(378, 612), Vector2(402, 612), Vector2(378, 632), Vector2(402, 632)]
+const TURN_Y := 476.0
 
 
 func should_play() -> bool:
