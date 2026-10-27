@@ -97,6 +97,7 @@
 #        Y pont de bois (4 cases de large, la lettre sur la 2e case, juste au-dessus de l'eau)
 #        q feu de camp animé   M étal du marché (auvent bleu)   N étal (auvent rouge)
 #        v légumes du potager (carottes, betteraves, choux... selon la case)
+#        Place des jeux : J estrade du juge (5 cases)   L ligne de tir (6 cases)   B banc de spectateurs (4 cases)
 #        .  rien (on garde ce qu'il y a dans le plan)
 # Il peut y avoir plusieurs lignes ;spawn, ;door, ;npc, ;cutscene, ;valor_gate, ;quest_gate, ;search, ;object et ;particles.
 import base64
@@ -144,6 +145,7 @@ GARDEN_PROPS = {
     "V": "plate_cabinet", "T": "work_table", "b": "barrel_small",
     "k": "forge_furnace", "A": "anvil_station", "w": "forge_workbench",
     "Y": "wooden_bridge", "q": "campfire", "M": "market_stall_blue", "N": "market_stall_red",
+    "J": "judge_stand", "L": "shooting_line", "B": "spectator_bench",
 }
 # Haies : dessinées avec des tuiles de 8 px (scenes/maps/garden_tileset.tres, image du pack « Home »).
 # Chaque case de haie est pleine de feuillage, et déborde de 8 px sur les cases voisines (bords feuillus) :

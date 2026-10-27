@@ -127,6 +127,8 @@ CRAFTPIX_PROPS = {
     "crop_cabbage": (PIXEL_CRAWLER_FARM, (80, 80, 96, 96), (10, 4)),
     "crop_lettuce": (PIXEL_CRAWLER_FARM, (80, 112, 96, 128), (10, 4)),
     "crop_cauliflower": (PIXEL_CRAWLER_FARM, (80, 144, 96, 160), (10, 4)),
+    # Place des jeux de Windleaf : banc de spectateurs (avec dossier)
+    "spectator_bench": (Path("assets/pixel_crawler/Environment/Structures/Buildings/Props.png"), (84, 160, 142, 192), (54, 8)),
 }
 
 # Objets dessinés par nos soins (tools/make_placeholders.py).
@@ -140,6 +142,8 @@ OWN_PROPS = {
     # Village de Windleaf (tools/make_windleaf_village_placeholders.py)
     "market_stall_blue": (Path("assets/placeholders/market_stall_blue.png"), (44, 10)),
     "market_stall_red": (Path("assets/placeholders/market_stall_red.png"), (44, 10)),
+    "judge_stand": (Path("assets/placeholders/judge_stand.png"), (74, 12)),
+    "shooting_line": (Path("assets/placeholders/shooting_line.png"), None),
 }
 
 

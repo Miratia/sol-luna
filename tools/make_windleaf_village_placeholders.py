@@ -7,6 +7,10 @@
 #   water_bank.png      berge du ruisseau (terre et écume) : 16 morceaux de 8 x 8 px, même rangement
 #   wooden_bridge.png   pont de bois au-dessus du ruisseau (64 x 56)
 #   market_stall_blue.png / market_stall_red.png   étal du marché avec un auvent rayé (48 x 48)
+# Place des jeux (terrain d'archerie) :
+#   judge_stand.png     estrade du juge, en bois, toit couvert de feuillage, escalier à droite (80 x 88)
+#   bunting.png         guirlande de fanions (64 x 24), accrochée en haut de deux mâts
+#   shooting_line.png   ligne de tir : corde tendue entre deux petits piquets à fanion (96 x 20)
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -110,6 +114,70 @@ def market_stall(color):
     return img
 
 
+LEAF = (70, 126, 58, 255)
+LEAF_LIGHT = (110, 168, 78, 255)
+GREEN_FLAG = (52, 120, 72, 255)
+YELLOW_FLAG = (226, 186, 70, 255)
+BLUE_FLAG = (70, 104, 170, 255)
+ROPE = (226, 214, 180, 255)
+
+
+def judge_stand():
+    w, h = 80, 88
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    # Poteaux, plancher surélevé, garde-corps avec une bannière verte, toit de feuillage.
+    for x in (4, 58):
+        d.rectangle((x, 16, x + 4, h - 2), fill=WOOD_DARK, outline=OUTLINE)
+    d.rectangle((2, 52, 64, 60), fill=WOOD, outline=OUTLINE)
+    d.line((3, 53, 63, 53), fill=WOOD_LIGHT)
+    d.rectangle((2, 61, 64, h - 2), fill=WOOD_DARK, outline=OUTLINE)
+    for x in range(6, 62, 6):
+        d.line((x, 62, x, h - 3), fill=WOOD)
+    d.rectangle((4, 40, 62, 43), fill=WOOD, outline=OUTLINE)
+    for x in range(8, 62, 8):
+        d.line((x, 44, x, 52), fill=WOOD_DARK, width=2)
+    d.rectangle((26, 60, 40, h - 6), fill=GREEN_FLAG, outline=OUTLINE)
+    d.line((33, 66, 33, h - 12), fill=YELLOW_FLAG)
+    d.line((29, 72, 37, 72), fill=YELLOW_FLAG)
+    # Escalier à droite.
+    for i in range(5):
+        d.rectangle((64 + i * 3, 56 + i * 6, 79, 61 + i * 6), fill=WOOD if i % 2 else WOOD_LIGHT, outline=OUTLINE)
+    # Toit de feuillage.
+    d.rectangle((0, 8, 66, 20), fill=LEAF, outline=OUTLINE)
+    for x in range(0, 66, 6):
+        d.ellipse((x - 2, 2 + (x // 6) % 2 * 2, x + 8, 14 + (x // 6) % 2 * 2), fill=LEAF if (x // 6) % 2 else LEAF_LIGHT)
+        d.ellipse((x, 16, x + 6, 24 + (x // 6) % 3), fill=LEAF)
+    for x, y in ((8, 6), (24, 4), (44, 7), (58, 5)):
+        d.ellipse((x, y, x + 3, y + 3), fill=WHITE)
+    return img
+
+
+def bunting():
+    w, h = 64, 24
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    # Une corde qui pend un peu entre ses deux bouts, avec des fanions triangulaires de trois couleurs.
+    pts = [(x, 2 + int(6 * (1 - (2 * x / (w - 1) - 1) ** 2))) for x in range(w)]
+    d.line(pts, fill=ROPE)
+    for i, x in enumerate(range(4, w - 4, 7)):
+        y = pts[x][1]
+        color = (GREEN_FLAG, YELLOW_FLAG, BLUE_FLAG)[i % 3]
+        d.polygon([(x - 3, y), (x + 3, y), (x, y + 8)], fill=color, outline=OUTLINE)
+    return img
+
+
+def shooting_line():
+    w, h = 96, 20
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for x in (2, w - 5):
+        d.rectangle((x, 4, x + 2, h - 1), fill=WOOD_DARK, outline=OUTLINE)
+        d.polygon([(x + 3, 4), (x + 10, 7), (x + 3, 10)], fill=YELLOW_FLAG, outline=OUTLINE)
+    d.line((4, 14, w - 4, 14), fill=ROPE)
+    return img
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     palisade().save(OUT / "palisade.png")
@@ -117,7 +185,10 @@ def main():
     bridge().save(OUT / "wooden_bridge.png")
     market_stall(BLUE).save(OUT / "market_stall_blue.png")
     market_stall(RED).save(OUT / "market_stall_red.png")
-    print("Créé : palisade, water_bank, wooden_bridge, market_stall_blue, market_stall_red (assets/placeholders/)")
+    judge_stand().save(OUT / "judge_stand.png")
+    bunting().save(OUT / "bunting.png")
+    shooting_line().save(OUT / "shooting_line.png")
+    print("Créé : palisade, water_bank, wooden_bridge, market_stall_blue, market_stall_red, judge_stand, bunting, shooting_line (assets/placeholders/)")
 
 
 if __name__ == "__main__":
