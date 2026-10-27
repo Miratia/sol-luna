@@ -11,6 +11,8 @@
 #   judge_stand.png     estrade du juge, en bois, toit couvert de feuillage, escalier à droite (80 x 88)
 #   bunting.png         guirlande de fanions (64 x 24), accrochée en haut de deux mâts
 #   shooting_line.png   ligne de tir : corde tendue entre deux petits piquets à fanion (96 x 20)
+# Grande forêt (chemin des bois des ours) :
+#   paw_prints.png      deux empreintes de pattes d'ours dans la terre (24 x 20)
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -178,6 +180,17 @@ def shooting_line():
     return img
 
 
+def paw_prints():
+    img = Image.new("RGBA", (24, 20), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    mark = (70, 50, 34, 200)
+    for ox, oy in ((1, 9), (13, 0)):
+        d.ellipse((ox + 1, oy + 4, ox + 9, oy + 10), fill=mark)          # coussinet
+        for i, tx in enumerate((0, 3, 6, 9)):
+            d.ellipse((ox + tx - 1, oy + (1 if i in (1, 2) else 2), ox + tx + 1, oy + (3 if i in (1, 2) else 4)), fill=mark)
+    return img
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     palisade().save(OUT / "palisade.png")
@@ -188,7 +201,8 @@ def main():
     judge_stand().save(OUT / "judge_stand.png")
     bunting().save(OUT / "bunting.png")
     shooting_line().save(OUT / "shooting_line.png")
-    print("Créé : palisade, water_bank, wooden_bridge, market_stall_blue, market_stall_red, judge_stand, bunting, shooting_line (assets/placeholders/)")
+    paw_prints().save(OUT / "paw_prints.png")
+    print("Créé : palisade, water_bank, wooden_bridge, market_stall_blue, market_stall_red, judge_stand, bunting, shooting_line, paw_prints (assets/placeholders/)")
 
 
 if __name__ == "__main__":

@@ -108,6 +108,13 @@ CRAFTPIX_PROPS = {
     "flowers_yellow": (HOME, (98, 866, 109, 878), None),
     "flowers_orange": (HOME, (130, 867, 143, 878), None),
     "flowers_red": (HOME, (164, 867, 173, 876), None),
+    # Grande forêt de Windleaf (chemin des bois des ours)
+    "big_tree_round": (HOME, (171, 547, 243, 624), (14, 8)),
+    "big_tree_dense": (HOME, (195, 686, 252, 751), (14, 8)),
+    "fallen_log": (HOME, (104, 678, 140, 700), (30, 8)),
+    "stump_big": (HOME, (213, 795, 250, 823), (28, 10)),
+    "mossy_rock": (HOME, (16, 704, 74, 774), (50, 14)),
+    "dark_bush": (HOME, (19, 658, 62, 701), (32, 10)),
     # Cuisine du château (pack « Pixel Crawler »)
     "kitchen_hood": (PIXEL_CRAWLER_INTERIOR, (320, 48, 384, 144), (60, 12)),
     "brick_oven": (PIXEL_CRAWLER_INTERIOR, (384, 48, 432, 144), (44, 12)),
@@ -197,6 +204,8 @@ SHADERS = {
     "luminous_tree": ("wind_sway", {"target": 0, "strength": 0.1, "speed": 1.0, "wave_size": 0.25}),
     "willow": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 0.8, "wave_size": 0.3}),
     "apple_tree": ("wind_sway", {"target": 0, "strength": 0.1, "speed": 1.0, "wave_size": 0.25}),
+    "big_tree_round": ("wind_sway", {"target": 0, "strength": 0.08, "speed": 0.8, "wave_size": 0.25}),
+    "big_tree_dense": ("wind_sway", {"target": 0, "strength": 0.08, "speed": 0.9, "wave_size": 0.25}),
     "fern": ("wind_sway", {"target": 0, "strength": 0.12, "speed": 1.6, "wave_size": 0.35}),
     "bush_blue_flowers": ("wind_sway", {"target": 0, "strength": 0.1, "speed": 1.6, "wave_size": 0.35}),
     "bush_pink_flowers": ("wind_sway", {"target": 0, "strength": 0.1, "speed": 1.7, "wave_size": 0.35}),

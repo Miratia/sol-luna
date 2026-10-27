@@ -98,6 +98,8 @@
 #        q feu de camp animé   M étal du marché (auvent bleu)   N étal (auvent rouge)
 #        v légumes du potager (carottes, betteraves, choux... selon la case)
 #        Place des jeux : J estrade du juge (5 cases)   L ligne de tir (6 cases)   B banc de spectateurs (4 cases)
+#        Grande forêt : G grand arbre rond   D grand arbre touffu   l tronc couché   s grosse souche
+#        m gros rocher   p buisson sombre
 #        .  rien (on garde ce qu'il y a dans le plan)
 # Il peut y avoir plusieurs lignes ;spawn, ;door, ;npc, ;cutscene, ;valor_gate, ;quest_gate, ;search, ;object et ;particles.
 import base64
@@ -146,6 +148,8 @@ GARDEN_PROPS = {
     "k": "forge_furnace", "A": "anvil_station", "w": "forge_workbench",
     "Y": "wooden_bridge", "q": "campfire", "M": "market_stall_blue", "N": "market_stall_red",
     "J": "judge_stand", "L": "shooting_line", "B": "spectator_bench",
+    "G": "big_tree_round", "D": "big_tree_dense", "l": "fallen_log", "s": "stump_big", "m": "mossy_rock",
+    "p": "dark_bush",
 }
 # Haies : dessinées avec des tuiles de 8 px (scenes/maps/garden_tileset.tres, image du pack « Home »).
 # Chaque case de haie est pleine de feuillage, et déborde de 8 px sur les cases voisines (bords feuillus) :
