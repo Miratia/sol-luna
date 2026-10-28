@@ -1,0 +1,28 @@
+{
+  "id": "ch6_raid_soldier",
+  "_note": "Chapitre 6 : les soldats du Raid, au camp de Windleaf (le jour ils s'installent, la nuit ils dorment). Texte provisoire écrit par Claude, à remplacer.",
+  "mode": "conversation",
+  "variants": [
+    {
+      "if": {
+        "flag": "windleaf_night"
+      },
+      "lines": [
+        {
+          "speaker": "Soldier",
+          "text": "[PLACEHOLDER] Zzz...",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "speaker": "Soldier",
+          "text": "[PLACEHOLDER] Setting up camp is thirsty work.",
+          "crown": null
+        }
+      ]
+    }
+  ]
+}

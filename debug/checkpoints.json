@@ -1,5 +1,5 @@
 {
-  "_note": "Points de départ du menu de TEST (touche ² sous Échap, ou F9, seulement quand on lance le jeu depuis Godot ; voir scripts/debug_menu.gd). Choisir un point remet la partie à zéro puis met : les quêtes terminées (\"done\") et en cours (\"active\"), les drapeaux (\"flags\"), la Valor, les objets (\"items\"), les cartes visitées (\"visited\"), et place le joueur sur la carte \"map\" au point d'arrivée \"spawn\". \"common\" : ce qui est ajouté à tous les points (les messages du tutoriel, déjà vus), sauf si \"skip_tutorials\" vaut false. Pour une nouvelle scène : copier le point le plus proche et changer quelques lignes.",
+  "_note": "Points de départ du menu de TEST (touche ² sous Échap, ou F9, seulement quand on lance le jeu depuis Godot ; voir scripts/debug_menu.gd). Choisir un point remet la partie à zéro puis met : les quêtes terminées (\"done\") et en cours (\"active\", et leur compteur dans \"counts\"), les drapeaux (\"flags\"), la Valor, les objets (\"items\"), les cartes visitées (\"visited\"), et place le joueur sur la carte \"map\" au point d'arrivée \"spawn\". \"common\" : ce qui est ajouté à tous les points (les messages du tutoriel, déjà vus), sauf si \"skip_tutorials\" vaut false. Pour une nouvelle scène : copier le point le plus proche et changer quelques lignes.",
   "common": {
     "flags": [
       "tutorial_move",
@@ -283,6 +283,171 @@
         "village",
         "castle_wing",
         "throne_room"
+      ]
+    },
+    {
+      "name": "7b. Windleaf : interroger les villageois sur le cyrthantus",
+      "map": "windleaf_village",
+      "spawn": "FromBearPath",
+      "done": [
+        "ch1_kingdom_map",
+        "ch1_help_villagers",
+        "ch1_archivist_books",
+        "ch1_stolen_pastry",
+        "ch1_kings_summons",
+        "ch1_forge",
+        "ch1_cook_request",
+        "ch1_departure"
+      ],
+      "active": [
+        "ch5_cyrthantus",
+        "ch6_ask_cyrthantus"
+      ],
+      "flags": [
+        "ch1_fresco_scene_done",
+        "ch1_helped_baker",
+        "ch1_helped_boy",
+        "ch1_helped_florist",
+        "ch1_archives_intro_done",
+        "ch1_books_returned",
+        "crown_found",
+        "searched_archives_1",
+        "searched_archives_2",
+        "searched_archives_3",
+        "ch1_stolen_pastry_scene_done",
+        "ch1_throne_scene_done",
+        "has_swords",
+        "ch1_departure_scene_done",
+        "royal_leap_unlocked",
+        "tutorial_royal_leap",
+        "ch6_arrival_scene_done"
+      ],
+      "valor": 80,
+      "items": [
+        "lily_crown"
+      ],
+      "visited": [
+        "fresco_hall",
+        "courtyard",
+        "village",
+        "castle_wing",
+        "throne_room",
+        "windleaf_village"
+      ]
+    },
+    {
+      "name": "7b2. Windleaf : le hameau (2 villageois du village déjà interrogés)",
+      "map": "windleaf_hamlet",
+      "spawn": "FromVillage",
+      "done": [
+        "ch1_kingdom_map",
+        "ch1_help_villagers",
+        "ch1_archivist_books",
+        "ch1_stolen_pastry",
+        "ch1_kings_summons",
+        "ch1_forge",
+        "ch1_cook_request",
+        "ch1_departure"
+      ],
+      "active": [
+        "ch5_cyrthantus",
+        "ch6_ask_cyrthantus"
+      ],
+      "flags": [
+        "ch1_fresco_scene_done",
+        "ch1_helped_baker",
+        "ch1_helped_boy",
+        "ch1_helped_florist",
+        "ch1_archives_intro_done",
+        "ch1_books_returned",
+        "crown_found",
+        "searched_archives_1",
+        "searched_archives_2",
+        "searched_archives_3",
+        "ch1_stolen_pastry_scene_done",
+        "ch1_throne_scene_done",
+        "has_swords",
+        "ch1_departure_scene_done",
+        "royal_leap_unlocked",
+        "tutorial_royal_leap",
+        "ch6_arrival_scene_done",
+        "cyrthantus_asked_1",
+        "cyrthantus_asked_2"
+      ],
+      "valor": 80,
+      "items": [
+        "lily_crown"
+      ],
+      "visited": [
+        "fresco_hall",
+        "courtyard",
+        "village",
+        "castle_wing",
+        "throne_room",
+        "windleaf_village",
+        "windleaf_hamlet"
+      ],
+      "counts": {
+        "ch6_ask_cyrthantus": 2
+      }
+    },
+    {
+      "name": "7c. Windleaf : la nuit tombe (rejoindre le camp)",
+      "map": "windleaf_village",
+      "spawn": "FromArchery",
+      "done": [
+        "ch1_kingdom_map",
+        "ch1_help_villagers",
+        "ch1_archivist_books",
+        "ch1_stolen_pastry",
+        "ch1_kings_summons",
+        "ch1_forge",
+        "ch1_cook_request",
+        "ch1_departure",
+        "ch6_ask_cyrthantus",
+        "ch6_back_to_village"
+      ],
+      "active": [
+        "ch5_cyrthantus",
+        "ch6_join_camp"
+      ],
+      "flags": [
+        "ch1_fresco_scene_done",
+        "ch1_helped_baker",
+        "ch1_helped_boy",
+        "ch1_helped_florist",
+        "ch1_archives_intro_done",
+        "ch1_books_returned",
+        "crown_found",
+        "searched_archives_1",
+        "searched_archives_2",
+        "searched_archives_3",
+        "ch1_stolen_pastry_scene_done",
+        "ch1_throne_scene_done",
+        "has_swords",
+        "ch1_departure_scene_done",
+        "royal_leap_unlocked",
+        "tutorial_royal_leap",
+        "ch6_arrival_scene_done",
+        "windleaf_night",
+        "cyrthantus_asked_1",
+        "cyrthantus_asked_2",
+        "cyrthantus_asked_3",
+        "cyrthantus_asked_4",
+        "cyrthantus_asked_5"
+      ],
+      "valor": 80,
+      "items": [
+        "lily_crown"
+      ],
+      "visited": [
+        "fresco_hall",
+        "courtyard",
+        "village",
+        "castle_wing",
+        "throne_room",
+        "windleaf_village",
+        "windleaf_hamlet"
       ]
     },
     {

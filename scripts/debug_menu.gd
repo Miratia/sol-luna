@@ -129,6 +129,10 @@ func _go(checkpoint: Dictionary) -> void:
 	for quest_id in checkpoint.get("active", []):
 		Progress.quest_states[quest_id] = Progress.ACTIVE
 		Progress.quest_counts[quest_id] = 0
+	# Quêtes en cours déjà avancées (ex. 2 villageois interrogés sur 5) : "counts" {"<quête>": <nombre>}.
+	var counts: Dictionary = checkpoint.get("counts", {})
+	for quest_id in counts:
+		Progress.quest_counts[quest_id] = int(counts[quest_id])
 	var flag_names: Array = checkpoint.get("flags", []).duplicate()
 	if checkpoint.get("skip_tutorials", true):
 		flag_names.append_array(data.get("common", {}).get("flags", []))

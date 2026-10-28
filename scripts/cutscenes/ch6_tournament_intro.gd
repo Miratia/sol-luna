@@ -13,8 +13,9 @@ const PLAYER_PATH := [Vector2(656, 284), Vector2(536, 284)]
 const COMPANION_PATH := [Vector2(680, 284), Vector2(560, 284)]
 
 
+# Le tournoi ne commence que quand le forgeron de Windleaf a lancé le défi (drapeau "ch6_blacksmith_challenge").
 func should_play() -> bool:
-	return Progress.get_flag("ch6_arrival_scene_done") and not Progress.get_flag(DONE_FLAG) \
+	return Progress.get_flag("ch6_blacksmith_challenge") and not Progress.get_flag(DONE_FLAG) \
 		and Progress.get_state("ch6_tournament") == Progress.NOT_STARTED
 
 

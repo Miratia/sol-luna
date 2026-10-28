@@ -3,6 +3,7 @@
 ;particles=leaves
 ;particles=mist
 ;ambient=#8c9a86
+;night=windleaf_night,#2c3456
 ;spawn=FromVillage,14,44,up
 ;door=13,45,3,1,windleaf_village,FromBearPath
 ;object=15,38,paw_prints

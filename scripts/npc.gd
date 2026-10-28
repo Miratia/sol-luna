@@ -26,6 +26,10 @@ const OUTLINE_SHADER := preload("res://scenes/characters/outline.gdshader")
 # Promenade : rayon en cases autour de sa place de départ (0 = il ne bouge pas tout seul).
 # Il fait une pause, regarde parfois autour de lui, puis marche vers un point au hasard dans ce rayon.
 @export var wander_radius: int = 0
+# Présent seulement si TOUS ces drapeaux sont vrais (séparés par "+", vide = toujours), et absent dès que
+# le drapeau hide_if est vrai (ex. les villageois rentrent chez eux la nuit). Comme quest_object.gd.
+@export var show_if: String = ""
+@export var hide_if: String = ""
 
 # Promenade : vitesse de marche (pixels par seconde) et durée des pauses (secondes, au hasard entre les deux).
 const WANDER_SPEED := 22.0
@@ -76,6 +80,22 @@ func _ready() -> void:
 	talk_zone.body_exited.connect(_on_body_exited)
 	# Quand on peut lui parler, le mot « › Talk » s'affiche à côté de lui (voir scripts/interact_prompt.gd).
 	add_to_group("interactable")
+	Progress.flag_changed.connect(_on_flag_changed)
+	_update_presence()
+
+
+func _on_flag_changed(_flag_name: String) -> void:
+	_update_presence()
+
+
+# Montre ou retire le PNJ selon les drapeaux (show_if, hide_if). Retiré, il ne bloque plus le passage
+# et on ne peut plus lui parler (PROCESS_MODE_DISABLED le sort aussi du moteur physique).
+func _update_presence() -> void:
+	var present: bool = Progress.flags_all(show_if) and (hide_if == "" or not Progress.get_flag(hide_if))
+	visible = present
+	process_mode = Node.PROCESS_MODE_INHERIT if present else Node.PROCESS_MODE_DISABLED
+	if not present:
+		player_nearby = null
 
 
 func _on_body_entered(body: Node2D) -> void:

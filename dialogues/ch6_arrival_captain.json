@@ -1,0 +1,30 @@
+{
+  "id": "ch6_arrival_captain",
+  "_note": "Chapitre 6 : à l'arrivée à Windleaf, le capitaine du Raid annonce la nuit au camp. Texte provisoire écrit par Claude d'après le déroulé de l'équipe (27 octobre 2026), à remplacer. À la fin, la quête des questions sur le cyrthantus commence.",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Raid Captain",
+      "text": "[PLACEHOLDER] We stop here for the night. My men are setting up camp.",
+      "crown": null
+    },
+    {
+      "speaker": "Raid Captain",
+      "text": "[PLACEHOLDER] Do as you please until evening. Join us at the camp when night falls.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "[PLACEHOLDER] A whole day in Windleaf...",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "[PLACEHOLDER] Let's ask the villagers about the cyrthantus. It's all we have to go on.",
+      "crown": null
+    }
+  ],
+  "on_end": {
+    "start_quest": "ch6_ask_cyrthantus"
+  }
+}

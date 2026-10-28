@@ -1,0 +1,53 @@
+{
+  "id": "ch6_cyrthantus_villager_3",
+  "_note": "Chapitre 6 : un villageois de Windleaf (hameau), interrogé sur le cyrthantus (personne n'en a). Texte provisoire écrit par Claude, à remplacer.",
+  "portraits": {
+    "Villager": "windleaf_villager"
+  },
+  "mode": "conversation",
+  "variants": [
+    {
+      "if": {
+        "flag": "cyrthantus_asked_3"
+      },
+      "lines": [
+        {
+          "speaker": "Villager",
+          "text": "[PLACEHOLDER] Sorry, I don't know anything more about the cyrthantus.",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "quest": "ch6_ask_cyrthantus",
+        "state": "active"
+      },
+      "lines": [
+        {
+          "speaker": "Luna",
+          "text": "[PLACEHOLDER] Excuse us, do you know where we could find some cyrthantus?",
+          "crown": null
+        },
+        {
+          "speaker": "Villager",
+          "text": "[PLACEHOLDER] Cyrthantus? No, nobody in Windleaf has any. I'm sorry.",
+          "crown": null
+        }
+      ],
+      "on_end": {
+        "advance_quest": "ch6_ask_cyrthantus",
+        "set_flag": "cyrthantus_asked_3"
+      }
+    },
+    {
+      "lines": [
+        {
+          "speaker": "Villager",
+          "text": "[PLACEHOLDER] Good day, travellers.",
+          "crown": null
+        }
+      ]
+    }
+  ]
+}

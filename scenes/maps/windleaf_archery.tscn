@@ -9,6 +9,7 @@
 [ext_resource type="SpriteFrames" path="res://scenes/characters/champion_frames.tres" id="frames_champion"]
 [ext_resource type="SpriteFrames" path="res://scenes/characters/windleaf_villager_frames.tres" id="frames_windleaf_villager"]
 [ext_resource type="Script" path="res://scripts/ambient_particles.gd" id="6_ambient_particles"]
+[ext_resource type="Script" path="res://scripts/day_night.gd" id="11_day_night"]
 [ext_resource type="PackedScene" path="res://scenes/props/quest_object.tscn" id="9_quest_object"]
 [ext_resource type="Texture2D" path="res://assets/placeholders/bunting.png" id="obj_bunting"]
 [ext_resource type="PackedScene" path="res://scenes/props/archery_target.tscn" id="prop_archery_target"]
@@ -51,6 +52,9 @@ tile_set = ExtResource("1_tileset")
 
 [node name="Ambient" type="CanvasModulate" parent="."]
 color = Color(0.910, 0.937, 0.878, 1)
+script = ExtResource("11_day_night")
+night_flag = "windleaf_night"
+night_color = Color(0.235, 0.275, 0.439, 1)
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(664, 268)
@@ -446,6 +450,7 @@ facing = "down"
 dialogue_id = "ch6_windleaf_villager"
 mode = "conversation"
 head_height = 42
+hide_if = "windleaf_night"
 
 [node name="Champion" parent="." instance=ExtResource("5_npc")]
 position = Vector2(328, 268)
@@ -455,6 +460,7 @@ facing = "up"
 dialogue_id = "ch6_champion"
 mode = "conversation"
 head_height = 42
+hide_if = "windleaf_night"
 
 [node name="Spectator_1" parent="." instance=ExtResource("5_npc")]
 position = Vector2(280, 364)
@@ -465,6 +471,7 @@ dialogue_id = ""
 mode = "conversation"
 head_height = 42
 interactive = false
+hide_if = "windleaf_night"
 
 [node name="Spectator_2" parent="." instance=ExtResource("5_npc")]
 position = Vector2(344, 364)
@@ -475,6 +482,7 @@ dialogue_id = ""
 mode = "conversation"
 head_height = 42
 interactive = false
+hide_if = "windleaf_night"
 
 [node name="Spectator_3" parent="." instance=ExtResource("5_npc")]
 position = Vector2(456, 348)
@@ -485,6 +493,7 @@ dialogue_id = ""
 mode = "conversation"
 head_height = 42
 interactive = false
+hide_if = "windleaf_night"
 
 [node name="Spectator_4" parent="." instance=ExtResource("5_npc")]
 position = Vector2(520, 348)
@@ -495,6 +504,7 @@ dialogue_id = ""
 mode = "conversation"
 head_height = 42
 interactive = false
+hide_if = "windleaf_night"
 
 [node name="Spectator_5" parent="." instance=ExtResource("5_npc")]
 position = Vector2(392, 396)
@@ -505,6 +515,7 @@ dialogue_id = ""
 mode = "conversation"
 head_height = 42
 interactive = false
+hide_if = "windleaf_night"
 
 [node name="AmbientLeaves" type="CPUParticles2D" parent="."]
 position = Vector2(352, 240)

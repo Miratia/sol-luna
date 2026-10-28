@@ -56,10 +56,13 @@
 #        PNJ : nom du nœud (en minuscules, c'est aussi son identifiant dans dialogues/characters.json), colonne, ligne, animations (scenes/characters/<nom>_frames.tres),
 #        dialogue (dialogues/<id>.json), mode (conversation ou bubble), direction, hauteur en pixels.
 #        Dialogue "-" : personnage de décor (ex. un garde à son poste), on ne peut pas lui parler.
-#        Réglage facultatif à la fin : wander=4 (il se promène dans un rayon de 4 cases autour de sa place).
+#        Réglages facultatifs à la fin : wander=4 (il se promène dans un rayon de 4 cases autour de sa place),
+#        show_if=<drapeaux qui doivent être vrais, séparés par "+">, hide_if=<drapeau qui le fait partir>.
 #   ;cutscene=ch1_fresco             scène scriptée (scripts/cutscenes/<nom>.gd), lancée si besoin à l'arrivée
 #   ;ambient=#a89c90                 ambiance : couleur qui teinte toute la carte (nœud CanvasModulate).
 #                                   Plus elle est sombre, plus les lumières (lampadaires...) ressortent.
+#   ;night=windleaf_night,#3c4670   la nuit : quand ce drapeau est vrai, l'ambiance prend cette couleur
+#                                   (avec un fondu au noir si ça change pendant le jeu ; voir scripts/day_night.gd)
 #   ;valor_gate=24,8,2,1,ch1_archivist_books
 #        passage fermé par la jauge de valeur : colonne, ligne, largeur, hauteur (en cases), quête à laquelle
 #        il mène. Le passage s'ouvre quand le joueur a le "required_valor" de cette quête (quests.json).
@@ -471,6 +474,8 @@ def build(layout_path, out_path):
         lines.append('[ext_resource type="PackedScene" path="res://scenes/props/search_spot.tscn" id="8_search_spot"]')
     if settings["particles"]:
         lines.append('[ext_resource type="Script" path="res://scripts/ambient_particles.gd" id="6_ambient_particles"]')
+    if "night" in settings:
+        lines.append('[ext_resource type="Script" path="res://scripts/day_night.gd" id="11_day_night"]')
     if settings["object"]:
         lines.append('[ext_resource type="PackedScene" path="res://scenes/props/quest_object.tscn" id="9_quest_object"]')
         for image in sorted({values[2] for values in settings["object"]}):
@@ -503,6 +508,11 @@ def build(layout_path, out_path):
         # Ambiance : teinte toute la carte (sauf l'interface, qui est sur un autre calque).
         r, g, b = (int(settings["ambient"].lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4))
         lines += ["", '[node name="Ambient" type="CanvasModulate" parent="."]', f"color = Color({r:.3f}, {g:.3f}, {b:.3f}, 1)"]
+        if "night" in settings:
+            night_flag, night_color = (v.strip() for v in settings["night"].split(","))
+            nr, ng, nb = (int(night_color.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4))
+            lines += ['script = ExtResource("11_day_night")', f'night_flag = "{night_flag}"',
+                      f"night_color = Color({nr:.3f}, {ng:.3f}, {nb:.3f}, 1)"]
     lines += [
         "",
         '[node name="Player" parent="." instance=ExtResource("2_player")]',
@@ -622,6 +632,9 @@ def build(layout_path, out_path):
             lines.append("interactive = false")
         if "wander" in npc_options:
             lines.append(f"wander_radius = {int(npc_options['wander'])}")
+        for key in ("show_if", "hide_if"):
+            if key in npc_options:
+                lines.append(f'{key} = "{npc_options[key]}"')
     # Particules d'ambiance : un émetteur qui couvre toute la carte.
     map_w, map_h = max(len(r) for r in rows) * TILE, len(rows) * TILE
     for (preset,) in settings["particles"]:

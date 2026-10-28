@@ -163,6 +163,41 @@
 	  "objective": "Beat the Windleaf champion at archery",
 	  "guide": {"map": "windleaf_archery", "target": "Champion", "height": 50},
 	  "next": ""
+	},
+	"ch6_ask_cyrthantus": {
+	  "title": "Asking Around",
+	  "category": "main",
+	  "location": "Windleaf - Village",
+	  "description": "Quest description.",
+	  "objective": "Ask the villagers about the cyrthantus",
+	  "guide": [
+		{"if": [{"flag": "cyrthantus_asked_1", "value": false}], "map": "windleaf_village", "target": "Villager_walk_1", "height": 50},
+		{"if": [{"flag": "cyrthantus_asked_2", "value": false}], "map": "windleaf_village", "target": "Villager_walk_2", "height": 50},
+		{"if": [{"flag": "cyrthantus_asked_3", "value": false}], "map": "windleaf_hamlet", "target": "Hamlet_villager_1", "height": 50},
+		{"if": [{"flag": "cyrthantus_asked_4", "value": false}], "map": "windleaf_hamlet", "target": "Hamlet_villager_2", "height": 50},
+		{"if": [{"flag": "cyrthantus_asked_5", "value": false}], "map": "windleaf_hamlet", "target": "Hamlet_villager_3", "height": 50}
+	  ],
+	  "goal": 5,
+	  "valor": 5,
+	  "next": "ch6_back_to_village"
+	},
+	"ch6_back_to_village": {
+	  "title": "Back to the Village",
+	  "category": "main",
+	  "location": "Windleaf",
+	  "description": "Quest description.",
+	  "objective": "Go back to the village",
+	  "guide": {"map": "windleaf_village", "target": "Raid_captain", "height": 50},
+	  "next": "ch6_join_camp"
+	},
+	"ch6_join_camp": {
+	  "title": "Nightfall",
+	  "category": "main",
+	  "location": "Windleaf - Village",
+	  "description": "Quest description.",
+	  "objective": "Join the Raid at the camp",
+	  "guide": {"map": "windleaf_village", "target": "Raid_captain", "height": 50},
+	  "next": ""
 	}
   }
 }
