@@ -196,7 +196,17 @@
 	  "location": "Windleaf - Village",
 	  "description": "Quest description.",
 	  "objective": "Join the Raid at the camp",
-	  "guide": {"map": "windleaf_village", "target": "Raid_captain", "height": 50},
+	  "guide": {"map": "windleaf_village", "target": "Raid_soldier_2", "height": 50},
+	  "next": "ch6_drunk_soldier"
+	},
+	"ch6_drunk_soldier": {
+	  "title": "Loose Tongue",
+	  "category": "main",
+	  "location": "Windleaf - Raid camp",
+	  "description": "Quest description.",
+	  "objective": "Present the crown to the soldier",
+	  "guide": {"map": "windleaf_village", "target": "Raid_soldier_2", "height": 50},
+	  "valor": 10,
 	  "next": ""
 	}
   }

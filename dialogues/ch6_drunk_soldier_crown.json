@@ -1,0 +1,50 @@
+{
+  "id": "ch6_drunk_soldier_crown",
+  "_note": "Chapitre 6, scène 2, suite (texte de l'équipe) : la perle de la couronne est verte. À la fin, la quête est terminée et le matin se lève (scripts/cutscenes/ch6_morning.gd).",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Luna",
+      "text": "The crown...",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "It's green.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "That means he is telling the truth... or at least he believes what he is saying.",
+      "crown": null
+    },
+    {
+      "speaker": "Soldier",
+      "text": "I remember her... She didn't want to let them go.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Who was she?",
+      "crown": null
+    },
+    {
+      "speaker": "Soldier",
+      "text": "I don't remember...",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "We need to remember this.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Yes. Something isn't right.",
+      "crown": null
+    }
+  ],
+  "on_end": {
+    "complete_quest": "ch6_drunk_soldier"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "id": "ch6_raid_captain",
-  "_note": "Chapitre 6 : le capitaine du Raid, au camp de Windleaf, quand on lui parle. Texte provisoire écrit par Claude, à remplacer.",
+  "_note": "Chapitre 6 : le capitaine du Raid, au camp de Windleaf (la nuit, il dort). Texte provisoire écrit par Claude, à remplacer.",
   "mode": "conversation",
   "variants": [
     {
@@ -10,7 +10,7 @@
       "lines": [
         {
           "speaker": "Raid Captain",
-          "text": "[PLACEHOLDER] There you are. Get some rest, we leave at dawn.",
+          "text": "[PLACEHOLDER] Zzz...",
           "crown": null
         }
       ]

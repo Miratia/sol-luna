@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/characters/npc.tscn" id="5_npc"]
 [ext_resource type="Script" path="res://scripts/cutscenes/ch6_arrival.gd" id="cutscene_ch6_arrival"]
 [ext_resource type="Script" path="res://scripts/cutscenes/ch6_nightfall.gd" id="cutscene_ch6_nightfall"]
+[ext_resource type="Script" path="res://scripts/cutscenes/ch6_morning.gd" id="cutscene_ch6_morning"]
 [ext_resource type="SpriteFrames" path="res://scenes/characters/soldier_frames.tres" id="frames_soldier"]
 [ext_resource type="SpriteFrames" path="res://scenes/characters/windleaf_villager_frames.tres" id="frames_windleaf_villager"]
 [ext_resource type="TileSet" path="res://scenes/maps/garden_tileset.tres" id="10_garden_tileset"]
@@ -730,7 +731,7 @@ position = Vector2(344, 428)
 character_id = "raid_soldier_2"
 sprite_frames = ExtResource("frames_soldier")
 facing = "left"
-dialogue_id = "ch6_raid_soldier"
+dialogue_id = "ch6_drunk_soldier"
 mode = "conversation"
 head_height = 42
 
@@ -826,3 +827,6 @@ script = ExtResource("cutscene_ch6_arrival")
 
 [node name="Ch6Nightfall" type="Node" parent="Cutscenes"]
 script = ExtResource("cutscene_ch6_nightfall")
+
+[node name="Ch6Morning" type="Node" parent="Cutscenes"]
+script = ExtResource("cutscene_ch6_morning")

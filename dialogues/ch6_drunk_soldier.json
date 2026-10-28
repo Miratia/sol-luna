@@ -1,0 +1,147 @@
+{
+  "id": "ch6_drunk_soldier",
+  "_note": "Chapitre 6, scène 2 (texte de l'équipe, docs/dialogues_corrige_claude.docx) : la nuit, au camp de Windleaf, un soldat du Raid ivre (Raid_soldier_2). Les 3 répliques [PLACEHOLDER] (la mission « rechercher la sorcière » lui échappe) sont de Claude, à la demande de l'équipe : à réécrire. Si le joueur présente la couronne pendant une réplique verte, la suite (ch6_drunk_soldier_crown) se joue. Le jour, c'est un soldat comme les autres.",
+  "mode": "conversation",
+  "variants": [
+    {
+      "if": {
+        "quest": "ch6_drunk_soldier",
+        "state": "done"
+      },
+      "lines": [
+        {
+          "speaker": "Soldier",
+          "text": "[PLACEHOLDER] Zzz...",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "windleaf_night"
+      },
+      "lines": [
+        {
+          "speaker": "Luna",
+          "text": "Are you alright?",
+          "crown": null
+        },
+        {
+          "speaker": "Soldier",
+          "text": "Ah... the royal twins.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "Where is everyone else?",
+          "crown": null
+        },
+        {
+          "speaker": "Soldier",
+          "text": "Don't worry about them. Come closer.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "What is it?",
+          "crown": null
+        },
+        {
+          "speaker": "Soldier",
+          "text": "[PLACEHOLDER] You want to know the real mission? We're not here to escort you. We're going after the witch.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "[PLACEHOLDER] A witch?",
+          "crown": null
+        },
+        {
+          "speaker": "Soldier",
+          "text": "[PLACEHOLDER] Shh... Nobody was supposed to tell you that.",
+          "crown": null
+        },
+        {
+          "speaker": "Soldier",
+          "text": "You know... I remember that night.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "What night?",
+          "crown": null
+        },
+        {
+          "speaker": "Soldier",
+          "text": "The night we took the children.",
+          "crown": "green"
+        },
+        {
+          "speaker": "Luna",
+          "text": "Took the children?",
+          "crown": null
+        },
+        {
+          "speaker": "Soldier",
+          "text": "We were ordered to bring them away.",
+          "crown": "green"
+        },
+        {
+          "speaker": "Sol",
+          "text": "By whom?",
+          "crown": null
+        },
+        {
+          "speaker": "Soldier",
+          "text": "I... I shouldn't be telling you this.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "What happened to them?",
+          "crown": null
+        },
+        {
+          "speaker": "Soldier",
+          "text": "They were taken from their mother.",
+          "crown": "green"
+        },
+        {
+          "speaker": "Sol",
+          "text": "Their mother?",
+          "crown": null
+        },
+        {
+          "speaker": "Soldier",
+          "text": "Yes... their real mother.",
+          "crown": "green"
+        },
+        {
+          "speaker": "Luna",
+          "text": "But the legend says we were found... abandoned.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "Abandoned by fate. That's what everyone has always told us.",
+          "crown": null
+        }
+      ],
+      "on_end": {
+        "complete_quest": "ch6_join_camp"
+      },
+      "on_crown": {
+        "green": "ch6_drunk_soldier_crown"
+      }
+    },
+    {
+      "lines": [
+        {
+          "speaker": "Soldier",
+          "text": "[PLACEHOLDER] Setting up camp is thirsty work.",
+          "crown": null
+        }
+      ]
+    }
+  ]
+}

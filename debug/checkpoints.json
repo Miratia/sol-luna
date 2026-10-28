@@ -392,7 +392,7 @@
       }
     },
     {
-      "name": "7c. Windleaf : la nuit tombe (rejoindre le camp)",
+      "name": "7c. Windleaf : la nuit au camp (le soldat ivre)",
       "map": "windleaf_village",
       "spawn": "FromArchery",
       "done": [
@@ -435,6 +435,66 @@
         "cyrthantus_asked_3",
         "cyrthantus_asked_4",
         "cyrthantus_asked_5"
+      ],
+      "valor": 80,
+      "items": [
+        "lily_crown"
+      ],
+      "visited": [
+        "fresco_hall",
+        "courtyard",
+        "village",
+        "castle_wing",
+        "throne_room",
+        "windleaf_village",
+        "windleaf_hamlet"
+      ]
+    },
+    {
+      "name": "7d. Windleaf : le lendemain matin (après le soldat ivre)",
+      "map": "windleaf_village",
+      "spawn": "FromBearPath",
+      "done": [
+        "ch1_kingdom_map",
+        "ch1_help_villagers",
+        "ch1_archivist_books",
+        "ch1_stolen_pastry",
+        "ch1_kings_summons",
+        "ch1_forge",
+        "ch1_cook_request",
+        "ch1_departure",
+        "ch6_ask_cyrthantus",
+        "ch6_back_to_village",
+        "ch6_join_camp",
+        "ch6_drunk_soldier"
+      ],
+      "active": [
+        "ch5_cyrthantus"
+      ],
+      "flags": [
+        "ch1_fresco_scene_done",
+        "ch1_helped_baker",
+        "ch1_helped_boy",
+        "ch1_helped_florist",
+        "ch1_archives_intro_done",
+        "ch1_books_returned",
+        "crown_found",
+        "searched_archives_1",
+        "searched_archives_2",
+        "searched_archives_3",
+        "ch1_stolen_pastry_scene_done",
+        "ch1_throne_scene_done",
+        "has_swords",
+        "ch1_departure_scene_done",
+        "royal_leap_unlocked",
+        "tutorial_royal_leap",
+        "ch6_arrival_scene_done",
+        "cyrthantus_asked_1",
+        "cyrthantus_asked_2",
+        "cyrthantus_asked_3",
+        "cyrthantus_asked_4",
+        "cyrthantus_asked_5",
+        "ch7_morning_done"
       ],
       "valor": 80,
       "items": [
