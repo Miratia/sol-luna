@@ -991,6 +991,83 @@
       "counts": {
         "ch7_lumen": 2
       }
+    },
+    {
+      "name": "11. Traversée de la forêt avec la lanterne (fin de la démo)",
+      "map": "windleaf_bear_path",
+      "spawn": "FromVillage",
+      "done": [
+        "ch1_kingdom_map",
+        "ch1_help_villagers",
+        "ch1_archivist_books",
+        "ch1_stolen_pastry",
+        "ch1_kings_summons",
+        "ch1_forge",
+        "ch1_cook_request",
+        "ch1_departure",
+        "ch6_ask_cyrthantus",
+        "ch6_back_to_village",
+        "ch6_join_camp",
+        "ch6_drunk_soldier",
+        "ch7_sober_soldier",
+        "ch7_follow_raid",
+        "ch7_escape",
+        "ch6_tournament",
+        "ch7_lumen",
+        "ch7_elder_truth"
+      ],
+      "active": [
+        "ch5_cyrthantus",
+        "ch7_cross_forest"
+      ],
+      "flags": [
+        "ch1_fresco_scene_done",
+        "ch1_helped_baker",
+        "ch1_helped_boy",
+        "ch1_helped_florist",
+        "ch1_archives_intro_done",
+        "ch1_books_returned",
+        "crown_found",
+        "searched_archives_1",
+        "searched_archives_2",
+        "searched_archives_3",
+        "ch1_stolen_pastry_scene_done",
+        "ch1_throne_scene_done",
+        "has_swords",
+        "ch1_departure_scene_done",
+        "royal_leap_unlocked",
+        "tutorial_royal_leap",
+        "ch6_arrival_scene_done",
+        "cyrthantus_asked_1",
+        "cyrthantus_asked_2",
+        "cyrthantus_asked_3",
+        "cyrthantus_asked_4",
+        "cyrthantus_asked_5",
+        "ch7_morning_done",
+        "ch7_raid_left",
+        "ch7_elder_met",
+        "ch6_blacksmith_challenge",
+        "ch6_tournament_intro_done",
+        "has_lumen_lantern",
+        "has_lumen_seeds"
+      ],
+      "valor": 60,
+      "items": [
+        "lily_crown",
+        "lumen_lantern",
+        "lumen_seeds"
+      ],
+      "visited": [
+        "fresco_hall",
+        "courtyard",
+        "village",
+        "castle_wing",
+        "throne_room",
+        "windleaf_village",
+        "windleaf_hamlet",
+        "windleaf_bear_path",
+        "windleaf_archery"
+      ]
     }
   ]
 }

@@ -61,6 +61,8 @@
 #   ;cutscene=ch1_fresco             scène scriptée (scripts/cutscenes/<nom>.gd), lancée si besoin à l'arrivée
 #   ;ambient=#a89c90                 ambiance : couleur qui teinte toute la carte (nœud CanvasModulate).
 #                                   Plus elle est sombre, plus les lumières (lampadaires...) ressortent.
+#   ;fog=#c7d1d6,0.72               brume épaisse et uniforme sur toute la carte (couleur, opacité), plus claire
+#                                   autour des jumeaux (scripts/forest_fog.gd)
 #   ;night=windleaf_night,#3c4670   la nuit : quand ce drapeau est vrai, l'ambiance prend cette couleur
 #                                   (avec un fondu au noir si ça change pendant le jeu ; voir scripts/day_night.gd)
 #   ;valor_gate=24,8,2,1,ch1_archivist_books
@@ -476,6 +478,8 @@ def build(layout_path, out_path):
         lines.append('[ext_resource type="Script" path="res://scripts/ambient_particles.gd" id="6_ambient_particles"]')
     if "night" in settings:
         lines.append('[ext_resource type="Script" path="res://scripts/day_night.gd" id="11_day_night"]')
+    if "fog" in settings:
+        lines.append('[ext_resource type="Script" path="res://scripts/forest_fog.gd" id="12_forest_fog"]')
     if settings["object"]:
         lines.append('[ext_resource type="PackedScene" path="res://scenes/props/quest_object.tscn" id="9_quest_object"]')
         for image in sorted({values[2] for values in settings["object"]}):
@@ -637,6 +641,18 @@ def build(layout_path, out_path):
                 lines.append(f'{key} = "{npc_options[key]}"')
     # Particules d'ambiance : un émetteur qui couvre toute la carte.
     map_w, map_h = max(len(r) for r in rows) * TILE, len(rows) * TILE
+    if "fog" in settings:
+        fog_color, fog_density = (v.strip() for v in settings["fog"].split(","))
+        fr, fg, fb = (int(fog_color.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4))
+        lines += [
+            "",
+            '[node name="Fog" type="ColorRect" parent="."]',
+            f"offset_right = {map_w}.0",
+            f"offset_bottom = {map_h}.0",
+            'script = ExtResource("12_forest_fog")',
+            f"fog_color = Color({fr:.3f}, {fg:.3f}, {fb:.3f}, 1)",
+            f"density = {float(fog_density)}",
+        ]
     for (preset,) in settings["particles"]:
         lines += [
             "",

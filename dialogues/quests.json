@@ -271,7 +271,7 @@
 	  "location": "Windleaf - Forest",
 	  "description": "Quest description.",
 	  "objective": "Cross the forest with the Lumen lantern",
-	  "guide": {"map": "windleaf_bear_path", "target": "SpawnPoints/FromVillage", "height": 0},
+	  "guide": {"map": "windleaf_bear_path", "target": "SpawnPoints/ForestExit", "height": 0},
 	  "next": ""
 	}
   }

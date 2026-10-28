@@ -1,0 +1,17 @@
+{
+  "id": "ch7_cross_forest_end",
+  "_note": "Chapitre 7 : en haut du sentier, les jumeaux sortent de la forêt (fin de la démo). Texte provisoire écrit par Claude, à remplacer. Joué par scripts/cutscenes/ch7_cross_forest.gd.",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Luna",
+      "text": "[PLACEHOLDER] We made it through the forest.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "[PLACEHOLDER] Come on. The answers are somewhere ahead.",
+      "crown": null
+    }
+  ]
+}

@@ -1,12 +1,14 @@
 ;start=14,44
 ;floor=road
 ;particles=leaves
-;particles=mist
+;fog=#c7d1d6,0.72
 ;ambient=#8c9a86
 ;night=windleaf_night,#2c3456
 ;spawn=FromVillage,14,44,up
 ;door=13,45,3,1,windleaf_village,FromBearPath
 ;cutscene=ch7_bear_attack
+;cutscene=ch7_cross_forest
+;spawn=ForestExit,15,2,down
 ;object=15,38,paw_prints
 ;object=15,34,paw_prints
 ;object=16,30,paw_prints

@@ -6,8 +6,10 @@
 [ext_resource type="PackedScene" path="res://scenes/maps/door.tscn" id="4_door"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc.tscn" id="5_npc"]
 [ext_resource type="Script" path="res://scripts/cutscenes/ch7_bear_attack.gd" id="cutscene_ch7_bear_attack"]
+[ext_resource type="Script" path="res://scripts/cutscenes/ch7_cross_forest.gd" id="cutscene_ch7_cross_forest"]
 [ext_resource type="Script" path="res://scripts/ambient_particles.gd" id="6_ambient_particles"]
 [ext_resource type="Script" path="res://scripts/day_night.gd" id="11_day_night"]
+[ext_resource type="Script" path="res://scripts/forest_fog.gd" id="12_forest_fog"]
 [ext_resource type="PackedScene" path="res://scenes/props/quest_object.tscn" id="9_quest_object"]
 [ext_resource type="Texture2D" path="res://assets/placeholders/paw_prints.png" id="obj_paw_prints"]
 [ext_resource type="PackedScene" path="res://scenes/props/banner_green.tscn" id="prop_banner_green"]
@@ -855,6 +857,10 @@ position = Vector2(424, 720)
 position = Vector2(232, 716)
 metadata/facing = "up"
 
+[node name="ForestExit" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(248, 44)
+metadata/facing = "down"
+
 [node name="Doors" type="Node2D" parent="."]
 
 [node name="ToWindleafVillage1" parent="Doors" instance=ExtResource("4_door")]
@@ -899,19 +905,23 @@ texture = ExtResource("obj_paw_prints")
 position = Vector2(328, 145)
 texture = ExtResource("obj_paw_prints")
 
+[node name="Fog" type="ColorRect" parent="."]
+offset_right = 480.0
+offset_bottom = 736.0
+script = ExtResource("12_forest_fog")
+fog_color = Color(0.780, 0.820, 0.839, 1)
+density = 0.72
+
 [node name="AmbientLeaves" type="CPUParticles2D" parent="."]
 position = Vector2(240, 368)
 script = ExtResource("6_ambient_particles")
 preset = "leaves"
 area_size = Vector2(480, 736)
 
-[node name="AmbientMist" type="CPUParticles2D" parent="."]
-position = Vector2(240, 368)
-script = ExtResource("6_ambient_particles")
-preset = "mist"
-area_size = Vector2(480, 736)
-
 [node name="Cutscenes" type="Node" parent="."]
 
 [node name="Ch7BearAttack" type="Node" parent="Cutscenes"]
 script = ExtResource("cutscene_ch7_bear_attack")
+
+[node name="Ch7CrossForest" type="Node" parent="Cutscenes"]
+script = ExtResource("cutscene_ch7_cross_forest")

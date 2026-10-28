@@ -1,0 +1,17 @@
+{
+  "id": "ch7_cross_forest_start",
+  "_note": "Chapitre 7 : les jumeaux entrent dans la forêt noyée de brume et allument la lanterne Lumen. Texte provisoire écrit par Claude, à remplacer. Joué par scripts/cutscenes/ch7_cross_forest.gd.",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Luna",
+      "text": "[PLACEHOLDER] I can't see anything in this mist.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "[PLACEHOLDER] Let's light the lantern.",
+      "crown": null
+    }
+  ]
+}
