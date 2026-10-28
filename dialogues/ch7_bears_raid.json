@@ -1,0 +1,17 @@
+{
+  "id": "ch7_bears_raid",
+  "_note": "Chapitre 7, scène 1 (texte de l'équipe) : les ours attaquent le Raid. Ensuite, la fuite (le joueur reprend la main). Joué par scripts/cutscenes/ch7_bear_attack.gd.",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Luna",
+      "text": "The Raid...",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "We have to get out of here!",
+      "crown": null
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ch7_bears_appear",
+  "_note": "Chapitre 7, scène 1 (texte de l'équipe, docs/dialogues_corrige_claude.docx) : dans la grande forêt, les ours apparaissent. La réplique du capitaine est provisoire (Claude). Joué par scripts/cutscenes/ch7_bear_attack.gd.",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Raid Captain",
+      "text": "[PLACEHOLDER] Stay close. This mist is getting thicker.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "What's happening?",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Run!",
+      "crown": null
+    }
+  ]
+}

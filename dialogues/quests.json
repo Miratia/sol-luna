@@ -36,7 +36,8 @@
 	"prompt_place": "Place",
 	"prompt_hang": "Hang",
 	"prompt_look": "Look",
-	"prompt_crown": "Present the crown"
+	"prompt_crown": "Present the crown",
+	"bear_caught": "[PLACEHOLDER] The bears caught up with you... Try again!"
   },
   "quests": {
 	"ch1_kingdom_map": {
@@ -226,6 +227,14 @@
 	  "description": "Quest description.",
 	  "objective": "Follow the Raid into the forest",
 	  "guide": {"map": "windleaf_bear_path", "target": "SpawnPoints/FromVillage", "height": 0},
+	  "next": "ch7_escape"
+	},
+	"ch7_escape": {
+	  "title": "Run!",
+	  "category": "main",
+	  "location": "Windleaf - Forest",
+	  "description": "Quest description.",
+	  "objective": "Escape the bears: run back to the village",
 	  "next": ""
 	}
   }
