@@ -1,0 +1,35 @@
+{
+  "id": "ch7_elder_crown",
+  "_note": "Chapitre 7, scène 2, suite (texte de l'équipe) : la perle de la couronne est verte. Ensuite : traverser la forêt avec la lanterne (quête ch7_cross_forest).",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Sol",
+      "text": "The crown is green.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "So she believes what she is telling us.",
+      "crown": null
+    },
+    {
+      "speaker": "Elder",
+      "text": "You should continue your journey. You may find more answers along the way.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "Thank you.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "We won't forget this.",
+      "crown": null
+    }
+  ],
+  "on_end": {
+    "complete_quest": "ch7_elder_truth"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "ch7_flower_merchant",
+  "_note": "Le marchand de fleurs du marché de Windleaf (chapitre 7) : il vend les graines Lumen pour 20 Valor (la Valor se dépense : effet \"spend_valor\"). Texte provisoire écrit par Claude, à remplacer.",
+  "mode": "conversation",
+  "variants": [
+    {
+      "if": {
+        "flag": "has_lumen_seeds"
+      },
+      "lines": [
+        {
+          "speaker": "Flower Merchant",
+          "text": "[PLACEHOLDER] May the Lumen light your way.",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "quest": "ch7_lumen",
+        "state": "active",
+        "valor_at_least": 20
+      },
+      "lines": [
+        {
+          "speaker": "Luna",
+          "text": "[PLACEHOLDER] We need Lumen seeds.",
+          "crown": null
+        },
+        {
+          "speaker": "Flower Merchant",
+          "text": "[PLACEHOLDER] Lumen seeds? They are rare, and precious. That will be 20 Valor.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "[PLACEHOLDER] Here.",
+          "crown": null
+        },
+        {
+          "speaker": "Flower Merchant",
+          "text": "[PLACEHOLDER] Keep them dry, and they will shine for a long time.",
+          "crown": null
+        }
+      ],
+      "on_end": {
+        "spend_valor": 20,
+        "find_item": "lumen_seeds",
+        "set_flag": "has_lumen_seeds",
+        "advance_quest": "ch7_lumen"
+      }
+    },
+    {
+      "if": {
+        "quest": "ch7_lumen",
+        "state": "active"
+      },
+      "lines": [
+        {
+          "speaker": "Luna",
+          "text": "[PLACEHOLDER] We need Lumen seeds.",
+          "crown": null
+        },
+        {
+          "speaker": "Flower Merchant",
+          "text": "[PLACEHOLDER] They cost 20 Valor. Come back when you have enough.",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "speaker": "Flower Merchant",
+          "text": "[PLACEHOLDER] Fresh flowers from the forest!",
+          "crown": null
+        }
+      ]
+    }
+  ]
+}

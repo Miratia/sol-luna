@@ -86,6 +86,7 @@ func pick_variant(data: Dictionary) -> Dictionary:
 #   "quest": "<id>" avec "state": "not_started" / "active" / "done"
 #                    et/ou "count_at_least": <nombre>
 #   "flag": "<nom>"  avec "value": <valeur> (true par défaut)
+#   "valor_at_least": <nombre> : le joueur a au moins ce nombre de points de Valor (ex. pour acheter)
 # Vrai si toutes les conditions sont remplies (aussi utilisé par les flèches de guidage, quest_guide.gd).
 func conditions_met(conditions: Dictionary) -> bool:
 	return _conditions_met(conditions)
@@ -98,6 +99,8 @@ func _conditions_met(conditions: Dictionary) -> bool:
 			return false
 		if conditions.has("count_at_least") and Progress.get_count(quest_id) < int(conditions["count_at_least"]):
 			return false
+	if conditions.has("valor_at_least") and Progress.valor < int(conditions["valor_at_least"]):
+		return false
 	if conditions.has("flag"):
 		var flag_value = Progress.get_flag(conditions["flag"])
 		var wanted = conditions.get("value", true)
@@ -110,6 +113,7 @@ func _conditions_met(conditions: Dictionary) -> bool:
 # Effets à la fin d'un dialogue ("on_end") :
 #   "start_quest", "advance_quest", "complete_quest" : "<id de quête>"
 #   "add_valor" : <nombre de points> (jauge de valeur)
+#   "spend_valor" : <nombre de points> : le joueur dépense de la Valor (ex. pour acheter quelque chose)
 #   "find_item" : "<id d'objet>" (dialogues/items.json) : l'objet est trouvé, un bandeau s'affiche
 #   "set_flag" : "<nom>" (le drapeau vaut true), ou un dictionnaire {"<nom>": <valeur>, ...}
 #   "minigame" : "<nom>" : lance le mini-jeu scenes/ui/<nom>_game.tscn (ex. "archery", le tir à l'arc)
@@ -122,6 +126,8 @@ func apply_effects(effects: Dictionary) -> void:
 		Progress.complete_quest(effects["complete_quest"])
 	if effects.has("add_valor"):
 		Progress.add_valor(int(effects["add_valor"]))
+	if effects.has("spend_valor"):
+		Progress.add_valor(-int(effects["spend_valor"]))
 	if effects.has("find_item"):
 		Progress.find_item(effects["find_item"])
 	if effects.has("minigame"):

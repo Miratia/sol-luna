@@ -9,11 +9,15 @@
 [ext_resource type="Script" path="res://scripts/cutscenes/ch6_nightfall.gd" id="cutscene_ch6_nightfall"]
 [ext_resource type="Script" path="res://scripts/cutscenes/ch6_morning.gd" id="cutscene_ch6_morning"]
 [ext_resource type="Script" path="res://scripts/cutscenes/ch7_departure.gd" id="cutscene_ch7_departure"]
+[ext_resource type="Script" path="res://scripts/cutscenes/ch7_elder_rescue.gd" id="cutscene_ch7_elder_rescue"]
+[ext_resource type="SpriteFrames" path="res://scenes/characters/blacksmith_frames.tres" id="frames_blacksmith"]
+[ext_resource type="SpriteFrames" path="res://scenes/characters/elder_frames.tres" id="frames_elder"]
 [ext_resource type="SpriteFrames" path="res://scenes/characters/soldier_frames.tres" id="frames_soldier"]
 [ext_resource type="SpriteFrames" path="res://scenes/characters/windleaf_villager_frames.tres" id="frames_windleaf_villager"]
 [ext_resource type="TileSet" path="res://scenes/maps/garden_tileset.tres" id="10_garden_tileset"]
 [ext_resource type="Script" path="res://scripts/ambient_particles.gd" id="6_ambient_particles"]
 [ext_resource type="Script" path="res://scripts/day_night.gd" id="11_day_night"]
+[ext_resource type="PackedScene" path="res://scenes/props/anvil_station.tscn" id="prop_anvil_station"]
 [ext_resource type="PackedScene" path="res://scenes/props/banner_green.tscn" id="prop_banner_green"]
 [ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="prop_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/props/bush_blue_flowers.tscn" id="prop_bush_blue_flowers"]
@@ -33,6 +37,8 @@
 [ext_resource type="PackedScene" path="res://scenes/props/flowers_yellow.tscn" id="prop_flowers_yellow"]
 [ext_resource type="PackedScene" path="res://scenes/props/forest_oaks.tscn" id="prop_forest_oaks"]
 [ext_resource type="PackedScene" path="res://scenes/props/forest_pines.tscn" id="prop_forest_pines"]
+[ext_resource type="PackedScene" path="res://scenes/props/forge_furnace.tscn" id="prop_forge_furnace"]
+[ext_resource type="PackedScene" path="res://scenes/props/forge_workbench.tscn" id="prop_forge_workbench"]
 [ext_resource type="PackedScene" path="res://scenes/props/house_purple.tscn" id="prop_house_purple"]
 [ext_resource type="PackedScene" path="res://scenes/props/house_small.tscn" id="prop_house_small"]
 [ext_resource type="PackedScene" path="res://scenes/props/lamp_post.tscn" id="prop_lamp_post"]
@@ -329,9 +335,6 @@ position = Vector2(776, 208)
 [node name="BushRedFlowers1" parent="." instance=ExtResource("prop_bush_red_flowers")]
 position = Vector2(184, 224)
 
-[node name="BushBlueFlowers2" parent="." instance=ExtResource("prop_bush_blue_flowers")]
-position = Vector2(600, 224)
-
 [node name="MushroomWhiteRed10" parent="." instance=ExtResource("prop_mushroom_white_red")]
 position = Vector2(24, 240)
 
@@ -340,9 +343,6 @@ position = Vector2(248, 240)
 
 [node name="LightBallsTree7" parent="." instance=ExtResource("prop_light_balls_tree")]
 position = Vector2(728, 240)
-
-[node name="HouseSmall2" parent="." instance=ExtResource("prop_house_small")]
-position = Vector2(552, 256)
 
 [node name="Fern28" parent="." instance=ExtResource("prop_fern")]
 position = Vector2(792, 256)
@@ -578,6 +578,12 @@ position = Vector2(744, 608)
 [node name="Fern54" parent="." instance=ExtResource("prop_fern")]
 position = Vector2(792, 608)
 
+[node name="ForgeWorkbench1" parent="." instance=ExtResource("prop_forge_workbench")]
+position = Vector2(552, 208)
+
+[node name="ForgeFurnace1" parent="." instance=ExtResource("prop_forge_furnace")]
+position = Vector2(632, 224)
+
 [node name="MarketStallBlue1" parent="." instance=ExtResource("prop_market_stall_blue")]
 position = Vector2(312, 256)
 
@@ -598,6 +604,9 @@ position = Vector2(424, 256)
 
 [node name="MarketStallRed1" parent="." instance=ExtResource("prop_market_stall_red")]
 position = Vector2(488, 256)
+
+[node name="AnvilStation1" parent="." instance=ExtResource("prop_anvil_station")]
+position = Vector2(568, 256)
 
 [node name="FlowersYellow3" parent="." instance=ExtResource("prop_flowers_yellow")]
 position = Vector2(344, 272)
@@ -709,6 +718,36 @@ target_map = "res://scenes/maps/windleaf_bear_path.tscn"
 target_spawn = "FromVillage"
 size = Vector2(64, 16)
 
+[node name="Elder" parent="." instance=ExtResource("5_npc")]
+position = Vector2(344, 236)
+character_id = "elder"
+sprite_frames = ExtResource("frames_elder")
+facing = "down"
+dialogue_id = "ch7_elder"
+mode = "conversation"
+head_height = 42
+show_if = "ch7_elder_met"
+
+[node name="Blacksmith" parent="." instance=ExtResource("5_npc")]
+position = Vector2(600, 236)
+character_id = "blacksmith"
+sprite_frames = ExtResource("frames_blacksmith")
+facing = "down"
+dialogue_id = "ch7_windleaf_blacksmith"
+mode = "conversation"
+head_height = 42
+hide_if = "windleaf_night"
+
+[node name="Flower_merchant" parent="." instance=ExtResource("5_npc")]
+position = Vector2(440, 364)
+character_id = "flower_merchant"
+sprite_frames = ExtResource("frames_windleaf_villager")
+facing = "right"
+dialogue_id = "ch7_flower_merchant"
+mode = "conversation"
+head_height = 42
+hide_if = "windleaf_night"
+
 [node name="Raid_captain" parent="." instance=ExtResource("5_npc")]
 position = Vector2(312, 460)
 character_id = "raid_captain"
@@ -750,7 +789,7 @@ head_height = 42
 hide_if = "ch7_raid_left"
 
 [node name="Villager_walk_1" parent="." instance=ExtResource("5_npc")]
-position = Vector2(360, 236)
+position = Vector2(456, 204)
 character_id = "villager_walk_1"
 sprite_frames = ExtResource("frames_windleaf_villager")
 facing = "down"
@@ -838,3 +877,6 @@ script = ExtResource("cutscene_ch6_morning")
 
 [node name="Ch7Departure" type="Node" parent="Cutscenes"]
 script = ExtResource("cutscene_ch7_departure")
+
+[node name="Ch7ElderRescue" type="Node" parent="Cutscenes"]
+script = ExtResource("cutscene_ch7_elder_rescue")

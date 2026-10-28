@@ -1,0 +1,94 @@
+{
+  "id": "ch7_windleaf_blacksmith",
+  "_note": "Le forgeron de Windleaf (chapitre 7) : il garde la lanterne Lumen ; un peu taquin, il demande aux jumeaux de battre le champion au tir à l'arc pour gagner sa confiance. Texte provisoire écrit par Claude, à remplacer.",
+  "mode": "conversation",
+  "variants": [
+    {
+      "if": {
+        "flag": "has_lumen_lantern"
+      },
+      "lines": [
+        {
+          "speaker": "Blacksmith",
+          "text": "[PLACEHOLDER] Take good care of that lantern. It's the last one.",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "quest": "ch6_tournament",
+        "state": "done"
+      },
+      "lines": [
+        {
+          "speaker": "Blacksmith",
+          "text": "[PLACEHOLDER] So you beat our champion! I didn't think you had it in you.",
+          "crown": null
+        },
+        {
+          "speaker": "Blacksmith",
+          "text": "[PLACEHOLDER] A promise is a promise. Here is the Lumen lantern.",
+          "crown": null
+        }
+      ],
+      "on_end": {
+        "find_item": "lumen_lantern",
+        "set_flag": "has_lumen_lantern",
+        "advance_quest": "ch7_lumen"
+      }
+    },
+    {
+      "if": {
+        "flag": "ch6_blacksmith_challenge"
+      },
+      "lines": [
+        {
+          "speaker": "Blacksmith",
+          "text": "[PLACEHOLDER] The champion is waiting for you at the games place, west of the village.",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "quest": "ch7_lumen",
+        "state": "active"
+      },
+      "lines": [
+        {
+          "speaker": "Sol",
+          "text": "[PLACEHOLDER] We need the Lumen lantern.",
+          "crown": null
+        },
+        {
+          "speaker": "Blacksmith",
+          "text": "[PLACEHOLDER] The Lumen lantern? Ha! I don't hand it to just anyone.",
+          "crown": null
+        },
+        {
+          "speaker": "Blacksmith",
+          "text": "[PLACEHOLDER] Beat our champion at archery, and I'll know I can trust you with it.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "[PLACEHOLDER] Deal.",
+          "crown": null
+        }
+      ],
+      "on_end": {
+        "set_flag": "ch6_blacksmith_challenge"
+      }
+    },
+    {
+      "lines": [
+        {
+          "speaker": "Blacksmith",
+          "text": "[PLACEHOLDER] Mind the sparks, young ones.",
+          "crown": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "id": "ch7_elder",
+  "_note": "La doyenne, sur la place de Windleaf (chapitre 7). Quand les jumeaux ont la lanterne et les graines Lumen : chapitre 7, scène 2 de l'équipe (le vieux conflit avec Ashenfall, la guérisseuse Agatha appelée sorcière) ; couronne verte → suite (ch7_elder_crown). Les autres répliques sont des [PLACEHOLDER] de Claude.",
+  "mode": "conversation",
+  "variants": [
+    {
+      "if": {
+        "quest": "ch7_elder_truth",
+        "state": "done"
+      },
+      "lines": [
+        {
+          "speaker": "Elder",
+          "text": "[PLACEHOLDER] Keep the lantern lit, and the mist will let you pass.",
+          "crown": null
+        }
+      ]
+    },
+    {
+      "if": {
+        "quest": "ch7_elder_truth",
+        "state": "active"
+      },
+      "lines": [
+        {
+          "speaker": "Luna",
+          "text": "Why did the bears attack the Raid?",
+          "crown": null
+        },
+        {
+          "speaker": "Elder",
+          "text": "They were not welcome here.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "Do you know why?",
+          "crown": null
+        },
+        {
+          "speaker": "Elder",
+          "text": "The Raid have brought trouble to these lands before.",
+          "crown": "green"
+        },
+        {
+          "speaker": "Luna",
+          "text": "What kind of trouble?",
+          "crown": null
+        },
+        {
+          "speaker": "Elder",
+          "text": "Their actions were connected to an old conflict with Ashenfall. Long ago, Ashenfall attacked Deervalor because of what was done to them.",
+          "crown": "green"
+        },
+        {
+          "speaker": "Sol",
+          "text": "Ashenfall?",
+          "crown": null
+        },
+        {
+          "speaker": "Elder",
+          "text": "Yes. The people of Ashenfall have not forgotten what happened.",
+          "crown": "green"
+        },
+        {
+          "speaker": "Luna",
+          "text": "What happened?",
+          "crown": null
+        },
+        {
+          "speaker": "Elder",
+          "text": "Their princess was involved in what happened between the two kingdoms.",
+          "crown": "green"
+        },
+        {
+          "speaker": "Sol",
+          "text": "Their princess?",
+          "crown": null
+        },
+        {
+          "speaker": "Elder",
+          "text": "Yes. And there was a healer from Ashenfall named Agatha.",
+          "crown": "green"
+        },
+        {
+          "speaker": "Luna",
+          "text": "Agatha?",
+          "crown": null
+        },
+        {
+          "speaker": "Elder",
+          "text": "She was known for helping people and healing them.",
+          "crown": "green"
+        },
+        {
+          "speaker": "Sol",
+          "text": "What happened to her?",
+          "crown": null
+        },
+        {
+          "speaker": "Elder",
+          "text": "I don't know where she is now. Some people began calling her a sorceress.",
+          "crown": "green"
+        },
+        {
+          "speaker": "Luna",
+          "text": "So she was not really a sorceress?",
+          "crown": null
+        },
+        {
+          "speaker": "Elder",
+          "text": "I only know that she was a healer.",
+          "crown": "green"
+        }
+      ],
+      "on_crown": {
+        "green": "ch7_elder_crown"
+      }
+    },
+    {
+      "if": {
+        "quest": "ch7_lumen",
+        "count_at_least": 2
+      },
+      "lines": [
+        {
+          "speaker": "Elder",
+          "text": "[PLACEHOLDER] The lantern and the seeds... You found them.",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Why did the bears attack the Raid?",
+          "crown": null
+        },
+        {
+          "speaker": "Elder",
+          "text": "They were not welcome here.",
+          "crown": null
+        },
+        {
+          "speaker": "Sol",
+          "text": "Do you know why?",
+          "crown": null
+        },
+        {
+          "speaker": "Elder",
+          "text": "The Raid have brought trouble to these lands before.",
+          "crown": "green"
+        },
+        {
+          "speaker": "Luna",
+          "text": "What kind of trouble?",
+          "crown": null
+        },
+        {
+          "speaker": "Elder",
+          "text": "Their actions were connected to an old conflict with Ashenfall. Long ago, Ashenfall attacked Deervalor because of what was done to them.",
+          "crown": "green"
+        },
+        {
+          "speaker": "Sol",
+          "text": "Ashenfall?",
+          "crown": null
+        },
+        {
+          "speaker": "Elder",
+          "text": "Yes. The people of Ashenfall have not forgotten what happened.",
+          "crown": "green"
+        },
+        {
+          "speaker": "Luna",
+          "text": "What happened?",
+          "crown": null
+        },
+        {
+          "speaker": "Elder",
+          "text": "Their princess was involved in what happened between the two kingdoms.",
+          "crown": "green"
+        },
+        {
+          "speaker": "Sol",
+          "text": "Their princess?",
+          "crown": null
+        },
+        {
+          "speaker": "Elder",
+          "text": "Yes. And there was a healer from Ashenfall named Agatha.",
+          "crown": "green"
+        },
+        {
+          "speaker": "Luna",
+          "text": "Agatha?",
+          "crown": null
+        },
+        {
+          "speaker": "Elder",
+          "text": "She was known for helping people and healing them.",
+          "crown": "green"
+        },
+        {
+          "speaker": "Sol",
+          "text": "What happened to her?",
+          "crown": null
+        },
+        {
+          "speaker": "Elder",
+          "text": "I don't know where she is now. Some people began calling her a sorceress.",
+          "crown": "green"
+        },
+        {
+          "speaker": "Luna",
+          "text": "So she was not really a sorceress?",
+          "crown": null
+        },
+        {
+          "speaker": "Elder",
+          "text": "I only know that she was a healer.",
+          "crown": "green"
+        }
+      ],
+      "on_end": {
+        "complete_quest": "ch7_lumen"
+      },
+      "on_crown": {
+        "green": "ch7_elder_crown"
+      }
+    },
+    {
+      "lines": [
+        {
+          "speaker": "Elder",
+          "text": "[PLACEHOLDER] The flower merchant sells the Lumen seeds. Our blacksmith keeps the lantern.",
+          "crown": null
+        }
+      ]
+    }
+  ]
+}

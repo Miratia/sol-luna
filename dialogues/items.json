@@ -4,6 +4,14 @@
     "lily_crown": {
       "name": "Queen Lily's Crown",
       "description": "[PLACEHOLDER] Item description."
+    },
+    "lumen_lantern": {
+      "name": "Lumen Lantern",
+      "description": ""
+    },
+    "lumen_seeds": {
+      "name": "Lumen Seeds",
+      "description": ""
     }
   }
 }

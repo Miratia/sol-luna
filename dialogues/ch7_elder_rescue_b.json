@@ -1,0 +1,61 @@
+{
+  "id": "ch7_elder_rescue_b",
+  "_note": "Chapitre 7 : sur la place, la doyenne parle aux jumeaux et leur demande de trouver la lanterne Lumen et les graines Lumen (déroulé décidé par l'équipe, 27 octobre 2026). Répliques de l'équipe (chapitre 7, scène 1) + répliques [PLACEHOLDER] de Claude. La réplique de l'équipe « We met at the tournament. I am someone who can help you escape. » est remplacée par un [PLACEHOLDER] : le tournoi a maintenant lieu après l'attaque des ours.",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Luna",
+      "text": "Who are you?",
+      "crown": null
+    },
+    {
+      "speaker": "Elder",
+      "text": "[PLACEHOLDER] We met this morning, when your Raid left. I am someone who can help you escape.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "What happened to the Raid?",
+      "crown": null
+    },
+    {
+      "speaker": "Elder",
+      "text": "The bears attacked them. You cannot stay here.",
+      "crown": null
+    },
+    {
+      "speaker": "Elder",
+      "text": "[PLACEHOLDER] But the forest is the only way out, and in this season the bears roam the mist.",
+      "crown": null
+    },
+    {
+      "speaker": "Elder",
+      "text": "[PLACEHOLDER] There is one thing they fear: the light of the Lumen flowers. Their seeds glow in the dark.",
+      "crown": null
+    },
+    {
+      "speaker": "Elder",
+      "text": "[PLACEHOLDER] Put Lumen seeds in a Lumen lantern, and their light grows strong enough to part the mist and keep the bears away.",
+      "crown": null
+    },
+    {
+      "speaker": "Elder",
+      "text": "[PLACEHOLDER] The flower merchant at the market sells the seeds. Our blacksmith keeps the last lantern.",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "[PLACEHOLDER] Then we'll find them both.",
+      "crown": null
+    },
+    {
+      "speaker": "Elder",
+      "text": "[PLACEHOLDER] Come back to me when you have them.",
+      "crown": null
+    }
+  ],
+  "on_end": {
+    "start_quest": "ch7_lumen",
+    "set_flag": "ch7_elder_met"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "ch7_elder_rescue_a",
+  "_note": "Chapitre 7, scène 1, fin (texte de l'équipe) : les jumeaux sortent de la forêt, la doyenne les attend en haut du village. Joué par scripts/cutscenes/ch7_elder_rescue.gd ; ensuite elle les emmène sur la place (ch7_elder_rescue_b).",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Elder",
+      "text": "Quickly. Follow me.",
+      "crown": null
+    }
+  ]
+}

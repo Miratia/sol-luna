@@ -639,7 +639,141 @@
       ]
     },
     {
-      "name": "8. Tournoi : prêt à défier le champion",
+      "name": "7g. Windleaf : la doyenne recueille les jumeaux (sortie de la forêt)",
+      "map": "windleaf_village",
+      "spawn": "FromBearPath",
+      "done": [
+        "ch1_kingdom_map",
+        "ch1_help_villagers",
+        "ch1_archivist_books",
+        "ch1_stolen_pastry",
+        "ch1_kings_summons",
+        "ch1_forge",
+        "ch1_cook_request",
+        "ch1_departure",
+        "ch6_ask_cyrthantus",
+        "ch6_back_to_village",
+        "ch6_join_camp",
+        "ch6_drunk_soldier",
+        "ch7_sober_soldier",
+        "ch7_follow_raid",
+        "ch7_escape"
+      ],
+      "active": [
+        "ch5_cyrthantus"
+      ],
+      "flags": [
+        "ch1_fresco_scene_done",
+        "ch1_helped_baker",
+        "ch1_helped_boy",
+        "ch1_helped_florist",
+        "ch1_archives_intro_done",
+        "ch1_books_returned",
+        "crown_found",
+        "searched_archives_1",
+        "searched_archives_2",
+        "searched_archives_3",
+        "ch1_stolen_pastry_scene_done",
+        "ch1_throne_scene_done",
+        "has_swords",
+        "ch1_departure_scene_done",
+        "royal_leap_unlocked",
+        "tutorial_royal_leap",
+        "ch6_arrival_scene_done",
+        "cyrthantus_asked_1",
+        "cyrthantus_asked_2",
+        "cyrthantus_asked_3",
+        "cyrthantus_asked_4",
+        "cyrthantus_asked_5",
+        "ch7_morning_done",
+        "ch7_raid_left"
+      ],
+      "valor": 80,
+      "items": [
+        "lily_crown"
+      ],
+      "visited": [
+        "fresco_hall",
+        "courtyard",
+        "village",
+        "castle_wing",
+        "throne_room",
+        "windleaf_village",
+        "windleaf_hamlet",
+        "windleaf_bear_path",
+        "windleaf_archery"
+      ]
+    },
+    {
+      "name": "7h. Windleaf : la lanterne et les graines Lumen",
+      "map": "windleaf_village",
+      "spawn": "FromBearPath",
+      "done": [
+        "ch1_kingdom_map",
+        "ch1_help_villagers",
+        "ch1_archivist_books",
+        "ch1_stolen_pastry",
+        "ch1_kings_summons",
+        "ch1_forge",
+        "ch1_cook_request",
+        "ch1_departure",
+        "ch6_ask_cyrthantus",
+        "ch6_back_to_village",
+        "ch6_join_camp",
+        "ch6_drunk_soldier",
+        "ch7_sober_soldier",
+        "ch7_follow_raid",
+        "ch7_escape"
+      ],
+      "active": [
+        "ch5_cyrthantus",
+        "ch7_lumen"
+      ],
+      "flags": [
+        "ch1_fresco_scene_done",
+        "ch1_helped_baker",
+        "ch1_helped_boy",
+        "ch1_helped_florist",
+        "ch1_archives_intro_done",
+        "ch1_books_returned",
+        "crown_found",
+        "searched_archives_1",
+        "searched_archives_2",
+        "searched_archives_3",
+        "ch1_stolen_pastry_scene_done",
+        "ch1_throne_scene_done",
+        "has_swords",
+        "ch1_departure_scene_done",
+        "royal_leap_unlocked",
+        "tutorial_royal_leap",
+        "ch6_arrival_scene_done",
+        "cyrthantus_asked_1",
+        "cyrthantus_asked_2",
+        "cyrthantus_asked_3",
+        "cyrthantus_asked_4",
+        "cyrthantus_asked_5",
+        "ch7_morning_done",
+        "ch7_raid_left",
+        "ch7_elder_met"
+      ],
+      "valor": 80,
+      "items": [
+        "lily_crown"
+      ],
+      "visited": [
+        "fresco_hall",
+        "courtyard",
+        "village",
+        "castle_wing",
+        "throne_room",
+        "windleaf_village",
+        "windleaf_hamlet",
+        "windleaf_bear_path",
+        "windleaf_archery"
+      ]
+    },
+    {
+      "name": "8. Tournoi : prêt à défier le champion (défi du forgeron)",
       "map": "windleaf_archery",
       "spawn": "FromVillage",
       "done": [
@@ -650,10 +784,18 @@
         "ch1_kings_summons",
         "ch1_forge",
         "ch1_cook_request",
-        "ch1_departure"
+        "ch1_departure",
+        "ch6_ask_cyrthantus",
+        "ch6_back_to_village",
+        "ch6_join_camp",
+        "ch6_drunk_soldier",
+        "ch7_sober_soldier",
+        "ch7_follow_raid",
+        "ch7_escape"
       ],
       "active": [
         "ch5_cyrthantus",
+        "ch7_lumen",
         "ch6_tournament"
       ],
       "flags": [
@@ -674,6 +816,15 @@
         "royal_leap_unlocked",
         "tutorial_royal_leap",
         "ch6_arrival_scene_done",
+        "cyrthantus_asked_1",
+        "cyrthantus_asked_2",
+        "cyrthantus_asked_3",
+        "cyrthantus_asked_4",
+        "cyrthantus_asked_5",
+        "ch7_morning_done",
+        "ch7_raid_left",
+        "ch7_elder_met",
+        "ch6_blacksmith_challenge",
         "ch6_tournament_intro_done"
       ],
       "valor": 80,
@@ -686,11 +837,14 @@
         "village",
         "castle_wing",
         "throne_room",
-        "windleaf_village"
+        "windleaf_village",
+        "windleaf_hamlet",
+        "windleaf_bear_path",
+        "windleaf_archery"
       ]
     },
     {
-      "name": "9. Après le tournoi (village de Windleaf)",
+      "name": "9. Après le tournoi : rapporter la victoire au forgeron",
       "map": "windleaf_village",
       "spawn": "FromArchery",
       "done": [
@@ -702,10 +856,18 @@
         "ch1_forge",
         "ch1_cook_request",
         "ch1_departure",
+        "ch6_ask_cyrthantus",
+        "ch6_back_to_village",
+        "ch6_join_camp",
+        "ch6_drunk_soldier",
+        "ch7_sober_soldier",
+        "ch7_follow_raid",
+        "ch7_escape",
         "ch6_tournament"
       ],
       "active": [
-        "ch5_cyrthantus"
+        "ch5_cyrthantus",
+        "ch7_lumen"
       ],
       "flags": [
         "ch1_fresco_scene_done",
@@ -725,6 +887,15 @@
         "royal_leap_unlocked",
         "tutorial_royal_leap",
         "ch6_arrival_scene_done",
+        "cyrthantus_asked_1",
+        "cyrthantus_asked_2",
+        "cyrthantus_asked_3",
+        "cyrthantus_asked_4",
+        "cyrthantus_asked_5",
+        "ch7_morning_done",
+        "ch7_raid_left",
+        "ch7_elder_met",
+        "ch6_blacksmith_challenge",
         "ch6_tournament_intro_done"
       ],
       "valor": 80,
@@ -738,13 +909,15 @@
         "castle_wing",
         "throne_room",
         "windleaf_village",
+        "windleaf_hamlet",
+        "windleaf_bear_path",
         "windleaf_archery"
       ]
     },
     {
-      "name": "10. Chemin des bois des ours (depuis le village)",
-      "map": "windleaf_bear_path",
-      "spawn": "FromVillage",
+      "name": "10. Avec la lanterne et les graines : retour à la doyenne",
+      "map": "windleaf_village",
+      "spawn": "FromArchery",
       "done": [
         "ch1_kingdom_map",
         "ch1_help_villagers",
@@ -754,10 +927,18 @@
         "ch1_forge",
         "ch1_cook_request",
         "ch1_departure",
+        "ch6_ask_cyrthantus",
+        "ch6_back_to_village",
+        "ch6_join_camp",
+        "ch6_drunk_soldier",
+        "ch7_sober_soldier",
+        "ch7_follow_raid",
+        "ch7_escape",
         "ch6_tournament"
       ],
       "active": [
-        "ch5_cyrthantus"
+        "ch5_cyrthantus",
+        "ch7_lumen"
       ],
       "flags": [
         "ch1_fresco_scene_done",
@@ -777,11 +958,24 @@
         "royal_leap_unlocked",
         "tutorial_royal_leap",
         "ch6_arrival_scene_done",
-        "ch6_tournament_intro_done"
+        "cyrthantus_asked_1",
+        "cyrthantus_asked_2",
+        "cyrthantus_asked_3",
+        "cyrthantus_asked_4",
+        "cyrthantus_asked_5",
+        "ch7_morning_done",
+        "ch7_raid_left",
+        "ch7_elder_met",
+        "ch6_blacksmith_challenge",
+        "ch6_tournament_intro_done",
+        "has_lumen_lantern",
+        "has_lumen_seeds"
       ],
-      "valor": 80,
+      "valor": 60,
       "items": [
-        "lily_crown"
+        "lily_crown",
+        "lumen_lantern",
+        "lumen_seeds"
       ],
       "visited": [
         "fresco_hall",
@@ -790,9 +984,13 @@
         "castle_wing",
         "throne_room",
         "windleaf_village",
-        "windleaf_archery",
-        "windleaf_bear_path"
-      ]
+        "windleaf_hamlet",
+        "windleaf_bear_path",
+        "windleaf_archery"
+      ],
+      "counts": {
+        "ch7_lumen": 2
+      }
     }
   ]
 }
