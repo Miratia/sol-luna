@@ -1,12 +1,12 @@
 extends CPUParticles2D
-# Particules d'ambiance sur les cartes : étincelles, gouttelettes, feuilles, poussière, scintillement.
+# Particules d'ambiance sur les cartes : étincelles, gouttelettes, feuilles, poussière, scintillement, brume.
 # Le réglage "preset" choisit l'effet.
 # Pour un effet sur toute une carte (feuilles, poussière), "area_size" donne la taille
 # de la zone couverte, en pixels (le nœud est placé au centre de la zone).
 # Ces nœuds sont créés par tools/make_props.py (fontaine, fourneau)
 # et par tools/build_map.py (ligne ;particles= dans un plan).
 
-@export_enum("sparks", "splash", "leaves", "motes", "sparkle") var preset: String = "sparks"
+@export_enum("sparks", "splash", "leaves", "motes", "sparkle", "mist") var preset: String = "sparks"
 @export var area_size := Vector2.ZERO
 
 
@@ -79,6 +79,18 @@ func _ready() -> void:
 			gravity = Vector2.ZERO
 			z_index = 5
 			modulate = Color(2.6, 2.2, 1.3)  # brille (comme la poussière dorée de la cinématique)
+		"mist":     # brume : de grandes nappes pâles qui dérivent lentement (forêt sombre)
+			texture = load("res://assets/placeholders/mist.png")
+			amount = maxi(6, int(area / 9000.0))
+			lifetime = 16.0
+			direction = Vector2(1, 0.1)
+			spread = 15.0
+			initial_velocity_min = 2.0
+			initial_velocity_max = 5.0
+			gravity = Vector2.ZERO
+			scale_amount_min = 1.0
+			scale_amount_max = 2.8
+			modulate = Color(1.0, 1.05, 1.1, 0.95)
 		_:
 			push_warning("Particules d'ambiance inconnues : " + preset)
 	if area_size != Vector2.ZERO:

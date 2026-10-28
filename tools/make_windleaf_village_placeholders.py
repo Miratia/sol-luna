@@ -13,6 +13,7 @@
 #   shooting_line.png   ligne de tir : corde tendue entre deux petits piquets à fanion (96 x 20)
 # Grande forêt (chemin des bois des ours) :
 #   paw_prints.png      deux empreintes de pattes d'ours dans la terre (24 x 20)
+#   mist.png            nappe de brume (64 x 32), pour les particules « mist » (scripts/ambient_particles.gd)
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -191,6 +192,20 @@ def paw_prints():
     return img
 
 
+def mist():
+    w, h = 64, 32
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    px = img.load()
+    for y in range(h):
+        for x in range(w):
+            d = ((x - w / 2 + 0.5) / (w / 2)) ** 2 + ((y - h / 2 + 0.5) / (h / 2)) ** 2
+            if d < 1:
+                # Par paliers (pixel art) : plus dense au centre, très léger sur les bords.
+                alpha = 90 if d < 0.2 else (60 if d < 0.5 else 30)
+                px[x, y] = (255, 255, 255, alpha)
+    return img
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     palisade().save(OUT / "palisade.png")
@@ -202,7 +217,8 @@ def main():
     bunting().save(OUT / "bunting.png")
     shooting_line().save(OUT / "shooting_line.png")
     paw_prints().save(OUT / "paw_prints.png")
-    print("Créé : palisade, water_bank, wooden_bridge, market_stall_blue, market_stall_red, judge_stand, bunting, shooting_line, paw_prints (assets/placeholders/)")
+    mist().save(OUT / "mist.png")
+    print("Créé : palisade, water_bank, wooden_bridge, market_stall_blue, market_stall_red, judge_stand, bunting, shooting_line, paw_prints, mist (assets/placeholders/)")
 
 
 if __name__ == "__main__":
