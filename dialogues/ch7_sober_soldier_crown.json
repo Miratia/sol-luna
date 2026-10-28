@@ -1,0 +1,25 @@
+{
+  "id": "ch7_sober_soldier_crown",
+  "_note": "Chapitre 7, scène 1 (texte de l'équipe) : la perle de la couronne est violette, le soldat ment. À la fin, la quête est terminée et le Raid décide de partir (scripts/cutscenes/ch7_departure.gd).",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Sol",
+      "text": "The crown...",
+      "crown": null
+    },
+    {
+      "speaker": "Luna",
+      "text": "Purple.",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "He is lying.",
+      "crown": null
+    }
+  ],
+  "on_end": {
+    "complete_quest": "ch7_sober_soldier"
+  }
+}

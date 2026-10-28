@@ -1,8 +1,59 @@
 {
   "id": "ch6_drunk_soldier",
-  "_note": "Chapitre 6, scène 2 (texte de l'équipe, docs/dialogues_corrige_claude.docx) : la nuit, au camp de Windleaf, un soldat du Raid ivre (Raid_soldier_2). Les 3 répliques [PLACEHOLDER] (la mission « rechercher la sorcière » lui échappe) sont de Claude, à la demande de l'équipe : à réécrire. Si le joueur présente la couronne pendant une réplique verte, la suite (ch6_drunk_soldier_crown) se joue. Le jour, c'est un soldat comme les autres.",
+  "_note": "Le soldat du Raid Raid_soldier_2, au camp de Windleaf. Chapitre 6, scène 2 (la nuit, ivre) et chapitre 7, scène 1 (le lendemain matin, dégrisé) : textes de l'équipe, docs/dialogues_corrige_claude.docx. Les répliques [PLACEHOLDER] sont de Claude, à réécrire (la nuit : la mission « rechercher la sorcière » lui échappe). Couronne : verte la nuit (suite : ch6_drunk_soldier_crown), violette le matin (suite : ch7_sober_soldier_crown).",
   "mode": "conversation",
   "variants": [
+    {
+      "if": {
+        "quest": "ch7_sober_soldier",
+        "state": "active"
+      },
+      "lines": [
+        {
+          "speaker": "Sol",
+          "text": "We need to ask you something.",
+          "crown": null
+        },
+        {
+          "speaker": "Soldier",
+          "text": "What is it?",
+          "crown": null
+        },
+        {
+          "speaker": "Luna",
+          "text": "Yesterday, you told us that the Raid took children from their mother.",
+          "crown": null
+        },
+        {
+          "speaker": "Soldier",
+          "text": "I don't know what you are talking about.",
+          "crown": "purple"
+        },
+        {
+          "speaker": "Sol",
+          "text": "You said you remembered that night.",
+          "crown": null
+        },
+        {
+          "speaker": "Soldier",
+          "text": "I said nothing of the sort.",
+          "crown": "purple"
+        },
+        {
+          "speaker": "Luna",
+          "text": "You are saying you didn't take any children?",
+          "crown": null
+        },
+        {
+          "speaker": "Soldier",
+          "text": "No. I don't know anything about it.",
+          "crown": "purple"
+        }
+      ],
+      "on_crown": {
+        "purple": "ch7_sober_soldier_crown"
+      }
+    },
     {
       "if": {
         "quest": "ch6_drunk_soldier",
@@ -11,7 +62,7 @@
       "lines": [
         {
           "speaker": "Soldier",
-          "text": "[PLACEHOLDER] Zzz...",
+          "text": "[PLACEHOLDER] We're leaving soon. Get ready.",
           "crown": null
         }
       ]

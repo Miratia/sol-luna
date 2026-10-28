@@ -208,6 +208,25 @@
 	  "guide": {"map": "windleaf_village", "target": "Raid_soldier_2", "height": 50},
 	  "valor": 10,
 	  "next": ""
+	},
+	"ch7_sober_soldier": {
+	  "title": "The Morning After",
+	  "category": "main",
+	  "location": "Windleaf - Raid camp",
+	  "description": "Quest description.",
+	  "objective": "Ask the soldier about last night",
+	  "guide": {"map": "windleaf_village", "target": "Raid_soldier_2", "height": 50},
+	  "valor": 10,
+	  "next": ""
+	},
+	"ch7_follow_raid": {
+	  "title": "Into the Forest",
+	  "category": "main",
+	  "location": "Windleaf - Forest",
+	  "description": "Quest description.",
+	  "objective": "Follow the Raid into the forest",
+	  "guide": {"map": "windleaf_bear_path", "target": "SpawnPoints/FromVillage", "height": 0},
+	  "next": ""
 	}
   }
 }

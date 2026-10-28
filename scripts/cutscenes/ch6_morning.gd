@@ -2,6 +2,7 @@
 # Après la scène du soldat ivre (quête "ch6_drunk_soldier" terminée, la perle de la couronne était verte) :
 # carton « The next morning » sur fond noir (dialogues/titles.json), puis le village de jour (le drapeau
 # "windleaf_night" redevient faux, voir scripts/day_night.gd) ; les jumeaux sont au camp, devant le Raid.
+# Ensuite : quête "ch7_sober_soldier" (reparler au soldat, dégrisé).
 extends Node
 
 const QUEST := "ch6_drunk_soldier"
@@ -37,6 +38,7 @@ func play(map: Node2D) -> void:
 	player.reset_trail(companion.FOLLOW_DISTANCE)
 	companion.follow(player)
 	Cutscene.finish()
+	Progress.start_quest("ch7_sober_soldier")
 
 
 func _place_twins(player: Node2D, companion: Node2D) -> void:

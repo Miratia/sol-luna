@@ -1,0 +1,37 @@
+{
+  "id": "ch7_departure",
+  "_note": "Chapitre 7 : le Raid décide de quitter Windleaf par la forêt ; la doyenne prévient que le passage est dangereux en cette saison (il faut attendre le mois prochain) ; le Raid ne l'écoute pas. Déroulé décidé par l'équipe (28 octobre 2026) ; texte provisoire écrit par Claude, à remplacer. Joué par scripts/cutscenes/ch7_departure.gd.",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Raid Captain",
+      "text": "[PLACEHOLDER] Pack up, men! We leave for the forest now.",
+      "crown": null
+    },
+    {
+      "speaker": "Raid Captain",
+      "text": "[PLACEHOLDER] Your Highnesses, stay close to us.",
+      "crown": null
+    },
+    {
+      "speaker": "Elder",
+      "text": "[PLACEHOLDER] You mean to cross the forest? Not in this season.",
+      "crown": null
+    },
+    {
+      "speaker": "Elder",
+      "text": "[PLACEHOLDER] The path is dangerous right now. Wait until next month, then it will be safe.",
+      "crown": null
+    },
+    {
+      "speaker": "Raid Captain",
+      "text": "[PLACEHOLDER] We cannot wait a month, old woman. We leave today.",
+      "crown": null
+    },
+    {
+      "speaker": "Elder",
+      "text": "[PLACEHOLDER] Then I can only wish you luck.",
+      "crown": null
+    }
+  ]
+}
