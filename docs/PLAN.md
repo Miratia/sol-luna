@@ -567,3 +567,13 @@ Déroulé complet prévu : arrivée, le capitaine annonce la nuit au camp → le
 - Exception au format des personnages : **cases de 56 x 56** (l'ours de profil fait 47 px de large, il ne tient pas dans 40 x 48). `scenes/characters/bear_frames.tres` découpe les nouvelles planches. Les pattes sont calées sur la même ligne que l'ancien placeholder (bas des pattes à la ligne 47 de la case), rien à changer dans `npc.tscn` ni dans les cinématiques.
 - Les anciennes images `assets/placeholders/bear_*_40x48.png` ne sont plus utilisées (gardées pour l'instant).
 - Coût : 5 générations (1 pour l'ours, 1 par direction de marche). Le compte d'essai ne lance qu'une direction à la fois.
+
+### 29 octobre 2026 : tuiles provisoires refaites avec PixelLab
+- Nouvelles versions générées avec PixelLab (en partant des anciens dessins pour garder la forme et la place), rangées sous les **mêmes noms** dans `assets/placeholders/` : aucune carte ni scène à changer.
+  - `festival_arch.png` (arche de la fête, vrai bois) et `garlands.png` (guirlandes de feuillage, lys blancs et fleurs roses), mêmes tailles, poteaux au même endroit (collisions inchangées).
+  - `treehouse.png` (maison dans l'arbre du hameau de Windleaf), même taille.
+  - `castle_placeholders.png` : seulement les tuiles 7, 8, 9 (muraille du royaume : créneaux, mur, bas), briques plus nettes ; la bande foncée du bas est celle de l'ancienne version. Les tuiles se raccordent.
+  - `stone_curb.png` (bordure des massifs de la cour) : mêmes 16 morceaux et mêmes bords foncés (raccords inchangés), avec une texture de pierre générée posée à l'intérieur.
+  - `ribbon.png` (25 x 12 au lieu de 18 x 12), `bread_basket.png` (18 x 13), `bread_pile.png` (30 x 11). Les objets se posent avec `texture` + `lift` (`scripts/quest_object.gd`), une petite différence de taille ne change rien.
+- **Attention** : relancer `tools/make_placeholders.py`, `tools/make_festival_placeholders.py` ou `tools/make_windleaf_placeholders.py` écraserait ces nouvelles images avec les anciens dessins.
+- Coût : 13 générations (dont 4 essais écartés : muraille au fond transparent, premiers panier et pain trop grands).
