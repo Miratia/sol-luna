@@ -88,6 +88,8 @@ func _scare_bears(delta: float) -> void:
 func _finish() -> void:
 	Cutscene.start()
 	companion.stop_following()
+	# La musique de fin (voir scripts/music.gd).
+	Music.play("the_end")
 	await Cutscene.talk("ch7_cross_forest_end")
 	await Cutscene.walk_together([
 		[player, [Vector2(player.position.x, EXIT_WALK_Y)]],

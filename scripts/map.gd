@@ -13,6 +13,8 @@ func _ready() -> void:
 	add_to_group("map")
 	# La carte est notée comme visitée (elle débloque sa destination du voyage rapide, « The Royal Leap »).
 	Progress.visit_map(scene_file_path.get_file().get_basename())
+	# La musique de la carte (voir scripts/music.gd) : elle continue si c'est la même qu'avant.
+	Music.play_for_map(scene_file_path.get_file().get_basename())
 	var player := $Player
 	_place_player(player)
 	_add_companion(player)

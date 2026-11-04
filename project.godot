@@ -21,6 +21,7 @@ Game="*res://scripts/game.gd"
 Dialogue="*res://scripts/dialogue_manager.gd"
 Progress="*res://scripts/progress.gd"
 Cutscene="*res://scripts/cutscene.gd"
+Music="*res://scripts/music.gd"
 
 [display]
 

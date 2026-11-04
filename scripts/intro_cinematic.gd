@@ -70,6 +70,8 @@ func _ready() -> void:
 	# Pendant la cinématique, on désactive en plus l'arrondi des positions au pixel entier :
 	# les calques peuvent se placer ENTRE deux pixels d'écran, le glissement devient continu.
 	get_tree().root.snap_2d_transforms_to_pixel = false
+	# La musique d'une partie précédente (ex. après la fin de la démo) s'éteint : l'intro a la sienne.
+	Music.stop(2.0)
 	_load()
 	if tableaux.is_empty():
 		push_warning("Aucun tableau dans " + INTRO_FILE)
