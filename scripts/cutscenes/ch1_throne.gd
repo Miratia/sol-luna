@@ -1,6 +1,6 @@
 # Chapitres 4 et 5 : le présage, puis l'appel du roi (dans la salle du trône).
 # Quand les jumeaux arrivent pour la quête "ch1_kings_summons" :
-#   1. le présage : le roi, deux sages et le chef du Raid (les jumeaux ne sont pas là) ;
+#   1. le présage : le roi, deux sages et le chef du Raid (les jumeaux ne sont pas là), sans musique ;
 #   2. fondu au noir : les sages repartent, les jumeaux entrent et remontent jusqu'au roi ;
 #   3. l'appel du roi : la quête se termine (+20 de valeur) et la quête de la forge commence.
 # Jouée une seule fois.
@@ -31,6 +31,8 @@ func play(map: Node2D) -> void:
 	var companion: Node2D = map.get_node("Companion")
 	var king: Node2D = map.get_node("Auberon")
 	Cutscene.start()
+	# Pendant le présage, la musique se tait (elle revient quand les jumeaux entrent, voir plus bas).
+	Music.stop(0.5)
 
 	# 1. Le présage. Les jumeaux sont cachés ; le joueur, invisible, place la caméra devant le roi.
 	companion.stop_following()
@@ -57,6 +59,7 @@ func play(map: Node2D) -> void:
 	companion.visible = true
 	player.face("up")
 	companion.face("up")
+	Music.play_for_map("throne_room")
 	await Game.fade_to(0.0)
 	await Cutscene.walk_together([[player, [PLAYER_AT_KING]], [companion, [COMPANION_AT_KING]]])
 	player.face("up")
