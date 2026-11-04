@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/maps/door.tscn" id="4_door"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc.tscn" id="5_npc"]
 [ext_resource type="Script" path="res://scripts/cutscenes/ch1_stolen_pastry.gd" id="cutscene_ch1_stolen_pastry"]
+[ext_resource type="SpriteFrames" path="res://scenes/characters/little_boy_frames.tres" id="frames_little_boy"]
 [ext_resource type="SpriteFrames" path="res://scenes/characters/soldier_frames.tres" id="frames_soldier"]
 [ext_resource type="SpriteFrames" path="res://scenes/characters/villager_frames.tres" id="frames_villager"]
 [ext_resource type="TileSet" path="res://scenes/maps/garden_tileset.tres" id="10_garden_tileset"]
@@ -910,11 +911,11 @@ head_height = 42
 [node name="Little_boy" parent="." instance=ExtResource("5_npc")]
 position = Vector2(424, 380)
 character_id = "little_boy"
-sprite_frames = ExtResource("frames_villager")
+sprite_frames = ExtResource("frames_little_boy")
 facing = "right"
 dialogue_id = "ch1_courtyard_boy"
 mode = "conversation"
-head_height = 42
+head_height = 32
 
 [node name="Pastry_villager" parent="." instance=ExtResource("5_npc")]
 position = Vector2(168, 252)

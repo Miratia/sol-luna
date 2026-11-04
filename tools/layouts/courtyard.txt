@@ -8,7 +8,7 @@
 ;npc=Villager,26,14,villager,ch1_courtyard_villager,conversation,left,42
 ;npc=Baker,8,15,villager,ch1_courtyard_baker,conversation,up,42
 ;npc=Florist,13,23,villager,ch1_courtyard_florist,conversation,right,42
-;npc=Little_boy,26,23,villager,ch1_courtyard_boy,conversation,right,42
+;npc=Little_boy,26,23,little_boy,ch1_courtyard_boy,conversation,right,32
 ;npc=Pastry_villager,10,15,villager,ch1_courtyard_pastry_villager,conversation,up,42
 ;cutscene=ch1_stolen_pastry
 ;npc=Guard_left,15,2,soldier,-,conversation,down,42

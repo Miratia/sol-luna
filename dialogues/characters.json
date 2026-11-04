@@ -32,7 +32,8 @@
     "portrait": "res://assets/characters/portraits/villager.png"
   },
   "little_boy": {
-    "name": "Little boy"
+    "name": "Little boy",
+    "portrait": "res://assets/characters/portraits/little_boy.png"
   },
   "sol": {
     "name": "Sol",
