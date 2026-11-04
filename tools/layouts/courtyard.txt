@@ -13,6 +13,9 @@
 ;cutscene=ch1_stolen_pastry
 ;npc=Guard_left,15,2,soldier,-,conversation,down,42
 ;npc=Guard_right,19,2,soldier,-,conversation,down,42
+;npc=Passerby_1,22,7,villager_woman,-,conversation,down,40,wander=2
+;npc=Passerby_2,11,7,villager,-,conversation,right,42,wander=2
+;npc=Passerby_3,20,23,villager_woman,-,conversation,up,40,wander=1
 ;door=16,27,3,1,village,FromCourtyard
 ;spawn=FromVillage,17,26,up
 ;object=17,25,garlands,lift=41,show_if=garlands_hung

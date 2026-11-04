@@ -589,3 +589,8 @@ Déroulé complet prévu : arrivée, le capitaine annonce la nuit au camp → le
 
 ### 5 novembre 2026 : le petit garçon de la cour
 - Le petit garçon de la cour (`Little_boy`) a maintenant sa propre planche (planches de l'équipe « jeune villageois ») et son portrait (« The boy ») : `assets/characters/little_boy_*_40x48.png`, `scenes/characters/little_boy_frames.tres`, portrait `little_boy.png`. 30 px de haut (les jumeaux font 36 px). Avant, il utilisait le sprite d'un villageois adulte, sans portrait.
+
+### 5 novembre 2026 : passants de Deervalor, garde et noble du château
+- Nouveaux personnages (planches de l'équipe, PNJ sans dialogue) : villageoise (`villager_woman`, 40 px, avec son portrait « Woman villager »), noble (`noble`, 42 px) et garde en armure rouge (`castle_guard`, 42 px). Le noble et le garde sont inspirés des voix off (clin d'œil).
+- Village de Deervalor : les 8 passants (tous le même homme avant) sont maintenant 3 hommes, 3 femmes et 2 enfants (planche du petit garçon). Cour : 3 passants de plus (2 femmes, 1 homme ; pas d'enfant, pour ne pas le confondre avec le petit garçon de la quête), loin des personnages de quête. Hall de la fresque : le garde en faction à gauche de la porte de la salle du trône, le noble qui attend dans le vestibule.
+- `tools/convert_sheet.py` : une planche de marche carrée dont les rangées se touchent complètement (une seule « rangée » trouvée) est maintenant découpée en 4 bandes égales (avant, elle était prise pour une planche d'attente : personnages minuscules). Les anciennes planches donnent le même résultat.
