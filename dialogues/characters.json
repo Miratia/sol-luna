@@ -78,6 +78,10 @@
     "name": "Villager",
     "portrait": "res://assets/characters/portraits/windleaf_villager.png"
   },
+  "windleaf_blacksmith": {
+    "name": "Blacksmith",
+    "portrait": "res://assets/characters/portraits/windleaf_blacksmith.png"
+  },
   "flower_merchant": {
     "name": "Flower Merchant",
     "portrait": "res://assets/characters/portraits/windleaf_villager.png"

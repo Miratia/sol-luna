@@ -1,6 +1,9 @@
 {
   "id": "ch7_windleaf_blacksmith",
   "_note": "Le forgeron de Windleaf (chapitre 7) : il garde la lanterne Lumen ; un peu taquin, il demande aux jumeaux de battre le champion au tir à l'arc pour gagner sa confiance. Texte provisoire écrit par Claude, à remplacer.",
+  "portraits": {
+    "Blacksmith": "windleaf_blacksmith"
+  },
   "mode": "conversation",
   "variants": [
     {

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://db0cy304ng8ij"
-path="res://.godot/imported/elder_walk2.png-52c65b958e117e9fa68c5cbaa7347a11.ctex"
+uid="uid://bimt6pnydcjmo"
+path="res://.godot/imported/windleaf_blacksmith_walk.png-ee45bda3de281cd194d04cd05cd574cf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/sources/elder/elder_walk2.png"
-dest_files=["res://.godot/imported/elder_walk2.png-52c65b958e117e9fa68c5cbaa7347a11.ctex"]
+source_file="res://assets/characters/sources/windleaf_blacksmith/windleaf_blacksmith_walk.png"
+dest_files=["res://.godot/imported/windleaf_blacksmith_walk.png-ee45bda3de281cd194d04cd05cd574cf.ctex"]
 
 [params]
 

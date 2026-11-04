@@ -577,3 +577,7 @@ Déroulé complet prévu : arrivée, le capitaine annonce la nuit au camp → le
   - `ribbon.png` (25 x 12 au lieu de 18 x 12), `bread_basket.png` (18 x 13), `bread_pile.png` (30 x 11). Les objets se posent avec `texture` + `lift` (`scripts/quest_object.gd`), une petite différence de taille ne change rien.
 - **Attention** : relancer `tools/make_placeholders.py`, `tools/make_festival_placeholders.py` ou `tools/make_windleaf_placeholders.py` écraserait ces nouvelles images avec les anciens dessins.
 - Coût : 13 générations (dont 4 essais écartés : muraille au fond transparent, premiers panier et pain trop grands).
+
+### 5 novembre 2026 : nouvelle doyenne et forgeron de Windleaf (planches de l'équipe)
+- **Doyenne** : nouvelle planche de l'équipe (vieille femme elfe aux cheveux gris), à la place du vieil homme barbu (le problème noté plus haut est réglé). Mêmes noms de fichiers (`assets/characters/elder_*_40x48.png`, portrait `elder.png`) : toutes les scènes où elle apparaît en profitent. Convertie à 40 px de haut. Planches d'origine dans `assets/characters/sources/elder/` (l'ancienne `elder_walk2.png` est retirée).
+- **Forgeron de Windleaf** : nouveau personnage `windleaf_blacksmith` (elfe au marteau), avec son portrait ; 42 px de haut. Planches d'origine dans `assets/characters/sources/windleaf_blacksmith/`. Sur la carte, le PNJ s'appelle maintenant `Windleaf_blacksmith` (la flèche de la quête « The Lumen Lantern » est mise à jour) ; son dialogue utilise son propre portrait (`"portraits"`).

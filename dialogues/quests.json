@@ -247,7 +247,7 @@
 		{"if": {"quest": "ch7_lumen", "count_at_least": 2}, "map": "windleaf_village", "target": "Elder", "height": 50},
 		{"if": [{"flag": "has_lumen_seeds", "value": false}], "map": "windleaf_village", "target": "Flower_merchant", "height": 50},
 		{"if": [{"flag": "has_lumen_lantern", "value": false}, {"quest": "ch6_tournament", "state": "active"}], "map": "windleaf_archery", "target": "Champion", "height": 50},
-		{"if": [{"flag": "has_lumen_lantern", "value": false}], "map": "windleaf_village", "target": "Blacksmith", "height": 50}
+		{"if": [{"flag": "has_lumen_lantern", "value": false}], "map": "windleaf_village", "target": "Windleaf_blacksmith", "height": 50}
 	  ],
 	  "goal": 2,
 	  "auto_complete": false,

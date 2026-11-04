@@ -16,7 +16,7 @@
 ;cutscene=ch7_departure
 ;cutscene=ch7_elder_rescue
 ;npc=Elder,21,14,elder,ch7_elder,conversation,down,42,show_if=ch7_elder_met
-;npc=Blacksmith,37,14,blacksmith,ch7_windleaf_blacksmith,conversation,down,42,hide_if=windleaf_night
+;npc=Windleaf_blacksmith,37,14,windleaf_blacksmith,ch7_windleaf_blacksmith,conversation,down,42,hide_if=windleaf_night
 ;npc=Flower_merchant,27,22,windleaf_villager,ch7_flower_merchant,conversation,right,42,hide_if=windleaf_night
 ;npc=Raid_captain,19,28,soldier,ch6_raid_captain,conversation,left,42,hide_if=ch7_raid_left
 ;npc=Raid_soldier_1,13,28,soldier,ch6_raid_soldier,conversation,right,42,hide_if=ch7_raid_left
