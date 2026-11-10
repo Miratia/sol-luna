@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dio1qk0byssoa"
-path="res://.godot/imported/item_bread_basket.png-6de519994976f6352b938c266e0509da.ctex"
+uid="uid://cdhxqn5wvs7a5"
+path="res://.godot/imported/ribbon.png-00c854d3e2072c6c9c6a328bb81be037.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholders/item_bread_basket.png"
-dest_files=["res://.godot/imported/item_bread_basket.png-6de519994976f6352b938c266e0509da.ctex"]
+source_file="res://assets/ui/items/ribbon.png"
+dest_files=["res://.godot/imported/ribbon.png-00c854d3e2072c6c9c6a328bb81be037.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcmcxk1gl3uyb"
-path="res://.godot/imported/item_lumen_lantern.png-c7ba5a432890375cf12537c874297c04.ctex"
+uid="uid://cpfe17lf3wynv"
+path="res://.godot/imported/wooden_sword.png-e10b199fb50781fd0391815ed0f5cde4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholders/item_lumen_lantern.png"
-dest_files=["res://.godot/imported/item_lumen_lantern.png-c7ba5a432890375cf12537c874297c04.ctex"]
+source_file="res://assets/ui/items/wooden_sword.png"
+dest_files=["res://.godot/imported/wooden_sword.png-e10b199fb50781fd0391815ed0f5cde4.ctex"]
 
 [params]
 

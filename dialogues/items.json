@@ -1,5 +1,5 @@
 {
-    "_note": "Les objets du jeu (lus par scripts/inventory.gd). Pour chaque objet : \"name\" et \"description\" (affichés dans l'inventaire), \"icon\" (image 16 x 16), \"stackable\" (vrai = on peut en avoir plusieurs, la quantité s'affiche), \"usable\" (vrai = le bouton « Use » peut servir ; ce que fait l'objet est décidé par la scène qui l'utilise, voir inventory.gd), \"announce\" (vrai = bandeau « Item found » quand on le reçoit), \"pickup_reward\" (vrai = le ramasser rapporte de la Valor, montant dans economy.json). Dans un dialogue : effets \"add_item\" et \"remove_item\". \"ui\" : les textes de l'écran de l'inventaire.",
+    "_note": "Les objets du jeu (lus par scripts/inventory.gd). Pour chaque objet : \"name\" et \"description\" (affichés dans l'inventaire), \"icon\" (image 24 x 24), \"stackable\" (vrai = on peut en avoir plusieurs, la quantité s'affiche), \"usable\" (vrai = le bouton « Use » peut servir ; ce que fait l'objet est décidé par la scène qui l'utilise, voir inventory.gd), \"announce\" (vrai = bandeau « Item found » quand on le reçoit), \"pickup_reward\" (vrai = le ramasser rapporte de la Valor, montant dans economy.json). Dans un dialogue : effets \"add_item\" et \"remove_item\". \"ui\" : les textes de l'écran de l'inventaire.",
     "ui": {
         "title": "Inventory",
         "empty": "Your bag is empty.",
@@ -14,50 +14,50 @@
         "lily_crown": {
             "name": "Queen Lily's Crown",
             "description": "[PLACEHOLDER] Item description.",
-            "icon": "res://assets/placeholders/item_lily_crown.png",
+            "icon": "res://assets/ui/items/lily_crown.png",
             "announce": true,
             "pickup_reward": true
         },
         "bread_basket": {
             "name": "Bread Basket",
             "description": "[PLACEHOLDER] Item description.",
-            "icon": "res://assets/placeholders/item_bread_basket.png",
+            "icon": "res://assets/ui/items/bread_basket.png",
             "pickup_reward": true
         },
         "ladder": {
             "name": "Ladder",
             "description": "[PLACEHOLDER] Item description.",
-            "icon": "res://assets/placeholders/item_ladder.png",
+            "icon": "res://assets/ui/items/ladder.png",
             "pickup_reward": true
         },
         "ribbon": {
             "name": "Ribbons",
             "description": "[PLACEHOLDER] Item description.",
-            "icon": "res://assets/placeholders/item_ribbon.png",
+            "icon": "res://assets/ui/items/ribbon.png",
             "pickup_reward": true
         },
         "wooden_sword": {
             "name": "Wooden Sword",
             "description": "[PLACEHOLDER] Item description.",
-            "icon": "res://assets/placeholders/item_wooden_sword.png",
+            "icon": "res://assets/ui/items/wooden_sword.png",
             "pickup_reward": true
         },
         "swords": {
             "name": "Swords",
             "description": "[PLACEHOLDER] Item description.",
-            "icon": "res://assets/placeholders/item_swords.png"
+            "icon": "res://assets/ui/items/swords.png"
         },
         "lumen_lantern": {
             "name": "Lumen Lantern",
             "description": "[PLACEHOLDER] Item description.",
-            "icon": "res://assets/placeholders/item_lumen_lantern.png",
+            "icon": "res://assets/ui/items/lumen_lantern.png",
             "announce": true,
             "usable": true
         },
         "lumen_seeds": {
             "name": "Lumen Seeds",
             "description": "[PLACEHOLDER] Item description.",
-            "icon": "res://assets/placeholders/item_lumen_seeds.png",
+            "icon": "res://assets/ui/items/lumen_seeds.png",
             "announce": true,
             "stackable": true
         }

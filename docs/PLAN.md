@@ -616,3 +616,6 @@ Décisions de l'équipe : pas de vente d'objets (seulement « Use ») ; le joueu
 - Bouton de l'inventaire en haut à gauche (icône provisoire, refaite en phase 4). Icônes provisoires des objets : carrés de couleur 16 x 16, `tools/make_item_placeholders.py` → `assets/placeholders/item_<id>.png`.
 - Menu F9 : `"items"` remplit l'inventaire, `"item_counts"` donne les quantités.
 - Idée de l'équipe à étudier : un petit système de « farm » pour gagner indéfiniment un peu de Valor (évite de rester bloqué sans Valor).
+- **Inventaire en livre** (demande de l'équipe) : l'écran est maintenant un livre ouvert (`assets/ui/inventory_book.png`, généré avec PixelLab, pixels parasites retirés) : page de gauche avec le titre et une grille de 3 x 3 emplacements dessinés sur la page, page de droite avec l'objet en grand, son nom, sa description et le bouton « Use » ; encre brune et rouge. Le livre monte de quelques pixels en apparaissant.
+- **Vraies icônes des objets** (PixelLab, 24 x 24) dans `assets/ui/items/<id>.png` : couronne, panier de pain, échelle, rubans, épée de bois, épées, lanterne, graines, carte. Les carrés de couleur provisoires et `tools/make_item_placeholders.py` sont retirés. Coût : 11 générations (dont 2 essais en 16 x 16, trop petits).
+- À savoir : la grille tient 9 objets (assez pour la démo) ; au-delà il faudra des pages ou un défilement.

@@ -4,6 +4,7 @@
 [ext_resource type="Shader" path="res://scenes/ui/blur_backdrop.gdshader" id="2_blur"]
 [ext_resource type="FontFile" path="res://assets/ui/fonts/montserrat/Montserrat-SemiBold.ttf" id="3_semibold"]
 [ext_resource type="FontFile" path="res://assets/ui/fonts/montserrat/Montserrat-Medium.ttf" id="4_medium"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory_book.png" id="5_book"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
 shader = ExtResource("2_blur")
@@ -31,61 +32,74 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Heading" type="Label" parent="."]
+[node name="Book" type="Control" parent="."]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 6.0
-offset_right = 150.0
-offset_bottom = 18.0
-theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)
+offset_left = 36.0
+offset_top = 14.0
+offset_right = 283.0
+offset_bottom = 153.0
+mouse_filter = 2
+
+[node name="Pages" type="TextureRect" parent="Book"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 247.0
+offset_bottom = 139.0
+mouse_filter = 2
+texture = ExtResource("5_book")
+
+[node name="Heading" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 12.0
+offset_right = 104.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(0.48, 0.16, 0.12, 1)
 theme_override_fonts/font = ExtResource("3_semibold")
 theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TopLine" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = 8.0
-offset_top = 22.0
-offset_right = -8.0
-offset_bottom = 22.5
-grow_horizontal = 2
-mouse_filter = 2
-color = Color(0.95, 0.92, 0.84, 0.25)
-
-[node name="Grid" type="GridContainer" parent="."]
+[node name="HeadingLine" type="ColorRect" parent="Book"]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 28.0
-offset_right = 152.0
-offset_bottom = 160.0
+offset_left = 34.0
+offset_top = 25.0
+offset_right = 94.0
+offset_bottom = 26.0
 mouse_filter = 2
-theme_override_constants/h_separation = 2
-theme_override_constants/v_separation = 2
-columns = 6
+color = Color(0.48, 0.32, 0.2, 0.5)
 
-[node name="Empty" type="Label" parent="."]
+[node name="Grid" type="GridContainer" parent="Book"]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 28.0
-offset_right = 152.0
-offset_bottom = 40.0
-theme_override_colors/font_color = Color(0.74, 0.73, 0.7, 1)
+offset_left = 25.0
+offset_top = 30.0
+offset_right = 105.0
+offset_bottom = 112.0
+mouse_filter = 2
+theme_override_constants/h_separation = 1
+theme_override_constants/v_separation = 1
+columns = 3
+
+[node name="Empty" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 34.0
+offset_right = 104.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.42, 0.32, 0.24, 1)
 theme_override_fonts/font = ExtResource("4_medium")
 theme_override_font_sizes/font_size = 6
+horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="Detail" type="VBoxContainer" parent="."]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = 162.0
-offset_top = 28.0
-offset_right = -12.0
-offset_bottom = 160.0
-grow_horizontal = 2
+[node name="Detail" type="VBoxContainer" parent="Book"]
+layout_mode = 0
+offset_left = 122.0
+offset_top = 12.0
+offset_right = 202.0
+offset_bottom = 124.0
 mouse_filter = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 3
 
 [node name="Footer" type="HBoxContainer" parent="."]
 layout_mode = 1

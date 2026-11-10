@@ -7,7 +7,7 @@
 [ext_resource type="FontFile" path="res://assets/ui/fonts/montserrat/Montserrat-SemiBold.ttf" id="5_semibold"]
 [ext_resource type="Texture2D" path="res://assets/ui/royal_leap_icon.png" id="6_leap_icon"]
 [ext_resource type="Texture2D" path="res://assets/placeholders/help_icon.png" id="7_help_icon"]
-[ext_resource type="Texture2D" path="res://assets/placeholders/item_bread_basket.png" id="8_inventory_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/items/lumen_seeds.png" id="8_inventory_icon"]
 
 [sub_resource type="Gradient" id="Gradient_tracker"]
 offsets = PackedFloat32Array(0, 0.55, 1)

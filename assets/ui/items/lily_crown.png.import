@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bg76u27kuc311"
-path="res://.godot/imported/item_lily_crown.png-deb22da7099dac476fc64b1151e731c5.ctex"
+uid="uid://bbtccbvix6vmy"
+path="res://.godot/imported/lily_crown.png-cf294d646b85e5170982bfcdb7cbe567.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholders/item_lily_crown.png"
-dest_files=["res://.godot/imported/item_lily_crown.png-deb22da7099dac476fc64b1151e731c5.ctex"]
+source_file="res://assets/ui/items/lily_crown.png"
+dest_files=["res://.godot/imported/lily_crown.png-cf294d646b85e5170982bfcdb7cbe567.ctex"]
 
 [params]
 
