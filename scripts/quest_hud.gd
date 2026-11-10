@@ -4,8 +4,9 @@
 #   - dessous, la boussole du Royal Leap (scenes/ui/royal_leap.tscn), comme la touche M. Elle est là dès le
 #     début, mais terne et sans effet tant que le tutoriel du départ ne l'a pas débloquée (drapeau
 #     "royal_leap_unlocked") ;
-#   - encore dessous, le bouton d'aide « ? » (scenes/ui/help_panel.tscn), comme la touche H ;
-#   - puis le bouton de l'inventaire (scenes/ui/inventory.tscn), comme la touche I ;
+#   - encore dessous, le bouton de l'inventaire (scenes/ui/inventory.tscn), comme la touche I ;
+#   - puis le bouton d'aide « ? » (scenes/ui/help_panel.tscn), comme la touche H ;
+#   Les 4 boutons font 20 x 20 (assets/ui/buttons/, faits par tools/make_ui_icons.py), contour doré au survol ;
 #   - le suivi de quête, façon Genshin Impact : quand une quête commence, avance ou se termine,
 #     une bande sombre glisse depuis la gauche avec l'écusson de la quête, son titre en doré et
 #     l'objectif en cours, puis repart après quelques secondes. Plusieurs changements à la suite

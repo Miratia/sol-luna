@@ -628,3 +628,8 @@ Décisions de l'équipe : pas de vente d'objets (seulement « Use ») ; le joueu
 - **Le tableau mural** reste en décor mais n'affiche plus rien (`scripts/wall_map.gd` réduit à un décor).
 - Aide (touche H) : nouveau sujet « Inventory ». `tools/build_map.py` : une image d'objet peut venir d'ailleurs que `assets/placeholders/` (ex. `ui/items/kingdom_map`).
 - Points de départ F9 : la carte est dans l'inventaire dès que sa quête est terminée.
+
+### 11 novembre 2026 : phase 4 — les 4 boutons en haut à gauche
+- Nouveaux boutons de 20 x 20 (au lieu de 22 x 24), dans l'ordre : Quests, Royal Leap, Inventory, Help ; 2 pixels d'écart (colonne de 86 pixels de haut). Un cadre bleu-gris foncé aux coins arrondis, contour noir ; au survol (et quand on clique), contour doré et fond un peu plus clair. Le Royal Leap reste terne tant qu'il n'est pas débloqué.
+- Symboles de 16 x 16 faits avec PixelLab (4 générations) : parchemin à sceau rouge, boussole, sac à dos, point d'interrogation doré ; gardés dans `assets/ui/buttons/sources/`. Les boutons sont assemblés par `tools/make_ui_icons.py` → `assets/ui/buttons/<nom>_normal.png` / `_hover.png`.
+- Le bouton Inventory ouvre l'inventaire (comme la touche I). L'icône de la Valor (étoile dorée) était déjà dans ce style.

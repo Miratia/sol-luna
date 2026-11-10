@@ -1,13 +1,16 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/quest_hud.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/ui/dialog/speech_bubble.png" id="2_panel"]
-[ext_resource type="Texture2D" path="res://assets/ui/quest_icon.png" id="3_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/quests_normal.png" id="3_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/quests_hover.png" id="3_icon_hover"]
 [ext_resource type="PackedScene" path="res://scenes/ui/quest_journal.tscn" id="4_journal"]
 [ext_resource type="FontFile" path="res://assets/ui/fonts/montserrat/Montserrat-SemiBold.ttf" id="5_semibold"]
-[ext_resource type="Texture2D" path="res://assets/ui/royal_leap_icon.png" id="6_leap_icon"]
-[ext_resource type="Texture2D" path="res://assets/placeholders/help_icon.png" id="7_help_icon"]
-[ext_resource type="Texture2D" path="res://assets/ui/items/lumen_seeds.png" id="8_inventory_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/royal_leap_normal.png" id="6_leap_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/royal_leap_hover.png" id="6_leap_icon_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/help_normal.png" id="7_help_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/help_hover.png" id="7_help_icon_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/inventory_normal.png" id="8_inventory_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/inventory_hover.png" id="8_inventory_icon_hover"]
 
 [sub_resource type="Gradient" id="Gradient_tracker"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -18,16 +21,7 @@ gradient = SubResource("Gradient_tracker")
 width = 64
 height = 8
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_button"]
-content_margin_left = 3.0
-content_margin_top = 3.0
-content_margin_right = 3.0
-content_margin_bottom = 5.0
-texture = ExtResource("2_panel")
-texture_margin_left = 4.0
-texture_margin_top = 4.0
-texture_margin_right = 4.0
-texture_margin_bottom = 4.0
+[sub_resource type="StyleBoxEmpty" id="StyleBoxTexture_button"]
 
 [node name="QuestHud" type="Control"]
 layout_mode = 3
@@ -43,23 +37,26 @@ script = ExtResource("1_script")
 layout_mode = 0
 offset_left = 4.0
 offset_top = 4.0
-offset_right = 26.0
-offset_bottom = 28.0
+offset_right = 24.0
+offset_bottom = 24.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_button")
 
 [node name="Button" type="TextureButton" parent="ButtonFrame"]
+texture_filter = 1
 layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("3_icon")
+texture_pressed = ExtResource("3_icon_hover")
+texture_hover = ExtResource("3_icon_hover")
 
 [node name="LeapFrame" type="PanelContainer" parent="."]
 layout_mode = 0
 offset_left = 4.0
-offset_top = 30.0
-offset_right = 26.0
-offset_bottom = 54.0
+offset_top = 26.0
+offset_right = 24.0
+offset_bottom = 46.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_button")
 
@@ -69,29 +66,15 @@ layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("6_leap_icon")
-
-[node name="HelpFrame" type="PanelContainer" parent="."]
-layout_mode = 0
-offset_left = 4.0
-offset_top = 56.0
-offset_right = 26.0
-offset_bottom = 80.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_button")
-
-[node name="HelpButton" type="TextureButton" parent="HelpFrame"]
-texture_filter = 1
-layout_mode = 2
-focus_mode = 0
-mouse_default_cursor_shape = 2
-texture_normal = ExtResource("7_help_icon")
+texture_pressed = ExtResource("6_leap_icon_hover")
+texture_hover = ExtResource("6_leap_icon_hover")
 
 [node name="InventoryFrame" type="PanelContainer" parent="."]
 layout_mode = 0
 offset_left = 4.0
-offset_top = 82.0
-offset_right = 26.0
-offset_bottom = 106.0
+offset_top = 48.0
+offset_right = 24.0
+offset_bottom = 68.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_button")
 
@@ -101,6 +84,26 @@ layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("8_inventory_icon")
+texture_pressed = ExtResource("8_inventory_icon_hover")
+texture_hover = ExtResource("8_inventory_icon_hover")
+
+[node name="HelpFrame" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 70.0
+offset_right = 24.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_button")
+
+[node name="HelpButton" type="TextureButton" parent="HelpFrame"]
+texture_filter = 1
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_help_icon")
+texture_pressed = ExtResource("7_help_icon_hover")
+texture_hover = ExtResource("7_help_icon_hover")
 
 [node name="Tracker" type="Control" parent="."]
 layout_mode = 0
