@@ -1,15 +1,15 @@
 {
-  "_note": "Menu « The Royal Leap » (voyage rapide, touche M ou la boussole en haut à gauche, voir scripts/royal_leap.gd). Carte : assets/ui/royal_leap_map.png (320 x 180, réduite depuis l'image de l'équipe par tools/convert_world_map.py). \"regions\" : chaque région, avec \"label\" [x, y] (centre de son nom sur la carte), \"rect\" [x0, y0, x1, y1] (sa zone : assombrie si elle est verrouillée) et \"playable\" (false = hors de la démo : grisée, avec un cadenas). \"destinations\" : lieux où l'on peut voyager : \"map\" (fichier de scenes/maps/, sans .tscn), \"spawn\" (point d'arrivée dans cette carte), \"valor\" (Valor minimum demandée, sans dépense ; 10 = valeur provisoire), \"unlock_map\" (la destination se débloque quand on a visité cette carte), \"marker\" [x, y] (pointe du repère sur la carte). \"blocked_during_quests\" : quêtes pendant lesquelles on ne peut pas voyager (ex. le tutoriel de la carte du hall). \"tutorial_steps\" : tutoriel montré pendant la scène du départ (il débloque le Royal Leap) ; \"target\" = zone éclairée (icon : la boussole en haut à gauche, map : les repères, info, footer) ; {letter:ACTION} = la touche de l'action.",
+  "_note": "Le prix d'un voyage (Valor dépensée) est dans dialogues/economy.json (royal_leap_costs). Menu « The Royal Leap » (voyage rapide, touche M ou la boussole en haut à gauche, voir scripts/royal_leap.gd). Carte : assets/ui/royal_leap_map.png (320 x 180, réduite depuis l'image de l'équipe par tools/convert_world_map.py). \"regions\" : chaque région, avec \"label\" [x, y] (centre de son nom sur la carte), \"rect\" [x0, y0, x1, y1] (sa zone : assombrie si elle est verrouillée) et \"playable\" (false = hors de la démo : grisée, avec un cadenas). \"destinations\" : lieux où l'on peut voyager : \"map\" (fichier de scenes/maps/, sans .tscn), \"spawn\" (point d'arrivée dans cette carte), \"unlock_map\" (la destination se débloque quand on a visité cette carte), \"marker\" [x, y] (pointe du repère sur la carte). \"blocked_during_quests\" : quêtes pendant lesquelles on ne peut pas voyager (ex. le tutoriel de la carte du hall). \"tutorial_steps\" : tutoriel montré pendant la scène du départ (il débloque le Royal Leap) ; \"target\" = zone éclairée (icon : la boussole en haut à gauche, map : les repères, info, footer) ; {letter:ACTION} = la touche de l'action.",
   "texts": {
     "title": "The Royal Leap",
     "you_are_here": "You are here",
     "locked_region": "Locked",
     "undiscovered": "Not discovered yet",
     "unknown_name": "???",
-    "valor_needed": "Valor needed",
+    "valor_needed": "Cost",
     "your_valor": "Your Valor",
     "not_enough": "You need {0} Valor to leap here.",
-    "confirm": "Leap to {0}?",
+    "confirm": "Leap to {0} for {1} Valor?",
     "yes": "Yes",
     "no": "No",
     "keys_select": "Select",
@@ -134,7 +134,6 @@
       "region": "deervalor",
       "map": "fresco_hall",
       "spawn": "FromCourtyard",
-      "valor": 10,
       "unlock_map": "fresco_hall",
       "marker": [
         70,
@@ -147,7 +146,6 @@
       "region": "deervalor",
       "map": "courtyard",
       "spawn": "FromHall",
-      "valor": 10,
       "unlock_map": "courtyard",
       "marker": [
         82,
@@ -160,7 +158,6 @@
       "region": "deervalor",
       "map": "village",
       "spawn": "FromCourtyard",
-      "valor": 10,
       "unlock_map": "village",
       "marker": [
         62,
@@ -173,7 +170,6 @@
       "region": "windleaf",
       "map": "windleaf_village",
       "spawn": "FromDeervalor",
-      "valor": 10,
       "unlock_map": "windleaf_village",
       "marker": [
         156,
@@ -186,7 +182,6 @@
       "region": "windleaf",
       "map": "windleaf_archery",
       "spawn": "FromVillage",
-      "valor": 10,
       "unlock_map": "windleaf_archery",
       "marker": [
         176,

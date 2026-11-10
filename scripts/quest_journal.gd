@@ -285,7 +285,7 @@ func _build_detail() -> void:
 	detail.add_child(objective_box)
 	detail.add_child(_make_label(definition.get("description", ""), FONT_REGULAR, 6, TEXT_DIM, true))
 	# La récompense en valeur.
-	var reward := int(definition.get("valor", 0))
+	var reward := Progress.get_quest_reward(selected)
 	if reward > 0:
 		var reward_row := HBoxContainer.new()
 		reward_row.name = "RewardRow"

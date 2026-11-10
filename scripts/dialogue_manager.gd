@@ -86,7 +86,8 @@ func pick_variant(data: Dictionary) -> Dictionary:
 #   "quest": "<id>" avec "state": "not_started" / "active" / "done"
 #                    et/ou "count_at_least": <nombre>
 #   "flag": "<nom>"  avec "value": <valeur> (true par défaut)
-#   "valor_at_least": <nombre> : le joueur a au moins ce nombre de points de Valor (ex. pour acheter)
+#   "valor_at_least": <nombre>, ou le nom d'un prix de dialogues/economy.json (ex. "lumen_seeds") :
+#                    le joueur a au moins cette Valor (ex. pour acheter)
 # Vrai si toutes les conditions sont remplies (aussi utilisé par les flèches de guidage, quest_guide.gd).
 func conditions_met(conditions: Dictionary) -> bool:
 	return _conditions_met(conditions)
@@ -99,7 +100,7 @@ func _conditions_met(conditions: Dictionary) -> bool:
 			return false
 		if conditions.has("count_at_least") and Progress.get_count(quest_id) < int(conditions["count_at_least"]):
 			return false
-	if conditions.has("valor_at_least") and Progress.valor < int(conditions["valor_at_least"]):
+	if conditions.has("valor_at_least") and not Progress.can_afford(_valor_amount(conditions["valor_at_least"])):
 		return false
 	if conditions.has("flag"):
 		var flag_value = Progress.get_flag(conditions["flag"])
@@ -112,11 +113,30 @@ func _conditions_met(conditions: Dictionary) -> bool:
 
 # Effets à la fin d'un dialogue ("on_end") :
 #   "start_quest", "advance_quest", "complete_quest" : "<id de quête>"
-#   "add_valor" : <nombre de points> (jauge de valeur)
-#   "spend_valor" : <nombre de points> : le joueur dépense de la Valor (ex. pour acheter quelque chose)
+#   "add_valor" : <nombre> : le joueur gagne de la Valor
+#   "spend_valor" : <nombre>, ou le nom d'un prix de dialogues/economy.json : le joueur dépense de la Valor
+#                   (ex. pour acheter quelque chose). Dans un texte, {price:<nom>} affiche ce prix.
 #   "find_item" : "<id d'objet>" (dialogues/items.json) : l'objet est trouvé, un bandeau s'affiche
 #   "set_flag" : "<nom>" (le drapeau vaut true), ou un dictionnaire {"<nom>": <valeur>, ...}
 #   "minigame" : "<nom>" : lance le mini-jeu scenes/ui/<nom>_game.tscn (ex. "archery", le tir à l'arc)
+# Un montant de Valor écrit dans un dialogue : un nombre, ou le nom d'un prix d'economy.json.
+func _valor_amount(value) -> int:
+	return Progress.get_price(value) if value is String else int(value)
+
+
+# Remplace {price:<nom>} par le prix (economy.json) dans les répliques d'un dialogue.
+func _with_prices(lines: Array) -> Array:
+	var result := []
+	for line in lines:
+		var copy: Dictionary = line.duplicate()
+		var text := String(copy.get("text", ""))
+		for price_name in Progress.economy.get("prices", {}):
+			text = text.replace("{price:%s}" % price_name, str(Progress.get_price(price_name)))
+		copy["text"] = text
+		result.append(copy)
+	return result
+
+
 func apply_effects(effects: Dictionary) -> void:
 	if effects.has("start_quest"):
 		Progress.start_quest(effects["start_quest"])
@@ -127,7 +147,7 @@ func apply_effects(effects: Dictionary) -> void:
 	if effects.has("add_valor"):
 		Progress.add_valor(int(effects["add_valor"]))
 	if effects.has("spend_valor"):
-		Progress.add_valor(-int(effects["spend_valor"]))
+		Progress.spend_valor(_valor_amount(effects["spend_valor"]))
 	if effects.has("find_item"):
 		Progress.find_item(effects["find_item"])
 	if effects.has("minigame"):
@@ -156,7 +176,7 @@ func start_conversation(dialogue_id: String) -> void:
 	var box := DIALOGUE_BOX_SCENE.instantiate()
 	box.dialogue_id = dialogue_id
 	ui_layer.add_child(box)
-	box.show_lines(variant["lines"])
+	box.show_lines(_with_prices(variant["lines"]))
 	# "await" attend que la boîte envoie son signal "finished" (dernière réplique lue).
 	await box.finished
 	var crown_result: String = box.crown_result

@@ -2,8 +2,9 @@
 # C'est un autoload : on l'appelle "Progress" partout dans le code.
 #   - l'état de chaque quête : pas commencée, en cours (avec un compteur), terminée ;
 #   - des "drapeaux" : de petites informations, par exemple "la couronne est trouvée" ;
-#   - la jauge de valeur ("Valor") : des points gagnés avec les quêtes, certains dialogues et
-#     les objets ramassés. À la fin, il en faut au moins "threshold" (voir quests.json).
+#   - la Valor : une ressource que le joueur gagne (quêtes, objets ramassés, certains dialogues) et
+#     dépense (ouvrir un passage, voyage rapide, achats). Tous les montants sont dans dialogues/economy.json.
+#     Fonctions : add_valor, spend_valor, can_afford ; signal valor_changed.
 # Rien n'est enregistré sur le disque (pas de sauvegarde dans la démo) : tout repart de zéro
 # quand on relance le jeu.
 extends Node
@@ -18,7 +19,8 @@ signal quest_started(quest_id: String)
 signal quest_advanced(quest_id: String)
 # Signal envoyé quand on trouve un objet important (voir dialogues/items.json).
 signal item_found(item_id: String)
-# Signal envoyé quand la jauge de valeur change ("amount" = points gagnés, ex. 15).
+# Signal envoyé quand la Valor change ("amount" = points gagnés, ex. 15, ou dépensés, ex. -10 ;
+# 0 = remise à jour d'un coup, ex. menu de test). Le nouveau montant : Progress.valor.
 signal valor_changed(amount: int)
 # Signal envoyé pour afficher un court message au joueur (ex. "il faut 15 points de valeur").
 signal notice(text: String)
@@ -29,6 +31,7 @@ signal flag_changed(flag_name: String)
 
 const QUESTS_FILE := "res://dialogues/quests.json"
 const ITEMS_FILE := "res://dialogues/items.json"
+const ECONOMY_FILE := "res://dialogues/economy.json"
 const QUEST_HUD_SCENE := preload("res://scenes/ui/quest_hud.tscn")
 const VALOR_BAR_SCENE := preload("res://scenes/ui/valor_bar.tscn")
 const TUTORIAL_HINT_SCENE := preload("res://scenes/ui/tutorial_hint.tscn")
@@ -60,11 +63,9 @@ var visited_maps: Array[String] = []
 # Objets importants : description (lue dans items.json), et objets trouvés.
 var item_definitions: Dictionary = {}
 var items_found: Array[String] = []
-# Jauge de valeur : points actuels, maximum, seuil à atteindre à la fin, points par objet ramassé.
+# La Valor du joueur, et tous les montants du jeu (lus dans economy.json : récompenses, prix, coûts).
 var valor: int = 0
-var valor_max: int = 100
-var valor_threshold: int = 70
-var valor_per_pickup: int = 2
+var economy: Dictionary = {}
 
 
 func _ready() -> void:
@@ -76,10 +77,11 @@ func _ready() -> void:
 		if data is Dictionary:
 			quest_definitions = data.get("quests", {})
 			ui_texts = data.get("ui", {})
-			var valor_settings: Dictionary = data.get("valor", {})
-			valor_max = int(valor_settings.get("max", 100))
-			valor_threshold = int(valor_settings.get("threshold", 70))
-			valor_per_pickup = int(valor_settings.get("pickup", 2))
+	var economy_file := FileAccess.open(ECONOMY_FILE, FileAccess.READ)
+	if economy_file != null:
+		var economy_data = JSON.parse_string(economy_file.get_as_text())
+		if economy_data is Dictionary:
+			economy = economy_data
 	# L'objectif affiché à l'écran, sur un calque au-dessus du jeu (sous les dialogues).
 	var layer := CanvasLayer.new()
 	layer.layer = 40
@@ -168,8 +170,8 @@ func complete_quest(quest_id: String) -> void:
 		return
 	quest_states[quest_id] = DONE
 	quest_completed.emit(quest_id)
-	# Chaque quête terminée rapporte des points de valeur ("valor" dans quests.json).
-	add_valor(int(quest_definitions.get(quest_id, {}).get("valor", 0)))
+	# Chaque quête terminée rapporte de la Valor ("quest_rewards" dans economy.json).
+	add_valor(get_quest_reward(quest_id))
 	var next_quest: String = quest_definitions.get(quest_id, {}).get("next", "")
 	if next_quest != "":
 		start_quest(next_quest)
@@ -199,37 +201,76 @@ func get_objective_text(quest_id: String) -> String:
 	var text: String = definition.get("objective", "")
 	if goal > 1:
 		text += " (%d/%d)" % [quest_counts.get(quest_id, 0), goal]
-	# Pas encore assez de valeur pour y accéder : on le précise (ex. "(15 Valor needed)").
-	if not can_access(quest_id):
-		text += " " + String(ui_texts.get("valor_required", "")).format([get_required_valor(quest_id)])
+	# Le passage qui y mène est fermé et le joueur n'a pas de quoi l'ouvrir : on le précise (ex. "(15 Valor needed)").
+	if not is_gate_open(quest_id) and not can_afford(get_gate_cost(quest_id)):
+		text += " " + String(ui_texts.get("valor_required", "")).format([get_gate_cost(quest_id)])
 	return text
 
 
-# Points de valeur nécessaires pour accéder à une quête ("required_valor" dans quests.json, 0 par défaut).
-func get_required_valor(quest_id: String) -> int:
-	return int(quest_definitions.get(quest_id, {}).get("required_valor", 0))
+# ---------- Valor ----------
 
-
-# Vrai si le joueur a assez de valeur pour accéder à la quête (et ouvrir le passage qui y mène).
-func can_access(quest_id: String) -> bool:
-	return valor >= get_required_valor(quest_id)
-
-
-# ---------- Jauge de valeur ----------
-
-# Ajoute des points à la jauge (sans dépasser le maximum).
+# Le joueur gagne de la Valor.
 func add_valor(amount: int) -> void:
-	if amount == 0:
+	if amount <= 0:
 		return
-	valor = clampi(valor + amount, 0, valor_max)
+	valor += amount
 	valor_changed.emit(amount)
+	request_hint("valor")
+
+
+# Vrai si le joueur a au moins ce montant.
+func can_afford(amount: int) -> bool:
+	return valor >= amount
+
+
+# Le joueur dépense de la Valor. Renvoie faux (et ne retire rien) s'il n'en a pas assez.
+func spend_valor(amount: int) -> bool:
+	if not can_afford(amount):
+		return false
 	if amount > 0:
-		request_hint("valor")
+		valor -= amount
+		valor_changed.emit(-amount)
+	return true
 
 
-# Vrai si la jauge a atteint le seuil demandé pour la fin.
-func has_enough_valor() -> bool:
-	return valor >= valor_threshold
+# Valor gagnée en terminant une quête, et en ramassant un objet (economy.json).
+func get_quest_reward(quest_id: String) -> int:
+	return int(economy.get("quest_rewards", {}).get(quest_id, 0))
+
+
+func get_pickup_reward() -> int:
+	return int(economy.get("pickup_reward", 0))
+
+
+# Prix d'un objet acheté dans un dialogue ("prices" dans economy.json).
+func get_price(price_name: String) -> int:
+	return int(economy.get("prices", {}).get(price_name, 0))
+
+
+# Prix d'un voyage rapide vers une destination ("royal_leap_costs" dans economy.json).
+func get_leap_cost(destination_id: String) -> int:
+	var costs: Dictionary = economy.get("royal_leap_costs", {})
+	return int(costs.get(destination_id, costs.get("default", 0)))
+
+
+# Prix à payer une fois pour ouvrir le passage qui mène à une quête ("gate_costs" dans economy.json, 0 = libre).
+func get_gate_cost(quest_id: String) -> int:
+	return int(economy.get("gate_costs", {}).get(quest_id, 0))
+
+
+# Vrai si le passage qui mène à la quête est ouvert : gratuit, déjà payé, ou quête déjà terminée.
+func is_gate_open(quest_id: String) -> bool:
+	return get_gate_cost(quest_id) == 0 or get_flag("gate_open_" + quest_id) or get_state(quest_id) == DONE
+
+
+# Le joueur paie le passage qui mène à la quête ; il reste ouvert ensuite. Renvoie faux s'il n'a pas assez.
+func open_gate(quest_id: String) -> bool:
+	if is_gate_open(quest_id):
+		return true
+	if not spend_valor(get_gate_cost(quest_id)):
+		return false
+	set_flag("gate_open_" + quest_id)
+	return true
 
 
 # Demande un message du tutoriel (il n'est montré qu'une fois, voir tutorial_hint.gd).

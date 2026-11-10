@@ -1,0 +1,28 @@
+{
+  "_note": "Tous les montants de Valor du jeu, au même endroit (lus par scripts/progress.gd). VALEURS PROVISOIRES, à régler par l'équipe. \"quest_rewards\" : Valor gagnée en terminant une quête (identifiants de quests.json ; absente = 0). \"pickup_reward\" : Valor gagnée en ramassant un objet. \"gate_costs\" : prix à payer UNE fois pour ouvrir le passage qui mène à une quête (ligne ;valor_gate= d'un plan de carte) ; il reste ouvert ensuite. \"royal_leap_costs\" : prix d'un voyage rapide vers chaque destination (identifiants de royal_leap.json), \"default\" pour les autres. \"prices\" : prix des objets achetés dans un dialogue (condition \"valor_at_least\" et effet \"spend_valor\" avec le nom du prix, texte {price:nom}).",
+  "quest_rewards": {
+    "ch1_help_villagers": 15,
+    "ch1_stolen_pastry": 5,
+    "ch1_archivist_books": 15,
+    "ch1_kings_summons": 20,
+    "ch1_forge": 10,
+    "ch1_cook_request": 15,
+    "ch5_cyrthantus": 15,
+    "ch6_ask_cyrthantus": 5,
+    "ch6_drunk_soldier": 10,
+    "ch7_sober_soldier": 10,
+    "ch7_lumen": 10,
+    "ch7_elder_truth": 10
+  },
+  "pickup_reward": 2,
+  "gate_costs": {
+    "ch1_archivist_books": 15,
+    "ch1_kings_summons": 30
+  },
+  "royal_leap_costs": {
+    "default": 10
+  },
+  "prices": {
+    "lumen_seeds": 20
+  }
+}

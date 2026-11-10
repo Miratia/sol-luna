@@ -1,6 +1,7 @@
 # Passage fermé : un mur invisible qui bloque le joueur
-#   - tant qu'il n'a pas assez de points pour accéder à une quête ("required_valor" de la quête
-#     dans quests.json) : un message lui dit combien de points il lui faut ;
+#   - tant qu'il n'a pas payé le prix du passage ("gate_costs" dans dialogues/economy.json) : quand il
+#     s'y présente avec assez de Valor, elle est dépensée et le passage s'ouvre pour de bon (Progress.open_gate) ;
+#     sinon un message lui dit combien il lui en faut ;
 #   - ou tant qu'une quête du tutoriel est en cours ("finish_first", ex. regarder la carte du royaume) :
 #     le message est le "gate_notice" de cette quête.
 # Dès que le passage est permis, le mur disparaît.
@@ -9,7 +10,7 @@
 @tool
 extends StaticBody2D
 
-# Quête à laquelle ce passage mène (son "required_valor" donne le nombre de points nécessaires).
+# Quête à laquelle ce passage mène (son prix : "gate_costs" dans economy.json).
 @export var quest_id: String = ""
 # Quête à terminer avant de pouvoir passer (vide = aucune) : le passage reste fermé tant qu'elle est en cours.
 @export var finish_first: String = ""
@@ -28,7 +29,6 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	notice_zone.body_entered.connect(_on_body_entered)
-	Progress.valor_changed.connect(func(_amount): _check_open())
 	Progress.quests_changed.connect(_check_open)
 	_check_open()
 
@@ -37,9 +37,9 @@ func _waiting_for_quest() -> bool:
 	return finish_first != "" and Progress.get_state(finish_first) == Progress.ACTIVE
 
 
-# Assez de valeur, et pas de quête à finir d'abord : le passage s'ouvre (le mur est retiré de la carte).
+# Passage payé (ou gratuit), et pas de quête à finir d'abord : le mur est retiré de la carte.
 func _check_open() -> void:
-	if Progress.can_access(quest_id) and not _waiting_for_quest():
+	if Progress.is_gate_open(quest_id) and not _waiting_for_quest():
 		queue_free()
 
 
@@ -48,9 +48,14 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	if _waiting_for_quest():
 		Progress.notice.emit(Progress.quest_definitions.get(finish_first, {}).get("gate_notice", ""))
+		return
+	var cost := Progress.get_gate_cost(quest_id)
+	if Progress.open_gate(quest_id):
+		# Le joueur avait de quoi payer : la Valor est dépensée, le passage s'ouvre.
+		Progress.notice.emit(String(Progress.ui_texts.get("valor_gate_paid", "")).format([cost]))
+		queue_free()
 	else:
-		var text: String = Progress.ui_texts.get("valor_gate", "")
-		Progress.notice.emit(text.format([Progress.get_required_valor(quest_id)]))
+		Progress.notice.emit(String(Progress.ui_texts.get("valor_gate", "")).format([cost]))
 		Progress.request_hint("valor")
 
 

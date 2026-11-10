@@ -2,10 +2,10 @@
 # Le jeu est en pause et flouté derrière. On voit :
 #   - la carte du monde, avec le nom de chaque région (grisé, avec un cadenas, si elle est hors de la démo) ;
 #   - un repère par destination (gris si elle n'est pas encore découverte), et « You are here » ;
-#   - à droite, la destination choisie : son nom, la Valor demandée, la Valor du joueur, un message.
+#   - à droite, la destination choisie : son nom, le prix du voyage en Valor, la Valor du joueur, un message.
 # Choisir : flèches (ou ZQSD), ou la souris (survol). Voyager : touche d'action ou clic, puis « Yes ».
 # Fermer : M ou Échap (le joueur n'a pas bougé).
-# Règles : il faut avoir découvert la destination (visité sa carte), avoir assez de Valor (sans la dépenser),
+# Règles : il faut avoir découvert la destination (visité sa carte), payer le voyage en Valor (economy.json),
 # et ne pas être pendant une quête qui l'interdit ("blocked_during_quests", ex. le tutoriel de la carte du hall).
 # Données et textes : dialogues/royal_leap.json.
 extends Control
@@ -229,9 +229,9 @@ func leap_problem(index: int) -> String:
 		return texts.get("you_are_here", "")
 	if not is_discovered(index):
 		return texts.get("undiscovered", "")
-	var needed := int(destinations[index].get("valor", 0))
-	if Progress.valor < needed:
-		return String(texts.get("not_enough", "")).format([needed])
+	var cost := Progress.get_leap_cost(destinations[index].get("id", ""))
+	if not Progress.can_afford(cost):
+		return String(texts.get("not_enough", "")).format([cost])
 	return ""
 
 
@@ -244,7 +244,8 @@ func _try_leap(index: int) -> void:
 		create_tween().tween_property(info_status, "modulate:a", 1.0, 0.25)
 		return
 	confirming = true
-	confirm_label.text = String(texts.get("confirm", "")).format([destinations[index].get("name", "")])
+	confirm_label.text = String(texts.get("confirm", "")).format(
+		[destinations[index].get("name", ""), Progress.get_leap_cost(destinations[index].get("id", ""))])
 	_set_choice(0)
 	confirm_box.visible = true
 
@@ -281,6 +282,9 @@ func _answer(yes: bool) -> void:
 # au point d'arrivée de la destination. Le menu se cache quand la nouvelle carte est là.
 func _leap(index: int) -> void:
 	var destination: Dictionary = destinations[index]
+	# Le voyage se paie en Valor (prix dans dialogues/economy.json).
+	if not Progress.spend_valor(Progress.get_leap_cost(destination.get("id", ""))):
+		return
 	is_open = false
 	get_tree().paused = false
 	get_tree().scene_changed.connect(func(): visible = false, CONNECT_ONE_SHOT)
@@ -326,7 +330,7 @@ func _select(index: int) -> void:
 	selected = clampi(index, 0, destinations.size() - 1)
 	var destination: Dictionary = destinations[selected]
 	var discovered := is_discovered(selected)
-	var needed := int(destination.get("valor", 0))
+	var needed := Progress.get_leap_cost(destination.get("id", ""))
 	info_name.text = destination.get("name", "") if discovered else texts.get("unknown_name", "")
 	info_region.text = _region_name(destination.get("region", ""))
 	info_needed.text = str(needed)

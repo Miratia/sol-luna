@@ -1,6 +1,6 @@
 {
   "id": "ch7_flower_merchant",
-  "_note": "Le marchand de fleurs du marché de Windleaf (chapitre 7) : il vend les graines Lumen pour 20 Valor (la Valor se dépense : effet \"spend_valor\"). Texte provisoire écrit par Claude, à remplacer.",
+  "_note": "Le marchand de fleurs du marché de Windleaf (chapitre 7) : il vend les graines Lumen (prix \"lumen_seeds\" de dialogues/economy.json ; la Valor se dépense : effet \"spend_valor\"). Texte provisoire écrit par Claude, à remplacer.",
   "mode": "conversation",
   "variants": [
     {
@@ -19,7 +19,7 @@
       "if": {
         "quest": "ch7_lumen",
         "state": "active",
-        "valor_at_least": 20
+        "valor_at_least": "lumen_seeds"
       },
       "lines": [
         {
@@ -29,7 +29,7 @@
         },
         {
           "speaker": "Flower Merchant",
-          "text": "[PLACEHOLDER] Lumen seeds? They are rare, and precious. That will be 20 Valor.",
+          "text": "[PLACEHOLDER] Lumen seeds? They are rare, and precious. That will be {price:lumen_seeds} Valor.",
           "crown": null
         },
         {
@@ -44,7 +44,7 @@
         }
       ],
       "on_end": {
-        "spend_valor": 20,
+        "spend_valor": "lumen_seeds",
         "find_item": "lumen_seeds",
         "set_flag": "has_lumen_seeds",
         "advance_quest": "ch7_lumen"
@@ -63,7 +63,7 @@
         },
         {
           "speaker": "Flower Merchant",
-          "text": "[PLACEHOLDER] They cost 20 Valor. Come back when you have enough.",
+          "text": "[PLACEHOLDER] They cost {price:lumen_seeds} Valor. Come back when you have enough.",
           "crown": null
         }
       ]

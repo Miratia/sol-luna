@@ -1,9 +1,6 @@
 {
   "valor": {
-	"_note": "Jauge de valeur : points gagnés avec les quêtes (champ \"valor\" de chaque quête), les dialogues (effet \"add_valor\") et les objets ramassés. \"required_valor\" d'une quête : points nécessaires pour ouvrir le passage qui y mène (ligne ;valor_gate= dans un plan de carte). Il faut au moins \"threshold\" points à la fin. Chaque quête a un titre (\"title\") et une catégorie (\"category\" : main = principale, side = secondaire) pour le panneau des quêtes. \"location\" (lieu) et \"description\" s'affichent dans le détail de la quête, à droite du panneau. \"gate_notice\" : message quand le joueur essaie de passer un passage fermé tant que la quête est en cours (ligne ;quest_gate= d'un plan). \"guide\" : des flèches montrent où aller tant que la quête est en cours (voir scripts/quest_guide.gd) : carte (nom du fichier dans scenes/maps/), nœud visé dans cette carte, et hauteur en pixels au-dessus de lui où pointer.",
-	"max": 100,
-	"threshold": 70,
-	"pickup": 2
+	"_note": "Les montants de Valor (récompenses des quêtes, prix des passages...) sont dans dialogues/economy.json. Chaque quête a un titre (\"title\") et une catégorie (\"category\" : main = principale, side = secondaire) pour le panneau des quêtes. \"location\" (lieu) et \"description\" s'affichent dans le détail de la quête, à droite du panneau. \"gate_notice\" : message quand le joueur essaie de passer un passage fermé tant que la quête est en cours (ligne ;quest_gate= d'un plan). \"guide\" : des flèches montrent où aller tant que la quête est en cours (voir scripts/quest_guide.gd) : carte (nom du fichier dans scenes/maps/), nœud visé dans cette carte, et hauteur en pixels au-dessus de lui où pointer."
   },
   "ui": {
 	"valor": "Valor",
@@ -11,6 +8,7 @@
 	"no_quest": "No current objective.",
 	"valor_required": "({0} Valor needed)",
 	"valor_gate": "You need {0} Valor to go further.",
+	"valor_gate_paid": "[PLACEHOLDER] You spent {0} Valor. The way is open.",
 	"journal_tab_all": "All",
 	"journal_tab_main": "Main",
 	"journal_tab_side": "Side",
@@ -48,7 +46,6 @@
 	  "objective": "Look at the kingdom map in the fresco hall",
 	  "gate_notice": "Look at the kingdom map before leaving the hall.",
 	  "guide": {"map": "fresco_hall", "target": "WallMap1", "height": 34},
-	  "valor": 0,
 	  "next": ""
 	},
 	"ch1_help_villagers": {
@@ -74,7 +71,6 @@
 	  "goal": 3,
 	  "auto_complete": false,
 	  "objective_done": "Go back to the villager",
-	  "valor": 15,
 	  "next": ""
 	},
 	"ch1_stolen_pastry": {
@@ -84,7 +80,6 @@
 	  "description": "Quest description.",
 	  "objective": "Present the crown to the villager",
 	  "guide": {"map": "courtyard", "target": "Pastry_villager", "height": 50},
-	  "valor": 5,
 	  "next": ""
 	},
 	"ch1_archivist_books": {
@@ -102,8 +97,6 @@
 	  "goal": 3,
 	  "auto_complete": false,
 	  "objective_done": "Bring the books back to the archivist",
-	  "required_valor": 15,
-	  "valor": 15,
 	  "next": "ch1_kings_summons"
 	},
 	"ch1_kings_summons": {
@@ -113,8 +106,6 @@
 	  "description": "Quest description.",
 	  "objective": "Answer the king's summons in the throne room",
 	  "guide": {"map": "throne_room", "target": "Throne1", "height": 40},
-	  "required_valor": 30,
-	  "valor": 20,
 	  "next": "ch1_forge"
 	},
 	"ch1_forge": {
@@ -124,7 +115,6 @@
 	  "description": "Quest description.",
 	  "objective": "Collect your swords at the forge",
 	  "guide": {"map": "village", "target": "Blacksmith", "height": 50},
-	  "valor": 10,
 	  "next": "ch1_cook_request"
 	},
 	"ch1_cook_request": {
@@ -134,7 +124,6 @@
 	  "description": "[PLACEHOLDER] Quest description.",
 	  "objective": "[PLACEHOLDER] Go and see the cook in the kitchen",
 	  "guide": {"map": "castle_wing", "target": "Cook", "height": 50},
-	  "valor": 15,
 	  "next": "ch5_cyrthantus"
 	},
 	"ch1_departure": {
@@ -144,7 +133,6 @@
 	  "description": "Quest description.",
 	  "objective": "Meet the king in the fresco hall",
 	  "guide": {"map": "fresco_hall", "target": "Fresco1", "height": 40},
-	  "valor": 0,
 	  "next": ""
 	},
 	"ch5_cyrthantus": {
@@ -153,7 +141,6 @@
 	  "location": "unknow",
 	  "description": "Quest description.",
 	  "objective": "Bring some cyrthantus back to the cook",
-	  "valor": 15,
 	  "next": ""
 	},
 	"ch6_tournament": {
@@ -179,7 +166,6 @@
 		{"if": [{"flag": "cyrthantus_asked_5", "value": false}], "map": "windleaf_hamlet", "target": "Hamlet_villager_3", "height": 50}
 	  ],
 	  "goal": 5,
-	  "valor": 5,
 	  "next": "ch6_back_to_village"
 	},
 	"ch6_back_to_village": {
@@ -207,7 +193,6 @@
 	  "description": "Quest description.",
 	  "objective": "Present the crown to the soldier",
 	  "guide": {"map": "windleaf_village", "target": "Raid_soldier_2", "height": 50},
-	  "valor": 10,
 	  "next": ""
 	},
 	"ch7_sober_soldier": {
@@ -217,7 +202,6 @@
 	  "description": "Quest description.",
 	  "objective": "Ask the soldier about last night",
 	  "guide": {"map": "windleaf_village", "target": "Raid_soldier_2", "height": 50},
-	  "valor": 10,
 	  "next": ""
 	},
 	"ch7_follow_raid": {
@@ -252,7 +236,6 @@
 	  "goal": 2,
 	  "auto_complete": false,
 	  "objective_done": "Bring the lantern and the seeds to the elder",
-	  "valor": 10,
 	  "next": "ch7_elder_truth"
 	},
 	"ch7_elder_truth": {
@@ -262,7 +245,6 @@
 	  "description": "Quest description.",
 	  "objective": "Present the crown to the elder",
 	  "guide": {"map": "windleaf_village", "target": "Elder", "height": 50},
-	  "valor": 10,
 	  "next": "ch7_cross_forest"
 	},
 	"ch7_cross_forest": {
