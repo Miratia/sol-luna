@@ -56,7 +56,8 @@ func _on_body_entered(body: Node2D) -> void:
 		queue_free()
 	else:
 		Progress.notice.emit(String(Progress.ui_texts.get("valor_gate", "")).format([cost]))
-		Progress.request_hint("valor")
+		# La première fois : le tutoriel de la Valor (ce qu'elle est, où la voir, la gagner, la dépenser).
+		get_tree().call_group("valor_bar", "run_tutorial")
 
 
 func _update_shapes() -> void:

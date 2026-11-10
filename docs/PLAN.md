@@ -633,3 +633,14 @@ Décisions de l'équipe : pas de vente d'objets (seulement « Use ») ; le joueu
 - Nouveaux boutons de 20 x 20 (au lieu de 22 x 24), dans l'ordre : Quests, Royal Leap, Inventory, Help ; 2 pixels d'écart (colonne de 86 pixels de haut). Un cadre bleu-gris foncé aux coins arrondis, contour noir ; au survol (et quand on clique), contour doré et fond un peu plus clair. Le Royal Leap reste terne tant qu'il n'est pas débloqué.
 - Symboles de 16 x 16 faits avec PixelLab (4 générations) : parchemin à sceau rouge, boussole, sac à dos, point d'interrogation doré ; gardés dans `assets/ui/buttons/sources/`. Les boutons sont assemblés par `tools/make_ui_icons.py` → `assets/ui/buttons/<nom>_normal.png` / `_hover.png`.
 - Le bouton Inventory ouvre l'inventaire (comme la touche I). L'icône de la Valor (étoile dorée) était déjà dans ce style.
+
+### 11 novembre 2026 : phase 5 — le tutoriel de la Valor
+- La première fois que le joueur bute contre un passage fermé (normalement l'entrée des archives, pendant la première quête), le jeu se met en pause et un projecteur éclaire le compteur de Valor en haut à droite : 3 étapes (ce qu'est la Valor et où la voir, comment en gagner, comment la dépenser), `valor_steps` de `tutorial.json`, textes `[PLACEHOLDER]`. Une seule fois (drapeau `tutorial_valor_tour`). Ensuite, seul le message « You need 15 Valor to go further » s'affiche.
+- Le petit message de la première Valor gagnée (`hints.valor`) est mis à jour (`[PLACEHOLDER]`) : il parlait encore d'une jauge à remplir.
+- Menu F9 : les nouveaux tutoriels sont marqués « déjà vus » partout, sauf au point 1 (début du jeu).
+
+**Reste provisoire après les 5 phases** (inventaire, carte, boutons, Valor) :
+- Textes `[PLACEHOLDER]` : descriptions des 9 objets ; « You can't use this here. » ; « Open your inventory (I) and use the Lumen Lantern. » ; « You spent {0} Valor. The way is open. » ; les 2 répliques en prenant la carte ; le message « Press I to open your inventory » ; les 2 étapes du tutoriel de l'inventaire ; l'encadré de la carte ; les 3 étapes du tutoriel de la Valor ; le message de la première Valor gagnée.
+- Textes écrits par Claude, à valider : noms des objets (Bread Basket, Ladder, Ribbons, Wooden Sword, Swords, Kingdom Map), objectifs de la quête de la carte, « Cost » dans le Royal Leap.
+- Montants de Valor : tous dans `dialogues/economy.json` (valeurs provisoires).
+- Icônes : faites avec PixelLab (objets, boutons, livre) ; l'étoile de la Valor dessinée par Claude. À remplacer si l'équipe veut ses propres dessins.

@@ -1,5 +1,5 @@
 {
-  "_note": "Messages du tutoriel, montrés une seule fois chacun (voir scripts/tutorial_hint.gd). Dans un texte, {keys:ACTION} est remplacé par toutes les touches de l'action (ex. \"Space / Enter / E\") et {letter:ACTION} par sa touche-lettre, avec les lettres du clavier du joueur (Z Q S D sur un clavier AZERTY). \"until\" : ce qui fait disparaître le message (move = le joueur a marché, ou le nom d'une action), ou \"seconds\" : durée d'affichage. \"inventory_steps\" : étapes du tutoriel de l'inventaire (première ouverture avec la carte ; target = grid, use). \"journal_steps\" : étapes du tutoriel du panneau des quêtes (première ouverture) ; \"target\" = zone éclairée (tabs, list, detail, objective, reward, footer).",
+  "_note": "Messages du tutoriel, montrés une seule fois chacun (voir scripts/tutorial_hint.gd). Dans un texte, {keys:ACTION} est remplacé par toutes les touches de l'action (ex. \"Space / Enter / E\") et {letter:ACTION} par sa touche-lettre, avec les lettres du clavier du joueur (Z Q S D sur un clavier AZERTY). \"until\" : ce qui fait disparaître le message (move = le joueur a marché, ou le nom d'une action), ou \"seconds\" : durée d'affichage. \"valor_steps\" : étapes du tutoriel de la Valor (la première fois qu'on bute contre un passage fermé ; target = counter, le compteur en haut à droite). \"inventory_steps\" : étapes du tutoriel de l'inventaire (première ouverture avec la carte ; target = grid, use). \"journal_steps\" : étapes du tutoriel du panneau des quêtes (première ouverture) ; \"target\" = zone éclairée (tabs, list, detail, objective, reward, footer).",
   "help": {
     "title": "Help",
     "tour_journal": "Quest Board tour",
@@ -32,7 +32,7 @@
       "until": "interact"
     },
     "valor": {
-      "text": "[PLACEHOLDER] Quests fill your Valor. Some places only open when you have enough.",
+      "text": "[PLACEHOLDER] You earned Valor! Spend it to open closed passages and to travel with the Royal Leap.",
       "seconds": 7
     },
     "crown": {
@@ -91,6 +91,23 @@
       "target": "use",
       "title": "[PLACEHOLDER] Use",
       "text": "[PLACEHOLDER] Some items can be used. Select the map and press {letter:interact} to look at it."
+    }
+  ],
+  "valor_steps": [
+    {
+      "target": "counter",
+      "title": "[PLACEHOLDER] Valor",
+      "text": "[PLACEHOLDER] Valor shows how brave and helpful you have been. Your Valor is shown here, at the top right."
+    },
+    {
+      "target": "counter",
+      "title": "[PLACEHOLDER] Earning Valor",
+      "text": "[PLACEHOLDER] You earn Valor by finishing quests and by picking up items."
+    },
+    {
+      "target": "counter",
+      "title": "[PLACEHOLDER] Spending Valor",
+      "text": "[PLACEHOLDER] Spend it to open closed passages like this one, to travel with the Royal Leap, or to buy things."
     }
   ]
 }

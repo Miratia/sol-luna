@@ -9,7 +9,10 @@
       "tutorial_valor",
       "tutorial_crown",
       "tutorial_journal",
-      "tutorial_kingdom_map"
+      "tutorial_kingdom_map",
+      "tutorial_valor_tour",
+      "tutorial_inventory",
+      "tutorial_inventory_tour"
     ]
   },
   "checkpoints": [

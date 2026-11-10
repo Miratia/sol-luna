@@ -2,6 +2,9 @@
 # (assets/ui/valor_icon.png) suivie du montant. Il lit le montant dans Progress (autoload).
 # Quand la Valor change : le nombre défile jusqu'au nouveau montant (nombres entiers, sans lissage),
 # fait un petit saut d'un pixel, et un "+15" (doré) ou "-10" (rouge) apparaît dessous puis monte.
+# Tutoriel : la première fois que le joueur bute contre un passage fermé (normalement l'entrée des archives),
+# le jeu se met en pause et un projecteur éclaire le compteur ("valor_steps" de dialogues/tutorial.json,
+# une seule fois : drapeau "tutorial_valor_tour"). Lancé par scripts/valor_gate.gd (groupe "valor_bar").
 extends Control
 
 # Durée du défilement du nombre, et durée d'affichage du "+15", en secondes.
@@ -20,12 +23,32 @@ var shown_valor: int = 0
 @onready var icon: TextureRect = $Box/Icon
 @onready var amount_label: Label = $Box/Amount
 @onready var gain_label: Label = $Box/Gain
+@onready var tutorial: Control = $Tutorial
 
 
 func _ready() -> void:
 	gain_label.visible = false
 	_set_shown_valor(Progress.valor)
 	Progress.valor_changed.connect(_on_valor_changed)
+	add_to_group("valor_bar")
+
+
+# Le tutoriel de la Valor (une seule fois) : le jeu est en pause pendant qu'il est affiché.
+func run_tutorial() -> void:
+	if Progress.get_flag("tutorial_valor_tour") or tutorial.running or get_tree().paused:
+		return
+	get_tree().paused = true
+	tutorial.start(self, tutorial.load_steps("valor_steps"), "tutorial_valor_tour")
+	if tutorial.running:
+		await tutorial.finished
+	get_tree().paused = false
+
+
+# Zone à éclairer pour une étape du tutoriel : le compteur (icône et nombre).
+func tutorial_target_rect(target: String) -> Rect2:
+	if target != "counter":
+		return Rect2()
+	return icon.get_global_rect().merge(amount_label.get_global_rect())
 
 
 func _process(_delta: float) -> void:
