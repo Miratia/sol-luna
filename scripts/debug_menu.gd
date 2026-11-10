@@ -139,7 +139,8 @@ func _go(checkpoint: Dictionary) -> void:
 	for flag_name in flag_names:
 		Progress.set_flag(flag_name)
 	for item_id in checkpoint.get("items", []):
-		Progress.items_found.append(item_id)
+		# Objets de l'inventaire ("item_counts" : quantité des objets qui s'empilent, 1 par défaut).
+		Inventory.add_item(item_id, int(checkpoint.get("item_counts", {}).get(item_id, 1)), false)
 	for map_name in checkpoint.get("visited", []):
 		Progress.visit_map(map_name)
 	Progress.valor = int(checkpoint.get("valor", 0))

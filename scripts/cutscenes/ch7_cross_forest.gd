@@ -1,7 +1,9 @@
 # Chapitre 7 : la traversée de la grande forêt avec la lanterne Lumen (fin de la démo).
 # Quête "ch7_cross_forest" : la forêt est noyée dans une brume épaisse (nœud "Fog" de la carte,
-# scripts/forest_fog.gd). Les jumeaux allument la lanterne (dialogues/ch7_cross_forest_start.json) : autour
-# d'eux, on voit mieux la route. Des ours rôdent dans la brume : quand la lumière les atteint, ils s'enfuient. En haut du sentier, les jumeaux sortent de la forêt (ch7_cross_forest_end.json) :
+# scripts/forest_fog.gd). Après quelques mots (dialogues/ch7_cross_forest_start.json), le joueur doit allumer
+# la lanterne lui-même : ouvrir l'inventaire et faire « Use » sur la lanterne Lumen (une graine Lumen est
+# consommée). Tant qu'elle est éteinte, il ne peut pas s'avancer dans la forêt. Allumée : autour des jumeaux,
+# on voit mieux la route. Des ours rôdent dans la brume : quand la lumière les atteint, ils s'enfuient. En haut du sentier, les jumeaux sortent de la forêt (ch7_cross_forest_end.json) :
 # carton de fin (dialogues/titles.json, "demo_end"), puis retour à la cinématique du début.
 extends Node
 
@@ -16,14 +18,19 @@ const BEAR_FLEE_SPEED := 70.0
 # Ligne d'arrivée : le haut du sentier (la route qui quitte Windleaf).
 const EXIT_Y := 44.0
 const EXIT_WALK_Y := -30.0
+# Tant que la lanterne est éteinte, le joueur ne peut pas monter plus haut que cette ligne (pixels).
+const DARK_LIMIT_Y := 660.0
+const LANTERN := "lumen_lantern"
+const SEEDS := "lumen_seeds"
 
 var map: Node2D
 var player: Node2D
 var companion: Node2D
 var light: PointLight2D
 var bears: Array[Node2D] = []
-# Vrai pendant la traversée (le joueur a la main).
+# Vrai pendant la traversée (le joueur a la main), et vrai une fois la lanterne allumée.
 var crossing := false
+var lantern_lit := false
 
 
 func should_play() -> bool:
@@ -42,7 +49,30 @@ func play(the_map: Node2D) -> void:
 	await Cutscene.wait(0.6)
 	await Cutscene.talk("ch7_cross_forest_start")
 
-	# La lanterne s'allume : sa lumière grandit, et autour des jumeaux la brume s'éclaircit.
+	# Le joueur reprend la main : à lui d'allumer la lanterne depuis l'inventaire (voir use_item plus bas).
+	add_to_group("item_user")
+	crossing = true
+	Cutscene.finish()
+	_remind_lantern()
+
+
+# Rappelle au joueur comment allumer la lanterne (texte "lantern_hint" de dialogues/items.json).
+func _remind_lantern() -> void:
+	var text := String(Inventory.ui_texts.get("lantern_hint", ""))
+	Progress.notice.emit(text.replace("{key}", Keys.letter("inventory")))
+
+
+# L'inventaire demande si on peut utiliser un objet ici (groupe "item_user", voir scripts/inventory.gd) :
+# la lanterne, tant qu'elle est éteinte, s'il reste une graine Lumen à mettre dedans.
+func can_use_item(item_id: String) -> bool:
+	return item_id == LANTERN and crossing and not lantern_lit and Inventory.has_item(SEEDS)
+
+
+# « Use » sur la lanterne : une graine est consommée, la lumière grandit et la brume s'éclaircit
+# autour des jumeaux.
+func use_item(_item_id: String) -> void:
+	lantern_lit = true
+	Inventory.remove_item(SEEDS)
 	map.get_node("Fog").light_lantern(1.2)
 	light = PointLight2D.new()
 	light.texture = GLOW
@@ -51,13 +81,17 @@ func play(the_map: Node2D) -> void:
 	light.texture_scale = 2.2
 	light.position = LIGHT_OFFSET
 	player.add_child(light)
-	await create_tween().tween_property(light, "energy", 0.6, 1.2).finished
-	crossing = true
-	Cutscene.finish()
+	create_tween().tween_property(light, "energy", 0.6, 1.2)
 
 
 func _physics_process(delta: float) -> void:
 	if not crossing:
+		return
+	if not lantern_lit:
+		# Sans lumière, impossible de s'avancer dans la brume : le joueur est retenu, avec un rappel.
+		if player.position.y < DARK_LIMIT_Y:
+			player.position.y = DARK_LIMIT_Y
+			_remind_lantern()
 		return
 	_scare_bears(delta)
 	if not Cutscene.is_playing and player.position.y <= EXIT_Y:

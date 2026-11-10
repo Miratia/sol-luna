@@ -45,9 +45,11 @@
       ],
       "on_end": {
         "spend_valor": "lumen_seeds",
-        "find_item": "lumen_seeds",
         "set_flag": "has_lumen_seeds",
-        "advance_quest": "ch7_lumen"
+        "advance_quest": "ch7_lumen",
+        "add_item": {
+          "lumen_seeds": 3
+        }
       }
     },
     {

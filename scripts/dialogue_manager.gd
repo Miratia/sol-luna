@@ -116,7 +116,9 @@ func _conditions_met(conditions: Dictionary) -> bool:
 #   "add_valor" : <nombre> : le joueur gagne de la Valor
 #   "spend_valor" : <nombre>, ou le nom d'un prix de dialogues/economy.json : le joueur dépense de la Valor
 #                   (ex. pour acheter quelque chose). Dans un texte, {price:<nom>} affiche ce prix.
-#   "find_item" : "<id d'objet>" (dialogues/items.json) : l'objet est trouvé, un bandeau s'affiche
+#   "add_item" : "<id d'objet>" (dialogues/items.json) : l'objet entre dans l'inventaire (scripts/inventory.gd) ;
+#                plusieurs d'un coup : {"lumen_seeds": 3}
+#   "remove_item" : "<id d'objet>", ou une liste ["ladder", "ribbon"] : l'objet sort de l'inventaire (donné, posé)
 #   "set_flag" : "<nom>" (le drapeau vaut true), ou un dictionnaire {"<nom>": <valeur>, ...}
 #   "minigame" : "<nom>" : lance le mini-jeu scenes/ui/<nom>_game.tscn (ex. "archery", le tir à l'arc)
 # Un montant de Valor écrit dans un dialogue : un nombre, ou le nom d'un prix d'economy.json.
@@ -148,8 +150,17 @@ func apply_effects(effects: Dictionary) -> void:
 		Progress.add_valor(int(effects["add_valor"]))
 	if effects.has("spend_valor"):
 		Progress.spend_valor(_valor_amount(effects["spend_valor"]))
-	if effects.has("find_item"):
-		Progress.find_item(effects["find_item"])
+	if effects.has("add_item"):
+		var added = effects["add_item"]
+		if added is String:
+			Inventory.add_item(added)
+		else:
+			for item_id in added:
+				Inventory.add_item(item_id, int(added[item_id]))
+	if effects.has("remove_item"):
+		var removed = effects["remove_item"]
+		for item_id in ([removed] if removed is String else removed):
+			Inventory.remove_item(item_id)
 	if effects.has("minigame"):
 		var game: Node = load("res://scenes/ui/%s_game.tscn" % effects["minigame"]).instantiate()
 		ui_layer.add_child(game)

@@ -36,9 +36,9 @@
         }
       ],
       "on_end": {
-        "find_item": "lumen_lantern",
         "set_flag": "has_lumen_lantern",
-        "advance_quest": "ch7_lumen"
+        "advance_quest": "ch7_lumen",
+        "add_item": "lumen_lantern"
       }
     },
     {

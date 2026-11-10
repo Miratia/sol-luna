@@ -17,7 +17,7 @@ signal quest_completed(quest_id: String)
 signal quest_started(quest_id: String)
 # Signal envoyé quand une quête en cours avance sans être terminée (ex. 1 villageois aidé de plus).
 signal quest_advanced(quest_id: String)
-# Signal envoyé quand on trouve un objet important (voir dialogues/items.json).
+# Signal envoyé quand on trouve un objet important (bandeau « Item found » ; envoyé par scripts/inventory.gd).
 signal item_found(item_id: String)
 # Signal envoyé quand la Valor change ("amount" = points gagnés, ex. 15, ou dépensés, ex. -10 ;
 # 0 = remise à jour d'un coup, ex. menu de test). Le nouveau montant : Progress.valor.
@@ -30,7 +30,6 @@ signal hint_requested(hint_id: String)
 signal flag_changed(flag_name: String)
 
 const QUESTS_FILE := "res://dialogues/quests.json"
-const ITEMS_FILE := "res://dialogues/items.json"
 const ECONOMY_FILE := "res://dialogues/economy.json"
 const QUEST_HUD_SCENE := preload("res://scenes/ui/quest_hud.tscn")
 const VALOR_BAR_SCENE := preload("res://scenes/ui/valor_bar.tscn")
@@ -40,6 +39,7 @@ const QUEST_GUIDE_SCRIPT := preload("res://scripts/quest_guide.gd")
 const INTERACT_PROMPT_SCRIPT := preload("res://scripts/interact_prompt.gd")
 const ROYAL_LEAP_SCENE := preload("res://scenes/ui/royal_leap.tscn")
 const HELP_PANEL_SCENE := preload("res://scenes/ui/help_panel.tscn")
+const INVENTORY_SCENE := preload("res://scenes/ui/inventory.tscn")
 const DEBUG_MENU_SCRIPT := preload("res://scripts/debug_menu.gd")
 
 # Les trois états possibles d'une quête.
@@ -60,9 +60,6 @@ var flags: Dictionary = {}
 # Cartes déjà visitées (nom du fichier de scenes/maps/, sans .tscn) : elles débloquent les destinations
 # du voyage rapide « The Royal Leap » (voir dialogues/royal_leap.json).
 var visited_maps: Array[String] = []
-# Objets importants : description (lue dans items.json), et objets trouvés.
-var item_definitions: Dictionary = {}
-var items_found: Array[String] = []
 # La Valor du joueur, et tous les montants du jeu (lus dans economy.json : récompenses, prix, coûts).
 var valor: int = 0
 var economy: Dictionary = {}
@@ -97,6 +94,8 @@ func _ready() -> void:
 	layer.add_child(ROYAL_LEAP_SCENE.instantiate())
 	# Le panneau d'aide : revoir les instructions du tutoriel (bouton « ? » ou touche H).
 	layer.add_child(HELP_PANEL_SCENE.instantiate())
+	# L'inventaire (touche I, ou le bouton du sac en haut à gauche).
+	layer.add_child(INVENTORY_SCENE.instantiate())
 	# Menu de test « Aller à… » (F9), seulement quand on lance le jeu depuis Godot.
 	if OS.is_debug_build():
 		layer.add_child(DEBUG_MENU_SCRIPT.new())
@@ -105,11 +104,6 @@ func _ready() -> void:
 	banner_layer.layer = 80
 	add_child(banner_layer)
 	banner_layer.add_child(EVENT_BANNER_SCENE.instantiate())
-	var items_file := FileAccess.open(ITEMS_FILE, FileAccess.READ)
-	if items_file != null:
-		var items_data = JSON.parse_string(items_file.get_as_text())
-		if items_data is Dictionary:
-			item_definitions = items_data.get("items", {})
 
 
 # ---------- Remise à zéro ----------
@@ -120,7 +114,7 @@ func reset() -> void:
 	quest_states.clear()
 	quest_counts.clear()
 	flags.clear()
-	items_found.clear()
+	Inventory.reset()
 	visited_maps.clear()
 	valor = 0
 	quests_changed.emit()
@@ -276,25 +270,6 @@ func open_gate(quest_id: String) -> bool:
 # Demande un message du tutoriel (il n'est montré qu'une fois, voir tutorial_hint.gd).
 func request_hint(hint_id: String) -> void:
 	hint_requested.emit(hint_id)
-
-
-# ---------- Objets ----------
-
-# Le joueur trouve un objet important (une seule fois par objet).
-func find_item(item_id: String) -> void:
-	if items_found.has(item_id):
-		return
-	if not item_definitions.has(item_id):
-		push_warning("Objet inconnu : " + item_id)
-	items_found.append(item_id)
-	item_found.emit(item_id)
-	# Tutoriel : la couronne de Lily se présente pendant un dialogue (touche C).
-	if item_id == "lily_crown":
-		request_hint("crown")
-
-
-func has_item(item_id: String) -> bool:
-	return items_found.has(item_id)
 
 
 # ---------- Cartes visitées ----------

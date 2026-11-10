@@ -10,6 +10,7 @@
     }
   ],
   "on_end": {
-    "set_flag": "has_ribbon"
+    "set_flag": "has_ribbon",
+    "add_item": "ribbon"
   }
 }

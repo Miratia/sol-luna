@@ -184,7 +184,8 @@
       ],
       "on_end": {
         "complete_quest": "ch1_forge",
-        "set_flag": "has_swords"
+        "set_flag": "has_swords",
+        "add_item": "swords"
       }
     },
     {

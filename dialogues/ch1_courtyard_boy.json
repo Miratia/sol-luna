@@ -34,7 +34,8 @@
       ],
       "on_end": {
         "advance_quest": "ch1_help_villagers",
-        "set_flag": "ch1_helped_boy"
+        "set_flag": "ch1_helped_boy",
+        "remove_item": "wooden_sword"
       }
     },
     {

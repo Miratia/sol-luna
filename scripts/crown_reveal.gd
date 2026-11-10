@@ -43,12 +43,12 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	hint.visible = Progress.has_item(CROWN_ITEM) and not playing
+	hint.visible = Inventory.has_item(CROWN_ITEM) and not playing
 
 
 # Le joueur a-t-il la couronne ?
 func can_present() -> bool:
-	return Progress.has_item(CROWN_ITEM)
+	return Inventory.has_item(CROWN_ITEM)
 
 
 # Présente la couronne : "result" vaut "green", "purple", ou "" (rien à révéler).

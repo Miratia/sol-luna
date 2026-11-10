@@ -184,7 +184,8 @@
       ],
       "valor": 65,
       "items": [
-        "lily_crown"
+        "lily_crown",
+        "swords"
       ],
       "visited": [
         "fresco_hall",
@@ -228,7 +229,8 @@
       ],
       "valor": 80,
       "items": [
-        "lily_crown"
+        "lily_crown",
+        "swords"
       ],
       "visited": [
         "fresco_hall",
@@ -275,7 +277,8 @@
       ],
       "valor": 80,
       "items": [
-        "lily_crown"
+        "lily_crown",
+        "swords"
       ],
       "visited": [
         "fresco_hall",
@@ -324,7 +327,8 @@
       ],
       "valor": 80,
       "items": [
-        "lily_crown"
+        "lily_crown",
+        "swords"
       ],
       "visited": [
         "fresco_hall",
@@ -376,7 +380,8 @@
       ],
       "valor": 80,
       "items": [
-        "lily_crown"
+        "lily_crown",
+        "swords"
       ],
       "visited": [
         "fresco_hall",
@@ -438,7 +443,8 @@
       ],
       "valor": 80,
       "items": [
-        "lily_crown"
+        "lily_crown",
+        "swords"
       ],
       "visited": [
         "fresco_hall",
@@ -499,7 +505,8 @@
       ],
       "valor": 80,
       "items": [
-        "lily_crown"
+        "lily_crown",
+        "swords"
       ],
       "visited": [
         "fresco_hall",
@@ -562,7 +569,8 @@
       ],
       "valor": 80,
       "items": [
-        "lily_crown"
+        "lily_crown",
+        "swords"
       ],
       "visited": [
         "fresco_hall",
@@ -625,7 +633,8 @@
       ],
       "valor": 80,
       "items": [
-        "lily_crown"
+        "lily_crown",
+        "swords"
       ],
       "visited": [
         "fresco_hall",
@@ -690,7 +699,8 @@
       ],
       "valor": 80,
       "items": [
-        "lily_crown"
+        "lily_crown",
+        "swords"
       ],
       "visited": [
         "fresco_hall",
@@ -758,7 +768,8 @@
       ],
       "valor": 80,
       "items": [
-        "lily_crown"
+        "lily_crown",
+        "swords"
       ],
       "visited": [
         "fresco_hall",
@@ -829,7 +840,8 @@
       ],
       "valor": 80,
       "items": [
-        "lily_crown"
+        "lily_crown",
+        "swords"
       ],
       "visited": [
         "fresco_hall",
@@ -900,7 +912,8 @@
       ],
       "valor": 80,
       "items": [
-        "lily_crown"
+        "lily_crown",
+        "swords"
       ],
       "visited": [
         "fresco_hall",
@@ -975,7 +988,8 @@
       "items": [
         "lily_crown",
         "lumen_lantern",
-        "lumen_seeds"
+        "lumen_seeds",
+        "swords"
       ],
       "visited": [
         "fresco_hall",
@@ -990,6 +1004,9 @@
       ],
       "counts": {
         "ch7_lumen": 2
+      },
+      "item_counts": {
+        "lumen_seeds": 3
       }
     },
     {
@@ -1055,7 +1072,8 @@
       "items": [
         "lily_crown",
         "lumen_lantern",
-        "lumen_seeds"
+        "lumen_seeds",
+        "swords"
       ],
       "visited": [
         "fresco_hall",
@@ -1067,7 +1085,10 @@
         "windleaf_hamlet",
         "windleaf_bear_path",
         "windleaf_archery"
-      ]
+      ],
+      "item_counts": {
+        "lumen_seeds": 3
+      }
     }
   ]
 }

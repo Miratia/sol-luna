@@ -29,6 +29,10 @@
     "set_flag": {
       "garlands_hung": true,
       "ch1_helped_florist": true
-    }
+    },
+    "remove_item": [
+      "ladder",
+      "ribbon"
+    ]
   }
 }

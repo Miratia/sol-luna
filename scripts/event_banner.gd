@@ -4,7 +4,7 @@
 # Il apparaît :
 #   - au début d'une quête principale ("category": "main" dans quests.json) ;
 #   - à la fin d'une quête principale ;
-#   - quand on trouve un objet important (dialogues/items.json, effet de dialogue "find_item").
+#   - quand on trouve un objet important (dialogues/items.json, objets avec "announce").
 # Plusieurs événements à la suite s'enchaînent. Le jeu est en pause pendant le bandeau, qui se ferme
 # tout seul après DISPLAY_SECONDS, ou plus tôt avec la touche d'action.
 extends Control
@@ -50,7 +50,7 @@ func _on_quest_completed(quest_id: String) -> void:
 
 
 func _on_item_found(item_id: String) -> void:
-	var item: Dictionary = Progress.item_definitions.get(item_id, {})
+	var item: Dictionary = Inventory.definitions.get(item_id, {})
 	_add(_text("event_item"), item.get("name", item_id), _text("event_item_found"))
 
 
