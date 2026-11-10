@@ -7,6 +7,8 @@
 #   - sous le livre : les touches.
 # Icônes des objets : assets/ui/items/<id>.png (24 x 24, faites avec PixelLab ; chemin dans dialogues/items.json).
 # Touches : les flèches pour choisir un objet, la touche d'action pour l'utiliser, I ou Échap pour fermer.
+# Tutoriel : la première fois qu'on l'ouvre avec la carte du royaume, un projecteur montre la grille puis
+# le bouton « Use » ("inventory_steps" de dialogues/tutorial.json ; scripts/spotlight_tutorial.gd).
 # À la souris : un clic sur un objet le choisit, un clic sur « Use » l'utilise.
 # Le contenu vient de l'autoload Inventory (scripts/inventory.gd) ; les textes de dialogues/items.json.
 extends Control
@@ -47,6 +49,7 @@ var status_label: Label = null
 @onready var empty_label: Label = $Book/Empty
 @onready var detail: VBoxContainer = $Book/Detail
 @onready var footer: HBoxContainer = $Footer
+@onready var tutorial: Control = $Tutorial
 # Hauteur du livre quand il est en place (il monte jusque-là à l'ouverture).
 @onready var book_top: float = $Book.position.y
 
@@ -90,6 +93,12 @@ func open() -> void:
 	var tween := create_tween().set_parallel(true)
 	tween.tween_property(self, "modulate:a", 1.0, FADE_SECONDS)
 	tween.tween_method(_set_book_offset, RISE_PIXELS, 0, FADE_SECONDS * 1.5)
+	# La première fois avec la carte : la carte est choisie, et le tutoriel montre la grille puis « Use ».
+	if Inventory.has_item("kingdom_map") and not Progress.get_flag("tutorial_inventory_tour"):
+		selected = "kingdom_map"
+		_refresh()
+		await tween.finished
+		tutorial.start(self, tutorial.load_steps("inventory_steps"), "tutorial_inventory_tour")
 
 
 func _set_book_offset(offset: int) -> void:
@@ -115,7 +124,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_open:
+	# Pendant le tutoriel, ses touches ne vont pas au livre.
+	if not is_open or tutorial.running:
 		return
 	if event.is_action_pressed("inventory") or event.is_action_pressed("ui_cancel"):
 		close()
@@ -159,6 +169,17 @@ func _use_selected() -> void:
 	var item_id := selected
 	await close()
 	Inventory.use_item(item_id)
+
+
+# Zone de l'écran à éclairer pour une étape du tutoriel (voir scripts/spotlight_tutorial.gd).
+func tutorial_target_rect(target: String) -> Rect2:
+	match target:
+		"grid":
+			return grid.get_global_rect()
+		"use":
+			if use_button != null:
+				return detail.get_global_rect()
+	return Rect2()
 
 
 # ---------- Construction du contenu ----------

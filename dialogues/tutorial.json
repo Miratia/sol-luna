@@ -1,5 +1,5 @@
 {
-  "_note": "Messages du tutoriel, montrés une seule fois chacun (voir scripts/tutorial_hint.gd). Dans un texte, {keys:ACTION} est remplacé par toutes les touches de l'action (ex. \"Space / Enter / E\") et {letter:ACTION} par sa touche-lettre, avec les lettres du clavier du joueur (Z Q S D sur un clavier AZERTY). \"until\" : ce qui fait disparaître le message (move = le joueur a marché, ou le nom d'une action), ou \"seconds\" : durée d'affichage. \"journal_steps\" : étapes du tutoriel du panneau des quêtes (première ouverture) ; \"target\" = zone éclairée (tabs, list, detail, objective, reward, footer).",
+  "_note": "Messages du tutoriel, montrés une seule fois chacun (voir scripts/tutorial_hint.gd). Dans un texte, {keys:ACTION} est remplacé par toutes les touches de l'action (ex. \"Space / Enter / E\") et {letter:ACTION} par sa touche-lettre, avec les lettres du clavier du joueur (Z Q S D sur un clavier AZERTY). \"until\" : ce qui fait disparaître le message (move = le joueur a marché, ou le nom d'une action), ou \"seconds\" : durée d'affichage. \"inventory_steps\" : étapes du tutoriel de l'inventaire (première ouverture avec la carte ; target = grid, use). \"journal_steps\" : étapes du tutoriel du panneau des quêtes (première ouverture) ; \"target\" = zone éclairée (tabs, list, detail, objective, reward, footer).",
   "help": {
     "title": "Help",
     "tour_journal": "Quest Board tour",
@@ -10,7 +10,8 @@
       "talk": "Talking",
       "search": "Searching",
       "valor": "Valor",
-      "crown": "The crown"
+      "crown": "The crown",
+      "inventory": "Inventory"
     }
   },
   "hints": {
@@ -37,6 +38,10 @@
     "crown": {
       "text": "[PLACEHOLDER] During a conversation, press {letter:present_crown} to present the crown.",
       "seconds": 8
+    },
+    "inventory": {
+      "text": "[PLACEHOLDER] Press {keys:inventory} to open your inventory.",
+      "until": "inventory"
     }
   },
   "journal_steps": [
@@ -75,5 +80,17 @@
     "next": "Next",
     "skip": "Skip",
     "done": "Got it"
-  }
+  },
+  "inventory_steps": [
+    {
+      "target": "grid",
+      "title": "[PLACEHOLDER] Your inventory",
+      "text": "[PLACEHOLDER] Everything you find goes here. Choose an item with {letter:move_up} {letter:move_left} {letter:move_down} {letter:move_right}."
+    },
+    {
+      "target": "use",
+      "title": "[PLACEHOLDER] Use",
+      "text": "[PLACEHOLDER] Some items can be used. Select the map and press {letter:interact} to look at it."
+    }
+  ]
 }

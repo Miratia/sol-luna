@@ -14,7 +14,7 @@ const GOLD := Color(0.97, 0.84, 0.52)
 const TEXT := Color(0.96, 0.94, 0.88)
 const INK := Color(0.25, 0.16, 0.1)
 # Ordre des sujets dans le panneau (identifiants des messages de "hints").
-const TOPICS := ["move", "objectives", "talk", "search", "valor", "crown"]
+const TOPICS := ["move", "objectives", "talk", "search", "valor", "crown", "inventory"]
 
 var is_open: bool = false
 # Messages du tutoriel ("hints") et textes du panneau ("help"), lus dans tutorial.json.

@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" path="res://assets/ui/fonts/montserrat/Montserrat-SemiBold.ttf" id="3_semibold"]
 [ext_resource type="FontFile" path="res://assets/ui/fonts/montserrat/Montserrat-Medium.ttf" id="4_medium"]
 [ext_resource type="Texture2D" path="res://assets/ui/inventory_book.png" id="5_book"]
+[ext_resource type="PackedScene" path="res://scenes/ui/spotlight_tutorial.tscn" id="6_tutorial"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
 shader = ExtResource("2_blur")
@@ -115,3 +116,5 @@ grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 theme_override_constants/separation = 8
+
+[node name="Tutorial" parent="." instance=ExtResource("6_tutorial")]

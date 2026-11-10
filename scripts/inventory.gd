@@ -63,9 +63,11 @@ func add_item(item_id: String, count: int = 1, found: bool = true) -> void:
 		Progress.item_found.emit(item_id)
 	if definition.get("pickup_reward", false):
 		Progress.add_valor(Progress.get_pickup_reward())
-	# Tutoriel : la couronne de Lily se présente pendant un dialogue.
+	# Tutoriel : la couronne de Lily se présente pendant un dialogue ; la carte s'utilise depuis l'inventaire.
 	if item_id == "lily_crown":
 		Progress.request_hint("crown")
+	if item_id == "kingdom_map":
+		Progress.request_hint("inventory")
 
 
 # Le joueur donne ou consomme un objet. Renvoie faux s'il n'en a pas assez.

@@ -1,8 +1,9 @@
 {
-  "_note": "Carte du royaume (tableau du hall de la fresque, voir scripts/kingdom_map_view.gd). \"places\" : chaque nom écrit sur la carte, avec sa position (x, y) sur l'image assets/ui/kingdom_map.png (224 x 140, le centre du nom) ; \"pin\" (facultatif) : où poser le repère quand on est dans ce lieu (sinon sur le nom). \"here\" sur un tableau = l'identifiant du lieu où le repère « You are here » est posé. \"tutorial\" : l'encadré montré la première fois qu'on regarde la carte.",
+  "_note": "Carte du royaume : un objet de l'inventaire (« Use », voir scripts/kingdom_map_view.gd), trouvé dans le hall de la fresque. \"map_places\" : carte du jeu (fichier de scenes/maps/) -> lieu où le repère « You are here » est posé (pas de repère hors de Deervalor). \"places\" : chaque nom écrit sur la carte, avec sa position (x, y) sur l'image assets/ui/kingdom_map.png (224 x 140, le centre du nom) ; \"pin\" (facultatif) : où poser le repère quand on est dans ce lieu (sinon sur le nom). \"here\" sur un tableau = l'identifiant du lieu où le repère « You are here » est posé. \"tutorial\" : l'encadré montré la première fois qu'on regarde la carte.",
   "title": "[PLACEHOLDER] The Kingdom of Deervalor",
   "you_are_here": "You are here",
   "close": "Close",
+  "map_places": {"fresco_hall": "fresco_hall", "throne_room": "throne_room", "castle_wing": "archives", "courtyard": "courtyard", "village": "village"},
   "places": [
     {"id": "throne_room", "name": "Throne room", "x": 112, "y": 21},
     {"id": "fresco_hall", "name": "Fresco hall", "x": 112, "y": 40, "pin": [133, 53]},
@@ -16,7 +17,7 @@
   ],
   "tutorial": {
     "title": "[PLACEHOLDER] The kingdom map",
-    "text": "[PLACEHOLDER] This map shows the whole kingdom of Deervalor. Come back here whenever you need to find your way.",
+    "text": "[PLACEHOLDER] This map shows the whole kingdom of Deervalor. Open your inventory and use it whenever you need to find your way.",
     "button": "Got it"
   }
 }

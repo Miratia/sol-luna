@@ -60,6 +60,14 @@
             "icon": "res://assets/ui/items/lumen_seeds.png",
             "announce": true,
             "stackable": true
+        },
+        "kingdom_map": {
+            "name": "Kingdom Map",
+            "description": "[PLACEHOLDER] Item description.",
+            "icon": "res://assets/ui/items/kingdom_map.png",
+            "usable": true,
+            "announce": true,
+            "pickup_reward": true
         }
     }
 }

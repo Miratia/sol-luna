@@ -43,9 +43,11 @@
 	  "category": "side",
 	  "location": "Deervalor Castle - Fresco hall",
 	  "description": "Quest description.",
-	  "objective": "Look at the kingdom map in the fresco hall",
-	  "gate_notice": "Look at the kingdom map before leaving the hall.",
-	  "guide": {"map": "fresco_hall", "target": "WallMap1", "height": 34},
+	  "objective": "Find the kingdom map in the fresco hall",
+	  "gate_notice": "Find the kingdom map and look at it before leaving the hall.",
+	  "guide": [{"if": [{"flag": "has_kingdom_map", "value": false}], "map": "fresco_hall", "target": "SearchSpots/TakeKingdomMap", "height": 22}],
+	  "auto_complete": false,
+	  "objective_done": "Open your inventory and use the map",
 	  "next": ""
 	},
 	"ch1_help_villagers": {

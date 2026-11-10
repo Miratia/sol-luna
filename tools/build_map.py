@@ -79,7 +79,8 @@
 #   ;particles=leaves               particules d'ambiance sur toute la carte : leaves (feuilles qui tombent)
 #                                   ou motes (poussière qui flotte) ; voir scripts/ambient_particles.gd
 #   ;object=13,6,bread_basket,lift=10,hide_if=has_bread_basket
-#        objet de quête (scenes/props/quest_object.tscn) : colonne, ligne, image (assets/placeholders/<image>.png),
+#        objet de quête (scenes/props/quest_object.tscn) : colonne, ligne, image (assets/placeholders/<image>.png ;
+#        avec un « / », ailleurs dans assets/ : ex. ui/items/kingdom_map -> assets/ui/items/kingdom_map.png),
 #        (pour un objet posé sur un meuble : la case du meuble, et lift = hauteur du dessus du meuble ; l'objet
 #        est rangé juste devant le meuble, le joueur passe donc bien devant ou derrière les deux ensemble),
 #        puis des réglages facultatifs : lift=<pixels au-dessus du sol, ex. sur une table>, solid=<largeur>x<hauteur>
@@ -483,7 +484,9 @@ def build(layout_path, out_path):
     if settings["object"]:
         lines.append('[ext_resource type="PackedScene" path="res://scenes/props/quest_object.tscn" id="9_quest_object"]')
         for image in sorted({values[2] for values in settings["object"]}):
-            lines.append(f'[ext_resource type="Texture2D" path="res://assets/placeholders/{image}.png" id="obj_{image}"]')
+            # Image dans assets/placeholders/, ou ailleurs dans assets/ si le nom contient « / » (ex. ui/items/kingdom_map).
+            folder = "assets" if "/" in image else "assets/placeholders"
+            lines.append(f'[ext_resource type="Texture2D" path="res://{folder}/{image}.png" id="obj_{image.replace("/", "_")}"]')
     used_scenes = sorted({scene for scene, _, _ in props})
     for scene in used_scenes:
         lines.append(f'[ext_resource type="PackedScene" path="res://scenes/props/{scene}.tscn" id="prop_{scene}"]')
@@ -582,9 +585,9 @@ def build(layout_path, out_path):
         object_counts[image] = object_counts.get(image, 0) + 1
         lines += [
             "",
-            f'[node name="{pascal(image)}{object_counts[image]}" parent="." instance=ExtResource("9_quest_object")]',
+            f'[node name="{pascal(image.split("/")[-1])}{object_counts[image]}" parent="." instance=ExtResource("9_quest_object")]',
             f"position = Vector2({ox * TILE + TILE // 2}, {oy * TILE + TILE + 1})",
-            f'texture = ExtResource("obj_{image}")',
+            f'texture = ExtResource("obj_{image.replace("/", "_")}")',
         ]
         if "lift" in options:
             lines.append(f"lift = {int(options['lift'])}")

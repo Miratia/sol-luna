@@ -1,0 +1,22 @@
+{
+  "id": "ch1_take_map",
+  "_note": "Hall de la fresque, la petite salle de droite : les jumeaux prennent la carte du royaume posée sur la table (quête ch1_kingdom_map). Texte provisoire écrit par Claude, à remplacer.",
+  "mode": "conversation",
+  "lines": [
+    {
+      "speaker": "Luna",
+      "text": "[PLACEHOLDER] A map of the whole kingdom!",
+      "crown": null
+    },
+    {
+      "speaker": "Sol",
+      "text": "[PLACEHOLDER] Let's take it with us.",
+      "crown": null
+    }
+  ],
+  "on_end": {
+    "add_item": "kingdom_map",
+    "advance_quest": "ch1_kingdom_map",
+    "set_flag": "has_kingdom_map"
+  }
+}

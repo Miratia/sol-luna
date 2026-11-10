@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" path="res://assets/placeholders/ladder.png" id="obj_ladder"]
 [ext_resource type="Texture2D" path="res://assets/placeholders/ribbon.png" id="obj_ribbon"]
 [ext_resource type="Texture2D" path="res://assets/placeholders/training_dummy.png" id="obj_training_dummy"]
+[ext_resource type="Texture2D" path="res://assets/ui/items/kingdom_map.png" id="obj_ui_items_kingdom_map"]
 [ext_resource type="Texture2D" path="res://assets/placeholders/wooden_sword.png" id="obj_wooden_sword"]
 [ext_resource type="PackedScene" path="res://scenes/props/banner.tscn" id="prop_banner"]
 [ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="prop_barrel"]
@@ -298,6 +299,12 @@ position = Vector2(568, 273)
 texture = ExtResource("obj_ladder")
 hide_if = "has_ladder"
 
+[node name="KingdomMap1" parent="." instance=ExtResource("9_quest_object")]
+position = Vector2(568, 209)
+texture = ExtResource("obj_ui_items_kingdom_map")
+lift = 12
+hide_if = "has_kingdom_map"
+
 [node name="FabricRolls1" parent="." instance=ExtResource("9_quest_object")]
 position = Vector2(104, 385)
 texture = ExtResource("obj_fabric_rolls")
@@ -330,6 +337,15 @@ texture = ExtResource("obj_wooden_sword")
 hide_if = "has_wooden_sword"
 
 [node name="SearchSpots" type="Node2D" parent="."]
+
+[node name="TakeKingdomMap" parent="SearchSpots" instance=ExtResource("8_search_spot")]
+position = Vector2(568, 216)
+spot_id = "take_kingdom_map"
+dialogue_id = "ch1_take_map"
+quest_id = "ch1_kingdom_map"
+required_flag = ""
+prompt = "take"
+zone_size = Vector2(48, 48)
 
 [node name="StoreroomLadder" parent="SearchSpots" instance=ExtResource("8_search_spot")]
 position = Vector2(568, 280)

@@ -44,10 +44,13 @@
         "ch1_help_villagers"
       ],
       "flags": [
-        "ch1_fresco_scene_done"
+        "ch1_fresco_scene_done",
+        "has_kingdom_map"
       ],
       "valor": 0,
-      "items": [],
+      "items": [
+        "kingdom_map"
+      ],
       "visited": [
         "fresco_hall",
         "courtyard"
@@ -68,10 +71,13 @@
         "ch1_fresco_scene_done",
         "ch1_helped_baker",
         "ch1_helped_boy",
-        "ch1_helped_florist"
+        "ch1_helped_florist",
+        "has_kingdom_map"
       ],
       "valor": 15,
-      "items": [],
+      "items": [
+        "kingdom_map"
+      ],
       "visited": [
         "fresco_hall",
         "courtyard",
@@ -101,10 +107,12 @@
         "crown_found",
         "searched_archives_1",
         "searched_archives_2",
-        "searched_archives_3"
+        "searched_archives_3",
+        "has_kingdom_map"
       ],
       "valor": 30,
       "items": [
+        "kingdom_map",
         "lily_crown"
       ],
       "visited": [
@@ -138,10 +146,12 @@
         "searched_archives_1",
         "searched_archives_2",
         "searched_archives_3",
-        "ch1_stolen_pastry_scene_done"
+        "ch1_stolen_pastry_scene_done",
+        "has_kingdom_map"
       ],
       "valor": 35,
       "items": [
+        "kingdom_map",
         "lily_crown"
       ],
       "visited": [
@@ -180,10 +190,12 @@
         "searched_archives_3",
         "ch1_stolen_pastry_scene_done",
         "ch1_throne_scene_done",
-        "has_swords"
+        "has_swords",
+        "has_kingdom_map"
       ],
       "valor": 65,
       "items": [
+        "kingdom_map",
         "lily_crown",
         "swords"
       ],
@@ -225,10 +237,12 @@
         "searched_archives_3",
         "ch1_stolen_pastry_scene_done",
         "ch1_throne_scene_done",
-        "has_swords"
+        "has_swords",
+        "has_kingdom_map"
       ],
       "valor": 80,
       "items": [
+        "kingdom_map",
         "lily_crown",
         "swords"
       ],
@@ -273,10 +287,12 @@
         "has_swords",
         "ch1_departure_scene_done",
         "royal_leap_unlocked",
-        "tutorial_royal_leap"
+        "tutorial_royal_leap",
+        "has_kingdom_map"
       ],
       "valor": 80,
       "items": [
+        "kingdom_map",
         "lily_crown",
         "swords"
       ],
@@ -323,10 +339,12 @@
         "ch1_departure_scene_done",
         "royal_leap_unlocked",
         "tutorial_royal_leap",
-        "ch6_arrival_scene_done"
+        "ch6_arrival_scene_done",
+        "has_kingdom_map"
       ],
       "valor": 80,
       "items": [
+        "kingdom_map",
         "lily_crown",
         "swords"
       ],
@@ -376,10 +394,12 @@
         "tutorial_royal_leap",
         "ch6_arrival_scene_done",
         "cyrthantus_asked_1",
-        "cyrthantus_asked_2"
+        "cyrthantus_asked_2",
+        "has_kingdom_map"
       ],
       "valor": 80,
       "items": [
+        "kingdom_map",
         "lily_crown",
         "swords"
       ],
@@ -439,10 +459,12 @@
         "cyrthantus_asked_2",
         "cyrthantus_asked_3",
         "cyrthantus_asked_4",
-        "cyrthantus_asked_5"
+        "cyrthantus_asked_5",
+        "has_kingdom_map"
       ],
       "valor": 80,
       "items": [
+        "kingdom_map",
         "lily_crown",
         "swords"
       ],
@@ -501,10 +523,12 @@
         "cyrthantus_asked_3",
         "cyrthantus_asked_4",
         "cyrthantus_asked_5",
-        "ch7_morning_done"
+        "ch7_morning_done",
+        "has_kingdom_map"
       ],
       "valor": 80,
       "items": [
+        "kingdom_map",
         "lily_crown",
         "swords"
       ],
@@ -565,10 +589,12 @@
         "cyrthantus_asked_4",
         "cyrthantus_asked_5",
         "ch7_morning_done",
-        "ch7_raid_left"
+        "ch7_raid_left",
+        "has_kingdom_map"
       ],
       "valor": 80,
       "items": [
+        "kingdom_map",
         "lily_crown",
         "swords"
       ],
@@ -629,10 +655,12 @@
         "cyrthantus_asked_4",
         "cyrthantus_asked_5",
         "ch7_morning_done",
-        "ch7_raid_left"
+        "ch7_raid_left",
+        "has_kingdom_map"
       ],
       "valor": 80,
       "items": [
+        "kingdom_map",
         "lily_crown",
         "swords"
       ],
@@ -695,10 +723,12 @@
         "cyrthantus_asked_4",
         "cyrthantus_asked_5",
         "ch7_morning_done",
-        "ch7_raid_left"
+        "ch7_raid_left",
+        "has_kingdom_map"
       ],
       "valor": 80,
       "items": [
+        "kingdom_map",
         "lily_crown",
         "swords"
       ],
@@ -764,10 +794,12 @@
         "cyrthantus_asked_5",
         "ch7_morning_done",
         "ch7_raid_left",
-        "ch7_elder_met"
+        "ch7_elder_met",
+        "has_kingdom_map"
       ],
       "valor": 80,
       "items": [
+        "kingdom_map",
         "lily_crown",
         "swords"
       ],
@@ -836,10 +868,12 @@
         "ch7_raid_left",
         "ch7_elder_met",
         "ch6_blacksmith_challenge",
-        "ch6_tournament_intro_done"
+        "ch6_tournament_intro_done",
+        "has_kingdom_map"
       ],
       "valor": 80,
       "items": [
+        "kingdom_map",
         "lily_crown",
         "swords"
       ],
@@ -908,10 +942,12 @@
         "ch7_raid_left",
         "ch7_elder_met",
         "ch6_blacksmith_challenge",
-        "ch6_tournament_intro_done"
+        "ch6_tournament_intro_done",
+        "has_kingdom_map"
       ],
       "valor": 80,
       "items": [
+        "kingdom_map",
         "lily_crown",
         "swords"
       ],
@@ -982,10 +1018,12 @@
         "ch6_blacksmith_challenge",
         "ch6_tournament_intro_done",
         "has_lumen_lantern",
-        "has_lumen_seeds"
+        "has_lumen_seeds",
+        "has_kingdom_map"
       ],
       "valor": 60,
       "items": [
+        "kingdom_map",
         "lily_crown",
         "lumen_lantern",
         "lumen_seeds",
@@ -1066,10 +1104,12 @@
         "ch6_blacksmith_challenge",
         "ch6_tournament_intro_done",
         "has_lumen_lantern",
-        "has_lumen_seeds"
+        "has_lumen_seeds",
+        "has_kingdom_map"
       ],
       "valor": 60,
       "items": [
+        "kingdom_map",
         "lily_crown",
         "lumen_lantern",
         "lumen_seeds",

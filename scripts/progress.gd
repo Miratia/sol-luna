@@ -40,6 +40,7 @@ const INTERACT_PROMPT_SCRIPT := preload("res://scripts/interact_prompt.gd")
 const ROYAL_LEAP_SCENE := preload("res://scenes/ui/royal_leap.tscn")
 const HELP_PANEL_SCENE := preload("res://scenes/ui/help_panel.tscn")
 const INVENTORY_SCENE := preload("res://scenes/ui/inventory.tscn")
+const KINGDOM_MAP_SCENE := preload("res://scenes/ui/kingdom_map_view.tscn")
 const DEBUG_MENU_SCRIPT := preload("res://scripts/debug_menu.gd")
 
 # Les trois états possibles d'une quête.
@@ -96,6 +97,8 @@ func _ready() -> void:
 	layer.add_child(HELP_PANEL_SCENE.instantiate())
 	# L'inventaire (touche I, ou le bouton du sac en haut à gauche).
 	layer.add_child(INVENTORY_SCENE.instantiate())
+	# La carte du royaume (« Use » sur la carte de l'inventaire).
+	layer.add_child(KINGDOM_MAP_SCENE.instantiate())
 	# Menu de test « Aller à… » (F9), seulement quand on lance le jeu depuis Godot.
 	if OS.is_debug_build():
 		layer.add_child(DEBUG_MENU_SCRIPT.new())

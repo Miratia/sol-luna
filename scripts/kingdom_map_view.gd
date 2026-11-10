@@ -1,7 +1,10 @@
-# Carte du royaume en grand, ouverte quand le joueur regarde le tableau du hall (scripts/wall_map.gd).
+# Carte du royaume en grand, ouverte quand le joueur utilise la carte de son inventaire (« Use » sur l'objet
+# "kingdom_map", trouvé dans le hall de la fresque). Elle fait partie de l'interface (ajoutée par progress.gd).
 # Le jeu est en pause et flouté derrière ; on voit le plan de Deervalor (assets/ui/kingdom_map.png),
-# le nom de chaque endroit, et un repère doré qui pulse là où l'on se trouve (« You are here »).
-# La première fois, un petit encadré explique qu'on pourra revenir ici pour se repérer.
+# le nom de chaque endroit, et un repère doré qui pulse là où l'on se trouve (« You are here » ; le lieu de
+# chaque carte du jeu est dans "map_places" ; pas de repère hors de Deervalor).
+# La première fois, un petit encadré explique qu'on peut la regarder quand on veut, et la quête du
+# tutoriel "ch1_kingdom_map" se termine quand on la referme.
 #   Touche d'action ou Échap : fermer.
 # Textes et positions des noms : dialogues/kingdom_map.json.
 extends Control
@@ -17,6 +20,8 @@ const TEXT_DIM := Color(0.74, 0.73, 0.7)
 # Position de la carte : au centre, ou décalée à gauche pour laisser la place à l'encadré du tutoriel.
 const MAP_X_CENTER := 48.0
 const MAP_X_EXPLAIN := 6.0
+const MAP_ITEM := "kingdom_map"
+const QUEST_ID := "ch1_kingdom_map"
 
 signal closed
 
@@ -46,6 +51,27 @@ func _ready() -> void:
 			data = parsed
 	title_label.text = data.get("title", "")
 	_build_names()
+	# L'inventaire demande à ce nœud s'il peut utiliser la carte (voir scripts/inventory.gd).
+	add_to_group("item_user")
+
+
+# On peut regarder la carte n'importe quand sur une carte du jeu, hors dialogue et scène scriptée.
+func can_use_item(item_id: String) -> bool:
+	var scene := get_tree().current_scene
+	return item_id == MAP_ITEM and not is_open and scene != null and scene.is_in_group("map") \
+		and not Dialogue.is_active and not Cutscene.is_playing
+
+
+# « Use » sur la carte : elle s'ouvre, avec le repère sur le lieu où l'on est. La première fois, l'encadré
+# du tutoriel ; quand on la referme, la quête du tutoriel est terminée.
+func use_item(_item_id: String) -> void:
+	var map_name := get_tree().current_scene.scene_file_path.get_file().get_basename()
+	var first_time: bool = not Progress.get_flag("tutorial_kingdom_map")
+	Progress.set_flag("tutorial_kingdom_map")
+	open(data.get("map_places", {}).get(map_name, ""), first_time)
+	if Progress.get_state(QUEST_ID) == Progress.ACTIVE:
+		await closed
+		Progress.complete_quest(QUEST_ID)
 
 
 # Ouvre la carte, avec le repère sur le lieu "here_id". "explain" : montrer l'encadré du tutoriel.

@@ -16,6 +16,8 @@
 ;quest_gate=18,29,4,1,ch1_kingdom_map
 ;quest_gate=1,18,1,2,ch1_kingdom_map
 ;object=35,16,ladder,hide_if=has_ladder
+;object=35,12,ui/items/kingdom_map,lift=12,hide_if=has_kingdom_map
+;search=35,13,take_kingdom_map,ch1_take_map,ch1_kingdom_map,prompt=take,zone=3x3
 ;search=35,17,storeroom_ladder,ch1_storeroom_ladder,ch1_help_villagers,florist_asked,prompt=take
 ;object=6,23,fabric_rolls,solid=24x8
 ;object=3,28,fabric_rolls,solid=24x8
