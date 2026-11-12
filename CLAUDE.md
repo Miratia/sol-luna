@@ -33,7 +33,7 @@ scenes/
 scripts/
 tools/           petits programmes Python (plan en lettres -> carte, tuiles provisoires, conversion des planches)
   layouts/       plans des cartes en lettres (voir tools/build_map.py)
-dialogues/       fichiers JSON écrits par l'équipe (voir PRD, section 8)
+dialogues/       fichiers JSON des textes du jeu, écrits par l'équipe ou proposés par Claude puis validés (voir PRD, section 8)
 debug/           outils de test (points de départ du menu F9 : checkpoints.json)
 docs/
 ```
@@ -46,7 +46,11 @@ docs/
 - Noms de personnages et de lieux : respecter l'orthographe de `docs/PRD.md` (Deervalor, Windleaf, Sunfall, Whispering Forest, FlouderLand, Abyss, Ashenfall).
 
 ## Règles de collaboration
-- Les dialogues sont écrits par l'équipe. **Ne réécris et n'invente jamais de dialogues ni d'éléments d'histoire.** Utilise du texte provisoire clairement marqué `[PLACEHOLDER]`.
+- Textes et dialogues : Claude peut **proposer** des textes et des dialogues (répliques, descriptions d'objets, messages du tutoriel, textes d'interface), mais **toujours en deux temps** :
+  1. il les montre d'abord dans la conversation (en anglais, avec le personnage qui parle) et demande ce que l'équipe en pense ;
+  2. il attend une autorisation claire (par exemple « c'est bon, implémente ») avant de les écrire dans `dialogues/`.
+  Ne jamais réécrire un texte déjà écrit par l'équipe sans le proposer d'abord de la même façon. `[PLACEHOLDER]` reste possible pour un texte que l'équipe veut écrire elle-même.
+- N'invente pas d'éléments d'histoire importants (événements, révélations, liens entre personnages) sans en parler d'abord : les proposer, puis attendre l'accord.
 - Ne modifie pas les fichiers de `assets/` sans demander. Si un asset manque, crée un placeholder simple (carré de couleur) et signale-le.
 - Avant un changement qui touche plusieurs fichiers ou la structure du projet, explique le plan en quelques lignes et attends mon accord.
 - Petits changements, un commit par tâche, message de commit clair.
