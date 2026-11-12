@@ -645,3 +645,8 @@ Décisions de l'équipe : pas de vente d'objets (seulement « Use ») ; le joueu
 - Montants de Valor : tous dans `dialogues/economy.json` (valeurs provisoires).
 - Icônes : faites avec PixelLab (objets, boutons, livre) ; l'étoile de la Valor dessinée par Claude. À remplacer si l'équipe veut ses propres dessins.
 - 12 novembre 2026 : textes de l'inventaire, de la carte et de la Valor proposés par Claude puis validés par l'équipe (nouvelle règle de CLAUDE.md) : descriptions des 8 objets (la couronne garde la description de l'équipe), messages « You can't use that here », rappel de la lanterne, passage payé, ours, répliques en prenant la carte, tutoriels de l'inventaire, de la carte et de la Valor. Plus aucun `[PLACEHOLDER]` dans ces textes.
+
+### 12 novembre 2026 : version web pour les testeurs (itch.io)
+- Modèles d'export de Godot 4.7.2 installés (téléchargés depuis le miroir officiel de Godot). Réglages d'export dans `export_presets.cfg` (hors de Git) : préréglage « Web », sans threads (marche sur itch.io sans réglage spécial), version « release » (pas de menu de test F9). Les textes `dialogues/*.json` sont inclus ; le pack Ninja Adventure complet, les planches d'origine des personnages, `tools/`, `docs/` et `debug/` sont exclus (173 Mo → 39 Mo de données).
+- Fabriquer la version web : `godot --headless --path . --export-release "Web" build/web/index.html`, puis zipper le contenu de `build/web/` (fichier `build/sol_luna_web.zip`, environ 46 Mo). `build/` est hors de Git et ignoré par Godot (`build/.gdignore`).
+- Vérifié : le jeu se lance dans un navigateur (intro, choix du jumeau, hall) ; la nuit, la brume, la lanterne et l'inventaire rendent comme dans l'éditeur avec le rendu « Compatibility » utilisé sur le web.
