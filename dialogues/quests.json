@@ -8,7 +8,7 @@
 	"no_quest": "No current objective.",
 	"valor_required": "({0} Valor needed)",
 	"valor_gate": "You need {0} Valor to go further.",
-	"valor_gate_paid": "[PLACEHOLDER] You spent {0} Valor. The way is open.",
+	"valor_gate_paid": "You spent {0} Valor. The way is open!",
 	"journal_tab_all": "All",
 	"journal_tab_main": "Main",
 	"journal_tab_side": "Side",
@@ -35,7 +35,7 @@
 	"prompt_hang": "Hang",
 	"prompt_look": "Look",
 	"prompt_crown": "Present the crown",
-	"bear_caught": "[PLACEHOLDER] The bears caught up with you... Try again!"
+	"bear_caught": "The bears caught up with you! Run again!"
   },
   "quests": {
 	"ch1_kingdom_map": {

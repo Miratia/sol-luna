@@ -4,11 +4,11 @@
         "title": "Inventory",
         "empty": "Your bag is empty.",
         "use": "Use",
-        "cannot_use": "[PLACEHOLDER] You can't use this here.",
+        "cannot_use": "You can't use that here.",
         "keys_select": "Select",
         "keys_use": "Use",
         "keys_close": "Close",
-        "lantern_hint": "[PLACEHOLDER] Open your inventory ({key}) and use the Lumen Lantern."
+        "lantern_hint": "It's too dark to go on. Open your inventory ({key}) and light the Lumen Lantern."
     },
     "items": {
         "lily_crown": {
@@ -20,50 +20,50 @@
         },
         "bread_basket": {
             "name": "Bread Basket",
-            "description": "[PLACEHOLDER] Item description.",
+            "description": "Fresh loaves from the castle kitchen, still warm. The baker is waiting for them.",
             "icon": "res://assets/ui/items/bread_basket.png",
             "pickup_reward": true
         },
         "ladder": {
             "name": "Ladder",
-            "description": "[PLACEHOLDER] Item description.",
+            "description": "A sturdy wooden ladder from the storeroom. Tall enough to reach the top of the festival arch.",
             "icon": "res://assets/ui/items/ladder.png",
             "pickup_reward": true
         },
         "ribbon": {
             "name": "Ribbons",
-            "description": "[PLACEHOLDER] Item description.",
+            "description": "Silk ribbons from the sewing room, to tie the lily garlands.",
             "icon": "res://assets/ui/items/ribbon.png",
             "pickup_reward": true
         },
         "wooden_sword": {
             "name": "Wooden Sword",
-            "description": "[PLACEHOLDER] Item description.",
+            "description": "A small training sword, a little scratched. Someone must be missing it.",
             "icon": "res://assets/ui/items/wooden_sword.png",
             "pickup_reward": true
         },
         "swords": {
             "name": "Swords",
-            "description": "[PLACEHOLDER] Item description.",
+            "description": "Our swords, forged by the blacksmith of Deervalor for the journey.",
             "icon": "res://assets/ui/items/swords.png"
         },
         "lumen_lantern": {
             "name": "Lumen Lantern",
-            "description": "[PLACEHOLDER] Item description.",
+            "description": "An old brass lantern. Put a Lumen seed inside and its light grows strong enough to part the mist.",
             "icon": "res://assets/ui/items/lumen_lantern.png",
             "announce": true,
             "usable": true
         },
         "lumen_seeds": {
             "name": "Lumen Seeds",
-            "description": "[PLACEHOLDER] Item description.",
+            "description": "Seeds that glow softly in the dark. Bears fear their light.",
             "icon": "res://assets/ui/items/lumen_seeds.png",
             "announce": true,
             "stackable": true
         },
         "kingdom_map": {
             "name": "Kingdom Map",
-            "description": "[PLACEHOLDER] Item description.",
+            "description": "A map of the whole kingdom of Deervalor. Use it to see where you are.",
             "icon": "res://assets/ui/items/kingdom_map.png",
             "usable": true,
             "announce": true,

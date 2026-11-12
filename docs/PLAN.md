@@ -644,3 +644,4 @@ Décisions de l'équipe : pas de vente d'objets (seulement « Use ») ; le joueu
 - Textes écrits par Claude, à valider : noms des objets (Bread Basket, Ladder, Ribbons, Wooden Sword, Swords, Kingdom Map), objectifs de la quête de la carte, « Cost » dans le Royal Leap.
 - Montants de Valor : tous dans `dialogues/economy.json` (valeurs provisoires).
 - Icônes : faites avec PixelLab (objets, boutons, livre) ; l'étoile de la Valor dessinée par Claude. À remplacer si l'équipe veut ses propres dessins.
+- 12 novembre 2026 : textes de l'inventaire, de la carte et de la Valor proposés par Claude puis validés par l'équipe (nouvelle règle de CLAUDE.md) : descriptions des 8 objets (la couronne garde la description de l'équipe), messages « You can't use that here », rappel de la lanterne, passage payé, ours, répliques en prenant la carte, tutoriels de l'inventaire, de la carte et de la Valor. Plus aucun `[PLACEHOLDER]` dans ces textes.

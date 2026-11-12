@@ -1,16 +1,16 @@
 {
   "id": "ch1_take_map",
-  "_note": "Hall de la fresque, la petite salle de droite : les jumeaux prennent la carte du royaume posée sur la table (quête ch1_kingdom_map). Texte provisoire écrit par Claude, à remplacer.",
+  "_note": "Hall de la fresque, la petite salle de droite : les jumeaux prennent la carte du royaume posée sur la table (quête ch1_kingdom_map). Texte écrit par Claude et validé par l'équipe (12 novembre 2026).",
   "mode": "conversation",
   "lines": [
     {
       "speaker": "Luna",
-      "text": "[PLACEHOLDER] A map of the whole kingdom!",
+      "text": "Look, a map of the whole kingdom!",
       "crown": null
     },
     {
       "speaker": "Sol",
-      "text": "[PLACEHOLDER] Let's take it with us.",
+      "text": "Let's take it. We won't get lost anymore.",
       "crown": null
     }
   ],

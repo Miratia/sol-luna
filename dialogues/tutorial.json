@@ -32,7 +32,7 @@
       "until": "interact"
     },
     "valor": {
-      "text": "[PLACEHOLDER] You earned Valor! Spend it to open closed passages and to travel with the Royal Leap.",
+      "text": "You earned Valor! Spend it to open closed passages and to travel with the Royal Leap.",
       "seconds": 7
     },
     "crown": {
@@ -40,7 +40,7 @@
       "seconds": 8
     },
     "inventory": {
-      "text": "[PLACEHOLDER] Press {keys:inventory} to open your inventory.",
+      "text": "Press {keys:inventory} to open your inventory.",
       "until": "inventory"
     }
   },
@@ -84,30 +84,30 @@
   "inventory_steps": [
     {
       "target": "grid",
-      "title": "[PLACEHOLDER] Your inventory",
-      "text": "[PLACEHOLDER] Everything you find goes here. Choose an item with {letter:move_up} {letter:move_left} {letter:move_down} {letter:move_right}."
+      "title": "Your Inventory",
+      "text": "Everything you find is kept here. Choose an item with {letter:move_up} {letter:move_left} {letter:move_down} {letter:move_right}."
     },
     {
       "target": "use",
-      "title": "[PLACEHOLDER] Use",
-      "text": "[PLACEHOLDER] Some items can be used. Select the map and press {letter:interact} to look at it."
+      "title": "Use",
+      "text": "Some items can be used. Select the map and press {letter:interact} to look at it."
     }
   ],
   "valor_steps": [
     {
       "target": "counter",
-      "title": "[PLACEHOLDER] Valor",
-      "text": "[PLACEHOLDER] Valor shows how brave and helpful you have been. Your Valor is shown here, at the top right."
+      "title": "Valor",
+      "text": "Valor shows how brave and helpful you have been. You can see how much you have here."
     },
     {
       "target": "counter",
-      "title": "[PLACEHOLDER] Earning Valor",
-      "text": "[PLACEHOLDER] You earn Valor by finishing quests and by picking up items."
+      "title": "Earning Valor",
+      "text": "Finish quests and pick up items to earn more."
     },
     {
       "target": "counter",
-      "title": "[PLACEHOLDER] Spending Valor",
-      "text": "[PLACEHOLDER] Spend it to open closed passages like this one, to travel with the Royal Leap, or to buy things."
+      "title": "Spending Valor",
+      "text": "Spend it to open closed passages like this one, to leap across the kingdom, or to buy things."
     }
   ]
 }
