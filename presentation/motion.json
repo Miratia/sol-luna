@@ -10,8 +10,8 @@
     { "type": "image",  "duree": 1.0, "media": ["chateau.mp4", "chateau.png"], "mouvement": "zoom-rapide", "sortie": "noir" },
 
     { "type": "carton", "duree": 1.0, "texte": "Deux jumeaux" },
-    { "type": "image",  "duree": 2.0, "media": ["heros.mp4", "heros.png"], "mouvement": "parallaxe" },
-    { "type": "duo",    "duree": 1.0, "gauche": "sol.png", "droite": "luna.png", "labels": ["Sol", "Luna"] },
+    { "type": "image",  "duree": 2.5, "media": ["choix.mp4", "choix.png"], "mouvement": "zoom" },
+    { "type": "image",  "duree": 1.5, "media": ["heros.mp4", "heros.png"], "mouvement": "parallaxe" },
     { "type": "image",  "duree": 2.0, "media": ["exploration.mp4", "exploration.png"], "mouvement": "pano-inverse", "sortie": "noir" },
 
     { "type": "carton", "duree": 1.0, "texte": "Une couronne<br>qui ne ment pas" },

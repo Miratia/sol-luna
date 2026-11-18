@@ -19,9 +19,12 @@ const CHECKPOINTS := "res://debug/checkpoints.json"
 #   ["dialogue", "id"]          (ouvre directement une conversation de dialogues/)
 #   ["couronne"]                (touche C : présente la couronne)
 #   ["jumeau", "sol"|"luna"]    (avant le départ)
-# "cinematique": true = la scène d'ouverture du jeu, à la place d'un point de départ.
+#   ["touche", "action"]        (appuie une fois sur une action, ex. move_right)
+# "cinematique": true = la scène d'ouverture du jeu ; "scene": "res://…" = une scène précise
+# (à la place d'un point de départ).
 var PLANS := {
 	"intro": {"cinematique": true, "etapes": [["attendre", 16.0]]},
+	"choix": {"scene": "res://scenes/ui/twin_choice.tscn", "etapes": [["attendre", 1.6], ["touche", "move_right"], ["attendre", 1.3], ["touche", "move_left"], ["attendre", 1.3]]},
 	"cour": {"depart": "1b.", "etapes": [["attendre", 1.2], ["marcher", "down", 1.4], ["marcher", "right", 1.6], ["attendre", 0.6]]},
 	"hall": {"depart": "6.", "etapes": [["attendre", 1.2], ["marcher", "down", 2.0], ["attendre", 0.6]]},
 	"archives": {"depart": "2.", "etapes": [["attendre", 1.2], ["marcher", "up", 1.6], ["marcher", "left", 1.2], ["attendre", 0.5]]},
@@ -178,6 +181,8 @@ func _run() -> void:
 	var plan: Dictionary = PLANS[nom]
 	if plan.get("cinematique", false):
 		change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	elif plan.has("scene"):
+		change_scene_to_file(plan["scene"])
 	else:
 		var data := _checkpoints()
 		_appliquer(data, _trouver(data, plan["depart"]))
@@ -186,6 +191,7 @@ func _run() -> void:
 			"attendre": await _attendre(e[1])
 			"marcher": await _marcher(e[1], e[2])
 			"parler": await _touche("interact")
+			"touche": await _touche(e[1])
 			"jusqu_a": await _jusqu_a(e[1])
 			"dialogue": _node("Dialogue").start_conversation(e[1])
 			"couronne": await _touche("present_crown")

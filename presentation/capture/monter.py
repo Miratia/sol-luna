@@ -34,7 +34,8 @@ MONTAGE = {
     "deervalor.mp4":          ("intro", 45, 60),             # la ville peinte, « Once upon a time… »
     "fresque.mp4":            ("intro", 420, 60),            # Auberon et Lily, la légende officielle
     "chateau.mp4":            ("trone", 60, 30),
-    "heros.mp4":              ("cour", 40, 60),              # les jumeaux descendent l'escalier
+    "choix.mp4":              ("choix", 30, 75),             # l'écran du choix du jumeau : Sol, Luna, Sol
+    "heros.mp4":              ("cour", 40, 45),              # les jumeaux descendent l'escalier
     "exploration.mp4":        ("windleaf", 160, 60),         # arrivée du Raid à Windleaf
     "couronne_verte.mp4":     ("couronne_verte", 168, 45),   # la doyenne dit vrai : perle verte
     "couronne_violette.mp4":  ("couronne_violette", 288, 45),  # le villageois ment : perle violette
@@ -48,10 +49,8 @@ MONTAGE = {
     "plan_08.mp4":            ("cour", 110, 15),
 }
 # Gros plans fixes (image du plan, rectangle dans l'image 1600 x 900, en multiples de 5 = pixels du jeu).
-GROS_PLANS = {
-    "luna.png": ("cour", 145, (615, 360, 775, 540)),
-    "sol.png":  ("cour", 145, (735, 360, 895, 540)),
-}
+# Ex. : "luna.png": ("cour", 145, (615, 360, 775, 540)). Aucun pour l'instant.
+GROS_PLANS = {}
 
 
 def ffmpeg():

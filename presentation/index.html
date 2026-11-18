@@ -27,124 +27,67 @@ const MOTION_MODE = "html";
 const EQUIPE = ["Ny Aritiana Miratia", "Fitia Arisoa", "Roja Runghen"];
 
 const SLIDES = [
-  /* ---------------- PARTIE 1 : Introduction ---------------- */
-  { partie: "Partie 1 — Introduction", intervenant: "[À COMPLÉTER]",
+  /* ---------------- Introduction ---------------- */
+  { partie: "Introduction", intervenant: "[À COMPLÉTER]",
     type: "title", motCle: null,
     titre: "The Sun and<br>The Moon's Quest", sousTitre: "Dev Update", equipe: EQUIPE },
 
-  { type: "archive", motCle: ["passé", "passer"],
+  { type: "archive", motCle: null,
     media: ["premiere_frame.mp4", "premiere_frame.gif", "premiere_frame.png"],
     label: "Jour 1", texte: "De ça…" },
 
   { type: "motion", motCle: null, transition: "flash",
     video: "motion_demo.mp4" },   // la séquence elle-même est décrite dans motion.json
 
-  /* ---------------- PARTIE 2 : Contexte ---------------- */
-  { partie: "Partie 2 — Contexte", intervenant: "[À COMPLÉTER]",
-    type: "team", motCle: ["équipe", "présente"], titre: "L'équipe",
-    membres: [   // la colonne « Responsable » du fichier de suivi est vide : rôles à compléter
+  /* ---------------- Partie 1 : Contexte ---------------- */
+  { partie: "Partie 1 — Contexte", intervenant: "[À COMPLÉTER]",
+    type: "contexte", motCle: ["contexte"], numero: "01", titre: "Contexte",
+    equipe: [   // rôles : la colonne « Responsable » du fichier de suivi est vide
       { nom: "Ny Aritiana Miratia", role: "[À COMPLÉTER]", photo: "equipe_miratia.png" },
       { nom: "Fitia Arisoa",        role: "[À COMPLÉTER]", photo: "equipe_fitia.png" },
-      { nom: "Roja Runghen",        role: "[À COMPLÉTER]", photo: "equipe_roja.png" } ] },
+      { nom: "Roja Runghen",        role: "[À COMPLÉTER]", photo: "equipe_roja.png" } ],
+    source: { titre: "Sol, Luna<br>et Thalie", auteur: "Giambattista Basile", epoque: "XVIIe siècle" },
+    accroche: "Une réécriture féministe",
+    phrase: "Celui qui raconte l'histoire décide <em class='sol'>qui y existe</em>.",
+    legende: [
+      { nom: "Lily",    legende: "Reine sacrifiée",  verite: "Reine trahie" },
+      { nom: "Aurora",  legende: "Absente",          verite: "Mère effacée" },
+      { nom: "Auberon", legende: "Roi providentiel", verite: "Antagoniste caché" } ] },
 
-  { type: "source", motCle: ["conte", "Basile", "texte"],
-    media: "livre_basile.png", surtitre: "Le texte source",
-    titre: "Sol, Luna et Thalie", auteur: "Giambattista Basile · XVIIe siècle",
-    contexte: "Un conte du <i>Pentamerone</i> (1634), aux sources de <i>La Belle au bois dormant</i>." },
-
-  { type: "statement", motCle: ["féministe", "féminisme"], surtitre: "Une réécriture féministe",
-    texte: "Celui qui raconte l'histoire<br>décide <em class='sol'>qui y existe</em>." },
-
-  { type: "legend", motCle: ["légende", "officielle"], titre: "Légende vs vérité",
-    lignes: [
-      { nom: "Lily",    legende: "La reine sacrifiée",  verite: "La reine trahie" },
-      { nom: "Aurora",  legende: "Absente du récit",    verite: "La mère effacée" },
-      { nom: "Auberon", legende: "Le roi providentiel", verite: "L'antagoniste caché" } ] },
-
-  { type: "compare", motCle: ["version", "retravaillé"], titre: "Le lore, retravaillé",
-    avant: { titre: "v1", lignes: ["La pierre", "Thalie", "Diana"] },
-    apres: { titre: "v2", lignes: ["La couronne de Lily", "Aurora", "Agatha, la cuisinière"] } },
-
-  /* ---------------- PARTIE 3 : Travail d'équipe ---------------- */
-  { partie: "Partie 3 — Travail d'équipe", intervenant: "[À COMPLÉTER]",
-    type: "tracker", motCle: ["excel", "tableau", "coordonné"], titre: "Un tableau, de A à Z",
-    // chiffres tirés de suivi_projet_jeu.xlsx (feuille Synthèse)
-    chiffres: [
-      { valeur: "103",  label: "tâches, jusqu'à la fin du jeu" },
-      { valeur: "10",   label: "phases" },
-      { valeur: "42 %", label: "terminé (43 tâches)" },
-      { valeur: "8",    label: "en cours" } ],
-    phases: [
-      { nom: "Fondations", fait: 6, total: 6 },
-      { nom: "Cadrage et décisions", fait: 14, total: 15 },
-      { nom: "Écriture du scénario", fait: 14, total: 17 },
-      { nom: "Game design", fait: 4, total: 11 },
-      { nom: "Direction artistique, audio", fait: 1, total: 10 },
-      { nom: "Mise en place technique", fait: 4, total: 9 },
-      { nom: "Prototype", fait: 0, total: 6 },
-      { nom: "Production", fait: 0, total: 12 },
-      { nom: "Tests et finition", fait: 0, total: 8 },
-      { nom: "Documentation et rendu", fait: 0, total: 9 } ] },
-
-  { type: "roles", motCle: ["rôle", "rôles", "qui a fait"], titre: "Qui a fait quoi",
-    membres: [   // à remplir : la colonne « Responsable » du fichier de suivi est vide
-      { nom: "Ny Aritiana Miratia", taches: ["[À COMPLÉTER]"] },
-      { nom: "Fitia Arisoa",        taches: ["[À COMPLÉTER]"] },
-      { nom: "Roja Runghen",        taches: ["[À COMPLÉTER]"] } ] },
-
-  { type: "tools", motCle: ["outils", "outil"], titre: "Nos outils",
+  /* ---------------- Partie 2 : Travail d'équipe ---------------- */
+  { partie: "Partie 2 — Travail d'équipe", intervenant: "[À COMPLÉTER]",
+    type: "equipe", motCle: ["coordination", "organisés"], numero: "02", titre: "Travail d'équipe",
+    accroche: "Un tableau de suivi, de A à Z",
+    chiffre: { valeur: "103", label: "tâches", detail: "42 % terminées", pourcent: 42 },   // suivi_projet_jeu.xlsx, feuille Synthèse
+    membres: [   // rôles et tâches : la colonne « Responsable » du fichier de suivi est vide
+      { nom: "Ny Aritiana Miratia", photo: "equipe_miratia.png", role: "[À COMPLÉTER]", taches: ["[À COMPLÉTER]"] },
+      { nom: "Fitia Arisoa",        photo: "equipe_fitia.png",   role: "[À COMPLÉTER]", taches: ["[À COMPLÉTER]"] },
+      { nom: "Roja Runghen",        photo: "equipe_roja.png",    role: "[À COMPLÉTER]", taches: ["[À COMPLÉTER]"] } ],
     // logo facultatif : assets/logo_<nom>.png (ex. logo_godot.png), sinon texte stylisé
-    groupes: [
-      { usage: "Moteur",                 outils: ["Godot"] },
-      { usage: "Agent IA",               outils: ["Claude Code"] },
-      { usage: "Personnages 3D",         outils: ["Hero Forge"] },
-      { usage: "Sprite sheets",          outils: ["GPT Sol/Astra"] },
-      { usage: "Tuiles",                 outils: ["itch.io", "OpenGameArt", "CraftPix"] },
-      { usage: "Tuiles complémentaires", outils: ["PixelLab"] },
-      { usage: "Sons",                   outils: ["Pixabay"] },
-      { usage: "Partage de fichiers",    outils: ["Google Drive", "Outlook"] } ] },
+    outils: [
+      { groupe: "Moteur & IA",  noms: ["Godot", "Claude Code"] },
+      { groupe: "Personnages",  noms: ["Hero Forge", "GPT Sol/Astra"] },
+      { groupe: "Décors",       noms: ["itch.io", "OpenGameArt", "CraftPix", "PixelLab"] },
+      { groupe: "Sons",         noms: ["Pixabay"] },
+      { groupe: "Partage",      noms: ["Drive", "Outlook"] } ] },
 
-  /* ---------------- PARTIE 4 : Game design et workflow ---------------- */
-  { partie: "Partie 4 — Game design et workflow", intervenant: "[À COMPLÉTER]",
-    type: "workflow", motCle: ["workflow", "étapes", "chaîne"], titre: "Le workflow",
+  /* ---------------- Partie 3 : Game design ---------------- */
+  { partie: "Partie 3 — Game design", intervenant: "[À COMPLÉTER]",
+    type: "gamedesign", motCle: ["workflow"], numero: "03", titre: "Game design",
+    accroche: "Du conte au jeu, en 5 étapes",
+    badge: "Démo — en cours de développement",
     etapes: [
-      { icone: "scenario", label: "Scénario" },
-      { icone: "perso",    label: "Personnages" },
-      { icone: "decor",    label: "Décors" },
-      { icone: "son",      label: "Sons" },
-      { icone: "code",     label: "Intégration Godot" },
-      { icone: "publi",    label: "Publication itch.io" } ] },
-
-  { type: "step", motCle: ["personnages", "personnage"], etape: 2, total: 6, titre: "Personnages",
-    chaine: ["Hero Forge", "GPT Sol/Astra"],
-    avant: { media: "perso_3d.png",     legende: "Modèle 3D" },
-    apres: { media: "perso_sprite.png", legende: "Sprite sheet" },
-    difficulte: "[À VALIDER] Garder le même personnage d'une pose à l'autre, puis caler chaque planche sur la grille 40 × 48." },
-
-  { type: "step", motCle: ["décor", "décors", "tuiles"], etape: 3, total: 6, titre: "Décors",
-    chaine: ["itch.io · OpenGameArt · CraftPix", "PixelLab"],
-    media: "decors_capture.png",
-    difficulte: "[À VALIDER] Faire cohabiter des packs de styles différents, tous en tuiles 16 × 16, et vérifier chaque licence." },
-
-  { type: "step", motCle: ["sons", "son", "musique"], etape: 4, total: 6, titre: "Sons",
-    chaine: ["Pixabay"],
-    media: "sons_capture.png",
-    difficulte: "[À VALIDER] Trouver des sons libres de droits qui sonnent comme un seul jeu, et noter la licence de chacun." },
-
-  { type: "step", motCle: ["Godot", "intégration", "code"], etape: 5, total: 6, titre: "Intégration",
-    chaine: ["Claude Code", "Godot"],
-    media: ["godot_capture.mp4", "godot_capture.png"],
-    difficulte: "[À VALIDER] L'agent code vite mais ne voit pas l'écran : décrire précisément, puis tout tester en jeu." },
-
-  { type: "play", motCle: ["jouer", "démo"], titre: "À vous<br>de jouer", sousTitre: "Jouable dès maintenant" },
-
-  { type: "todo", motCle: ["terminé", "revoir", "reste"], titre: "Pas encore fini",
-    // tiré des tâches non terminées du fichier de suivi : à valider par l'équipe
-    liste: ["Actes III à V", "Flashbacks et scène finale", "Les deux fresques",
-            "Musiques et ambiances par lieu", "Playtest externe"],
-    regions: ["Windleaf", "Sunfall", "Whispering Forest", "FlouderLand", "Abyss", "Ashenfall"] },
-
-  { type: "end", motCle: ["merci", "questions"], titre: "Merci", sousTitre: "Questions ?" }
+      { icone: "scenario", titre: "Scénario",    outils: ["Docs", "Drive"],
+        difficulte: "[À VALIDER] Garder la cohérence entre versions" },
+      { icone: "perso",    titre: "Personnages", outils: ["Hero Forge", "GPT Sol/Astra"], suite: true,
+        difficulte: "[À VALIDER] Même héros d'une pose à l'autre" },
+      { icone: "decor",    titre: "Décors",      outils: ["itch.io", "OpenGameArt", "CraftPix", "PixelLab"],
+        difficulte: "[À VALIDER] Accorder des packs de styles différents" },
+      { icone: "son",      titre: "Sons",        outils: ["Pixabay"],
+        difficulte: "[À VALIDER] Des sons libres qui vont ensemble" },
+      { icone: "code",     titre: "Intégration", outils: ["Godot", "Claude Code"],
+        difficulte: "[À VALIDER] Décrire précisément, tester en jeu" } ],
+    cta: "À vous de jouer" }
 ];
 </script>
 <style>
@@ -290,131 +233,6 @@ em{font-style:normal}
 @keyframes titlein{from{opacity:0;transform:scale(1.08);letter-spacing:12px}to{opacity:1;transform:none}}
 @keyframes fadein{from{opacity:0}}
 
-/* Phrase seule */
-.s-statement{background:#000;gap:50px}
-.s-statement .big{font-family:var(--display);font-weight:800;font-size:116px;text-align:center;line-height:1.12;max-width:1600px}
-
-/* Texte source */
-.s-source{flex-direction:row;gap:110px;padding:0 140px}
-.s-source .book{width:620px;height:800px;flex:none}
-.s-source .txt{display:flex;flex-direction:column;gap:34px;max-width:880px}
-.s-source .label{align-self:flex-start}
-.s-source .label::before{display:none}
-.s-source .h2{text-align:left;font-size:100px;text-transform:none;font-style:italic;font-weight:800;line-height:1.02}
-.s-source .auteur{font-family:var(--pixel2);font-size:28px;color:var(--luna);line-height:1.5}
-.s-source .ctx{font-family:var(--pixel);font-size:46px;color:var(--luna-silver);line-height:1.1}
-.oldbook{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center;padding:60px;
-  background:radial-gradient(ellipse at 40% 35%,#e9d8b0,#c9ad78 60%,#8f7044);color:#3b2a14;
-  box-shadow:inset 0 0 90px rgba(60,35,10,.6), 18px 0 0 #5a3f22, 0 40px 90px rgba(0,0,0,.7)}
-.oldbook .t1{font-family:var(--display);font-weight:900;font-size:64px;line-height:1.05}
-.oldbook .t2{font-family:var(--display);font-weight:600;font-size:34px;font-style:italic}
-.oldbook .orn{width:240px;height:4px;background:#6b4c26}
-
-/* Légende vs vérité */
-.s-legend .table{position:absolute;top:290px;left:140px;right:140px;display:grid;
-  grid-template-columns:250px 1fr 90px 1fr;row-gap:38px;column-gap:20px;align-items:center}
-.s-legend .colh{font-family:var(--pixel2);font-size:30px;letter-spacing:3px;padding-bottom:10px}
-.s-legend .colh.l{color:var(--sol)} .s-legend .colh.v{color:var(--violet)}
-.s-legend .nom{font-family:var(--pixel);font-size:44px;color:var(--muted)}
-.s-legend .leg,.s-legend .ver{font-family:var(--display);font-weight:800;font-size:54px;line-height:1.05;padding:28px 34px}
-.s-legend .leg{color:var(--sol);background:rgba(244,181,69,.07);border-left:6px solid var(--sol)}
-.s-legend .ver{color:#e7d6ff;background:rgba(165,92,255,.12);border-left:6px solid var(--violet);box-shadow:0 0 50px rgba(165,92,255,.15)}
-.s-legend .arr{font-family:var(--pixel2);font-size:34px;color:var(--violet);text-align:center}
-
-/* Avant / après */
-.s-compare .cols{position:absolute;top:290px;bottom:80px;left:110px;right:110px;display:grid;grid-template-columns:1fr auto 1fr;gap:40px;align-items:stretch}
-.col{display:flex;flex-direction:column;gap:22px}
-.col .tag{align-self:flex-start;font-family:var(--pixel2);font-size:28px;padding:14px 22px;letter-spacing:3px}
-.col.before .tag{background:#2a2633;color:var(--muted)}
-.col.after .tag{background:var(--sol);color:#07060a}
-.col .media{flex:1}
-.col .textcard{flex:1;display:flex;flex-direction:column;justify-content:center;gap:34px;padding:50px 60px;
-  background:#110e18;border:3px solid rgba(255,255,255,.08)}
-.col .textcard .v{font-family:var(--pixel2);font-size:30px;color:var(--muted)}
-.col .textcard div:not(.v){font-family:var(--display);font-weight:800;font-size:58px;text-transform:uppercase;line-height:1.05}
-.col.before .textcard div:not(.v){color:#8a8496;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:rgba(165,92,255,.7)}
-.col.after .textcard{border-color:rgba(244,181,69,.5);box-shadow:0 0 60px rgba(244,181,69,.12)}
-.col.after .textcard div:not(.v){color:var(--ink)}
-.mid{display:flex;align-items:center;font-family:var(--pixel2);font-size:48px;color:var(--sol)}
-
-/* Équipe */
-.s-team .members{display:flex;gap:70px;margin-top:150px}
-.member{width:460px;display:flex;flex-direction:column;align-items:center;gap:26px}
-.member .media{width:300px;height:300px;border:4px solid var(--sol)}
-.member:nth-child(2) .media{border-color:var(--luna)}
-.member:nth-child(3) .media{border-color:var(--emerald)}
-.member .missing{font-size:28px}
-.member .missing b{font-size:30px}
-.member .name{font-family:var(--display);font-weight:800;font-size:46px;text-align:center;line-height:1.1}
-.member .role{font-family:var(--pixel);font-size:40px;color:var(--muted);text-align:center}
-
-/* Tableau de suivi */
-.s-tracker .body{position:absolute;top:280px;bottom:70px;left:120px;right:120px;display:grid;grid-template-columns:720px 1fr;gap:70px}
-.s-tracker .stats{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:28px}
-.stat{background:linear-gradient(180deg,#17121f,#0d0b12);border-top:6px solid var(--sol);padding:30px 34px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
-.stat:nth-child(2){border-top-color:var(--luna)} .stat:nth-child(3){border-top-color:var(--emerald)} .stat:nth-child(4){border-top-color:var(--violet)}
-.stat .v{font-family:var(--display);font-weight:900;font-size:110px;line-height:1}
-.stat .l{font-family:var(--pixel);font-size:36px;color:var(--luna-silver);line-height:1}
-.sheet{background:#0e0c13;border:3px solid rgba(255,255,255,.08);padding:22px 30px;display:flex;flex-direction:column;justify-content:space-between}
-.sheet .row{display:grid;grid-template-columns:420px 1fr 90px;gap:22px;align-items:center}
-.sheet .n{font-family:var(--pixel);font-size:32px;color:var(--ink);white-space:nowrap}
-.sheet .bar{height:22px;background:#221d2c;position:relative}
-.sheet .bar i{position:absolute;inset:0 auto 0 0;background:var(--emerald)}
-.sheet .row.part .bar i{background:var(--sol)}
-.sheet .row.zero .n{color:var(--muted)}
-.sheet .p{font-family:var(--pixel);font-size:32px;color:var(--muted);text-align:right}
-.slide.active .sheet .bar i{animation:grow 900ms cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(500ms + var(--k) * 70ms)}
-@keyframes grow{from{width:0}}
-
-/* Qui a fait quoi */
-.s-roles .cols3{position:absolute;top:290px;bottom:90px;left:120px;right:120px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-.who{background:linear-gradient(180deg,#17121f,#0d0b12);border-top:6px solid var(--sol);padding:44px 40px;display:flex;flex-direction:column;gap:30px}
-.who:nth-child(2){border-top-color:var(--luna)} .who:nth-child(3){border-top-color:var(--emerald)}
-.who h3{font-family:var(--display);font-weight:900;font-size:50px;line-height:1.05}
-.who li{list-style:none;font-family:var(--pixel);font-size:40px;color:var(--luna-silver);line-height:1.1}
-.who li::before{content:"▸ ";color:var(--sol)}
-.who ul{display:flex;flex-direction:column;gap:16px}
-
-/* Outils */
-.s-tools .grid{position:absolute;top:270px;bottom:70px;left:110px;right:110px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:28px}
-.toolcard{padding:30px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;
-  background:linear-gradient(180deg,#17121f,#0d0b12);border-top:6px solid var(--sol)}
-.toolcard:nth-child(4n+2){border-top-color:var(--luna)}
-.toolcard:nth-child(4n+3){border-top-color:var(--emerald)}
-.toolcard:nth-child(4n+4){border-top-color:var(--violet)}
-.toolcard .usage{font-family:var(--pixel);font-size:34px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;line-height:1}
-.toolcard .names{display:flex;flex-direction:column;gap:12px}
-.toolcard .tool{display:flex;align-items:center;gap:16px;font-family:var(--display);font-weight:900;font-size:42px;line-height:1.05}
-.toolcard .tool img{height:56px;width:auto;max-width:90px;object-fit:contain}
-.toolcard.many .tool{font-size:34px}
-
-/* Workflow */
-.s-workflow .steps{display:flex;align-items:center;gap:16px;margin-top:110px}
-.wstep{width:250px;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
-  background:linear-gradient(180deg,#16121e,#0d0b12);border:3px solid rgba(255,255,255,.1);position:relative}
-.wstep .n{position:absolute;top:16px;left:18px;font-family:var(--pixel2);font-size:28px;color:var(--muted)}
-.wstep svg{width:100px;height:100px}
-.wstep .t{font-family:var(--pixel);font-size:40px;text-align:center;line-height:1;padding:0 14px}
-.wstep.last{border-color:var(--sol);box-shadow:0 0 60px rgba(244,181,69,.25)}
-.arrow{font-family:var(--pixel2);font-size:28px;color:var(--sol)}
-
-/* Étape */
-.s-step .body{position:absolute;top:280px;bottom:70px;left:110px;right:110px;display:grid;grid-template-columns:1.45fr 1fr;gap:60px}
-.s-step .visual{display:flex;flex-direction:column;gap:18px;min-height:0}
-.s-step .visual > .media{flex:1}
-.s-step .pair{flex:1;display:grid;grid-template-columns:1fr auto 1fr;gap:24px;min-height:0}
-.s-step .pair .col .media{flex:1}
-.s-step .side{display:flex;flex-direction:column;gap:30px}
-.chain{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.chain .k{font-family:var(--pixel2);font-size:28px;color:var(--muted);letter-spacing:3px;margin-bottom:6px}
-.chain .c{font-family:var(--display);font-weight:900;font-size:46px;line-height:1.05;padding:16px 24px;background:#15111c;border-left:6px solid var(--luna)}
-.chain .dn{font-family:var(--pixel2);font-size:28px;color:var(--sol);padding-left:26px}
-.diff{margin-top:auto;border:3px solid var(--violet);background:rgba(165,92,255,.09);padding:30px 32px;display:flex;flex-direction:column;gap:18px;
-  box-shadow:0 0 50px rgba(165,92,255,.15)}
-.diff .k{font-family:var(--pixel2);font-size:28px;color:var(--violet);letter-spacing:3px}
-.diff p{font-family:var(--pixel);font-size:40px;line-height:1.1;color:var(--ink)}
-.diff .tbc{color:#ff7a7a}
-
 /* QR */
 .qr{background:#fff;padding:24px;display:flex;align-items:center;justify-content:center;position:relative;flex:none;
   box-shadow:0 0 0 6px var(--sol),0 0 90px rgba(244,181,69,.3)}
@@ -422,43 +240,121 @@ em{font-style:normal}
 .qr .missing{border-color:#999;color:#555;background:#eee}
 .qr .missing b{color:#222}
 
-/* À vous de jouer */
-.s-play{flex-direction:row;gap:120px;background:radial-gradient(circle at 30% 50%, rgba(244,181,69,.16), transparent 50%), var(--bg)}
-.s-play .qr{width:620px;height:620px}
-.s-play .txt{display:flex;flex-direction:column;gap:40px}
-.s-play .h1{font-size:150px;text-align:left}
-.s-play .cta{font-family:var(--pixel2);font-size:34px;color:var(--sol)}
-.s-play.active .cta{animation:rise 620ms 400ms both, blink 1.1s steps(2) 1.6s infinite}
-.s-play .url{font-family:var(--pixel);font-size:54px;color:var(--luna-silver)}
+/* ---------- Slides de synthèse (une par partie) ---------- */
+/* Les blocs apparaissent l'un après l'autre (0,4 s d'écart) à l'arrivée sur la slide */
+.seq{opacity:0}
+.slide.active .seq{animation:rise 650ms cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(250ms + var(--q,0) * 400ms)}
+.syn{background:radial-gradient(ellipse at 85% 0%, rgba(168,195,234,.08), transparent 45%),
+  radial-gradient(ellipse at 0% 100%, rgba(244,181,69,.07), transparent 45%), var(--bg)}
+.syn-head{position:absolute;top:70px;left:110px;display:flex;flex-direction:column;gap:18px}
+.syn-head .label{align-self:flex-start}
+.syn-head .label::before{display:none}
+.syn-head .h2{text-align:left;font-size:96px}
+.syn-head .hook{font-family:var(--pixel);font-size:44px;color:var(--luna-silver)}
+.chip{font-family:var(--pixel);font-size:32px;line-height:1;padding:8px 14px;background:#1a1524;border:2px solid rgba(255,255,255,.1);
+  color:var(--ink);display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.chip img{height:30px;width:auto}
+.tbc{color:#ff7a7a}
+.tag-tbc{font-family:var(--pixel);font-size:28px;color:#ff7a7a;border:2px solid #ff7a7a;padding:2px 8px;align-self:flex-start}
 
-/* Pas encore fini */
-.s-todo .list{position:absolute;top:290px;left:200px;right:200px;display:grid;grid-template-columns:1fr 1fr;gap:22px 80px}
-.s-todo .list div{font-family:var(--pixel);font-size:46px;color:var(--luna-silver)}
-.s-todo .list div::before{content:"▸ ";color:var(--violet)}
-.s-todo .sub{position:absolute;bottom:330px;left:0;right:0;text-align:center;justify-content:center}
-.route{position:absolute;bottom:170px;left:220px;right:220px;display:flex;justify-content:space-between;align-items:flex-start}
-.route::before{content:"";position:absolute;top:22px;left:24px;right:24px;height:4px;
-  background:repeating-linear-gradient(90deg,var(--sol) 0 18px,transparent 18px 32px);opacity:.6}
-.stop{position:relative;display:flex;justify-content:center;width:48px;height:48px}
-.stop .dot{width:48px;height:48px;background:var(--bg);border:5px solid var(--luna);transform:rotate(45deg)}
-.stop .nm{position:absolute;left:50%;transform:translateX(-50%);top:76px;width:440px;
-  font-family:var(--display);font-weight:800;font-size:38px;text-align:center;line-height:1.05;text-transform:uppercase}
-.stop:nth-child(even) .nm{top:auto;bottom:76px}   /* noms en zigzag : ils ne se chevauchent pas */
-.stop:first-child .dot{background:var(--sol);border-color:var(--sol);box-shadow:0 0 40px var(--sol)}
-.stop:last-child .dot{border-color:var(--violet);box-shadow:0 0 40px rgba(165,92,255,.6)}
-.stop:first-child .nm{color:var(--sol)}
-.stop:last-child .nm{color:var(--violet)}
+/* Avatar : photo assets/equipe_*.png, sinon initiales sur un médaillon */
+.avatar{border-radius:50%;overflow:hidden;flex:none;position:relative;border:4px solid var(--sol)}
+.avatar.c1{border-color:var(--luna)} .avatar.c2{border-color:var(--emerald)}
+.avatar .media{position:absolute;inset:0}
+.avatar .ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;
+  color:var(--bg);background:radial-gradient(circle at 35% 30%,#ffe2a0,var(--sol))}
+.avatar.c1 .ini{background:radial-gradient(circle at 35% 30%,#fff,var(--luna))}
+.avatar.c2 .ini{background:radial-gradient(circle at 35% 30%,#b8ffd9,var(--emerald))}
 
-/* Fin */
-.s-end{gap:46px;background:radial-gradient(circle at 30% 50%, rgba(244,181,69,.12), transparent 45%),
-  radial-gradient(circle at 75% 50%, rgba(168,195,234,.12), transparent 45%), var(--bg)}
-.s-end .h1{font-size:200px}
-.s-end .q{font-family:var(--pixel2);font-size:40px;color:var(--sol)}
-.s-end .foot{position:absolute;bottom:70px;right:90px;display:flex;align-items:center;gap:30px}
-.s-end .foot .qr{width:250px;height:250px;padding:14px;box-shadow:0 0 0 4px var(--sol)}
-.s-end .foot .url{font-family:var(--pixel);font-size:36px;color:var(--muted);text-align:right;max-width:520px}
-.s-end .foot .qr .missing{font-size:24px}
-.s-end .foot .qr .missing b{font-size:26px}
+/* Slide 3 : Contexte */
+.s-contexte .team{position:absolute;top:84px;right:110px;display:flex;gap:34px}
+.s-contexte .person{display:flex;align-items:center;gap:16px}
+.s-contexte .person .avatar{width:92px;height:92px}
+.s-contexte .person .ini{font-size:38px}
+.s-contexte .person .nm{font-family:var(--display);font-weight:800;font-size:29px;line-height:1.05;max-width:200px}
+.s-contexte .person .rl{font-family:var(--pixel);font-size:28px;color:var(--muted);margin-top:6px}
+.s-contexte .body{position:absolute;top:340px;bottom:80px;left:110px;right:110px;display:grid;grid-template-columns:300px 1fr 720px;gap:60px;align-items:center}
+.s-contexte .source{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.s-contexte .minibook{width:230px;height:310px;position:relative}
+.s-contexte .minibook .oldbook{padding:24px;gap:16px}
+.s-contexte .minibook .t1{font-size:36px}
+.s-contexte .minibook .t2{font-size:22px}
+.s-contexte .minibook .orn{width:110px;height:3px}
+.s-contexte .source .k{font-family:var(--pixel);font-size:38px;color:var(--muted);letter-spacing:2px;white-space:nowrap}
+.s-contexte .source .ti{font-family:var(--display);font-weight:800;font-style:italic;font-size:46px;line-height:1.05}
+.s-contexte .source .au{font-family:var(--pixel);font-size:34px;color:var(--luna)}
+.s-contexte .center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:30px}
+.s-contexte .center .label{font-family:var(--pixel);font-size:46px;letter-spacing:2px;white-space:nowrap}
+.s-contexte .center .label::before,.s-contexte .center .label::after{width:30px}
+.s-contexte .center .q{font-family:var(--display);font-weight:800;font-size:58px;line-height:1.15}
+.s-contexte .lv{display:flex;flex-direction:column;gap:30px}
+.s-contexte .lv .hd{display:flex;gap:16px;align-items:center;font-family:var(--pixel2);font-size:28px}
+.s-contexte .lv .hd .arr{font-size:22px}
+.s-contexte .lv .row{display:flex;flex-direction:column;gap:6px}
+.s-contexte .lv .nom{font-family:var(--pixel);font-size:32px;color:var(--muted)}
+.s-contexte .lv .pair{display:flex;align-items:center;gap:16px;white-space:nowrap}
+.s-contexte .lv .a{font-family:var(--display);font-weight:800;font-size:33px;color:var(--sol);line-height:1.05}
+.s-contexte .lv .b{font-family:var(--display);font-weight:800;font-size:33px;color:#e2cfff;line-height:1.05;text-shadow:0 0 30px rgba(165,92,255,.5)}
+.s-contexte .lv .arr{font-family:var(--pixel2);font-size:22px;color:var(--violet)}
+
+/* Slide 4 : Travail d'équipe */
+.s-equipe .stat{position:absolute;top:80px;right:110px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.s-equipe .stat .v{font-family:var(--display);font-weight:900;font-size:150px;line-height:.9;color:var(--sol)}
+.s-equipe .stat .v small{font-size:48px;color:var(--ink);margin-left:14px}
+.s-equipe .stat .d{font-family:var(--pixel);font-size:40px;color:var(--luna-silver)}
+.s-equipe .stat .bar{width:380px;height:18px;background:#221d2c}
+.s-equipe .stat .bar i{display:block;height:100%;background:var(--emerald)}
+.slide.active.s-equipe .stat .bar i{animation:grow 1.2s cubic-bezier(.2,.75,.2,1) .9s both}
+@keyframes grow{from{width:0}}
+.s-equipe .cols{position:absolute;top:340px;left:110px;right:110px;height:440px;display:grid;grid-template-columns:repeat(3,1fr);gap:50px}
+.s-equipe .card{background:linear-gradient(180deg,#17121f,#0d0b12);border-top:6px solid var(--sol);padding:36px 36px;display:flex;flex-direction:column;gap:18px}
+.s-equipe .card:nth-child(2){border-top-color:var(--luna)} .s-equipe .card:nth-child(3){border-top-color:var(--emerald)}
+.s-equipe .card .top{display:flex;align-items:center;gap:22px}
+.s-equipe .card .avatar{width:110px;height:110px}
+.s-equipe .card .ini{font-size:44px}
+.s-equipe .card .nm{font-family:var(--display);font-weight:900;font-size:36px;line-height:1.05}
+.s-equipe .card .rl{font-family:var(--pixel);font-size:32px;color:var(--muted);margin-top:6px}
+.s-equipe .card li{list-style:none;font-family:var(--pixel);font-size:36px;color:var(--luna-silver);line-height:1.1}
+.s-equipe .card li::before{content:"▸ ";color:var(--sol)}
+.s-equipe .card ul{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.s-equipe .tools{position:absolute;left:110px;right:110px;bottom:70px;display:flex;justify-content:space-between;gap:26px;
+  padding-top:30px;border-top:2px solid rgba(255,255,255,.08)}
+.s-equipe .grp{display:flex;flex-direction:column;gap:14px}
+.s-equipe .grp .k{font-family:var(--pixel2);font-size:28px;color:var(--muted);white-space:nowrap}
+.s-equipe .grp .cs{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Slide 5 : Game design */
+.s-gamedesign .badge{position:absolute;top:100px;right:110px;font-family:var(--pixel);font-size:38px;color:var(--violet);
+  border:3px solid var(--violet);padding:14px 20px;display:flex;align-items:center;gap:14px;background:rgba(165,92,255,.08)}
+.s-gamedesign .badge::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--violet);animation:blink 1.2s steps(2) infinite}
+.s-gamedesign .frise{position:absolute;top:320px;left:80px;right:80px;height:450px;display:flex;align-items:stretch;gap:10px}
+.s-gamedesign .et{flex:1;display:flex;flex-direction:column;gap:14px;padding:24px 20px;background:linear-gradient(180deg,#16121e,#0d0b12);
+  border:3px solid rgba(255,255,255,.08);position:relative;min-width:0}
+.s-gamedesign .et .n{position:absolute;top:20px;right:22px;font-family:var(--pixel2);font-size:28px;color:var(--muted)}
+.s-gamedesign .et svg{width:72px;height:72px}
+.s-gamedesign .et .t{font-family:var(--display);font-weight:900;font-size:33px;text-transform:uppercase;line-height:1}
+.s-gamedesign .et .cs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.s-gamedesign .et .cs .chip{font-size:28px;padding:5px 9px}
+.s-gamedesign .et .cs .to{font-family:var(--pixel2);font-size:22px;color:var(--sol)}
+.s-gamedesign .et .df{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:2px dashed rgba(165,92,255,.4)}
+.s-gamedesign .et .df p{font-family:var(--pixel);font-size:30px;line-height:1.05;color:var(--ink)}
+.s-gamedesign .ar{align-self:center;font-family:var(--pixel2);font-size:22px;color:var(--sol)}
+.s-gamedesign .play{position:absolute;right:110px;bottom:60px;display:flex;align-items:center;gap:36px}
+.s-gamedesign .play .qr{width:200px;height:200px;padding:12px;box-shadow:0 0 0 5px var(--sol),0 0 60px rgba(244,181,69,.3)}
+.s-gamedesign .play .qr .missing{font-size:22px;padding:8px}
+.s-gamedesign .play .qr .missing b{font-size:24px}
+.s-gamedesign .play .txt{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.s-gamedesign .play .cta{font-family:var(--display);font-weight:900;font-size:64px;text-transform:uppercase;color:var(--sol);line-height:1}
+.s-gamedesign .play .url{font-family:var(--pixel);font-size:34px;color:var(--muted)}
+
+/* Livre ancien dessiné (texte source) */
+.oldbook{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center;padding:60px;
+  background:radial-gradient(ellipse at 40% 35%,#e9d8b0,#c9ad78 60%,#8f7044);color:#3b2a14;
+  box-shadow:inset 0 0 60px rgba(60,35,10,.6), 12px 0 0 #5a3f22, 0 30px 70px rgba(0,0,0,.7)}
+.oldbook .t1{font-family:var(--display);font-weight:900;font-size:64px;line-height:1.05}
+.oldbook .t2{font-family:var(--display);font-weight:600;font-size:34px;font-style:italic}
+.oldbook .orn{width:240px;height:4px;background:#6b4c26}
+@keyframes blink{50%{opacity:.2}}
 
 /* ---------- Interface du présentateur ---------- */
 #dot{position:fixed;right:14px;bottom:14px;width:8px;height:8px;border-radius:50%;background:#555;opacity:.35;z-index:1000;transition:background .3s}
@@ -599,182 +495,109 @@ const RENDER = {
     }
     // sinon : le lecteur Motion remplit la slide à l'arrivée
   },
-  film(s, n) {
-    const m = media(s.media, "contain");
-    n.appendChild(m);
-    if (s.texte) n.appendChild(el("div", "over", s.texte));
-  },
-  statement(s, n) {
-    if (s.surtitre) n.appendChild(d(el("div", "label", s.surtitre), 0));
-    n.appendChild(d(el("div", "big", s.texte), 1));
-  },
-  source(s, n) {
-    const book = () => el("div", "oldbook",
-      `<div class="t2">Lo cunto de li cunti</div><div class="orn"></div><div class="t1">Sole, Luna<br>e Talia</div><div class="orn"></div><div class="t2">G. Basile · 1634</div>`);
-    n.appendChild(d(media(s.media, "book contain", book), 0));
-    const t = el("div", "txt");
-    t.appendChild(d(el("div", "label", s.surtitre), 1));
-    t.appendChild(d(el("div", "h2", s.titre), 2));
-    t.appendChild(d(el("div", "auteur", s.auteur), 3));
-    t.appendChild(d(el("div", "ctx", s.contexte), 4));
-    n.appendChild(t);
-  },
-  legend(s, n) {
-    n.appendChild(head(s));
-    const t = el("div", "table");
-    t.append(el("div"), d(el("div", "colh l", "La légende"), 1), el("div"), d(el("div", "colh v", "La vérité"), 1));
-    s.lignes.forEach((l, i) => {
-      t.appendChild(d(el("div", "nom", l.nom), 2 + i * 2));
-      t.appendChild(d(el("div", "leg", l.legende), 2 + i * 2));
-      t.appendChild(d(el("div", "arr", "▶"), 3 + i * 2));
-      t.appendChild(d(el("div", "ver", l.verite), 3 + i * 2));
+  /* ----- Slides de synthèse : blocs qui apparaissent l'un après l'autre ----- */
+  contexte(s, n) {
+    n.classList.add("syn");
+    n.appendChild(synHead(s, 0));
+    const team = el("div", "team");
+    s.equipe.forEach((p, i) => {
+      const c = el("div", "person");
+      c.appendChild(avatar(p, i));
+      c.appendChild(el("div", "", `<div class="nm">${p.nom}</div><div class="rl">${tbc(p.role)}</div>`));
+      team.appendChild(c);
     });
-    n.appendChild(t);
+    n.appendChild(q(team, 1));
+    const b = el("div", "body");
+    const src = el("div", "source");
+    const book = el("div", "minibook");
+    book.appendChild(media(s.source.media || "livre_basile.png", "contain", () => el("div", "oldbook",
+      `<div class="t2">Lo cunto de li cunti</div><div class="orn"></div><div class="t1">Sole, Luna<br>e Talia</div><div class="orn"></div><div class="t2">Basile · 1634</div>`)));
+    book.firstChild.style.cssText = "position:absolute;inset:0;background:none;overflow:visible";
+    src.append(el("div", "k", "Texte source"), book, el("div", "ti", s.source.titre), el("div", "au", `${s.source.auteur}<br>${s.source.epoque}`));
+    b.appendChild(q(src, 2));
+    const c = el("div", "center");
+    c.append(el("div", "label", s.accroche), el("div", "q", s.phrase));
+    b.appendChild(q(c, 3));
+    const lv = el("div", "lv");
+    lv.appendChild(el("div", "hd", `<span class="sol">Légende</span><span class="arr">▶</span><span class="violet">Vérité</span>`));
+    s.legende.forEach(l => lv.appendChild(el("div", "row",
+      `<div class="nom">${l.nom}</div><div class="pair"><span class="a">${l.legende}</span><span class="arr">▶</span><span class="b">${l.verite}</span></div>`)));
+    b.appendChild(q(lv, 4));
+    n.appendChild(b);
   },
-  compare(s, n) {
-    n.appendChild(head(s));
+  equipe(s, n) {
+    n.classList.add("syn");
+    n.appendChild(synHead(s, 0));
+    const st = el("div", "stat",
+      `<div class="v">${s.chiffre.valeur}<small>${s.chiffre.label}</small></div><div class="d">${s.chiffre.detail}</div>` +
+      `<div class="bar"><i style="width:${s.chiffre.pourcent}%"></i></div>`);
+    n.appendChild(q(st, 1));
     const cols = el("div", "cols");
-    const col = (side, data, tag, i) => {
-      const c = el("div", "col " + side);
-      c.appendChild(el("div", "tag", tag));
-      if (data.media) {
-        c.appendChild(media(data.media, "frame"));
-        if (data.legende) c.appendChild(el("div", "cap", data.legende));
-      } else {
-        const card = el("div", "textcard");
-        card.appendChild(el("div", "v", "Scénario " + data.titre));
-        data.lignes.forEach(t => card.appendChild(el("div", "", t)));
-        c.appendChild(card);
-      }
-      return d(c, i);
-    };
-    cols.appendChild(col("before", s.avant, "Avant", 2));
-    cols.appendChild(d(el("div", "mid", "▶"), 3));
-    cols.appendChild(col("after", s.apres, "Après", 4));
-    n.appendChild(cols);
-  },
-  team(s, n) {
-    n.appendChild(head(s));
-    const m = el("div", "members");
-    s.membres.forEach((p, i) => {
-      const c = el("div", "member");
-      c.appendChild(media(p.photo));
-      c.appendChild(el("div", "name", p.nom));
-      c.appendChild(el("div", "role", tbc(p.role)));
-      m.appendChild(d(c, 2 + i));
+    s.membres.forEach((m, i) => {
+      const card = el("div", "card");
+      const top = el("div", "top");
+      top.append(avatar(m, i), el("div", "", `<div class="nm">${m.nom}</div><div class="rl">${tbc(m.role)}</div>`));
+      card.append(top, el("ul", "", m.taches.map(t => `<li>${tbc(t)}</li>`).join("")));
+      cols.appendChild(card);
     });
-    n.appendChild(m);
-  },
-  tracker(s, n) {
-    n.appendChild(head(s));
-    const b = el("div", "body");
-    const st = el("div", "stats");
-    s.chiffres.forEach((c, i) => st.appendChild(d(el("div", "stat", `<div class="v">${c.valeur}</div><div class="l">${c.label}</div>`), 2 + i)));
-    b.appendChild(st);
-    const sh = el("div", "sheet");
-    s.phases.forEach((p, k) => {
-      const pct = Math.round(100 * p.fait / p.total);
-      const r = el("div", "row" + (pct === 0 ? " zero" : pct < 100 ? " part" : ""),
-        `<div class="n">${p.nom}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="p">${p.fait}/${p.total}</div>`);
-      r.style.setProperty("--k", k);
-      sh.appendChild(r);
+    n.appendChild(q(cols, 2));
+    const tools = el("div", "tools");
+    s.outils.forEach(g => {
+      const grp = el("div", "grp");
+      const cs = el("div", "cs");
+      g.noms.forEach(o => cs.appendChild(chip(o)));
+      grp.append(el("div", "k", g.groupe), cs);
+      tools.appendChild(grp);
     });
-    b.appendChild(d(sh, 3));
-    n.appendChild(b);
+    n.appendChild(q(tools, 3));
   },
-  roles(s, n) {
-    n.appendChild(head(s));
-    const c = el("div", "cols3");
-    s.membres.forEach((m, i) => c.appendChild(d(el("div", "who",
-      `<h3>${m.nom}</h3><ul>${m.taches.map(t => `<li>${tbc(t)}</li>`).join("")}</ul>`), 2 + i)));
-    n.appendChild(c);
-  },
-  tools(s, n) {
-    n.appendChild(head(s));
-    const g = el("div", "grid");
-    s.groupes.forEach((gr, i) => {
-      const card = el("div", "toolcard" + (gr.outils.length > 2 ? " many" : ""));
-      card.appendChild(el("div", "usage", gr.usage));
-      const names = el("div", "names");
-      gr.outils.forEach(o => {
-        const row = el("div", "tool");
-        const img = new Image(); img.alt = "";
-        img.onerror = () => img.remove();              // pas de logo : le texte stylisé suffit
-        img.src = "assets/logo_" + slug(o) + ".png";
-        row.append(img, el("span", "", o));
-        names.appendChild(row);
-      });
-      card.appendChild(names);
-      g.appendChild(d(card, 2 + i));
-    });
-    n.appendChild(g);
-  },
-  workflow(s, n) {
-    n.appendChild(head(s));
-    const row = el("div", "steps");
+  gamedesign(s, n) {
+    n.classList.add("syn");
+    n.appendChild(synHead(s, 0));
+    n.appendChild(q(el("div", "badge", s.badge), 0));
+    const fr = el("div", "frise");
     s.etapes.forEach((e, i) => {
-      if (i) row.appendChild(d(el("div", "arrow", "▶"), 1 + i * 2));
-      const st = el("div", "wstep" + (i === s.etapes.length - 1 ? " last" : ""));
-      st.innerHTML = `<div class="n">0${i + 1}</div>${icon(e.icone)}<div class="t">${e.label}</div>`;
-      row.appendChild(d(st, 2 + i * 2));
+      if (i) fr.appendChild(el("div", "ar", "▶"));
+      const et = el("div", "et");
+      const cs = el("div", "cs");
+      e.outils.forEach((o, k) => { if (k && e.suite) cs.appendChild(el("span", "to", "▶")); cs.appendChild(chip(o)); });
+      const diff = e.difficulte.replace(/^\[À VALIDER\]\s*/, "");
+      et.append(el("div", "n", "0" + (i + 1)), el("div", "", icon(e.icone)), el("div", "t", e.titre), cs,
+        el("div", "df", (diff !== e.difficulte ? `<span class="tag-tbc">À VALIDER</span>` : "") + `<p>${diff}</p>`));
+      fr.appendChild(et);
     });
-    n.appendChild(row);
-  },
-  step(s, n) {
-    n.appendChild(head(s, 0, `Étape 0${s.etape} / 0${s.total}`));
-    const b = el("div", "body");
-    const vis = el("div", "visual");
-    if (s.avant && s.apres) {
-      const pair = el("div", "pair");
-      const col = (side, data, tag) => {
-        const c = el("div", "col " + side);
-        c.appendChild(el("div", "tag", tag));
-        c.appendChild(media(data.media, "frame contain"));
-        c.appendChild(el("div", "cap", data.legende));
-        return c;
-      };
-      pair.append(col("before", s.avant, "Avant"), el("div", "mid", "▶"), col("after", s.apres, "Après"));
-      vis.appendChild(pair);
-    } else {
-      vis.appendChild(media(s.media, "frame"));
-    }
-    b.appendChild(d(vis, 2));
-    const side = el("div", "side");
-    const ch = el("div", "chain");
-    ch.appendChild(el("div", "k", "Outils"));
-    s.chaine.forEach((c, i) => { if (i) ch.appendChild(el("div", "dn", "▼")); ch.appendChild(el("div", "c", c)); });
-    side.appendChild(d(ch, 3));
-    side.appendChild(d(el("div", "diff", `<div class="k">Difficulté</div><p>${tbc(s.difficulte)}</p>`), 5));
-    b.appendChild(side);
-    n.appendChild(b);
-  },
-  play(s, n) {
-    n.appendChild(d(qrcode(el("div", "qr"), 600), 1));
-    const t = el("div", "txt");
-    t.appendChild(d(el("div", "h1", s.titre), 0));
-    t.appendChild(el("div", "cta", "▶ " + s.sousTitre));
-    t.appendChild(d(el("div", "url", urlText()), 3));
-    n.appendChild(t);
-  },
-  todo(s, n) {
-    n.appendChild(head(s));
-    const l = el("div", "list");
-    s.liste.forEach((x, i) => l.appendChild(d(el("div", "", x), 2 + i)));
-    n.appendChild(l);
-    n.appendChild(d(el("div", "label sub", "La suite du voyage"), 7));
-    const r = el("div", "route");
-    s.regions.forEach((x, i) => r.appendChild(d(el("div", "stop", `<div class="dot"></div><div class="nm">${x}</div>`), 8 + i)));
-    n.appendChild(r);
-  },
-  end(s, n) {
-    n.appendChild(d(el("div", "h1", s.titre), 0));
-    n.appendChild(d(el("div", "q", s.sousTitre), 2));
-    const f = el("div", "foot");
-    f.appendChild(el("div", "url", urlText()));
-    f.appendChild(qrcode(el("div", "qr"), 300));
-    n.appendChild(d(f, 4));
+    n.appendChild(q(fr, 1));
+    // la frise apparaît étape par étape
+    [...fr.children].forEach((c, k) => { c.classList.add("seq"); c.style.setProperty("--q", 1 + k * 0.5); });
+    fr.classList.remove("seq"); fr.style.opacity = 1;
+    const play = el("div", "play");
+    play.append(el("div", "txt", `<div class="cta">${s.cta}</div><div class="url">${urlText()}</div>`), qrcode(el("div", "qr"), 300));
+    n.appendChild(q(play, 7));
   }
 };
+
+/* Aides des slides de synthèse */
+function q(node, i) { node.classList.add("seq"); node.style.setProperty("--q", i); return node; }
+function synHead(s, i) {
+  const h = el("div", "syn-head");
+  h.append(el("div", "label", "Partie " + s.numero), el("div", "h2", s.titre));
+  if (s.accroche && s.type !== "contexte") h.appendChild(el("div", "hook", s.accroche));
+  return q(h, i);
+}
+function avatar(p, i) {
+  const a = el("div", "avatar c" + (i % 3));
+  const ini = p.nom.split(/\s+/).map(w => w[0]).slice(0, 2).join("");
+  a.appendChild(media(p.photo, "", () => el("div", "ini", ini)));
+  return a;
+}
+function chip(nom) {
+  const c = el("span", "chip");
+  const img = new Image(); img.alt = "";
+  img.onerror = () => img.remove();                 // pas de logo : le nom stylisé suffit
+  img.src = "assets/logo_" + slug(nom) + ".png";
+  c.append(img, document.createTextNode(nom));
+  return c;
+}
 
 const nodes = SLIDES.map((s, i) => {
   const n = el("section", "slide s-" + s.type);

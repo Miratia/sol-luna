@@ -43,49 +43,39 @@ les mots attendus pour la slide suivante (ou « CLAVIER (régie) »), l'état du
 
 - Le deck n'écoute **que les mots de la slide suivante**. Il n'avance que d'une slide à la fois et ne recule jamais par la voix.
 - Chaque slide a une liste de synonymes : la slide avance dès que **l'un d'eux** est entendu, n'importe où dans la phrase.
-- Le mot doit être **entier** : « conte » ne se déclenche pas sur « raconte » ni sur « contexte ». Le pluriel en -s/-x est accepté (« outil » marche pour « outils »). Majuscules et accents ne comptent pas.
+- Le mot doit être **entier**, avec le pluriel en -s/-x accepté. Majuscules et accents ne comptent pas.
 - Après chaque changement de slide, la voix est ignorée pendant 2,5 s (anti-rebond).
-- Les slides marquées « clavier » (`motCle: null`) n'avancent qu'au clavier : c'est la régie qui donne le top.
+- Les slides 0 à 2 n'avancent qu'au clavier (`motCle: null`) : c'est la régie qui donne le top.
+- Pendant le motion design (slide 2), la voix est en pause ; elle reprend à la fin de la séquence.
 
-| Slide | Partie | Mots pour y arriver |
+| Slide | Partie | Déclenchement |
 |---|---|---|
-| 0 Titre | 1 Introduction | clavier |
-| 1 « De ça… » (jour 1) | 1 | passé, passer |
-| 2 « …à ça » (motion design, avec le son, flash) | 1 | **clavier (régie)** |
-| 3 L'équipe | 2 Contexte | équipe, présente |
-| 4 Le texte source | 2 | conte, Basile, texte |
-| 5 Réécriture féministe | 2 | féministe, féminisme |
-| 6 Légende vs vérité | 2 | légende, officielle |
-| 7 Le lore, avant/après | 2 | version, retravaillé |
-| 8 Le tableau de suivi | 3 Travail d'équipe | excel, tableau, coordonné |
-| 9 Qui a fait quoi | 3 | rôle, rôles, qui a fait |
-| 10 Les outils | 3 | outils, outil |
-| 11 Le workflow | 4 Game design et workflow | workflow, étapes, chaîne |
-| 12 Étape personnages | 4 | personnages, personnage |
-| 13 Étape décors | 4 | décor, décors, tuiles |
-| 14 Étape sons | 4 | sons, son, musique |
-| 15 Étape intégration | 4 | Godot, intégration, code |
-| 16 À vous de jouer (QR) | 4 | jouer, démo |
-| 17 Pas encore fini | 4 | terminé, revoir, reste |
-| 18 Merci, questions | 4 | merci, questions |
+| 0 Titre | Introduction | clavier |
+| 1 « De ça… » (le premier output du jeu) | Introduction | **clavier (régie)** |
+| 2 « …à ça » (motion design, avec la musique) | Introduction | **clavier (régie)** |
+| 3 Contexte | Partie 1 | voix : « contexte » |
+| 4 Travail d'équipe | Partie 2 | voix : « coordination », « organisés » |
+| 5 Game design | Partie 3 | voix : « workflow » |
+
+Sur les slides 3 à 5, les blocs apparaissent tout seuls l'un après l'autre (environ 0,4 s d'écart) : aucun déclencheur à prévoir.
 
 ### Changer un mot-clé, un intervenant ou un texte
 
 Tout est en haut de `index.html`, dans le tableau `SLIDES` :
 
 ```js
-{ type: "legend", motCle: ["légende", "officielle"], ... }   // synonymes
-{ type: "film", motCle: null, ... }                          // clavier uniquement
-{ partie: "Partie 2 — Contexte", intervenant: "Fitia", ... } // sur la 1re slide d'une partie
+{ type: "equipe", motCle: ["coordination", "organisés"], ... }   // synonymes
+{ type: "archive", motCle: null, ... }                          // clavier uniquement
+{ partie: "Partie 1 — Contexte", intervenant: "Fitia", ... }    // sur la 1re slide d'une partie
 ```
 
 Pour voir ce que Chrome entend vraiment, appuyer sur `D` (ou ouvrir avec `?test`) et regarder la ligne « entendu ».
-Éviter les mots très courants : le deck n'écoute que la slide suivante, mais un mot comme « son » (« son jeu », « son rôle ») peut faire avancer trop tôt.
+Éviter les mots très courants : le deck n'écoute que la slide suivante, mais un mot qu'on dit souvent peut faire avancer trop tôt.
 
 ## Lien itch.io et QR code
 
 Dans `index.html`, tout en haut du script : `const ITCH_URL = "[LIEN ITCH.IO]";`
-Remplacer par l'adresse complète, par ex. `"https://monpseudo.itch.io/sun-and-moon"`. Le QR code (slides 16 et 18) est généré automatiquement (bibliothèque qrcode.js chargée depuis internet ; sans internet, l'adresse reste affichée en texte).
+Remplacer par l'adresse complète, par ex. `"https://monpseudo.itch.io/sun-and-moon"`. Le QR code (slide 5, en bas à droite) est généré automatiquement (bibliothèque qrcode.js chargée depuis internet ; sans internet, l'adresse reste affichée en texte).
 
 ## Médias à fournir dans `assets/`
 
@@ -95,23 +85,17 @@ Les vidéos se lancent toutes seules en boucle et sans son, sauf `motion_demo.mp
 | Fichier | Slide | Conseil |
 |---|---|---|
 | `premiere_frame.mp4` | 1 « De ça… » | **fourni** : le premier output du jeu filmé au téléphone (vertical, son coupé dans le deck) |
-| `motion/…` | 2 « …à ça » | les images du motion design, voir la section suivante |
-| `motion_demo.mp4` | 2 « …à ça » | copie de secours **générée** par `render_motion.py`, ne pas la fournir à la main |
-| `equipe_miratia.png`, `equipe_fitia.png`, `equipe_roja.png` | 3 L'équipe | photo ou avatar pixel, carré |
-| `livre_basile.png` | 4 Texte source | facultatif : sans lui, une couverture de livre ancien est dessinée |
-| `perso_3d.png` | 12 Personnages | le modèle 3D Hero Forge |
-| `perso_sprite.png` | 12 Personnages | la sprite sheet obtenue |
-| `decors_capture.png` | 13 Décors | une capture de carte du jeu, 16:9 |
-| `sons_capture.png` | 14 Sons | capture (bibliothèque Pixabay, dossier de sons…) |
-| `godot_capture.mp4` (ou `.png`) | 15 Intégration | Godot + Claude Code en action |
+| `motion/…` | 2 « …à ça » | les clips du motion design, **tournés dans le jeu** (voir la section suivante) |
+| `motion_demo.mp4` | 2 « …à ça » | copie de secours **générée** par `render_motion.py` |
+| `equipe_miratia.png`, `equipe_fitia.png`, `equipe_roja.png` | 3 et 4 | facultatif : photo ou avatar pixel, carré. Sans fichier, les initiales s'affichent dans un médaillon |
+| `livre_basile.png` | 3 Contexte | facultatif : sans lui, une couverture de livre ancien est dessinée |
 
-**Logos des outils (slide 10), tous facultatifs** : sans logo, le nom de l'outil est écrit en texte stylisé.
+**Logos des outils (slides 4 et 5), tous facultatifs** : sans logo, le nom de l'outil est écrit en texte stylisé.
 `logo_godot.png`, `logo_claude_code.png`, `logo_hero_forge.png`, `logo_gpt_sol_astra.png`, `logo_itch_io.png`,
-`logo_opengameart.png`, `logo_craftpix.png`, `logo_pixellab.png`, `logo_pixabay.png`, `logo_google_drive.png`, `logo_outlook.png`
-(PNG à fond transparent, environ 56 px de haut).
+`logo_opengameart.png`, `logo_craftpix.png`, `logo_pixellab.png`, `logo_pixabay.png`, `logo_drive.png`, `logo_outlook.png`, `logo_docs.png`
+(PNG à fond transparent, environ 30 px de haut).
 
 Formats acceptés : `.png`, `.jpg`, `.gif`, `.webp` pour les images ; `.mp4`, `.webm` pour les vidéos.
-Les images sont affichées sans lissage (pixel art net) : exporter les captures en taille ×2, ×3 ou ×4 exacte.
 
 ## Motion design de la slide 2 (« …à ça »)
 
@@ -138,18 +122,27 @@ Pour changer un plan : modifier ses étapes dans `PLANS` (film_trailer.gd) ou se
 
 | Fichier dans `assets/motion/` | Plan | Conseil |
 |---|---|---|
-| `musique.mp3` | toute la séquence | facultatif ; les coupes sont calées sur 120 BPM (un temps = 0,5 s) |
-| `deervalor.png` | vue de Deervalor, zoom lent | capture large de la ville |
-| `fresque.png` | la fresque, panoramique | |
-| `chateau.png` | le château, zoom rapide | |
-| `heros.mp4` (ou `.png`) | Sol et Luna en mouvement | clip de 2 s ou plus |
-| `sol.png`, `luna.png` | écran coupé en deux | il faut les deux, sinon le plan est sauté |
+| `musique.mp3` | toute la séquence | **composée** par `capture/composer_musique.py` (voir plus bas) ; peut être remplacée par un autre .mp3 |
+| `deervalor.mp4` | la ville peinte de la cinématique d'ouverture | |
+| `fresque.mp4` | Auberon et Lily, la légende officielle | |
+| `chateau.mp4` | la salle du trône | |
+| `choix.mp4` | l'écran du choix du jumeau : Sol, puis Luna, puis Sol | |
+| `heros.mp4` (ou `.png`) | Sol et Luna en mouvement dans la cour | |
 | `exploration.mp4` (ou `.png`) | exploration | |
-| `couronne.png` | la couronne, flash vert puis violet | |
+| `couronne_verte.mp4`, `couronne_violette.mp4` | la perle verte (la doyenne dit vrai), puis violette (le villageois ment) | |
 | `plan_01` à `plan_08` (`.mp4` ou `.png`) | montée rapide, plans de 1 s puis 0,5 s | |
 
 Les captures sont agrandies sans lissage : les prendre en taille de jeu ×N (320 × 180, 640 × 360, 1280 × 720…).
 Les clips `.mp4` sont lus sans leur son (seule la musique s'entend).
+
+**La musique** est une composition originale, synthétisée par `capture/composer_musique.py` (rien n'est téléchargé) :
+bande-annonce épique en ré mineur à 120 BPM, avec cuivres graves sur chaque carton, tambours qui s'intensifient, ostinato de cordes,
+cloche sur la couronne (claire pour le vert, dissonante pour le violet), montées de tension et gros impact sur le titre.
+Elle se cale toute seule sur `motion.json` : après avoir changé le déroulé, relancer
+
+```powershell
+python presentation/capture/composer_musique.py
+```
 
 **Copie de secours en vidéo.** Une fois les images en place, dans `presentation/` :
 
@@ -164,12 +157,11 @@ Si `motion.json` est illisible, le deck lit automatiquement la vidéo.
 
 ## À compléter avant la présentation
 
-- Les intervenants de chaque partie (`intervenant: "[À COMPLÉTER]"`).
-- Les rôles (slide 3) et les tâches de chacun (slide 9) : la colonne « Responsable » du fichier de suivi est vide.
-- Les 4 encadrés « DIFFICULTÉ » (slides 12 à 15), marqués [À VALIDER].
-- La liste « Pas encore fini » (slide 17), tirée des tâches non terminées du fichier de suivi.
-- `ITCH_URL` (slides 16 et 18).
-- Les médias ci-dessus, dont les images du motion design, puis lancer `render_motion.py`.
+- Les intervenants de chaque partie (`intervenant: "[À COMPLÉTER]"`, visibles seulement dans le panneau de debug).
+- Les rôles (slides 3 et 4) et les tâches de chacun (slide 4) : la colonne « Responsable » du fichier de suivi est vide.
+- Les 5 difficultés de la slide 5, marquées « À VALIDER ».
+- Le chiffre clé de la slide 4 (103 tâches, 42 % terminées) vient du fichier de suivi à la date de sa dernière mise à jour.
+- `ITCH_URL` (QR code de la slide 5).
 
 ## Polices
 
