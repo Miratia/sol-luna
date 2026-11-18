@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sun & Moon — Dev Update</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<script>
+/* =====================================================================
+   CONFIGURATION DES SLIDES : tout se règle ici.
+   - motCle : mots qui font PASSER À CETTE SLIDE (depuis la précédente).
+              Tableau de synonymes : la slide avance dès que l'un d'eux est entendu.
+              Mot entier, minuscules/accents ignorés, pluriel en -s/-x accepté.
+              null = la régie avance au clavier (timing précis).
+   - partie / intervenant : posés sur la 1re slide d'une partie, valables jusqu'à la suivante
+              (affichés dans le panneau de debug, jamais au public).
+   - media  : nom de fichier dans assets/ (.png/.jpg/.gif/.webp = image, .mp4/.webm = vidéo).
+              Un tableau = on essaie chaque fichier dans l'ordre.
+   ===================================================================== */
+const ITCH_URL = "[LIEN ITCH.IO]";   // ex. "https://monpseudo.itch.io/sun-and-moon"
+const ANTI_REBOND_MS = 2500;
+const EQUIPE = ["Ny Aritiana Miratia", "Fitia Arisoa", "Roja Runghen"];
+
+const SLIDES = [
+  /* ---------------- PARTIE 1 : Introduction ---------------- */
+  { partie: "Partie 1 — Introduction", intervenant: "[À COMPLÉTER]",
+    type: "title", motCle: null,
+    titre: "The Sun and<br>The Moon's Quest", sousTitre: "Dev Update", equipe: EQUIPE },
+
+  { type: "archive", motCle: ["passé", "passer"],
+    media: ["premiere_frame.mp4", "premiere_frame.gif", "premiere_frame.png"],
+    label: "Jour 1", texte: "De ça…" },
+
+  { type: "film", motCle: null, transition: "flash", son: true,
+    media: "motion_demo.mp4", texte: "…à ça" },
+
+  /* ---------------- PARTIE 2 : Contexte ---------------- */
+  { partie: "Partie 2 — Contexte", intervenant: "[À COMPLÉTER]",
+    type: "team", motCle: ["équipe", "présente"], titre: "L'équipe",
+    membres: [   // la colonne « Responsable » du fichier de suivi est vide : rôles à compléter
+      { nom: "Ny Aritiana Miratia", role: "[À COMPLÉTER]", photo: "equipe_miratia.png" },
+      { nom: "Fitia Arisoa",        role: "[À COMPLÉTER]", photo: "equipe_fitia.png" },
+      { nom: "Roja Runghen",        role: "[À COMPLÉTER]", photo: "equipe_roja.png" } ] },
+
+  { type: "source", motCle: ["conte", "Basile", "texte"],
+    media: "livre_basile.png", surtitre: "Le texte source",
+    titre: "Sol, Luna et Thalie", auteur: "Giambattista Basile · XVIIe siècle",
+    contexte: "Un conte du <i>Pentamerone</i> (1634), aux sources de <i>La Belle au bois dormant</i>." },
+
+  { type: "statement", motCle: ["féministe", "féminisme"], surtitre: "Une réécriture féministe",
+    texte: "Celui qui raconte l'histoire<br>décide <em class='sol'>qui y existe</em>." },
+
+  { type: "legend", motCle: ["légende", "officielle"], titre: "Légende vs vérité",
+    lignes: [
+      { nom: "Lily",    legende: "La reine sacrifiée",  verite: "La reine trahie" },
+      { nom: "Aurora",  legende: "Absente du récit",    verite: "La mère effacée" },
+      { nom: "Auberon", legende: "Le roi providentiel", verite: "L'antagoniste caché" } ] },
+
+  { type: "compare", motCle: ["version", "retravaillé"], titre: "Le lore, retravaillé",
+    avant: { titre: "v1", lignes: ["La pierre", "Thalie", "Diana"] },
+    apres: { titre: "v2", lignes: ["La couronne de Lily", "Aurora", "Agatha, la cuisinière"] } },
+
+  /* ---------------- PARTIE 3 : Travail d'équipe ---------------- */
+  { partie: "Partie 3 — Travail d'équipe", intervenant: "[À COMPLÉTER]",
+    type: "tracker", motCle: ["excel", "tableau", "coordonné"], titre: "Un tableau, de A à Z",
+    // chiffres tirés de suivi_projet_jeu.xlsx (feuille Synthèse)
+    chiffres: [
+      { valeur: "103",  label: "tâches, jusqu'à la fin du jeu" },
+      { valeur: "10",   label: "phases" },
+      { valeur: "42 %", label: "terminé (43 tâches)" },
+      { valeur: "8",    label: "en cours" } ],
+    phases: [
+      { nom: "Fondations", fait: 6, total: 6 },
+      { nom: "Cadrage et décisions", fait: 14, total: 15 },
+      { nom: "Écriture du scénario", fait: 14, total: 17 },
+      { nom: "Game design", fait: 4, total: 11 },
+      { nom: "Direction artistique, audio", fait: 1, total: 10 },
+      { nom: "Mise en place technique", fait: 4, total: 9 },
+      { nom: "Prototype", fait: 0, total: 6 },
+      { nom: "Production", fait: 0, total: 12 },
+      { nom: "Tests et finition", fait: 0, total: 8 },
+      { nom: "Documentation et rendu", fait: 0, total: 9 } ] },
+
+  { type: "roles", motCle: ["rôle", "rôles", "qui a fait"], titre: "Qui a fait quoi",
+    membres: [   // à remplir : la colonne « Responsable » du fichier de suivi est vide
+      { nom: "Ny Aritiana Miratia", taches: ["[À COMPLÉTER]"] },
+      { nom: "Fitia Arisoa",        taches: ["[À COMPLÉTER]"] },
+      { nom: "Roja Runghen",        taches: ["[À COMPLÉTER]"] } ] },
+
+  { type: "tools", motCle: ["outils", "outil"], titre: "Nos outils",
+    // logo facultatif : assets/logo_<nom>.png (ex. logo_godot.png), sinon texte stylisé
+    groupes: [
+      { usage: "Moteur",                 outils: ["Godot"] },
+      { usage: "Agent IA",               outils: ["Claude Code"] },
+      { usage: "Personnages 3D",         outils: ["Hero Forge"] },
+      { usage: "Sprite sheets",          outils: ["GPT Sol/Astra"] },
+      { usage: "Tuiles",                 outils: ["itch.io", "OpenGameArt", "CraftPix"] },
+      { usage: "Tuiles complémentaires", outils: ["PixelLab"] },
+      { usage: "Sons",                   outils: ["Pixabay"] },
+      { usage: "Partage de fichiers",    outils: ["Google Drive", "Outlook"] } ] },
+
+  /* ---------------- PARTIE 4 : Game design et workflow ---------------- */
+  { partie: "Partie 4 — Game design et workflow", intervenant: "[À COMPLÉTER]",
+    type: "workflow", motCle: ["workflow", "étapes", "chaîne"], titre: "Le workflow",
+    etapes: [
+      { icone: "scenario", label: "Scénario" },
+      { icone: "perso",    label: "Personnages" },
+      { icone: "decor",    label: "Décors" },
+      { icone: "son",      label: "Sons" },
+      { icone: "code",     label: "Intégration Godot" },
+      { icone: "publi",    label: "Publication itch.io" } ] },
+
+  { type: "step", motCle: ["personnages", "personnage"], etape: 2, total: 6, titre: "Personnages",
+    chaine: ["Hero Forge", "GPT Sol/Astra"],
+    avant: { media: "perso_3d.png",     legende: "Modèle 3D" },
+    apres: { media: "perso_sprite.png", legende: "Sprite sheet" },
+    difficulte: "[À VALIDER] Garder le même personnage d'une pose à l'autre, puis caler chaque planche sur la grille 40 × 48." },
+
+  { type: "step", motCle: ["décor", "décors", "tuiles"], etape: 3, total: 6, titre: "Décors",
+    chaine: ["itch.io · OpenGameArt · CraftPix", "PixelLab"],
+    media: "decors_capture.png",
+    difficulte: "[À VALIDER] Faire cohabiter des packs de styles différents, tous en tuiles 16 × 16, et vérifier chaque licence." },
+
+  { type: "step", motCle: ["sons", "son", "musique"], etape: 4, total: 6, titre: "Sons",
+    chaine: ["Pixabay"],
+    media: "sons_capture.png",
+    difficulte: "[À VALIDER] Trouver des sons libres de droits qui sonnent comme un seul jeu, et noter la licence de chacun." },
+
+  { type: "step", motCle: ["Godot", "intégration", "code"], etape: 5, total: 6, titre: "Intégration",
+    chaine: ["Claude Code", "Godot"],
+    media: ["godot_capture.mp4", "godot_capture.png"],
+    difficulte: "[À VALIDER] L'agent code vite mais ne voit pas l'écran : décrire précisément, puis tout tester en jeu." },
+
+  { type: "play", motCle: ["jouer", "démo"], titre: "À vous<br>de jouer", sousTitre: "Jouable dès maintenant" },
+
+  { type: "todo", motCle: ["terminé", "revoir", "reste"], titre: "Pas encore fini",
+    // tiré des tâches non terminées du fichier de suivi : à valider par l'équipe
+    liste: ["Actes III à V", "Flashbacks et scène finale", "Les deux fresques",
+            "Musiques et ambiances par lieu", "Playtest externe"],
+    regions: ["Windleaf", "Sunfall", "Whispering Forest", "FlouderLand", "Abyss", "Ashenfall"] },
+
+  { type: "end", motCle: ["merci", "questions"], titre: "Merci", sousTitre: "Questions ?" }
+];
+</script>
+<style>
+:root{
+  --bg:#07060a; --bg2:#0f0c16;
+  --ink:#f4efe6; --muted:#9b94a8;
+  --sol:#f4b545; --sol-deep:#d0731c;
+  --luna:#a8c3ea; --luna-silver:#dfe7f3;
+  --emerald:#33d68f; --violet:#a55cff;
+  --display:"Cinzel", "Trajan Pro", Georgia, serif;
+  --pixel:"VT323", "Consolas", monospace;
+  --pixel2:"Press Start 2P", "Consolas", monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;color:var(--ink)}
+body{font-family:var(--display);cursor:default}
+body.hide-cursor{cursor:none}
+
+/* Scène fixe 1920x1080, mise à l'échelle pour remplir la fenêtre */
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;
+  transform-origin:center center;background:var(--bg);overflow:hidden}
+#stage::after{ /* vignette */
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:50;
+  background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.65) 100%)}
+#grain{position:absolute;inset:-50%;z-index:51;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{
+  0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}
+  60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+#flash{position:absolute;inset:0;z-index:60;background:#fff;opacity:0;pointer-events:none}
+#flash.go{animation:flash 650ms ease-out}
+@keyframes flash{0%{opacity:1}15%{opacity:.95}100%{opacity:0}}
+
+/* ---------- Slides et transitions ---------- */
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;visibility:hidden;
+  transition:opacity 480ms ease, transform 560ms cubic-bezier(.2,.75,.2,1), visibility 0s linear 560ms}
+.slide.future{transform:scale(1.05) translateX(50px)}
+.slide.past{transform:scale(.96) translateX(-50px)}
+.slide.active{opacity:1;transform:none;pointer-events:auto;visibility:visible;
+  transition:opacity 480ms ease, transform 560ms cubic-bezier(.2,.75,.2,1), visibility 0s}
+#stage.cut .slide{transition:none !important}   /* coupe nette (transition « flash ») */
+.reveal{opacity:0}
+.slide.active .reveal{animation:rise 620ms cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(120ms + var(--d,0) * 90ms)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+/* ---------- Typo ---------- */
+.label{font-family:var(--pixel2);font-size:28px;letter-spacing:4px;color:var(--sol);text-transform:uppercase;
+  display:flex;align-items:center;gap:22px}
+.label::before,.label::after{content:"";width:60px;height:4px;background:currentColor;opacity:.7}
+.h1{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:2px;
+  font-size:150px;text-align:center;
+  background:linear-gradient(180deg,#fff 0%,var(--ink) 55%,#b9ad97 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:96px;letter-spacing:2px;text-align:center;line-height:1}
+em{font-style:normal}
+.sol{color:var(--sol);text-shadow:0 0 40px rgba(244,181,69,.45)}
+.luna{color:var(--luna);text-shadow:0 0 40px rgba(168,195,234,.45)}
+.emerald{color:var(--emerald);text-shadow:0 0 40px rgba(51,214,143,.5)}
+.violet{color:var(--violet);text-shadow:0 0 40px rgba(165,92,255,.55)}
+.head{position:absolute;top:80px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:22px;z-index:3}
+.head .h2{font-size:84px}
+
+/* ---------- Médias ---------- */
+.media{position:relative;overflow:hidden;background:#0c0a10}
+.media img,.media video{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
+.media.contain img,.media.contain video{object-fit:contain}
+.missing{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  border:3px dashed rgba(255,255,255,.18);background:repeating-linear-gradient(45deg,#0d0b12 0 22px,#110e18 22px 44px);
+  color:var(--muted);font-family:var(--pixel);font-size:34px;text-align:center;padding:20px}
+.missing b{color:var(--ink);font-weight:normal;font-size:40px}
+.frame{border:3px solid rgba(255,255,255,.08);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.cap{font-family:var(--pixel);font-size:38px;color:var(--muted)}
+
+/* Titre */
+.s-title{background:
+  radial-gradient(circle at 22% 30%, rgba(244,181,69,.22), transparent 38%),
+  radial-gradient(circle at 80% 72%, rgba(168,195,234,.18), transparent 40%), var(--bg)}
+.s-title .orbs{position:absolute;inset:0;pointer-events:none}
+.orb{position:absolute;border-radius:50%}
+.orb.sun{width:260px;height:260px;left:250px;top:150px;background:radial-gradient(circle,#ffe2a0,var(--sol) 45%,var(--sol-deep) 70%,transparent 72%);
+  box-shadow:0 0 160px 40px rgba(244,181,69,.25);animation:float 7s ease-in-out infinite}
+.orb.moon{width:200px;height:200px;right:280px;bottom:170px;background:radial-gradient(circle at 40% 40%,#fff,var(--luna-silver) 35%,var(--luna) 65%,transparent 68%);
+  box-shadow:0 0 140px 30px rgba(168,195,234,.2);animation:float 8s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translateY(-18px)}}
+.s-title .tag{margin-top:46px;font-family:var(--pixel2);font-size:30px;color:var(--ink);letter-spacing:3px;
+  padding:18px 30px;border:3px solid var(--sol);background:rgba(244,181,69,.08)}
+.s-title .names{position:absolute;bottom:80px;font-family:var(--pixel);font-size:40px;color:var(--muted);letter-spacing:2px}
+.s-title .names span+span::before{content:" · ";color:var(--sol)}
+
+/* Archive « Jour 1 » */
+.s-archive{background:#050405}
+.s-archive .media{position:absolute;inset:70px 150px 70px 150px;filter:sepia(.45) saturate(.6) contrast(1.08) brightness(.9);
+  border:3px solid rgba(255,255,255,.12)}
+.s-archive .scan{position:absolute;inset:70px 150px;pointer-events:none;z-index:2;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 5px);mix-blend-mode:multiply}
+.s-archive .rec{position:absolute;top:110px;left:200px;z-index:3;font-family:var(--pixel2);font-size:30px;color:#fff;
+  display:flex;align-items:center;gap:16px;text-shadow:0 2px 8px #000}
+.s-archive .rec::before{content:"";width:22px;height:22px;background:#e23b3b;border-radius:50%}
+.s-archive.active .rec::before{animation:blink 1s steps(2) infinite}
+.s-archive .big{position:absolute;bottom:120px;left:200px;z-index:3;font-family:var(--display);font-weight:900;
+  font-size:150px;text-transform:uppercase;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.9)}
+.s-archive .grain2{position:absolute;inset:70px 150px;z-index:2;pointer-events:none;opacity:.25;background-image:inherit}
+@keyframes blink{50%{opacity:.2}}
+
+/* Film « …à ça » */
+.s-film{background:#000}
+.s-film .media{position:absolute;inset:0;background:#000}
+.s-film .over{position:absolute;bottom:110px;right:150px;z-index:3;font-family:var(--display);font-weight:900;font-size:150px;
+  text-transform:uppercase;color:var(--sol);text-shadow:0 6px 50px rgba(0,0,0,.9);opacity:0}
+.s-film.active .over{animation:overlay 2.6s ease both}
+@keyframes overlay{0%{opacity:0;transform:scale(1.08)}12%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0}}
+
+/* Phrase seule */
+.s-statement{background:#000;gap:50px}
+.s-statement .big{font-family:var(--display);font-weight:800;font-size:116px;text-align:center;line-height:1.12;max-width:1600px}
+
+/* Texte source */
+.s-source{flex-direction:row;gap:110px;padding:0 140px}
+.s-source .book{width:620px;height:800px;flex:none}
+.s-source .txt{display:flex;flex-direction:column;gap:34px;max-width:880px}
+.s-source .label{align-self:flex-start}
+.s-source .label::before{display:none}
+.s-source .h2{text-align:left;font-size:100px;text-transform:none;font-style:italic;font-weight:800;line-height:1.02}
+.s-source .auteur{font-family:var(--pixel2);font-size:28px;color:var(--luna);line-height:1.5}
+.s-source .ctx{font-family:var(--pixel);font-size:46px;color:var(--luna-silver);line-height:1.1}
+.oldbook{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center;padding:60px;
+  background:radial-gradient(ellipse at 40% 35%,#e9d8b0,#c9ad78 60%,#8f7044);color:#3b2a14;
+  box-shadow:inset 0 0 90px rgba(60,35,10,.6), 18px 0 0 #5a3f22, 0 40px 90px rgba(0,0,0,.7)}
+.oldbook .t1{font-family:var(--display);font-weight:900;font-size:64px;line-height:1.05}
+.oldbook .t2{font-family:var(--display);font-weight:600;font-size:34px;font-style:italic}
+.oldbook .orn{width:240px;height:4px;background:#6b4c26}
+
+/* Légende vs vérité */
+.s-legend .table{position:absolute;top:290px;left:140px;right:140px;display:grid;
+  grid-template-columns:250px 1fr 90px 1fr;row-gap:38px;column-gap:20px;align-items:center}
+.s-legend .colh{font-family:var(--pixel2);font-size:30px;letter-spacing:3px;padding-bottom:10px}
+.s-legend .colh.l{color:var(--sol)} .s-legend .colh.v{color:var(--violet)}
+.s-legend .nom{font-family:var(--pixel);font-size:44px;color:var(--muted)}
+.s-legend .leg,.s-legend .ver{font-family:var(--display);font-weight:800;font-size:54px;line-height:1.05;padding:28px 34px}
+.s-legend .leg{color:var(--sol);background:rgba(244,181,69,.07);border-left:6px solid var(--sol)}
+.s-legend .ver{color:#e7d6ff;background:rgba(165,92,255,.12);border-left:6px solid var(--violet);box-shadow:0 0 50px rgba(165,92,255,.15)}
+.s-legend .arr{font-family:var(--pixel2);font-size:34px;color:var(--violet);text-align:center}
+
+/* Avant / après */
+.s-compare .cols{position:absolute;top:290px;bottom:80px;left:110px;right:110px;display:grid;grid-template-columns:1fr auto 1fr;gap:40px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:22px}
+.col .tag{align-self:flex-start;font-family:var(--pixel2);font-size:28px;padding:14px 22px;letter-spacing:3px}
+.col.before .tag{background:#2a2633;color:var(--muted)}
+.col.after .tag{background:var(--sol);color:#07060a}
+.col .media{flex:1}
+.col .textcard{flex:1;display:flex;flex-direction:column;justify-content:center;gap:34px;padding:50px 60px;
+  background:#110e18;border:3px solid rgba(255,255,255,.08)}
+.col .textcard .v{font-family:var(--pixel2);font-size:30px;color:var(--muted)}
+.col .textcard div:not(.v){font-family:var(--display);font-weight:800;font-size:58px;text-transform:uppercase;line-height:1.05}
+.col.before .textcard div:not(.v){color:#8a8496;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:rgba(165,92,255,.7)}
+.col.after .textcard{border-color:rgba(244,181,69,.5);box-shadow:0 0 60px rgba(244,181,69,.12)}
+.col.after .textcard div:not(.v){color:var(--ink)}
+.mid{display:flex;align-items:center;font-family:var(--pixel2);font-size:48px;color:var(--sol)}
+
+/* Équipe */
+.s-team .members{display:flex;gap:70px;margin-top:150px}
+.member{width:460px;display:flex;flex-direction:column;align-items:center;gap:26px}
+.member .media{width:300px;height:300px;border:4px solid var(--sol)}
+.member:nth-child(2) .media{border-color:var(--luna)}
+.member:nth-child(3) .media{border-color:var(--emerald)}
+.member .missing{font-size:28px}
+.member .missing b{font-size:30px}
+.member .name{font-family:var(--display);font-weight:800;font-size:46px;text-align:center;line-height:1.1}
+.member .role{font-family:var(--pixel);font-size:40px;color:var(--muted);text-align:center}
+
+/* Tableau de suivi */
+.s-tracker .body{position:absolute;top:280px;bottom:70px;left:120px;right:120px;display:grid;grid-template-columns:720px 1fr;gap:70px}
+.s-tracker .stats{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:28px}
+.stat{background:linear-gradient(180deg,#17121f,#0d0b12);border-top:6px solid var(--sol);padding:30px 34px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.stat:nth-child(2){border-top-color:var(--luna)} .stat:nth-child(3){border-top-color:var(--emerald)} .stat:nth-child(4){border-top-color:var(--violet)}
+.stat .v{font-family:var(--display);font-weight:900;font-size:110px;line-height:1}
+.stat .l{font-family:var(--pixel);font-size:36px;color:var(--luna-silver);line-height:1}
+.sheet{background:#0e0c13;border:3px solid rgba(255,255,255,.08);padding:22px 30px;display:flex;flex-direction:column;justify-content:space-between}
+.sheet .row{display:grid;grid-template-columns:420px 1fr 90px;gap:22px;align-items:center}
+.sheet .n{font-family:var(--pixel);font-size:32px;color:var(--ink);white-space:nowrap}
+.sheet .bar{height:22px;background:#221d2c;position:relative}
+.sheet .bar i{position:absolute;inset:0 auto 0 0;background:var(--emerald)}
+.sheet .row.part .bar i{background:var(--sol)}
+.sheet .row.zero .n{color:var(--muted)}
+.sheet .p{font-family:var(--pixel);font-size:32px;color:var(--muted);text-align:right}
+.slide.active .sheet .bar i{animation:grow 900ms cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(500ms + var(--k) * 70ms)}
+@keyframes grow{from{width:0}}
+
+/* Qui a fait quoi */
+.s-roles .cols3{position:absolute;top:290px;bottom:90px;left:120px;right:120px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.who{background:linear-gradient(180deg,#17121f,#0d0b12);border-top:6px solid var(--sol);padding:44px 40px;display:flex;flex-direction:column;gap:30px}
+.who:nth-child(2){border-top-color:var(--luna)} .who:nth-child(3){border-top-color:var(--emerald)}
+.who h3{font-family:var(--display);font-weight:900;font-size:50px;line-height:1.05}
+.who li{list-style:none;font-family:var(--pixel);font-size:40px;color:var(--luna-silver);line-height:1.1}
+.who li::before{content:"▸ ";color:var(--sol)}
+.who ul{display:flex;flex-direction:column;gap:16px}
+
+/* Outils */
+.s-tools .grid{position:absolute;top:270px;bottom:70px;left:110px;right:110px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:28px}
+.toolcard{padding:30px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+  background:linear-gradient(180deg,#17121f,#0d0b12);border-top:6px solid var(--sol)}
+.toolcard:nth-child(4n+2){border-top-color:var(--luna)}
+.toolcard:nth-child(4n+3){border-top-color:var(--emerald)}
+.toolcard:nth-child(4n+4){border-top-color:var(--violet)}
+.toolcard .usage{font-family:var(--pixel);font-size:34px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;line-height:1}
+.toolcard .names{display:flex;flex-direction:column;gap:12px}
+.toolcard .tool{display:flex;align-items:center;gap:16px;font-family:var(--display);font-weight:900;font-size:42px;line-height:1.05}
+.toolcard .tool img{height:56px;width:auto;max-width:90px;object-fit:contain}
+.toolcard.many .tool{font-size:34px}
+
+/* Workflow */
+.s-workflow .steps{display:flex;align-items:center;gap:16px;margin-top:110px}
+.wstep{width:250px;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+  background:linear-gradient(180deg,#16121e,#0d0b12);border:3px solid rgba(255,255,255,.1);position:relative}
+.wstep .n{position:absolute;top:16px;left:18px;font-family:var(--pixel2);font-size:28px;color:var(--muted)}
+.wstep svg{width:100px;height:100px}
+.wstep .t{font-family:var(--pixel);font-size:40px;text-align:center;line-height:1;padding:0 14px}
+.wstep.last{border-color:var(--sol);box-shadow:0 0 60px rgba(244,181,69,.25)}
+.arrow{font-family:var(--pixel2);font-size:28px;color:var(--sol)}
+
+/* Étape */
+.s-step .body{position:absolute;top:280px;bottom:70px;left:110px;right:110px;display:grid;grid-template-columns:1.45fr 1fr;gap:60px}
+.s-step .visual{display:flex;flex-direction:column;gap:18px;min-height:0}
+.s-step .visual > .media{flex:1}
+.s-step .pair{flex:1;display:grid;grid-template-columns:1fr auto 1fr;gap:24px;min-height:0}
+.s-step .pair .col .media{flex:1}
+.s-step .side{display:flex;flex-direction:column;gap:30px}
+.chain{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.chain .k{font-family:var(--pixel2);font-size:28px;color:var(--muted);letter-spacing:3px;margin-bottom:6px}
+.chain .c{font-family:var(--display);font-weight:900;font-size:46px;line-height:1.05;padding:16px 24px;background:#15111c;border-left:6px solid var(--luna)}
+.chain .dn{font-family:var(--pixel2);font-size:28px;color:var(--sol);padding-left:26px}
+.diff{margin-top:auto;border:3px solid var(--violet);background:rgba(165,92,255,.09);padding:30px 32px;display:flex;flex-direction:column;gap:18px;
+  box-shadow:0 0 50px rgba(165,92,255,.15)}
+.diff .k{font-family:var(--pixel2);font-size:28px;color:var(--violet);letter-spacing:3px}
+.diff p{font-family:var(--pixel);font-size:40px;line-height:1.1;color:var(--ink)}
+.diff .tbc{color:#ff7a7a}
+
+/* QR */
+.qr{background:#fff;padding:24px;display:flex;align-items:center;justify-content:center;position:relative;flex:none;
+  box-shadow:0 0 0 6px var(--sol),0 0 90px rgba(244,181,69,.3)}
+.qr img,.qr canvas{width:100%!important;height:100%!important;image-rendering:pixelated}
+.qr .missing{border-color:#999;color:#555;background:#eee}
+.qr .missing b{color:#222}
+
+/* À vous de jouer */
+.s-play{flex-direction:row;gap:120px;background:radial-gradient(circle at 30% 50%, rgba(244,181,69,.16), transparent 50%), var(--bg)}
+.s-play .qr{width:620px;height:620px}
+.s-play .txt{display:flex;flex-direction:column;gap:40px}
+.s-play .h1{font-size:150px;text-align:left}
+.s-play .cta{font-family:var(--pixel2);font-size:34px;color:var(--sol)}
+.s-play.active .cta{animation:rise 620ms 400ms both, blink 1.1s steps(2) 1.6s infinite}
+.s-play .url{font-family:var(--pixel);font-size:54px;color:var(--luna-silver)}
+
+/* Pas encore fini */
+.s-todo .list{position:absolute;top:290px;left:200px;right:200px;display:grid;grid-template-columns:1fr 1fr;gap:22px 80px}
+.s-todo .list div{font-family:var(--pixel);font-size:46px;color:var(--luna-silver)}
+.s-todo .list div::before{content:"▸ ";color:var(--violet)}
+.s-todo .sub{position:absolute;bottom:330px;left:0;right:0;text-align:center;justify-content:center}
+.route{position:absolute;bottom:170px;left:220px;right:220px;display:flex;justify-content:space-between;align-items:flex-start}
+.route::before{content:"";position:absolute;top:22px;left:24px;right:24px;height:4px;
+  background:repeating-linear-gradient(90deg,var(--sol) 0 18px,transparent 18px 32px);opacity:.6}
+.stop{position:relative;display:flex;justify-content:center;width:48px;height:48px}
+.stop .dot{width:48px;height:48px;background:var(--bg);border:5px solid var(--luna);transform:rotate(45deg)}
+.stop .nm{position:absolute;left:50%;transform:translateX(-50%);top:76px;width:440px;
+  font-family:var(--display);font-weight:800;font-size:38px;text-align:center;line-height:1.05;text-transform:uppercase}
+.stop:nth-child(even) .nm{top:auto;bottom:76px}   /* noms en zigzag : ils ne se chevauchent pas */
+.stop:first-child .dot{background:var(--sol);border-color:var(--sol);box-shadow:0 0 40px var(--sol)}
+.stop:last-child .dot{border-color:var(--violet);box-shadow:0 0 40px rgba(165,92,255,.6)}
+.stop:first-child .nm{color:var(--sol)}
+.stop:last-child .nm{color:var(--violet)}
+
+/* Fin */
+.s-end{gap:46px;background:radial-gradient(circle at 30% 50%, rgba(244,181,69,.12), transparent 45%),
+  radial-gradient(circle at 75% 50%, rgba(168,195,234,.12), transparent 45%), var(--bg)}
+.s-end .h1{font-size:200px}
+.s-end .q{font-family:var(--pixel2);font-size:40px;color:var(--sol)}
+.s-end .foot{position:absolute;bottom:70px;right:90px;display:flex;align-items:center;gap:30px}
+.s-end .foot .qr{width:250px;height:250px;padding:14px;box-shadow:0 0 0 4px var(--sol)}
+.s-end .foot .url{font-family:var(--pixel);font-size:36px;color:var(--muted);text-align:right;max-width:520px}
+.s-end .foot .qr .missing{font-size:24px}
+.s-end .foot .qr .missing b{font-size:26px}
+
+/* ---------- Interface du présentateur ---------- */
+#dot{position:fixed;right:14px;bottom:14px;width:8px;height:8px;border-radius:50%;background:#555;opacity:.35;z-index:1000;transition:background .3s}
+#dot.listening{background:#2fbf71}
+#dot.muted{background:#666}
+#dot.error{background:#d33}
+#dot.flash{opacity:.9}
+#debug{position:fixed;left:12px;bottom:12px;z-index:1000;max-width:680px;font:14px/1.45 Consolas,monospace;color:#cfd6e0;
+  background:rgba(0,0,0,.78);border:1px solid #333;padding:10px 12px;display:none;white-space:pre-wrap}
+#debug.show{display:block}
+#debug b{color:#f4b545;font-weight:normal}
+#debug .spk{color:#c9a6ff}
+#debug .heard{color:#9fe0bf}
+</style>
+</head>
+<body>
+<div id="stage"><div id="grain"></div><div id="flash"></div></div>
+<div id="dot" title="Micro"></div>
+<div id="debug"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(() => {
+"use strict";
+
+/* ===================== Utilitaires ===================== */
+const stage = document.getElementById("stage");
+const flashEl = document.getElementById("flash");
+const dot = document.getElementById("dot");
+const debugEl = document.getElementById("debug");
+const params = new URLSearchParams(location.search);
+const TEST_MODE = params.has("test");
+
+const norm = s => (s || "").toString().normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const keywordsOf = slide => slide.motCle == null ? [] : (Array.isArray(slide.motCle) ? slide.motCle : [slide.motCle]).map(norm);
+/* Mot entier (« conte » ne se déclenche pas sur « raconte » ni « contexte »), pluriel -s/-x accepté */
+const kwRegex = {};
+const hasKeyword = (text, k) => {
+  if (!kwRegex[k]) kwRegex[k] = new RegExp("(^|[^a-z0-9])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+") + "[sx]?(?![a-z0-9])");
+  return kwRegex[k].test(text);
+};
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const d = (node, i) => { node.classList.add("reveal"); node.style.setProperty("--d", i); return node; };
+const slug = s => norm(s).replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+
+/* Média : image ou vidéo. Un tableau de fichiers = on essaie chacun dans l'ordre.
+   Si rien n'est trouvé : cadre de remplacement (ou le nœud « fallback » fourni). */
+function media(files, extraCls = "", fallback = null) {
+  const list = (Array.isArray(files) ? files : [files]).filter(Boolean);
+  const box = el("div", "media " + extraCls);
+  let k = 0;
+  const showMissing = () => {
+    box.innerHTML = "";
+    if (fallback) { box.appendChild(fallback()); return; }
+    box.appendChild(el("div", "missing", `<b>assets/${list[0] || "?"}</b><span>fichier à fournir</span>`));
+  };
+  const tryNext = () => {
+    if (k >= list.length) return showMissing();
+    const file = list[k++], src = "assets/" + file;
+    box.innerHTML = "";
+    if (/\.(mp4|webm|mov)$/i.test(file)) {
+      const v = document.createElement("video");
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
+      v.setAttribute("muted", "");
+      v.addEventListener("error", tryNext, { once: true });
+      v.src = src;
+      box.appendChild(v);
+    } else {
+      const img = new Image();
+      img.alt = "";
+      img.onerror = tryNext;
+      img.src = src;
+      box.appendChild(img);
+    }
+  };
+  tryNext();
+  return box;
+}
+
+function head(s, i0 = 0, label = null) {
+  const h = el("div", "head");
+  const l = label || (s.chapitre ? "Chapitre " + s.chapitre : null);
+  if (l) h.appendChild(d(el("div", "label", l), i0));
+  h.appendChild(d(el("div", "h2", s.titre), i0 + 1));
+  return h;
+}
+
+function qrcode(box, size) {
+  const hasUrl = /^https?:\/\//i.test(ITCH_URL);
+  if (hasUrl && window.QRCode) {
+    new QRCode(box, { text: ITCH_URL, width: size, height: size, colorDark: "#07060a", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+  } else {
+    box.appendChild(el("div", "missing", hasUrl
+      ? "<b>QR indisponible</b><span>(pas d'internet : lien affiché à côté)</span>"
+      : "<b>QR code</b><span>renseigner ITCH_URL en haut de index.html</span>"));
+  }
+  return box;
+}
+const urlText = () => ITCH_URL.replace(/^https?:\/\//, "");
+
+/* Petites icônes pixel (grille 11x11) */
+const ICONS = {
+  scenario:{ c: "#f4b545", p: [".xxxxxxxxx.","x.........x",".xxxxxxxxx.",".x.......x.",".x.xxxxx.x.",".x.......x.",".x.xxxx..x.",".x.......x.",".xxxxxxxxx.","x.........x",".xxxxxxxxx."] },
+  perso:   { c: "#f4efe6", p: ["...xxxxx...","..x.....x..",".x..x.x..x.",".x.......x.",".x.x...x.x.",".x..xxx..x.","..x.....x..","...xxxxx...","..xxxxxxx..",".xxxxxxxxx.",".xxxxxxxxx."] },
+  decor:   { c: "#a8c3ea", p: [".....x.....","....xxx....","...xxxxx...","..xxxxxxx..",".xxxxxxxxx.","..x.....x..","..x.xx..x..","..x.xx..x..","..x.....x..","..xxxxxxx..","..........."] },
+  son:     { c: "#33d68f", p: ["......xxxx.","....xxxx.x.","....x....x.","....x....x.","....x....x.","....x....x.","..xxx..xxx.",".xxxx.xxxx.",".xxxx.xxxx.","..xx...xx..","..........."] },
+  code:    { c: "#a55cff", p: ["...........","...........","......x....","..x...x.x..",".x...x...x.","x....x....x",".x...x...x.","..x.x...x..","....x......","...........","..........."] },
+  publi:   { c: "#f4b545", p: [".....x.....","....xxx....","...xxxxx...","..xxxxxxx..","....xxx....","....xxx....","....xxx....","....xxx....","...........",".xxxxxxxxx.",".xxxxxxxxx."] }
+};
+function icon(name) {
+  const ic = ICONS[name]; let r = "";
+  ic.p.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === "x") r += `<rect x="${x}" y="${y}" width="1" height="1"/>`; }));
+  return `<svg viewBox="0 0 11 11" shape-rendering="crispEdges" fill="${ic.c}">${r}</svg>`;
+}
+const tbc = t => t.replace(/\[(À COMPLÉTER|À VALIDER)\]/g, '<span class="tbc">[$1]</span>');
+
+/* ===================== Rendu des slides ===================== */
+const RENDER = {
+  title(s, n) {
+    n.appendChild(el("div", "orbs", `<div class="orb sun"></div><div class="orb moon"></div>`));
+    n.appendChild(d(el("div", "h1", s.titre), 0));
+    n.appendChild(d(el("div", "tag", s.sousTitre), 2));
+    const names = el("div", "names"); s.equipe.forEach(x => names.appendChild(el("span", "", x)));
+    n.appendChild(d(names, 4));
+  },
+  archive(s, n) {
+    n.appendChild(media(s.media, "contain"));
+    n.appendChild(el("div", "scan"));
+    n.appendChild(d(el("div", "rec", s.label), 1));
+    n.appendChild(d(el("div", "big", s.texte), 3));
+  },
+  film(s, n) {
+    const m = media(s.media, "contain");
+    n.appendChild(m);
+    if (s.texte) n.appendChild(el("div", "over", s.texte));
+  },
+  statement(s, n) {
+    if (s.surtitre) n.appendChild(d(el("div", "label", s.surtitre), 0));
+    n.appendChild(d(el("div", "big", s.texte), 1));
+  },
+  source(s, n) {
+    const book = () => el("div", "oldbook",
+      `<div class="t2">Lo cunto de li cunti</div><div class="orn"></div><div class="t1">Sole, Luna<br>e Talia</div><div class="orn"></div><div class="t2">G. Basile · 1634</div>`);
+    n.appendChild(d(media(s.media, "book contain", book), 0));
+    const t = el("div", "txt");
+    t.appendChild(d(el("div", "label", s.surtitre), 1));
+    t.appendChild(d(el("div", "h2", s.titre), 2));
+    t.appendChild(d(el("div", "auteur", s.auteur), 3));
+    t.appendChild(d(el("div", "ctx", s.contexte), 4));
+    n.appendChild(t);
+  },
+  legend(s, n) {
+    n.appendChild(head(s));
+    const t = el("div", "table");
+    t.append(el("div"), d(el("div", "colh l", "La légende"), 1), el("div"), d(el("div", "colh v", "La vérité"), 1));
+    s.lignes.forEach((l, i) => {
+      t.appendChild(d(el("div", "nom", l.nom), 2 + i * 2));
+      t.appendChild(d(el("div", "leg", l.legende), 2 + i * 2));
+      t.appendChild(d(el("div", "arr", "▶"), 3 + i * 2));
+      t.appendChild(d(el("div", "ver", l.verite), 3 + i * 2));
+    });
+    n.appendChild(t);
+  },
+  compare(s, n) {
+    n.appendChild(head(s));
+    const cols = el("div", "cols");
+    const col = (side, data, tag, i) => {
+      const c = el("div", "col " + side);
+      c.appendChild(el("div", "tag", tag));
+      if (data.media) {
+        c.appendChild(media(data.media, "frame"));
+        if (data.legende) c.appendChild(el("div", "cap", data.legende));
+      } else {
+        const card = el("div", "textcard");
+        card.appendChild(el("div", "v", "Scénario " + data.titre));
+        data.lignes.forEach(t => card.appendChild(el("div", "", t)));
+        c.appendChild(card);
+      }
+      return d(c, i);
+    };
+    cols.appendChild(col("before", s.avant, "Avant", 2));
+    cols.appendChild(d(el("div", "mid", "▶"), 3));
+    cols.appendChild(col("after", s.apres, "Après", 4));
+    n.appendChild(cols);
+  },
+  team(s, n) {
+    n.appendChild(head(s));
+    const m = el("div", "members");
+    s.membres.forEach((p, i) => {
+      const c = el("div", "member");
+      c.appendChild(media(p.photo));
+      c.appendChild(el("div", "name", p.nom));
+      c.appendChild(el("div", "role", tbc(p.role)));
+      m.appendChild(d(c, 2 + i));
+    });
+    n.appendChild(m);
+  },
+  tracker(s, n) {
+    n.appendChild(head(s));
+    const b = el("div", "body");
+    const st = el("div", "stats");
+    s.chiffres.forEach((c, i) => st.appendChild(d(el("div", "stat", `<div class="v">${c.valeur}</div><div class="l">${c.label}</div>`), 2 + i)));
+    b.appendChild(st);
+    const sh = el("div", "sheet");
+    s.phases.forEach((p, k) => {
+      const pct = Math.round(100 * p.fait / p.total);
+      const r = el("div", "row" + (pct === 0 ? " zero" : pct < 100 ? " part" : ""),
+        `<div class="n">${p.nom}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="p">${p.fait}/${p.total}</div>`);
+      r.style.setProperty("--k", k);
+      sh.appendChild(r);
+    });
+    b.appendChild(d(sh, 3));
+    n.appendChild(b);
+  },
+  roles(s, n) {
+    n.appendChild(head(s));
+    const c = el("div", "cols3");
+    s.membres.forEach((m, i) => c.appendChild(d(el("div", "who",
+      `<h3>${m.nom}</h3><ul>${m.taches.map(t => `<li>${tbc(t)}</li>`).join("")}</ul>`), 2 + i)));
+    n.appendChild(c);
+  },
+  tools(s, n) {
+    n.appendChild(head(s));
+    const g = el("div", "grid");
+    s.groupes.forEach((gr, i) => {
+      const card = el("div", "toolcard" + (gr.outils.length > 2 ? " many" : ""));
+      card.appendChild(el("div", "usage", gr.usage));
+      const names = el("div", "names");
+      gr.outils.forEach(o => {
+        const row = el("div", "tool");
+        const img = new Image(); img.alt = "";
+        img.onerror = () => img.remove();              // pas de logo : le texte stylisé suffit
+        img.src = "assets/logo_" + slug(o) + ".png";
+        row.append(img, el("span", "", o));
+        names.appendChild(row);
+      });
+      card.appendChild(names);
+      g.appendChild(d(card, 2 + i));
+    });
+    n.appendChild(g);
+  },
+  workflow(s, n) {
+    n.appendChild(head(s));
+    const row = el("div", "steps");
+    s.etapes.forEach((e, i) => {
+      if (i) row.appendChild(d(el("div", "arrow", "▶"), 1 + i * 2));
+      const st = el("div", "wstep" + (i === s.etapes.length - 1 ? " last" : ""));
+      st.innerHTML = `<div class="n">0${i + 1}</div>${icon(e.icone)}<div class="t">${e.label}</div>`;
+      row.appendChild(d(st, 2 + i * 2));
+    });
+    n.appendChild(row);
+  },
+  step(s, n) {
+    n.appendChild(head(s, 0, `Étape 0${s.etape} / 0${s.total}`));
+    const b = el("div", "body");
+    const vis = el("div", "visual");
+    if (s.avant && s.apres) {
+      const pair = el("div", "pair");
+      const col = (side, data, tag) => {
+        const c = el("div", "col " + side);
+        c.appendChild(el("div", "tag", tag));
+        c.appendChild(media(data.media, "frame contain"));
+        c.appendChild(el("div", "cap", data.legende));
+        return c;
+      };
+      pair.append(col("before", s.avant, "Avant"), el("div", "mid", "▶"), col("after", s.apres, "Après"));
+      vis.appendChild(pair);
+    } else {
+      vis.appendChild(media(s.media, "frame"));
+    }
+    b.appendChild(d(vis, 2));
+    const side = el("div", "side");
+    const ch = el("div", "chain");
+    ch.appendChild(el("div", "k", "Outils"));
+    s.chaine.forEach((c, i) => { if (i) ch.appendChild(el("div", "dn", "▼")); ch.appendChild(el("div", "c", c)); });
+    side.appendChild(d(ch, 3));
+    side.appendChild(d(el("div", "diff", `<div class="k">Difficulté</div><p>${tbc(s.difficulte)}</p>`), 5));
+    b.appendChild(side);
+    n.appendChild(b);
+  },
+  play(s, n) {
+    n.appendChild(d(qrcode(el("div", "qr"), 600), 1));
+    const t = el("div", "txt");
+    t.appendChild(d(el("div", "h1", s.titre), 0));
+    t.appendChild(el("div", "cta", "▶ " + s.sousTitre));
+    t.appendChild(d(el("div", "url", urlText()), 3));
+    n.appendChild(t);
+  },
+  todo(s, n) {
+    n.appendChild(head(s));
+    const l = el("div", "list");
+    s.liste.forEach((x, i) => l.appendChild(d(el("div", "", x), 2 + i)));
+    n.appendChild(l);
+    n.appendChild(d(el("div", "label sub", "La suite du voyage"), 7));
+    const r = el("div", "route");
+    s.regions.forEach((x, i) => r.appendChild(d(el("div", "stop", `<div class="dot"></div><div class="nm">${x}</div>`), 8 + i)));
+    n.appendChild(r);
+  },
+  end(s, n) {
+    n.appendChild(d(el("div", "h1", s.titre), 0));
+    n.appendChild(d(el("div", "q", s.sousTitre), 2));
+    const f = el("div", "foot");
+    f.appendChild(el("div", "url", urlText()));
+    f.appendChild(qrcode(el("div", "qr"), 300));
+    n.appendChild(d(f, 4));
+  }
+};
+
+const nodes = SLIDES.map((s, i) => {
+  const n = el("section", "slide s-" + s.type);
+  n.dataset.index = i;
+  try { RENDER[s.type](s, n); }
+  catch (e) { n.innerHTML = `<div class="missing"><b>Slide ${i} : erreur de config</b><span>${e.message}</span></div>`; console.error(e); }
+  stage.appendChild(n);
+  return n;
+});
+
+/* Partie et intervenant de chaque slide (hérités de la dernière slide qui les définit) */
+const SECTION = [];
+SLIDES.forEach((s, i) => {
+  const prev = SECTION[i - 1] || { partie: "", intervenant: "" };
+  SECTION.push({ partie: s.partie || prev.partie, intervenant: s.intervenant || prev.intervenant });
+});
+
+/* Mise à l'échelle 1920x1080 -> fenêtre */
+function fit() {
+  const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `translate(-50%,-50%) scale(${k})`;
+}
+addEventListener("resize", fit); fit();
+
+/* ===================== Navigation ===================== */
+let current = -1;
+let lastChange = 0;
+let lastSource = "";
+
+function playVideos(n, s) {
+  n.querySelectorAll("video").forEach(v => {
+    v.currentTime = 0;
+    if (s.son) {                       // vidéo AVEC le son, jouée une seule fois
+      v.loop = false; v.muted = false;
+      const p = v.play();
+      if (p) p.catch(() => { v.muted = true; v.play().catch(() => {}); });   // si Chrome refuse le son
+    } else {
+      const p = v.play(); if (p) p.catch(() => {});
+    }
+  });
+}
+
+function goTo(i, source = "clavier") {
+  i = Math.max(0, Math.min(SLIDES.length - 1, i));
+  if (i === current) return;
+  const cut = current >= 0 && SLIDES[i].transition === "flash";
+  current = i;
+  lastChange = performance.now();
+  speechMark = { ...speechLast };             // on ignore ce qui a déjà été dit avant ce changement
+  if (cut) {                                   // coupe nette + flash blanc
+    stage.classList.add("cut");
+    flashEl.classList.remove("go"); void flashEl.offsetWidth; flashEl.classList.add("go");
+  }
+  nodes.forEach((n, k) => {
+    n.classList.toggle("active", k === i);
+    n.classList.toggle("past", k < i);
+    n.classList.toggle("future", k > i);
+    if (k === i) playVideos(n, SLIDES[k]);
+    else n.querySelectorAll("video").forEach(v => { v.pause(); if (SLIDES[k].son) v.muted = true; });
+  });
+  if (cut) { void stage.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove("cut"))); }
+  if (history.replaceState) history.replaceState(null, "", location.pathname + location.search + "#" + i);
+  lastSource = source;
+  renderDebug();
+}
+const next = src => goTo(current + 1, src);
+const prev = src => goTo(current - 1, src);
+
+/* ===================== Reconnaissance vocale ===================== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, muted = false, running = false, fatal = false;
+let micState = "off", lastHeard = "", lastError = "";
+let speechLast = { idx: -1, len: 0 };   // dernier résultat vu (index + longueur)
+let speechMark = { idx: -1, len: 0 };   // position au moment du dernier changement de slide
+
+function setDot() {
+  dot.className = "";
+  if (!SR || micState === "error") dot.classList.add("error");
+  else if (muted) dot.classList.add("muted");
+  else if (micState === "listening") dot.classList.add("listening");
+  renderDebug();
+}
+
+function expectedKeywords() {
+  const s = SLIDES[current + 1];
+  return s ? keywordsOf(s) : [];
+}
+
+function startRec() {
+  if (!rec || muted || running || fatal) return;
+  try { rec.start(); } catch (e) { /* déjà démarré : on ignore */ }
+}
+
+/* Traite un résultat de reconnaissance (index du résultat + alternatives proposées par Chrome).
+   Renvoie true si on est passé à la slide suivante. */
+function handleSpeech(i, alts) {
+  const main = alts[0] || "";
+  lastHeard = main.trim() || lastHeard;
+  speechLast = { idx: i, len: main.length };
+  const kws = expectedKeywords();
+  if (!kws.length) return false;
+  if (performance.now() - lastChange < ANTI_REBOND_MS) return false;
+  if (i < speechMark.idx) return false;
+  for (let t of alts) {
+    if (i === speechMark.idx) t = t.slice(speechMark.len);   // ignore ce qui était déjà dit avant le changement
+    const nt = norm(t);
+    if (kws.some(k => hasKeyword(nt, k))) {
+      dot.classList.add("flash"); setTimeout(() => dot.classList.remove("flash"), 300);
+      next("voix");
+      return true;
+    }
+  }
+  return false;
+}
+
+if (SR) {
+  rec = new SR();
+  rec.lang = "fr-FR";
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.maxAlternatives = 3;
+
+  rec.onstart = () => {
+    running = true; micState = "listening"; lastError = "";
+    speechLast = { idx: -1, len: 0 }; speechMark = { idx: -1, len: 0 };   // les index repartent de 0
+    setDot();
+  };
+  rec.onend = () => {
+    running = false;
+    if (!muted && !fatal) { micState = "restarting"; setTimeout(startRec, 250); }
+    else micState = fatal ? "error" : "off";
+    setDot();
+  };
+  rec.onerror = ev => {
+    lastError = ev.error;
+    if (ev.error === "no-speech" || ev.error === "aborted") return;           // normal, onend relancera
+    if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {    // micro refusé
+      fatal = true; micState = "error";
+    } else {                                                                   // network, audio-capture...
+      micState = "error";
+    }
+    setDot();
+  };
+  rec.onresult = ev => {
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const res = ev.results[i];
+      const alts = [];
+      for (let a = 0; a < res.length; a++) alts.push(res[a].transcript);
+      if (handleSpeech(i, alts)) return;
+    }
+    renderDebug();
+  };
+} else {
+  micState = "error"; lastError = "API Web Speech absente (utiliser Chrome)";
+}
+
+function toggleMute() {
+  muted = !muted;
+  if (muted) { micState = "off"; try { rec && rec.abort(); } catch (e) {} }
+  else { fatal = false; startRec(); }
+  setDot();
+}
+
+/* ===================== Debug ===================== */
+let debugOn = TEST_MODE;
+const esc = s => (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+function renderDebug() {
+  debugEl.classList.toggle("show", debugOn);
+  if (!debugOn || current < 0) return;
+  const kws = expectedKeywords();
+  const lock = Math.max(0, ANTI_REBOND_MS - (performance.now() - lastChange));
+  const sec = SECTION[current], nextSec = SECTION[current + 1];
+  const nextInfo = !SLIDES[current + 1] ? "(fin)"
+    : kws.length ? kws.join(" | ") : "CLAVIER (régie)";
+  const changeSec = nextSec && nextSec.partie !== sec.partie
+    ? `\nensuite : <span class="spk">${esc(nextSec.partie)} — ${esc(nextSec.intervenant)}</span>` : "";
+  debugEl.innerHTML =
+    `<span class="spk">${esc(sec.partie)} — ${esc(sec.intervenant)}</span>${changeSec}\n` +
+    `slide <b>${current}</b> / ${SLIDES.length - 1}   (via ${lastSource || "-"})${TEST_MODE ? "   [mode test]" : ""}\n` +
+    `suivante : <b>${esc(nextInfo)}</b>${lock > 0 && kws.length ? `   anti-rebond ${(lock / 1000).toFixed(1)} s` : ""}\n` +
+    `micro : ${muted ? "coupé (M)" : micState}${lastError ? "   erreur : " + lastError : ""}\n` +
+    `entendu : <span class="heard">${lastHeard ? esc(lastHeard) : "…"}</span>`;
+}
+setInterval(() => { if (debugOn) renderDebug(); }, 250);
+
+/* ===================== Clavier ===================== */
+addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  switch (e.key) {
+    case "ArrowRight": case " ": case "Spacebar": case "PageDown": case "Enter":
+      e.preventDefault(); next("clavier"); break;
+    case "ArrowLeft": case "PageUp": case "Backspace":
+      e.preventDefault(); prev("clavier"); break;
+    case "Home": e.preventDefault(); goTo(0); break;
+    case "End": e.preventDefault(); goTo(SLIDES.length - 1); break;
+    case "m": case "M": toggleMute(); break;
+    case "d": case "D": debugOn = TEST_MODE || !debugOn; renderDebug(); break;   // en ?test, toujours affiché
+    case "f": case "F":
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen();
+      break;
+  }
+  if (!running && !muted) startRec();   // un premier geste peut débloquer le micro
+});
+addEventListener("click", () => { if (!running && !muted) startRec(); });
+
+/* Curseur masqué après 2 s d'inactivité */
+let cursorT;
+addEventListener("mousemove", () => {
+  document.body.classList.remove("hide-cursor");
+  clearTimeout(cursorT); cursorT = setTimeout(() => document.body.classList.add("hide-cursor"), 2000);
+});
+
+/* ===================== Démarrage ===================== */
+const startAt = parseInt(location.hash.slice(1), 10);
+goTo(Number.isFinite(startAt) ? startAt : 0, "départ");
+lastChange = -Infinity;    // pas d'anti-rebond sur la toute première slide
+setDot();
+startRec();
+
+/* Accès pour les tests (console) : deck.hear("et maintenant la légende") simule une phrase entendue */
+let fakeIdx = 1000;
+window.deck = { goTo, next, prev, get current() { return current; }, SLIDES, SECTION, norm,
+  hear: (text, sameResult = false) => handleSpeech(sameResult ? fakeIdx : ++fakeIdx, [text]) };
+})();
+</script>
+</body>
+</html>
