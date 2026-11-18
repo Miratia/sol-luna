@@ -1,0 +1,38 @@
+{
+  "_aide": "Déroulé du motion design de la slide 2. Durées en secondes. Les médias sont cherchés dans assets/motion/ ; un tableau = on essaie chaque fichier dans l'ordre ; si aucun n'existe, le plan est sauté. Types : noir, carton, image (image ou vidéo), duo, titre. Options : mouvement (zoom, zoom-rapide, zoom-suite, pano, pano-inverse, parallaxe, fixe), flash (blanc, vert, violet) au début du plan, teinte (vert, violet), sortie (noir = fondu au noir à la fin du plan).",
+  "musique": "musique.mp3",
+  "plans": [
+    { "type": "noir",   "duree": 0.6 },
+    { "type": "carton", "duree": 1.4, "label": "Deervalor", "texte": "Un royaume" },
+    { "type": "image",  "duree": 2.0, "media": ["deervalor.mp4", "deervalor.png"], "mouvement": "zoom" },
+    { "type": "carton", "duree": 1.0, "texte": "Une légende" },
+    { "type": "image",  "duree": 2.0, "media": ["fresque.mp4", "fresque.png"], "mouvement": "pano" },
+    { "type": "image",  "duree": 1.0, "media": ["chateau.mp4", "chateau.png"], "mouvement": "zoom-rapide", "sortie": "noir" },
+
+    { "type": "carton", "duree": 1.0, "texte": "Deux jumeaux" },
+    { "type": "image",  "duree": 2.0, "media": ["heros.mp4", "heros.png"], "mouvement": "parallaxe" },
+    { "type": "duo",    "duree": 1.0, "gauche": "sol.png", "droite": "luna.png", "labels": ["Sol", "Luna"] },
+    { "type": "image",  "duree": 2.0, "media": ["exploration.mp4", "exploration.png"], "mouvement": "pano-inverse", "sortie": "noir" },
+
+    { "type": "carton", "duree": 1.0, "texte": "Une couronne<br>qui ne ment pas" },
+    { "type": "image",  "duree": 1.5, "media": ["couronne_verte.mp4", "couronne.png"], "mouvement": "zoom", "flash": "vert" },
+    { "type": "image",  "duree": 1.5, "media": ["couronne_violette.mp4", "couronne.png"], "mouvement": "zoom", "flash": "violet" },
+    { "type": "noir",   "duree": 1.0 },
+
+    { "type": "image",  "duree": 1.0, "media": ["plan_01.mp4", "plan_01.png"], "mouvement": "zoom" },
+    { "type": "image",  "duree": 1.0, "media": ["plan_02.mp4", "plan_02.png"], "mouvement": "pano" },
+    { "type": "carton", "duree": 0.5, "texte": "Explorer" },
+    { "type": "image",  "duree": 0.5, "media": ["plan_03.mp4", "plan_03.png"], "mouvement": "zoom-rapide" },
+    { "type": "image",  "duree": 0.5, "media": ["plan_04.mp4", "plan_04.png"], "mouvement": "zoom-rapide" },
+    { "type": "image",  "duree": 0.5, "media": ["plan_05.mp4", "plan_05.png"], "mouvement": "zoom-rapide" },
+    { "type": "carton", "duree": 0.5, "texte": "Enquêter" },
+    { "type": "image",  "duree": 0.5, "media": ["plan_06.mp4", "plan_06.png"], "mouvement": "zoom-rapide" },
+    { "type": "image",  "duree": 0.5, "media": ["plan_07.mp4", "plan_07.png"], "mouvement": "zoom-rapide" },
+    { "type": "image",  "duree": 0.5, "media": ["plan_08.mp4", "plan_08.png"], "mouvement": "zoom-rapide" },
+    { "type": "carton", "duree": 0.75, "texte": "Réécrire<br>la légende", "flash": "blanc" },
+
+    { "type": "noir",   "duree": 0.25 },
+    { "type": "titre",  "duree": 3.0, "texte": "The Sun and<br>The Moon's Quest" },
+    { "type": "noir",   "duree": 1.0 }
+  ]
+}

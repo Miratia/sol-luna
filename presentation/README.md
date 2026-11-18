@@ -94,8 +94,9 @@ Les vidéos se lancent toutes seules en boucle et sans son, sauf `motion_demo.mp
 
 | Fichier | Slide | Conseil |
 |---|---|---|
-| `premiere_frame.mp4` (ou `.gif`, ou `.png`) | 1 « De ça… » | la toute première frame du jeu (gazon + Sol). Le deck essaie .mp4, puis .gif, puis .png |
-| `motion_demo.mp4` | 2 « …à ça » | le motion design de la démo, 16:9, **avec le son** |
+| `premiere_frame.mp4` | 1 « De ça… » | **fourni** : le premier output du jeu filmé au téléphone (vertical, son coupé dans le deck) |
+| `motion/…` | 2 « …à ça » | les images du motion design, voir la section suivante |
+| `motion_demo.mp4` | 2 « …à ça » | copie de secours **générée** par `render_motion.py`, ne pas la fournir à la main |
 | `equipe_miratia.png`, `equipe_fitia.png`, `equipe_roja.png` | 3 L'équipe | photo ou avatar pixel, carré |
 | `livre_basile.png` | 4 Texte source | facultatif : sans lui, une couverture de livre ancien est dessinée |
 | `perso_3d.png` | 12 Personnages | le modèle 3D Hero Forge |
@@ -112,6 +113,55 @@ Les vidéos se lancent toutes seules en boucle et sans son, sauf `motion_demo.mp
 Formats acceptés : `.png`, `.jpg`, `.gif`, `.webp` pour les images ; `.mp4`, `.webm` pour les vidéos.
 Les images sont affichées sans lissage (pixel art net) : exporter les captures en taille ×2, ×3 ou ×4 exacte.
 
+## Motion design de la slide 2 (« …à ça »)
+
+La slide 2 joue une bande-annonce animée d'environ 30 s, avec la musique :
+le monde → les héros → la couronne (flash vert puis violet) → montée rapide → titre.
+
+- **Le déroulé** (ordre, durées, textes, mouvements de caméra) est dans `motion.json`. On peut le modifier sans toucher au code.
+- **Les images** vont dans `assets/motion/`. Un plan dont le fichier manque est simplement **sauté**.
+- Pendant la séquence, la **voix est en pause** (la musique ne fait pas avancer) ; elle reprend à la fin.
+- `→` pendant la séquence : on passe à la slide 3 (la musique s'arrête).
+- Dans le panneau de debug (`D` ou `?test`) : le plan en cours, le temps, et les plans sautés.
+
+**Les clips sont tournés dans le jeu lui-même**, par Godot, sans rien filmer à la main :
+
+```powershell
+python presentation/capture/monter.py
+```
+
+(à lancer depuis la racine du projet ; ajouter `--retourner` pour tout retourner après un changement dans le jeu).
+`capture/film_trailer.gd` place la partie à un moment de l'histoire (comme le menu F9), fait marcher les jumeaux,
+avance les dialogues et présente la couronne, pendant que chaque image est enregistrée (jeu ×5, puis ×6 en 1920 × 1080, pixels nets).
+`capture/monter.py` choisit ensuite les passages (tableau `MONTAGE`) et écrit les clips ci-dessous.
+Pour changer un plan : modifier ses étapes dans `PLANS` (film_trailer.gd) ou ses images de début et de fin dans `MONTAGE` (monter.py).
+
+| Fichier dans `assets/motion/` | Plan | Conseil |
+|---|---|---|
+| `musique.mp3` | toute la séquence | facultatif ; les coupes sont calées sur 120 BPM (un temps = 0,5 s) |
+| `deervalor.png` | vue de Deervalor, zoom lent | capture large de la ville |
+| `fresque.png` | la fresque, panoramique | |
+| `chateau.png` | le château, zoom rapide | |
+| `heros.mp4` (ou `.png`) | Sol et Luna en mouvement | clip de 2 s ou plus |
+| `sol.png`, `luna.png` | écran coupé en deux | il faut les deux, sinon le plan est sauté |
+| `exploration.mp4` (ou `.png`) | exploration | |
+| `couronne.png` | la couronne, flash vert puis violet | |
+| `plan_01` à `plan_08` (`.mp4` ou `.png`) | montée rapide, plans de 1 s puis 0,5 s | |
+
+Les captures sont agrandies sans lissage : les prendre en taille de jeu ×N (320 × 180, 640 × 360, 1280 × 720…).
+Les clips `.mp4` sont lus sans leur son (seule la musique s'entend).
+
+**Copie de secours en vidéo.** Une fois les images en place, dans `presentation/` :
+
+```powershell
+python render_motion.py
+```
+
+Le script écrit `assets/motion_demo.mp4` (1920 × 1080, environ 35 s de calcul), à partir des mêmes fichiers et du même `motion.json`.
+Il faut Python avec Pillow, et ffmpeg (celui du module `imageio-ffmpeg` suffit). Les textes y utilisent les polices installées sur le PC (Cinzel si elle est installée).
+Pour lire cette vidéo au lieu de l'animation : ouvrir <http://localhost:8000/?video>, ou mettre `MOTION_MODE = "video"` en haut de `index.html`.
+Si `motion.json` est illisible, le deck lit automatiquement la vidéo.
+
 ## À compléter avant la présentation
 
 - Les intervenants de chaque partie (`intervenant: "[À COMPLÉTER]"`).
@@ -119,7 +169,7 @@ Les images sont affichées sans lissage (pixel art net) : exporter les captures 
 - Les 4 encadrés « DIFFICULTÉ » (slides 12 à 15), marqués [À VALIDER].
 - La liste « Pas encore fini » (slide 17), tirée des tâches non terminées du fichier de suivi.
 - `ITCH_URL` (slides 16 et 18).
-- Les médias ci-dessus.
+- Les médias ci-dessus, dont les images du motion design, puis lancer `render_motion.py`.
 
 ## Polices
 

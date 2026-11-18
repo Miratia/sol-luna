@@ -21,6 +21,9 @@
    ===================================================================== */
 const ITCH_URL = "[LIEN ITCH.IO]";   // ex. "https://monpseudo.itch.io/sun-and-moon"
 const ANTI_REBOND_MS = 2500;
+/* Slide 2 : "html" = motion design animé dans la page (déroulé dans motion.json, images dans assets/motion/)
+             "video" = lit la copie de secours assets/motion_demo.mp4. Ajouter ?video à l'adresse force la vidéo. */
+const MOTION_MODE = "html";
 const EQUIPE = ["Ny Aritiana Miratia", "Fitia Arisoa", "Roja Runghen"];
 
 const SLIDES = [
@@ -33,8 +36,8 @@ const SLIDES = [
     media: ["premiere_frame.mp4", "premiere_frame.gif", "premiere_frame.png"],
     label: "Jour 1", texte: "De ça…" },
 
-  { type: "film", motCle: null, transition: "flash", son: true,
-    media: "motion_demo.mp4", texte: "…à ça" },
+  { type: "motion", motCle: null, transition: "flash",
+    video: "motion_demo.mp4" },   // la séquence elle-même est décrite dans motion.json
 
   /* ---------------- PARTIE 2 : Contexte ---------------- */
   { partie: "Partie 2 — Contexte", intervenant: "[À COMPLÉTER]",
@@ -234,15 +237,17 @@ em{font-style:normal}
 
 /* Archive « Jour 1 » */
 .s-archive{background:#050405}
-.s-archive .media{position:absolute;inset:70px 150px 70px 150px;filter:sepia(.45) saturate(.6) contrast(1.08) brightness(.9);
-  border:3px solid rgba(255,255,255,.12)}
-.s-archive .scan{position:absolute;inset:70px 150px;pointer-events:none;z-index:2;
+/* cadre vertical (vidéo filmée au téléphone, 480 x 856) à droite, texte à gauche */
+.s-archive .media,.s-archive .scan{position:absolute;top:70px;bottom:70px;right:260px;width:530px}
+.s-archive .media{background:#000;filter:sepia(.45) saturate(.6) contrast(1.08) brightness(.9);
+  border:3px solid rgba(255,255,255,.12);box-shadow:0 40px 100px rgba(0,0,0,.8);transform:rotate(1.5deg)}
+.s-archive .scan{pointer-events:none;z-index:2;transform:rotate(1.5deg);
   background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 5px);mix-blend-mode:multiply}
-.s-archive .rec{position:absolute;top:110px;left:200px;z-index:3;font-family:var(--pixel2);font-size:30px;color:#fff;
+.s-archive .rec{position:absolute;top:380px;left:200px;z-index:3;font-family:var(--pixel2);font-size:30px;color:#fff;
   display:flex;align-items:center;gap:16px;text-shadow:0 2px 8px #000}
 .s-archive .rec::before{content:"";width:22px;height:22px;background:#e23b3b;border-radius:50%}
 .s-archive.active .rec::before{animation:blink 1s steps(2) infinite}
-.s-archive .big{position:absolute;bottom:120px;left:200px;z-index:3;font-family:var(--display);font-weight:900;
+.s-archive .big{position:absolute;top:450px;left:190px;z-index:3;font-family:var(--display);font-weight:900;
   font-size:150px;text-transform:uppercase;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.9)}
 .s-archive .grain2{position:absolute;inset:70px 150px;z-index:2;pointer-events:none;opacity:.25;background-image:inherit}
 @keyframes blink{50%{opacity:.2}}
@@ -254,6 +259,36 @@ em{font-style:normal}
   text-transform:uppercase;color:var(--sol);text-shadow:0 6px 50px rgba(0,0,0,.9);opacity:0}
 .s-film.active .over{animation:overlay 2.6s ease both}
 @keyframes overlay{0%{opacity:0;transform:scale(1.08)}12%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0}}
+
+/* Motion design (slide 2) */
+.s-motion{background:#000}
+.mo-layer,.mo-tint,.mo-fade,.mo-flash{position:absolute;inset:0}
+.mo-layer{overflow:hidden;background:#000}
+.mo-media{position:absolute;inset:0;will-change:transform}
+.mo-media img,.mo-media video,.mo-duo img,.mo-duo video{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
+.mo-tint{pointer-events:none;opacity:0;mix-blend-mode:color;z-index:2}
+.mo-fade{background:#000;opacity:0;z-index:3;pointer-events:none}
+.mo-flash{opacity:0;z-index:4;pointer-events:none}
+.mo-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:#000}
+.mo-card > *{animation:rise 300ms cubic-bezier(.2,.75,.2,1) both}
+.mo-card .h1{font-size:150px}
+.mo-duo{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#000}
+.mo-duo .half{position:relative;overflow:hidden}
+.mo-duo .half > img,.mo-duo .half > video{animation:duo 1.2s linear both}
+.mo-duo .half:first-child > img{animation-name:duoL}
+@keyframes duo{from{transform:scale(1.15) translateX(3%)}to{transform:scale(1.15) translateX(-3%)}}
+@keyframes duoL{from{transform:scale(1.15) translateX(-3%)}to{transform:scale(1.15) translateX(3%)}}
+.mo-duo .lab{position:absolute;bottom:70px;left:0;right:0;text-align:center;font-family:var(--display);font-weight:900;font-size:120px;
+  text-transform:uppercase;text-shadow:0 6px 40px rgba(0,0,0,.9);animation:rise 300ms both}
+.mo-duo .half:first-child .lab{color:var(--sol)}
+.mo-duo .half:last-child .lab{color:var(--luna-silver)}
+.mo-title{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 22% 30%, rgba(244,181,69,.22), transparent 38%),
+  radial-gradient(circle at 80% 72%, rgba(168,195,234,.18), transparent 40%), var(--bg)}
+.mo-title .orb{animation:fadein 1.2s ease both}
+.mo-title .h1{animation:titlein 1.1s cubic-bezier(.2,.75,.2,1) both}
+@keyframes titlein{from{opacity:0;transform:scale(1.08);letter-spacing:12px}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}}
 
 /* Phrase seule */
 .s-statement{background:#000;gap:50px}
@@ -456,6 +491,7 @@ const dot = document.getElementById("dot");
 const debugEl = document.getElementById("debug");
 const params = new URLSearchParams(location.search);
 const TEST_MODE = params.has("test");
+const USE_VIDEO_MOTION = MOTION_MODE === "video" || params.has("video");
 
 const norm = s => (s || "").toString().normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const keywordsOf = slide => slide.motCle == null ? [] : (Array.isArray(slide.motCle) ? slide.motCle : [slide.motCle]).map(norm);
@@ -554,6 +590,14 @@ const RENDER = {
     n.appendChild(el("div", "scan"));
     n.appendChild(d(el("div", "rec", s.label), 1));
     n.appendChild(d(el("div", "big", s.texte), 3));
+  },
+  motion(s, n) {
+    if (USE_VIDEO_MOTION) {          // copie de secours : la vidéo rendue par render_motion.py
+      s.son = true;
+      n.classList.add("s-film");
+      n.appendChild(media(s.video, "contain"));
+    }
+    // sinon : le lecteur Motion remplit la slide à l'arrivée
   },
   film(s, n) {
     const m = media(s.media, "contain");
@@ -755,6 +799,178 @@ function fit() {
 }
 addEventListener("resize", fit); fit();
 
+/* ===================== Motion design (slide 2) =====================
+   Lit motion.json, vérifie quels fichiers existent dans assets/motion/ (les plans sans fichier sont sautés),
+   puis joue la séquence calée sur l'horloge de la musique (ou sur l'horloge de la page sans musique). */
+const MOTION_DIR = "assets/motion/";
+const Motion = (() => {
+  let cfg = null, plans = [], skipped = [], music = null, total = 0;
+  let host = null, layer = null, tint = null, fade = null, flash = null;
+  let raf = 0, idx = -1, t0 = 0, playing = false, clockAudio = false, status = "pas encore lancée";
+  const isVid = f => /\.(mp4|webm|mov)$/i.test(f);
+  const probe = (src, kind) => new Promise(res => {
+    const done = ok => { clearTimeout(timer); res(ok); };
+    const timer = setTimeout(() => res(false), 8000);
+    if (kind === "img") { const im = new Image(); im.onload = () => done(true); im.onerror = () => done(false); im.src = src; return; }
+    const m = document.createElement(kind === "audio" ? "audio" : "video");
+    m.preload = "auto"; m.muted = true;
+    m.addEventListener(kind === "audio" ? "canplaythrough" : "loadeddata", () => done(true), { once: true });
+    m.addEventListener("error", () => done(false), { once: true });
+    m.src = src;
+  });
+  async function firstExisting(list) {
+    for (const f of [].concat(list || [])) {
+      if (await probe(MOTION_DIR + f, isVid(f) ? "video" : "img")) return MOTION_DIR + f;
+    }
+    return null;
+  }
+  async function prepare() {
+    const out = await Promise.all(cfg.plans.map(async p => {
+      const q = { ...p };
+      if (p.type === "image") { q.src = await firstExisting(p.media); if (!q.src) q.skip = [].concat(p.media)[0]; }
+      if (p.type === "duo") {
+        q.l = await firstExisting(p.gauche); q.r = await firstExisting(p.droite);
+        if (!q.l || !q.r) q.skip = (!q.l ? p.gauche : p.droite);
+      }
+      return q;
+    }));
+    plans = out.filter(p => !p.skip);
+    skipped = out.filter(p => p.skip).map(p => p.skip);
+    let t = 0; plans.forEach(p => { p.t0 = t; t += +p.duree || 0; }); total = t;
+    if (cfg.musique && await probe(MOTION_DIR + cfg.musique, "audio")) { music = new Audio(MOTION_DIR + cfg.musique); music.preload = "auto"; }
+  }
+  const ready = USE_VIDEO_MOTION ? Promise.resolve() :
+    fetch("motion.json", { cache: "no-store" })
+      .then(r => { if (!r.ok) throw new Error("motion.json : " + r.status); return r.json(); })
+      .then(c => { cfg = c; return prepare(); })
+      .catch(e => { console.warn("Motion :", e); cfg = null; status = "motion.json illisible"; });
+
+  const COLORS = { blanc: "#ffffff", vert: "#33d68f", violet: "#a55cff" };
+  const MOVES = {
+    "zoom":         ["scale(1)", "scale(1.12)"],
+    "zoom-rapide":  ["scale(1.04)", "scale(1.25)"],
+    "zoom-suite":   ["scale(1.12)", "scale(1.22)"],
+    "pano":         ["scale(1.15) translateX(5%)", "scale(1.15) translateX(-5%)"],
+    "pano-inverse": ["scale(1.15) translateX(-5%)", "scale(1.15) translateX(5%)"],
+    "parallaxe":    ["scale(1.1) translate(-3%,2%)", "scale(1.14) translate(3%,-1%)"],
+    "fixe":         ["none", "none"]
+  };
+  const mediaEl = src => {
+    if (isVid(src)) {
+      const v = document.createElement("video");
+      v.muted = true; v.playsInline = true; v.src = src;
+      v.play().catch(() => {});
+      return v;
+    }
+    const im = new Image(); im.alt = ""; im.src = src; return im;
+  };
+
+  function show(p) {
+    layer.innerHTML = "";
+    fade.style.opacity = 0;
+    tint.style.opacity = p.teinte ? .38 : 0;
+    if (p.teinte) tint.style.background = COLORS[p.teinte] || p.teinte;
+    if (p.type === "carton") {
+      const c = el("div", "mo-card");
+      if (p.label) c.appendChild(el("div", "label", p.label));
+      c.appendChild(el("div", "h1", p.texte));
+      layer.appendChild(c);
+    } else if (p.type === "image") {
+      const w = el("div", "mo-media");
+      w.appendChild(mediaEl(p.src));
+      layer.appendChild(w);
+      const mv = MOVES[p.mouvement] || MOVES.zoom;
+      w.animate([{ transform: mv[0] }, { transform: mv[1] }], { duration: p.duree * 1000, easing: "linear", fill: "forwards" });
+    } else if (p.type === "duo") {
+      const d2 = el("div", "mo-duo");
+      [[p.l, (p.labels || [])[0]], [p.r, (p.labels || [])[1]]].forEach(([src, lab]) => {
+        const h = el("div", "half"); h.appendChild(mediaEl(src));
+        if (lab) h.appendChild(el("div", "lab", lab));
+        d2.appendChild(h);
+      });
+      layer.appendChild(d2);
+    } else if (p.type === "titre") {
+      const t = el("div", "mo-title");
+      t.innerHTML = `<div class="orb sun"></div><div class="orb moon"></div>`;
+      t.appendChild(el("div", "h1", p.texte || ""));
+      layer.appendChild(t);
+    }
+    if (p.flash) {
+      flash.style.background = COLORS[p.flash] || p.flash;
+      flash.animate([{ opacity: .95 }, { opacity: 0 }], { duration: 380, easing: "ease-out" });
+    }
+  }
+
+  const now = () => clockAudio && music && !music.paused && !music.ended ? music.currentTime : (performance.now() - t0) / 1000;
+  function tick() {
+    if (!playing) return;
+    const t = now();
+    if (t >= total) { finish(); return; }
+    let k = Math.max(idx, 0);
+    while (k + 1 < plans.length && plans[k + 1].t0 <= t) k++;
+    if (k !== idx) { idx = k; show(plans[k]); }
+    const p = plans[idx], end = p.t0 + p.duree;
+    if (p.sortie === "noir") fade.style.opacity = Math.min(1, Math.max(0, 1 - (end - t) / 0.4));
+    status = `plan ${idx + 1}/${plans.length} · ${t.toFixed(1)} / ${total.toFixed(1)} s` + (skipped.length ? ` · sautés : ${skipped.length}` : "");
+    raf = requestAnimationFrame(tick);
+  }
+  function fadeMusic() {
+    if (!music || music.paused) return;
+    const m = music, step = () => { if (m.paused) return; m.volume = Math.max(0, m.volume - 0.05); if (m.volume > 0) setTimeout(step, 50); else m.pause(); };
+    step();
+  }
+  function finish() {
+    playing = false;
+    cancelAnimationFrame(raf);
+    layer.innerHTML = ""; tint.style.opacity = 0; fade.style.opacity = 0;
+    fadeMusic();
+    holdVoice(false);
+    status = "terminée" + (skipped.length ? ` (sautés : ${skipped.join(", ")})` : "");
+  }
+  async function start(n) {
+    stop();
+    host = n; n.innerHTML = "";
+    layer = el("div", "mo-layer"); tint = el("div", "mo-tint"); fade = el("div", "mo-fade"); flash = el("div", "mo-flash");
+    n.append(layer, tint, fade, flash);
+    holdVoice(true);
+    playing = true; idx = -1; status = "chargement…";
+    await ready;
+    if (!playing || host !== n) return;
+    if (!cfg || !plans.length) {          // pas de déroulé : on tente la copie vidéo
+      playing = false;
+      n.appendChild(media(SLIDES[+n.dataset.index].video, "contain"));
+      n.classList.add("s-film");
+      playVideos(n, { son: true });
+      n.querySelector("video")?.addEventListener("ended", () => holdVoice(false), { once: true });
+      return;
+    }
+    clockAudio = false;
+    if (music) {
+      music.currentTime = 0; music.volume = 1;
+      try { await music.play(); clockAudio = true; } catch (e) { clockAudio = false; }
+      if (!playing || host !== n) { music.pause(); return; }
+    }
+    t0 = performance.now();
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() {
+    playing = false;
+    cancelAnimationFrame(raf);
+    if (music) music.pause();
+    if (host) host.querySelectorAll("video").forEach(v => v.pause());
+    if (layer) layer.innerHTML = "";
+  }
+  return { start, stop, ready, info: () => status, get plans() { return plans; }, get skipped() { return skipped; }, get total() { return total; } };
+})();
+
+function enterMotion(n, s) {
+  if (USE_VIDEO_MOTION) {                 // vidéo de secours : voix en pause jusqu'à la fin de la vidéo
+    holdVoice(true);
+    n.querySelector("video")?.addEventListener("ended", () => holdVoice(false), { once: true });
+  } else Motion.start(n);
+}
+function leaveMotion() { Motion.stop(); holdVoice(false); }
+
 /* ===================== Navigation ===================== */
 let current = -1;
 let lastChange = 0;
@@ -777,6 +993,7 @@ function goTo(i, source = "clavier") {
   i = Math.max(0, Math.min(SLIDES.length - 1, i));
   if (i === current) return;
   const cut = current >= 0 && SLIDES[i].transition === "flash";
+  if (current >= 0 && SLIDES[current].type === "motion") leaveMotion();
   current = i;
   lastChange = performance.now();
   speechMark = { ...speechLast };             // on ignore ce qui a déjà été dit avant ce changement
@@ -791,6 +1008,7 @@ function goTo(i, source = "clavier") {
     if (k === i) playVideos(n, SLIDES[k]);
     else n.querySelectorAll("video").forEach(v => { v.pause(); if (SLIDES[k].son) v.muted = true; });
   });
+  if (SLIDES[i].type === "motion") enterMotion(nodes[i], SLIDES[i]);
   if (cut) { void stage.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove("cut"))); }
   if (history.replaceState) history.replaceState(null, "", location.pathname + location.search + "#" + i);
   lastSource = source;
@@ -809,7 +1027,7 @@ let speechMark = { idx: -1, len: 0 };   // position au moment du dernier changem
 function setDot() {
   dot.className = "";
   if (!SR || micState === "error") dot.classList.add("error");
-  else if (muted) dot.classList.add("muted");
+  else if (muted || voiceHold) dot.classList.add("muted");
   else if (micState === "listening") dot.classList.add("listening");
   renderDebug();
 }
@@ -820,8 +1038,18 @@ function expectedKeywords() {
 }
 
 function startRec() {
-  if (!rec || muted || running || fatal) return;
+  if (!rec || muted || running || fatal || voiceHold) return;
   try { rec.start(); } catch (e) { /* déjà démarré : on ignore */ }
+}
+
+/* Pause automatique de la voix (pendant le motion design : la musique ne doit pas faire avancer) */
+let voiceHold = false;
+function holdVoice(on) {
+  if (voiceHold === on) return;
+  voiceHold = on;
+  if (on) { try { rec && rec.abort(); } catch (e) {} }
+  else startRec();
+  setDot();
 }
 
 /* Traite un résultat de reconnaissance (index du résultat + alternatives proposées par Chrome).
@@ -860,7 +1088,7 @@ if (SR) {
   };
   rec.onend = () => {
     running = false;
-    if (!muted && !fatal) { micState = "restarting"; setTimeout(startRec, 250); }
+    if (!muted && !fatal && !voiceHold) { micState = "restarting"; setTimeout(startRec, 250); }
     else micState = fatal ? "error" : "off";
     setDot();
   };
@@ -911,7 +1139,8 @@ function renderDebug() {
     `<span class="spk">${esc(sec.partie)} — ${esc(sec.intervenant)}</span>${changeSec}\n` +
     `slide <b>${current}</b> / ${SLIDES.length - 1}   (via ${lastSource || "-"})${TEST_MODE ? "   [mode test]" : ""}\n` +
     `suivante : <b>${esc(nextInfo)}</b>${lock > 0 && kws.length ? `   anti-rebond ${(lock / 1000).toFixed(1)} s` : ""}\n` +
-    `micro : ${muted ? "coupé (M)" : micState}${lastError ? "   erreur : " + lastError : ""}\n` +
+    `micro : ${muted ? "coupé (M)" : voiceHold ? "en pause pendant la séquence" : micState}${lastError ? "   erreur : " + lastError : ""}\n` +
+    (SLIDES[current].type === "motion" ? `séquence : ${esc(USE_VIDEO_MOTION ? "vidéo de secours" : Motion.info())}\n` : "") +
     `entendu : <span class="heard">${lastHeard ? esc(lastHeard) : "…"}</span>`;
 }
 setInterval(() => { if (debugOn) renderDebug(); }, 250);
