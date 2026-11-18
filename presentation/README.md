@@ -74,8 +74,7 @@ Pour voir ce que Chrome entend vraiment, appuyer sur `D` (ou ouvrir avec `?test`
 
 ## Lien itch.io et QR code
 
-Dans `index.html`, tout en haut du script : `const ITCH_URL = "[LIEN ITCH.IO]";`
-Remplacer par l'adresse complète, par ex. `"https://monpseudo.itch.io/sun-and-moon"`. Le QR code (slide 5, en bas à droite) est généré automatiquement (bibliothèque qrcode.js chargée depuis internet ; sans internet, l'adresse reste affichée en texte).
+Dans `index.html`, tout en haut du script : `const ITCH_URL = "https://miratia.itch.io/the-smq";` La page étant protégée, le mot de passe (`ITCH_MOT_DE_PASSE`, juste en dessous) est affiché à côté du QR code ; le mettre à `""` pour le masquer. Le QR code (slide 5, en bas à droite) est généré automatiquement (bibliothèque qrcode.js chargée depuis internet ; sans internet, l'adresse reste affichée en texte).
 
 ## Médias à fournir dans `assets/`
 
@@ -87,7 +86,7 @@ Les vidéos se lancent toutes seules en boucle et sans son, sauf `motion_demo.mp
 | `premiere_frame.mp4` | 1 « De ça… » | **fourni** : le premier output du jeu filmé au téléphone (vertical, son coupé dans le deck) |
 | `motion/…` | 2 « …à ça » | les clips du motion design, **tournés dans le jeu** (voir la section suivante) |
 | `motion_demo.mp4` | 2 « …à ça » | copie de secours **générée** par `render_motion.py` |
-| `equipe_miratia.png`, `equipe_fitia.png`, `equipe_roja.png` | 3 et 4 | facultatif : photo ou avatar pixel, carré. Sans fichier, les initiales s'affichent dans un médaillon |
+| `equipe_miratia.png`, `equipe_fitia.png`, `equipe_roja.png` | 3 et 4 | facultatif : photo ou avatar pixel, carré. Sans fichier, les initiales s'affichent dans un médaillon. Un rôle ou des tâches peuvent être ajoutés sous chaque nom (`role`, `taches` dans `SLIDES`) |
 | `livre_basile.png` | 3 Contexte | facultatif : sans lui, une couverture de livre ancien est dessinée |
 
 **Logos des outils (slides 4 et 5), tous facultatifs** : sans logo, le nom de l'outil est écrit en texte stylisé.
@@ -158,10 +157,8 @@ Si `motion.json` est illisible, le deck lit automatiquement la vidéo.
 ## À compléter avant la présentation
 
 - Les intervenants de chaque partie (`intervenant: "[À COMPLÉTER]"`, visibles seulement dans le panneau de debug).
-- Les rôles (slides 3 et 4) et les tâches de chacun (slide 4) : la colonne « Responsable » du fichier de suivi est vide.
 - Les 5 difficultés de la slide 5, marquées « À VALIDER ».
 - Le chiffre clé de la slide 4 (103 tâches, 42 % terminées) vient du fichier de suivi à la date de sa dernière mise à jour.
-- `ITCH_URL` (QR code de la slide 5).
 
 ## Polices
 
