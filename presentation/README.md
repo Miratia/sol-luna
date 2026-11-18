@@ -157,7 +157,6 @@ Si `motion.json` est illisible, le deck lit automatiquement la vidéo.
 ## À compléter avant la présentation
 
 - Les intervenants de chaque partie (`intervenant: "[À COMPLÉTER]"`, visibles seulement dans le panneau de debug).
-- Les 5 difficultés de la slide 5, marquées « À VALIDER ».
 - Le chiffre clé de la slide 4 (103 tâches, 42 % terminées) vient du fichier de suivi à la date de sa dernière mise à jour.
 
 ## Polices
