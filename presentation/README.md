@@ -54,7 +54,7 @@ les mots attendus pour la slide suivante (ou « CLAVIER (régie) »), l'état du
 | 1 « De ça… » (le premier output du jeu) | Introduction | **clavier (régie)** |
 | 2 « …à ça » (motion design, avec la musique) | Introduction | **clavier (régie)** |
 | 3 Contexte | Partie 1 | voix : « contexte » |
-| 4 Beat sheet (les 10 beats du scénario) | Partie 1 | voix : « beat sheet » (aussi « bit sheet ») |
+| 4 Beat sheet (les 10 beats du scénario) | Partie 1 | voix : « narration » |
 | 5 Travail d'équipe | Partie 2 | voix : « coordination », « organisés » |
 | 6 Game design | Partie 3 | voix : « workflow » |
 
