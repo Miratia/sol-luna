@@ -54,10 +54,11 @@ les mots attendus pour la slide suivante (ou « CLAVIER (régie) »), l'état du
 | 1 « De ça… » (le premier output du jeu) | Introduction | **clavier (régie)** |
 | 2 « …à ça » (motion design, avec la musique) | Introduction | **clavier (régie)** |
 | 3 Contexte | Partie 1 | voix : « contexte » |
-| 4 Travail d'équipe | Partie 2 | voix : « coordination », « organisés » |
-| 5 Game design | Partie 3 | voix : « workflow » |
+| 4 Beat sheet (les 10 beats du scénario) | Partie 1 | voix : « beat sheet » (aussi « bit sheet ») |
+| 5 Travail d'équipe | Partie 2 | voix : « coordination », « organisés » |
+| 6 Game design | Partie 3 | voix : « workflow » |
 
-Sur les slides 3 à 5, les blocs apparaissent tout seuls l'un après l'autre (environ 0,4 s d'écart) : aucun déclencheur à prévoir.
+Sur les slides 3 à 6, les blocs apparaissent tout seuls l'un après l'autre (environ 0,4 s d'écart) : aucun déclencheur à prévoir.
 
 ### Changer un mot-clé, un intervenant ou un texte
 
@@ -74,7 +75,7 @@ Pour voir ce que Chrome entend vraiment, appuyer sur `D` (ou ouvrir avec `?test`
 
 ## Lien itch.io et QR code
 
-Dans `index.html`, tout en haut du script : `const ITCH_URL = "https://miratia.itch.io/the-smq";` La page étant protégée, le mot de passe (`ITCH_MOT_DE_PASSE`, juste en dessous) est affiché à côté du QR code ; le mettre à `""` pour le masquer. Le QR code (slide 5, en bas à droite) est généré automatiquement (bibliothèque qrcode.js chargée depuis internet ; sans internet, l'adresse reste affichée en texte).
+Dans `index.html`, tout en haut du script : `const ITCH_URL = "https://miratia.itch.io/the-smq";` La page étant protégée, le mot de passe (`ITCH_MOT_DE_PASSE`, juste en dessous) est affiché à côté du QR code ; le mettre à `""` pour le masquer. Le QR code (slide 6, en bas à droite) est généré automatiquement (bibliothèque qrcode.js chargée depuis internet ; sans internet, l'adresse reste affichée en texte).
 
 ## Médias à fournir dans `assets/`
 
@@ -86,10 +87,10 @@ Les vidéos se lancent toutes seules en boucle et sans son, sauf `motion_demo.mp
 | `premiere_frame.mp4` | 1 « De ça… » | **fourni** : le premier output du jeu filmé au téléphone (vertical, son coupé dans le deck) |
 | `motion/…` | 2 « …à ça » | les clips du motion design, **tournés dans le jeu** (voir la section suivante) |
 | `motion_demo.mp4` | 2 « …à ça » | copie de secours **générée** par `render_motion.py` |
-| `equipe_miratia.png`, `equipe_fitia.png`, `equipe_roja.png` | 3 et 4 | facultatif : photo ou avatar pixel, carré. Sans fichier, les initiales s'affichent dans un médaillon. Un rôle ou des tâches peuvent être ajoutés sous chaque nom (`role`, `taches` dans `SLIDES`) |
+| `equipe_miratia.png`, `equipe_fitia.png`, `equipe_roja.png` | 3 et 5 | facultatif : photo ou avatar pixel, carré. Sans fichier, les initiales s'affichent dans un médaillon. Un rôle ou des tâches peuvent être ajoutés sous chaque nom (`role`, `taches` dans `SLIDES`) |
 | `livre_basile.png` | 3 Contexte | facultatif : sans lui, une couverture de livre ancien est dessinée |
 
-**Logos des outils (slides 4 et 5), tous facultatifs** : sans logo, le nom de l'outil est écrit en texte stylisé.
+**Logos des outils (slides 5 et 6), tous facultatifs** : sans logo, le nom de l'outil est écrit en texte stylisé.
 `logo_godot.png`, `logo_claude_code.png`, `logo_hero_forge.png`, `logo_gpt_sol_astra.png`, `logo_itch_io.png`,
 `logo_opengameart.png`, `logo_craftpix.png`, `logo_pixellab.png`, `logo_pixabay.png`, `logo_drive.png`, `logo_outlook.png`, `logo_docs.png`
 (PNG à fond transparent, environ 30 px de haut).
@@ -157,7 +158,7 @@ Si `motion.json` est illisible, le deck lit automatiquement la vidéo.
 ## À compléter avant la présentation
 
 - Les intervenants de chaque partie (`intervenant: "[À COMPLÉTER]"`, visibles seulement dans le panneau de debug).
-- Le chiffre clé de la slide 4 (103 tâches, 42 % terminées) vient du fichier de suivi à la date de sa dernière mise à jour.
+- Le chiffre clé de la slide 5 (103 tâches, 42 % terminées) vient du fichier de suivi à la date de sa dernière mise à jour.
 
 ## Polices
 

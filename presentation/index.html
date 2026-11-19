@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sun & Moon — Dev Update</title>
+<title>Sun &amp; Moon Dev Update</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -48,12 +48,28 @@ const SLIDES = [
       { nom: "Fitia Arisoa",        photo: "equipe_fitia.png" },
       { nom: "Roja Runghen",        photo: "equipe_roja.png" } ],
     source: { titre: "Sol, Luna<br>et Thalie", auteur: "Giambattista Basile", epoque: "XVIIe siècle" },
-    accroche: "Une réécriture féministe",
+    accroche: "Une réécriture",
     phrase: "Celui qui raconte l'histoire décide <em class='sol'>qui y existe</em>.",
     legende: [
       { nom: "Lily",    legende: "Reine sacrifiée",  verite: "Reine trahie" },
       { nom: "Aurora",  legende: "Absente",          verite: "Mère effacée" },
       { nom: "Auberon", legende: "Roi providentiel", verite: "Antagoniste caché" } ] },
+
+  /* Beat sheet (Groupe_Fitia_Hamsa_Miratia_beatsheet simplifié.docx) : nom du beat + une ligne courte tirée de sa description */
+  { type: "beatsheet", motCle: ["beat sheet", "bit sheet", "beatsheet", "bitsheet"], numero: "01", titre: "Beat sheet",
+    accroche: "De la légende à la vérité, en 10 beats",
+    rangees: [{ label: "Jouable dans la démo", de: 0, a: 5 }, { label: "La suite du voyage", de: 5, a: 10 }],
+    beats: [
+      { nom: "Opening Image",     ligne: "Deervalor, beau mais inquiétant" },
+      { nom: "Theme Stated",      ligne: "La fresque : qui raconte l'histoire ?" },
+      { nom: "Set-Up",            ligne: "Épées, encre Highcrest, couronne de Lily" },
+      { nom: "Inciting Incident", ligne: "Mauvais présage, départ avec le Raid" },
+      { nom: "First Revelation",  ligne: "Le soldat ivre : couronne verte" },
+      { nom: "Rising Action",     ligne: "Chaque royaume défait la légende" },
+      { nom: "Midpoint",          ligne: "Un journal : Aurora, leur mère ?" },
+      { nom: "Truth Revealed",    ligne: "À Ashenfall, le grand-père révèle tout" },
+      { nom: "Climax",            ligne: "Auberon ment et brise la couronne" },
+      { nom: "Resolution",        ligne: "Marque Lockwood, nouvelle fresque" } ] },
 
   /* ---------------- Partie 2 : Travail d'équipe ---------------- */
   { partie: "Partie 2 — Travail d'équipe", intervenant: "[À COMPLÉTER]",
@@ -298,6 +314,23 @@ em{font-style:normal}
 .s-contexte .lv .b{font-family:var(--display);font-weight:800;font-size:33px;color:#e2cfff;line-height:1.05;text-shadow:0 0 30px rgba(165,92,255,.5)}
 .s-contexte .lv .arr{font-family:var(--pixel2);font-size:22px;color:var(--violet)}
 
+/* Slide Beat sheet */
+.s-beatsheet .rows{position:absolute;top:320px;left:110px;right:110px;bottom:80px;display:flex;flex-direction:column;gap:34px}
+.s-beatsheet .rang{display:flex;flex-direction:column;gap:14px;flex:1;min-height:0}
+.s-beatsheet .rang .k{font-family:var(--pixel2);font-size:28px;letter-spacing:2px;color:var(--sol);display:flex;align-items:center;gap:16px}
+.s-beatsheet .rang .k::after{content:"";flex:1;height:3px;background:currentColor;opacity:.35}
+.s-beatsheet .rang.suite .k{color:var(--luna)}
+.s-beatsheet .cards{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.s-beatsheet .beat{background:linear-gradient(180deg,#17121f,#0d0b12);border-top:5px solid var(--sol);padding:20px 22px;
+  display:flex;flex-direction:column;gap:10px;position:relative}
+.s-beatsheet .rang.suite .beat{border-top-color:var(--violet)}
+.s-beatsheet .beat:last-child{border-top-color:var(--emerald)}
+.s-beatsheet .beat .n{font-family:var(--display);font-weight:900;font-size:54px;line-height:1;color:var(--sol)}
+.s-beatsheet .rang.suite .beat .n{color:var(--violet)}
+.s-beatsheet .beat:last-child .n{color:var(--emerald)}
+.s-beatsheet .beat .nm{font-family:var(--display);font-weight:800;font-size:30px;line-height:1.05;text-transform:uppercase}
+.s-beatsheet .beat .l{font-family:var(--pixel);font-size:31px;line-height:1.05;color:var(--luna-silver)}
+
 /* Slide 4 : Travail d'équipe */
 .s-equipe .stat{position:absolute;top:80px;right:110px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .s-equipe .stat .v{font-family:var(--display);font-weight:900;font-size:150px;line-height:.9;color:var(--sol)}
@@ -368,6 +401,15 @@ em{font-style:normal}
 #debug{position:fixed;left:12px;bottom:12px;z-index:1000;max-width:680px;font:14px/1.45 Consolas,monospace;color:#cfd6e0;
   background:rgba(0,0,0,.78);border:1px solid #333;padding:10px 12px;display:none;white-space:pre-wrap}
 #debug.show{display:block}
+/* Version en ligne (page hébergée dans un cadre) : mode d'emploi au premier affichage */
+#aide{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:rgba(4,3,8,.82);cursor:pointer}
+#aide[hidden]{display:none}
+#aide .boite{max-width:620px;border:3px solid #f4b545;background:#0f0c16;color:#f4efe6;padding:28px 30px;
+  font:18px/1.45 "VT323",Consolas,monospace;display:flex;flex-direction:column;gap:12px}
+#aide h2{font:900 26px/1.1 "Cinzel",Georgia,serif;color:#f4b545;text-transform:uppercase;margin:0}
+#aide kbd{font:inherit;color:#0f0c16;background:#f4b545;padding:0 6px}
+#aide .go{margin-top:8px;color:#a8c3ea}
 #debug b{color:#f4b545;font-weight:normal}
 #debug .spk{color:#c9a6ff}
 #debug .heard{color:#9fe0bf}
@@ -377,6 +419,13 @@ em{font-style:normal}
 <div id="stage"><div id="grain"></div><div id="flash"></div></div>
 <div id="dot" title="Micro"></div>
 <div id="debug"></div>
+<div id="aide" hidden><div class="boite">
+  <h2>The Sun and The Moon's Quest</h2>
+  <div>Présentation « Dev Update » de la démo.</div>
+  <div><kbd>→</kbd> ou toucher la droite de l'écran : slide suivante<br><kbd>←</kbd> ou toucher la gauche : slide précédente<br><kbd>F</kbd> : plein écran</div>
+  <div>Dans cette version en ligne, la voix ne fonctionne pas : tout se fait au clavier ou au toucher. La slide 3 est une séquence animée avec musique.</div>
+  <div class="go">▶ Cliquer ou appuyer sur une touche pour commencer</div>
+</div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -527,6 +576,24 @@ const RENDER = {
       `<div class="nom">${l.nom}</div><div class="pair"><span class="a">${l.legende}</span><span class="arr">▶</span><span class="b">${l.verite}</span></div>`)));
     b.appendChild(q(lv, 4));
     n.appendChild(b);
+  },
+  beatsheet(s, n) {
+    n.classList.add("syn");
+    n.appendChild(synHead(s, 0));
+    const rows = el("div", "rows");
+    let k = 0;
+    s.rangees.forEach((r, ri) => {
+      const rang = el("div", "rang" + (ri ? " suite" : ""));
+      rang.appendChild(q(el("div", "k", r.label), 1 + k * 0.3));
+      const cards = el("div", "cards");
+      s.beats.slice(r.de, r.a).forEach((b, j) => {
+        const c = el("div", "beat", `<div class="n">${String(r.de + j + 1).padStart(2, "0")}</div><div class="nm">${b.nom}</div><div class="l">${b.ligne}</div>`);
+        cards.appendChild(q(c, 1 + (k++) * 0.3));
+      });
+      rang.appendChild(cards);
+      rows.appendChild(rang);
+    });
+    n.appendChild(rows);
   },
   equipe(s, n) {
     n.classList.add("syn");
@@ -838,7 +905,7 @@ function goTo(i, source = "clavier") {
   });
   if (SLIDES[i].type === "motion") enterMotion(nodes[i], SLIDES[i]);
   if (cut) { void stage.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove("cut"))); }
-  if (history.replaceState) history.replaceState(null, "", location.pathname + location.search + "#" + i);
+  try { history.replaceState(null, "", location.pathname + location.search + "#" + i); } catch (e) { /* page hébergée : pas grave */ }
   lastSource = source;
   renderDebug();
 }
@@ -993,6 +1060,21 @@ addEventListener("keydown", e => {
   if (!running && !muted) startRec();   // un premier geste peut débloquer le micro
 });
 addEventListener("click", () => { if (!running && !muted) startRec(); });
+
+/* Version en ligne : la page tourne dans un cadre (claude.ai). Mode d'emploi au départ,
+   puis navigation au toucher : droite = suivante, gauche = précédente (pas de clavier sur téléphone). */
+const EN_LIGNE = window.self !== window.top;
+if (EN_LIGNE) {
+  const aide = document.getElementById("aide");
+  aide.hidden = false;
+  const fermer = e => { if (aide.hidden) return false; aide.hidden = true; if (e) e.stopPropagation(); return true; };
+  aide.addEventListener("click", fermer);
+  addEventListener("keydown", e => { if (fermer()) e.stopImmediatePropagation(); }, true);
+  stage.addEventListener("click", e => {
+    const r = stage.getBoundingClientRect();
+    if (e.clientX - r.left > r.width / 3) next("toucher"); else prev("toucher");
+  });
+}
 
 /* Curseur masqué après 2 s d'inactivité */
 let cursorT;
